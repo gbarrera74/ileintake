@@ -503,6 +503,21 @@ p { margin: 0; }
   overflow: hidden;
 }
 .ilm-hero-img { object-fit: cover; object-position: 70% center; z-index: 0; }
+/* Desktop: slide the photo right so the group clears the headline; its left
+   edge fades into the forest background under the overlay. Overrides the
+   inline sizing next/image applies to `fill` images. */
+@media (min-width: 900px) {
+  .ilm-hero { background: var(--ile-forest); }
+  .ilm-hero-img--right {
+    left: auto !important;
+    width: 76% !important;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 25%);
+    mask-image: linear-gradient(90deg, transparent 0, #000 25%);
+  }
+}
+@media (min-width: 900px) and (max-width: 1199px) {
+  .ilm-hero-img--right { width: 64% !important; }
+}
 .ilm-hero::after {
   content: '';
   position: absolute; inset: 0; z-index: 1;

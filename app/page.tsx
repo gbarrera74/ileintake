@@ -67,7 +67,7 @@ export default function Home() {
     <main>
       {/* ── HERO ── */}
       <section className="ilm-hero">
-        <Image className="ilm-hero-img" src="/images/photo-1749.jpg" alt="Two students laughing on a green Irish hillside" fill priority sizes="100vw" />
+        <Image className="ilm-hero-img ilm-hero-img--right" src="/images/hero-cliffs.webp" alt="ILE students gathered on a clifftop above the Atlantic" fill priority sizes="100vw" />
         <div className="ilm-hero-inner">
           <div className="ilm-hero-content">
             <span className="ile-script">Céad Míle Fáilte</span>
