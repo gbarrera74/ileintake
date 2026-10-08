@@ -848,6 +848,9 @@ select.ilm-input { appearance: none; -webkit-appearance: none; cursor: pointer;
 .ilp-hero--light h1, .ilp-hero--light .ilp-hero-sub { text-shadow: 0 2px 18px rgba(0,0,0,0.55); }
 .ilp-hero--photo-top .ilp-hero-img { object-position: 50% 0%; }
 .ilp-hero--photo-top .ilp-hero-inner { padding-bottom: 150px; }
+@media (min-width: 900px) {
+  .ilp-hero--text-low .ilp-hero-inner { padding-top: max(calc(var(--ile-header-h) + 56px), calc(24vw + 30px)); padding-bottom: 56px; }
+}
 .ilp-hero-inner {
   position: relative; z-index: 2;
   max-width: var(--ile-max); margin: 0 auto; width: 100%;

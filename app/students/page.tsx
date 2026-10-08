@@ -25,7 +25,10 @@ export default function StudentsPage() {
         eyebrow="For Students"
         title={<>Your Irish Adventure <em>Starts Here</em></>}
         subtitle="Experience the world, dive into a new culture, and make lifelong friends — all in one unforgettable summer."
-        image="/images/photo-1979.jpg"
+        image="/images/students-hero-brigid-crosses.jpg"
+        photoTop
+        lightOverlay
+        textLow
         breadcrumb={[{ label: 'For Students' }]}
       />
 
@@ -65,7 +68,7 @@ export default function StudentsPage() {
         <div className="ile-container">
           <div className="ilp-split ilp-split--reverse">
             <div className="ilp-split-media">
-              <Image src="/images/photo-8282.jpg" alt="ILE students together in Ireland" width={900} height={600} sizes="(max-width: 900px) 100vw, 50vw" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+              <Image src="/images/students-lakeside-walk.jpg" alt="Two ILE students walking across a lawn toward a lake and mountains in Ireland" width={2000} height={1500} sizes="(max-width: 900px) 100vw, 50vw" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
             </div>
             <div className="ilp-split-body">
               <span className="ile-eyebrow">A Day in the Life</span>
