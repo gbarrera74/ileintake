@@ -52,7 +52,7 @@ export default function Footer() {
           <Image className="ilef-logo" src="/images/ile-logo.png" alt="Irish Life Experience" width={320} height={134} />
           <p className="ilef-about">
             A summer study-abroad program introducing North American high school students to the
-            magic, heritage, and warmth of Irish life — across Waterford, Dublin, and Galway.
+            magic, heritage, and warmth of Irish life — across Waterford, Dublin, Killarney, and Galway.
           </p>
           <div className="ilef-contact">
             <span><IconPin /> {SITE.address.street}, {SITE.address.city}, {SITE.address.region} {SITE.address.postalCode}</span>
