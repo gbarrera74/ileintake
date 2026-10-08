@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { PROGRAM } from '@/lib/program'
 import Image from 'next/image'
 import { SITE } from '@/lib/seo/schemas'
 
@@ -38,7 +39,7 @@ export default function Footer() {
         <h2>The Adventure of a Lifetime Awaits</h2>
         <p>A hundred thousand welcomes to Ireland. Join us next summer for 25 unforgettable days of culture, friendship, and discovery.</p>
         <div className="ilef-cta-dates">
-          <span>✦</span> Trip Dates: June 28 – July 23, 2026
+          <span>✦</span> Trip Dates: {PROGRAM.label}
         </div>
         <div className="ilef-cta-actions">
           <Link href="/apply/#application" className="ile-btn ile-btn--gold">Apply Now</Link>

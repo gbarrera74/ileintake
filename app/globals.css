@@ -1320,6 +1320,90 @@ select.ilm-input { appearance: none; -webkit-appearance: none; cursor: pointer;
 .ilb-county-places a:hover { border-color: var(--ile-green); color: var(--ile-green-700); }
 .ilb-county-places span { color: var(--ile-green-700); font-weight: 700; font-size: 11px; }
 
+/* Program dates — boarding pass banner (components/ProgramDatesBanner.tsx) */
+.ilt-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.ilt-pass-wrap { --pass-ground: var(--ile-cream); padding-top: 56px; padding-bottom: 56px; }
+.ile-section--white.ilt-pass-wrap { --pass-ground: var(--ile-white); }
+.ilt-pass {
+  position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 300px;
+  max-width: 1040px; margin: 0 auto; color: #fff; border-radius: 24px; overflow: hidden;
+  background:
+    radial-gradient(120% 140% at 0% 0%, rgba(116, 184, 67, 0.28), transparent 55%),
+    radial-gradient(90% 120% at 100% 100%, rgba(243, 200, 32, 0.16), transparent 60%),
+    var(--ile-green-900);
+  box-shadow: var(--ile-shadow-lg);
+}
+.ilt-pass-main { position: relative; padding: 30px 40px 32px; display: flex; flex-direction: column; gap: 22px; min-width: 0; }
+.ilt-pass-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.ilt-pass-brand { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-head); font-weight: 700; font-size: 15px; color: var(--ile-gold-soft); }
+.ilt-pass-tag { font-family: var(--font-head); font-weight: 700; font-size: 11.5px; letter-spacing: 2.5px; text-transform: uppercase; color: rgba(255,255,255,0.72); border: 1px solid rgba(255,255,255,0.22); border-radius: 999px; padding: 5px 12px; }
+
+.ilt-pass-route { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 18px; }
+.ilt-pass-city { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.ilt-pass-city--to { text-align: right; align-items: flex-end; }
+.ilt-pass-code { font-family: var(--font-head); font-weight: 700; font-size: clamp(42px, 6vw, 64px); line-height: 0.9; letter-spacing: 1px; color: #fff; }
+.ilt-pass-place { font-size: 12.5px; color: rgba(255,255,255,0.7); max-width: 22ch; line-height: 1.4; }
+.ilt-pass-path { position: relative; height: 56px; }
+.ilt-pass-line { position: absolute; left: 0; right: 0; top: 50%; border-top: 2px dashed rgba(248, 219, 107, 0.55); }
+.ilt-pass-line::after { content: ''; position: absolute; right: -4px; top: -5px; width: 8px; height: 8px; border-radius: 50%; background: var(--ile-gold); }
+.ilt-pass-plane {
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%) rotate(90deg);
+  color: var(--ile-gold); background: var(--ile-green-900); padding: 4px; border-radius: 50%; display: inline-flex;
+  animation: ilt-fly 2.4s var(--ile-ease) 0.3s both;
+}
+.ilt-pass-days { position: absolute; left: 50%; top: calc(50% + 18px); transform: translateX(-50%); white-space: nowrap; font-family: var(--font-head); font-weight: 700; font-size: 11.5px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--ile-gold-soft); }
+@keyframes ilt-fly { from { left: 4%; opacity: 0; } 15% { opacity: 1; } to { left: 50%; } }
+
+.ilt-pass-dates { margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border-top: 1px solid rgba(255,255,255,0.14); padding-top: 18px; }
+.ilt-pass-dates > div { padding-right: 16px; min-width: 0; }
+.ilt-pass-dates > div + div { padding-left: 18px; border-left: 1px solid rgba(255,255,255,0.14); }
+.ilt-pass-dates dt { font-family: var(--font-head); font-weight: 700; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.6); margin-bottom: 4px; }
+.ilt-pass-dates dd { margin: 0; display: flex; flex-direction: column; }
+.ilt-pass-dates strong { font-family: var(--font-head); font-size: clamp(22px, 2.6vw, 28px); color: #fff; line-height: 1.15; }
+.ilt-pass-dates span { font-size: 13px; color: rgba(255,255,255,0.72); }
+
+/* tear-off stub with perforation */
+.ilt-pass-stub {
+  position: relative; padding: 30px 28px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; text-align: center;
+  background: rgba(0, 0, 0, 0.16); border-left: 2px dashed rgba(255,255,255,0.28);
+}
+.ilt-pass-stub::before, .ilt-pass-stub::after {
+  content: ''; position: absolute; left: -15px; width: 28px; height: 28px; border-radius: 50%; background: var(--pass-ground);
+}
+.ilt-pass-stub::before { top: -14px; }
+.ilt-pass-stub::after { bottom: -14px; }
+.ilt-pass-count { display: flex; flex-direction: column; align-items: center; min-height: 74px; justify-content: center; }
+.ilt-pass-count-num { font-family: var(--font-head); font-weight: 700; font-size: 54px; line-height: 1; color: var(--ile-gold); font-variant-numeric: tabular-nums; }
+.ilt-pass-count-label { font-family: var(--font-head); font-weight: 700; font-size: 13px; letter-spacing: 1px; text-transform: uppercase; color: rgba(255,255,255,0.82); margin-top: 6px; }
+.ilt-pass-stub .ile-btn { width: 100%; justify-content: center; }
+.ilt-pass-note { font-size: 12px; color: rgba(255,255,255,0.65); }
+.ilt-pass-barcode { display: flex; gap: 2px; height: 34px; align-items: stretch; opacity: 0.55; margin-top: 2px; }
+.ilt-pass-barcode span { background: #fff; border-radius: 1px; }
+
+@media (max-width: 860px) {
+  .ilt-pass { grid-template-columns: 1fr; }
+  .ilt-pass-main { padding: 26px 22px 24px; }
+  .ilt-pass-stub { border-left: 0; border-top: 2px dashed rgba(255,255,255,0.28); flex-direction: row; flex-wrap: wrap; justify-content: space-between; text-align: left; padding: 22px; }
+  .ilt-pass-stub::before, .ilt-pass-stub::after { top: -15px; bottom: auto; }
+  .ilt-pass-stub::before { left: -14px; }
+  .ilt-pass-stub::after { left: auto; right: -14px; }
+  .ilt-pass-count { align-items: flex-start; min-height: 0; }
+  .ilt-pass-count-num { font-size: 44px; }
+  .ilt-pass-stub .ile-btn { width: auto; }
+  .ilt-pass-note, .ilt-pass-barcode { flex-basis: 100%; }
+  .ilt-pass-barcode { display: none; }
+}
+@media (max-width: 560px) {
+  .ilt-pass-route { grid-template-columns: 1fr; gap: 6px; }
+  .ilt-pass-city--to { text-align: left; align-items: flex-start; }
+  .ilt-pass-path { height: 64px; }
+  .ilt-pass-days { top: calc(50% + 12px); }
+  .ilt-pass-dates { grid-template-columns: 1fr 1fr; row-gap: 14px; }
+  .ilt-pass-extra { display: none; }
+  .ilt-pass-stub .ile-btn { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { .ilt-pass-plane { animation: none; } }
+
 /* Application form (/apply/) */
 .ilf-anchor { scroll-margin-top: calc(var(--ile-header-h) + 8px); }
 .ilf-form { max-width: 920px; margin: 0 auto; text-align: left; }

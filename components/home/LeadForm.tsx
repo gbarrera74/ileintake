@@ -82,9 +82,9 @@ export default function LeadForm() {
           <label htmlFor="lf-year">Program Year <span className="req">*</span></label>
           <select id="lf-year" name="programYear" className="ilm-input" required defaultValue="">
             <option value="" disabled>Select…</option>
-            <option>Summer 2026</option>
             <option>Summer 2027</option>
             <option>Summer 2028</option>
+            <option>Summer 2029</option>
           </select>
         </div>
         <div className="ilm-field">

@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import Image from 'next/image'
 import PageHero from '@/components/PageHero'
+import ProgramDatesBanner from '@/components/ProgramDatesBanner'
 import CtaBand from '@/components/CtaBand'
 import JsonLd from '@/lib/seo/JsonLd'
 import { programCourse, breadcrumb } from '@/lib/seo/schemas'
@@ -62,6 +63,8 @@ export default function ProgramsPage() {
         image="/images/photo-8282.jpg"
         breadcrumb={[{ label: 'The Program' }]}
       />
+
+      <ProgramDatesBanner tone="white" />
 
       {/* Ireland intro */}
       <section className="ile-section ile-section--cream">

@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import PageHero from '@/components/PageHero'
+import ProgramDatesBanner from '@/components/ProgramDatesBanner'
 import CtaBand from '@/components/CtaBand'
 import ApplicationForm from '@/components/ApplicationForm'
 
@@ -37,6 +38,8 @@ export default function ApplyPage() {
         image="/images/photo-8282.jpg"
         breadcrumb={[{ label: 'Apply' }]}
       />
+
+      <ProgramDatesBanner tone="white" />
 
       <section className="ile-section ile-section--cream">
         <div className="ile-container ile-center" style={{ marginBottom: 48 }}>

@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import Image from 'next/image'
+import ProgramDatesBanner from '@/components/ProgramDatesBanner'
 import LeadForm from '@/components/home/LeadForm'
 import SectionDivider from '@/components/SectionDivider'
 import { SITE } from '@/lib/seo/schemas'
@@ -97,6 +98,8 @@ export default function Home() {
           <div className="ilm-stat"><div className="ilm-stat-num">All-Inclusive</div><div className="ilm-stat-label">Airfare to Activities</div></div>
         </div>
       </section>
+
+      <ProgramDatesBanner />
 
       {/* ── WHY US ── */}
       <section className="ile-section ile-section--cream">
