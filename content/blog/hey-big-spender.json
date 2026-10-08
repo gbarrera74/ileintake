@@ -9,9 +9,7 @@
  "topics": [
   "summer-diaries"
  ],
- "places": [
-  "cliffs-of-moher"
- ],
+ "places": [],
  "year": 2018,
  "readMinutes": 2,
  "legacyCategories": [
@@ -66,5 +64,6 @@
    "t": "p",
    "html": "“I like when you quote me. Put this in the blog.” — Allison"
   }
- ]
+ ],
+ "counties": []
 }

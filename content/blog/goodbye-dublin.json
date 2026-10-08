@@ -10,8 +10,9 @@
   "summer-diaries"
  ],
  "places": [
-  "dublin",
-  "galway"
+  "dublin-city",
+  "galway-city",
+  "kings-hospital"
  ],
  "year": 2022,
  "readMinutes": 2,
@@ -43,5 +44,9 @@
    "w": 1400,
    "h": 787
   }
+ ],
+ "counties": [
+  "dublin",
+  "galway"
  ]
 }

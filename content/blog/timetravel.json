@@ -10,9 +10,9 @@
   "summer-diaries"
  ],
  "places": [
-  "waterford",
-  "glendalough",
-  "dublin"
+  "waterford-city",
+  "dublin-city",
+  "glendalough"
  ],
  "year": 2014,
  "readMinutes": 6,
@@ -100,5 +100,10 @@
    "t": "p",
    "html": "By 8 PM, you could tell the students were fighting the jet lag with heavy eyelids, so we let them retire for the night. Many of them went straight to bed and crashed for the night, before their first class day. They couldn’t wait to wake up bright eyed and bushy tailed."
   }
+ ],
+ "counties": [
+  "waterford",
+  "dublin",
+  "wicklow"
  ]
 }

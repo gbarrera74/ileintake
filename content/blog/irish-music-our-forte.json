@@ -9,7 +9,10 @@
  "topics": [
   "irish-culture"
  ],
- "places": [],
+ "places": [
+  "dublin-city",
+  "sligo"
+ ],
  "year": 2021,
  "readMinutes": 5,
  "legacyCategories": [
@@ -181,5 +184,9 @@
    "provider": "youtube",
    "id": "6TfRPCdMfCM"
   }
+ ],
+ "counties": [
+  "dublin",
+  "sligo"
  ]
 }

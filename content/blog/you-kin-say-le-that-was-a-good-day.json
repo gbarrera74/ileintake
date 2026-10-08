@@ -10,7 +10,9 @@
   "summer-diaries"
  ],
  "places": [
-  "cork-blarney"
+  "cork-city",
+  "kinsale",
+  "dingle"
  ],
  "year": 2023,
  "readMinutes": 3,
@@ -59,49 +61,56 @@
      "src": "/wp-images/2023/07/IMG_4709-scaled.webp",
      "alt": "",
      "w": 1050,
-     "h": 1400
+     "h": 1400,
+     "caption": "The view from Charle's Fort."
     },
     {
      "t": "img",
      "src": "/wp-images/2023/07/IMG_4715-scaled.webp",
      "alt": "",
      "w": 1400,
-     "h": 1050
+     "h": 1050,
+     "caption": "A selection of fantastic antipasta things at the Kinsale Market (an example of some of the lovely food you can buy there)."
     },
     {
      "t": "img",
      "src": "/wp-images/2023/07/20230705_171953_A53716.webp",
      "alt": "",
      "w": 704,
-     "h": 1400
+     "h": 1400,
+     "caption": "Taryn, Maddie, Adi, and Clare at the the Kinsale quay!"
     },
     {
      "t": "img",
      "src": "/wp-images/2023/07/IMG_4738-scaled.webp",
      "alt": "",
      "w": 1050,
-     "h": 1400
+     "h": 1400,
+     "caption": "The beautiful River Lee flowing through Cork."
     },
     {
      "t": "img",
      "src": "/wp-images/2023/07/IMG_4752-scaled.webp",
      "alt": "",
      "w": 1050,
-     "h": 1400
+     "h": 1400,
+     "caption": "The English Market in Cork, arguably one of the most popular places in the city."
     },
     {
      "t": "img",
      "src": "/wp-images/2023/07/IMG_4727-scaled.webp",
      "alt": "",
      "w": 1050,
-     "h": 1400
+     "h": 1400,
+     "caption": "An example of the many eccentric and interesting buildings in Kinsale. Lots of flowers and bright colors all over this town!"
     },
     {
      "t": "img",
      "src": "/wp-images/2023/07/IMG_4729-scaled.webp",
      "alt": "",
      "w": 1400,
-     "h": 1050
+     "h": 1050,
+     "caption": "A beautiful mural we saw someone working on--it looks to be of a selkie, a popular mythical creature here.."
     },
     {
      "t": "img",
@@ -115,16 +124,22 @@
      "src": "/wp-images/2023/07/IMG_4737-scaled.webp",
      "alt": "",
      "w": 1050,
-     "h": 1400
+     "h": 1400,
+     "caption": "The oldest hole in Ireland."
     },
     {
      "t": "img",
      "src": "/wp-images/2023/07/IMG_4766-scaled.webp",
      "alt": "",
      "w": 1050,
-     "h": 1400
+     "h": 1400,
+     "caption": "Saint Fin Barre's Cathedral--a stunning and reasonably humbling structure crafted in the 1800s and dedicated to St. Finbarr, Cork's patron saint."
     }
    ]
   }
+ ],
+ "counties": [
+  "cork",
+  "kerry"
  ]
 }

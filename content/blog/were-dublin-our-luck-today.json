@@ -10,8 +10,8 @@
   "summer-diaries"
  ],
  "places": [
-  "dublin",
-  "cliffs-of-moher"
+  "dublin-city",
+  "trinity-book-of-kells"
  ],
  "year": 2023,
  "readMinutes": 3,
@@ -60,14 +60,16 @@
      "src": "/wp-images/2023/07/IMG_5024-scaled.webp",
      "alt": "",
      "w": 1050,
-     "h": 1400
+     "h": 1400,
+     "caption": "Strider outside of Dublin Castle!"
     },
     {
      "t": "img",
      "src": "/wp-images/2023/07/IMG_5029-scaled.webp",
      "alt": "",
      "w": 1050,
-     "h": 1400
+     "h": 1400,
+     "caption": "Strider and Maddie"
     },
     {
      "t": "img",
@@ -81,23 +83,29 @@
      "src": "/wp-images/2023/07/20230713_235124_EA6572.webp",
      "alt": "",
      "w": 1050,
-     "h": 1400
+     "h": 1400,
+     "caption": "Taegen and his new best friend"
     },
     {
      "t": "img",
      "src": "/wp-images/2023/07/20230714_123155_06CED3.webp",
      "alt": "",
      "w": 1050,
-     "h": 1400
+     "h": 1400,
+     "caption": "The Old Library at Trinity College"
     },
     {
      "t": "img",
      "src": "/wp-images/2023/07/20230713_165327_95C246.webp",
      "alt": "",
      "w": 1050,
-     "h": 1400
+     "h": 1400,
+     "caption": "Dennis with his Lego creation"
     }
    ]
   }
+ ],
+ "counties": [
+  "dublin"
  ]
 }

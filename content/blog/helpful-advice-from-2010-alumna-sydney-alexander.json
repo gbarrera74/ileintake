@@ -9,7 +9,9 @@
  "topics": [
   "alumni-stories"
  ],
- "places": [],
+ "places": [
+  "blarney-castle"
+ ],
  "year": 2011,
  "readMinutes": 3,
  "legacyCategories": [
@@ -56,5 +58,8 @@
    "t": "p",
    "html": "Sydney Alexander"
   }
+ ],
+ "counties": [
+  "cork"
  ]
 }

@@ -10,9 +10,10 @@
   "summer-diaries"
  ],
  "places": [
-  "waterford",
+  "waterford-city",
   "glendalough",
-  "dublin"
+  "dublin-city",
+  "wicklow-mountains"
  ],
  "year": 2017,
  "readMinutes": 5,
@@ -131,5 +132,10 @@
    "t": "p",
    "html": "By the time 8:00 PM rolled around, the students were ready to hit the hay and crash for a much needed night of sleep! Their first day in Ireland had sadly come to an end."
   }
+ ],
+ "counties": [
+  "waterford",
+  "wicklow",
+  "dublin"
  ]
 }

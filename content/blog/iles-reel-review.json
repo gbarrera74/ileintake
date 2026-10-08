@@ -9,7 +9,11 @@
  "topics": [
   "irish-culture"
  ],
- "places": [],
+ "places": [
+  "dublin-city",
+  "kilmainham-gaol",
+  "muckross-house"
+ ],
  "year": 2021,
  "readMinutes": 5,
  "legacyCategories": [
@@ -185,5 +189,9 @@
    "provider": "youtube",
    "id": "_25Hpf3EOyU"
   }
+ ],
+ "counties": [
+  "dublin",
+  "kerry"
  ]
 }

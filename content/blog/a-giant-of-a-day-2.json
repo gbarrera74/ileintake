@@ -10,8 +10,10 @@
   "summer-diaries"
  ],
  "places": [
-  "northern-ireland",
-  "dublin"
+  "giants-causeway",
+  "belfast",
+  "carrick-a-rede",
+  "kings-hospital"
  ],
  "year": 2013,
  "readMinutes": 4,
@@ -108,5 +110,9 @@
    "t": "p",
    "html": "From Carrick-a-Rede, we stopped at Ballycastle where the ice-cream was great and the massively unhealthy biscuits were even better. A long bus ride home beckoned, but we had Taryn’s awful music to keep us company, so the time just flew. We were so tired by the time we got home that some of the girls were fast asleep before Angie got to sing her nightly lullaby-Pretty Fair Maid. The rest however, couldn’t resist the lure of the famous King’s Hospital Disco, where Seth won the MVP Award hands down, or hands up to be accurate."
   }
+ ],
+ "counties": [
+  "antrim",
+  "dublin"
  ]
 }

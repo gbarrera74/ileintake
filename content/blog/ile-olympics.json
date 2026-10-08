@@ -10,7 +10,7 @@
   "summer-diaries"
  ],
  "places": [
-  "dublin"
+  "kings-hospital"
  ],
  "year": 2022,
  "readMinutes": 4,
@@ -75,5 +75,8 @@
     }
    ]
   }
+ ],
+ "counties": [
+  "dublin"
  ]
 }

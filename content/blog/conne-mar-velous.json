@@ -10,7 +10,9 @@
   "summer-diaries"
  ],
  "places": [
-  "galway"
+  "connemara",
+  "galway-city",
+  "kylemore-abbey"
  ],
  "year": 2015,
  "readMinutes": 5,
@@ -93,5 +95,8 @@
    "t": "p",
    "html": "When students signed in at 10 PM, they had to say goodbye to Scones. It was her last night with the ILE. The students wrote sweet love notes for her in a card. She gave everybody hugs, cleaned out her closet full of lies about being a River Dancer, and to say soft farewells to the students who have grown to love her over the past few weeks. Some students made plans to wake up to see her off at 7 AM. Just like that the sun set on another long and exhausting day of vacation on the little teddy bear shaped island with which our 2015 ILE’ers have fallen in love."
   }
+ ],
+ "counties": [
+  "galway"
  ]
 }

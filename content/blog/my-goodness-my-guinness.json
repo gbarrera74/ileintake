@@ -10,7 +10,9 @@
   "summer-diaries"
  ],
  "places": [
-  "dublin"
+  "guinness-storehouse",
+  "dublin-city",
+  "trinity-book-of-kells"
  ],
  "year": 2018,
  "readMinutes": 2,
@@ -51,5 +53,8 @@
    "t": "p",
    "html": "We headed back to King’s Hospital to relax and unwind. It was a long but fun day!"
   }
+ ],
+ "counties": [
+  "dublin"
  ]
 }

@@ -10,7 +10,8 @@
   "summer-diaries"
  ],
  "places": [
-  "waterford"
+  "waterford-city",
+  "waterford-crystal"
  ],
  "year": 2015,
  "readMinutes": 5,
@@ -100,5 +101,8 @@
    "t": "p",
    "html": "Life has been great so far. Yeah for #ILE15!"
   }
+ ],
+ "counties": [
+  "waterford"
  ]
 }

@@ -10,7 +10,10 @@
   "summer-diaries"
  ],
  "places": [
-  "dublin"
+  "kilmainham-gaol",
+  "epic-museum",
+  "croke-park",
+  "dublin-city"
  ],
  "year": 2024,
  "readMinutes": 3,
@@ -50,44 +53,53 @@
      "src": "/wp-images/2024/07/IMG_0060_Original-scaled.webp",
      "alt": "Croke Park, empty--2024",
      "w": 1400,
-     "h": 740
+     "h": 740,
+     "caption": "Croke Park"
     },
     {
      "t": "img",
      "src": "/wp-images/2024/07/IMG_2070_Original-scaled.webp",
      "alt": "Kilmainham Gaol Group--2024",
      "w": 1050,
-     "h": 1400
+     "h": 1400,
+     "caption": "EPIC Museum"
     },
     {
      "t": "img",
      "src": "/wp-images/2024/07/IMG_0058_Original.webp",
      "alt": "EPIC Sign--2024",
      "w": 1400,
-     "h": 934
+     "h": 934,
+     "caption": "EPIC Museum"
     },
     {
      "t": "img",
      "src": "/wp-images/2024/07/IMG_0059_Original.webp",
      "alt": "Kilmainham Gaol--2024",
      "w": 1400,
-     "h": 1077
+     "h": 1077,
+     "caption": "Kilmainham Gaol"
     },
     {
      "t": "img",
      "src": "/wp-images/2024/07/IMG_2073_Original-scaled.webp",
      "alt": "Bridget and Joy--EPIC--2024",
      "w": 1050,
-     "h": 1400
+     "h": 1400,
+     "caption": "Bridget and Joy in EPIC!"
     },
     {
      "t": "img",
      "src": "/wp-images/2024/07/IMG_2085_Original-scaled.webp",
      "alt": "Kilmainham Gaol Group--2024",
      "w": 1400,
-     "h": 1050
+     "h": 1050,
+     "caption": "Kilmainham Gaol Tour"
     }
    ]
   }
+ ],
+ "counties": [
+  "dublin"
  ]
 }

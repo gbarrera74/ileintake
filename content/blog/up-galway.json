@@ -10,8 +10,9 @@
   "summer-diaries"
  ],
  "places": [
-  "galway",
-  "dublin"
+  "galway-city",
+  "croke-park",
+  "dublin-city"
  ],
  "year": 2017,
  "readMinutes": 3,
@@ -79,5 +80,9 @@
    "t": "p",
    "html": "Once the match was finished, the students took a few group pictures and then stopped at King’s Hospital (Where the group would be staying in Dublin.) for a quick dinner of chicken and pasta. It was then back on the bus for the long bus ride back south to their home of Waterford for the next week. It was a fantastic day and the students had a blast!"
   }
+ ],
+ "counties": [
+  "galway",
+  "dublin"
  ]
 }

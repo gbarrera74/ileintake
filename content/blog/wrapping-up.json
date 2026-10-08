@@ -10,7 +10,7 @@
   "summer-diaries"
  ],
  "places": [
-  "galway"
+  "galway-city"
  ],
  "year": 2018,
  "readMinutes": 3,
@@ -142,5 +142,8 @@
     }
    ]
   }
+ ],
+ "counties": [
+  "galway"
  ]
 }

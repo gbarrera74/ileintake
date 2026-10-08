@@ -10,7 +10,8 @@
   "summer-diaries"
  ],
  "places": [
-  "waterford"
+  "tramore",
+  "waterford-greenway"
  ],
  "year": 2024,
  "readMinutes": 2,
@@ -50,37 +51,45 @@
      "src": "/wp-images/2024/07/IMG_0244.webp",
      "alt": "Mary and Cash, Tramore--2024",
      "w": 1071,
-     "h": 1400
+     "h": 1400,
+     "caption": "Mary and Cash on the bumper cars in Tramore"
     },
     {
      "t": "img",
      "src": "/wp-images/2024/07/IMG_0243.webp",
      "alt": "Helen, Cecilia, Joy, Kate, and Bridget in Tramore--2024",
      "w": 1400,
-     "h": 1034
+     "h": 1034,
+     "caption": "More fun rides in Tramore"
     },
     {
      "t": "img",
      "src": "/wp-images/2024/07/IMG_0241.webp",
      "alt": "Dance Class! 2024",
      "w": 1400,
-     "h": 1010
+     "h": 1010,
+     "caption": "Whoop whoop! Dance Class!"
     },
     {
      "t": "img",
      "src": "/wp-images/2024/07/IMG_0240.webp",
      "alt": "Peter Flanagan Hurleys, 2024",
      "w": 1049,
-     "h": 1400
+     "h": 1400,
+     "caption": "Hurleys!"
     },
     {
      "t": "img",
      "src": "/wp-images/2024/07/8552de36-47c9-46b6-a771-a60bf4f22c20.webp",
      "alt": "Errol and Mini Mark--2024",
      "w": 1050,
-     "h": 1400
+     "h": 1400,
+     "caption": "Our Mini Mark."
     }
    ]
   }
+ ],
+ "counties": [
+  "waterford"
  ]
 }

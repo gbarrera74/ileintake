@@ -10,10 +10,14 @@
   "summer-diaries"
  ],
  "places": [
-  "galway",
-  "cliffs-of-moher",
+  "galway-city",
   "aran-islands",
-  "killarney-kerry"
+  "the-burren",
+  "bunratty",
+  "killarney",
+  "kylemore-abbey",
+  "cliffs-of-moher",
+  "connemara"
  ],
  "year": 2023,
  "readMinutes": 8,
@@ -142,5 +146,10 @@
    "t": "p",
    "html": "It's not goodbye yet! Goodnight from our final, wonderful, perfectly bittersweet night in one of the world's most incrdeible places."
   }
+ ],
+ "counties": [
+  "galway",
+  "clare",
+  "kerry"
  ]
 }

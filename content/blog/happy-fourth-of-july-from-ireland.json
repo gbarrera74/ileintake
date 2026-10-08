@@ -11,8 +11,9 @@
  ],
  "places": [
   "kilkenny",
-  "cashel",
-  "waterford"
+  "cahir-castle",
+  "waterford-city",
+  "rock-of-cashel"
  ],
  "year": 2019,
  "readMinutes": 2,
@@ -95,5 +96,10 @@
    "t": "p",
    "html": "PS… Here is another picture of our little Benny the Jet sleeping on the bus for your enjoyment-with his consent of course. By the end of the trip, we are going to be able to make an entire video montage of his funky sleeping habits."
   }
+ ],
+ "counties": [
+  "kilkenny",
+  "tipperary",
+  "waterford"
  ]
 }

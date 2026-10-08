@@ -10,8 +10,8 @@
   "summer-diaries"
  ],
  "places": [
-  "galway",
-  "cliffs-of-moher"
+  "galway-city",
+  "bunratty"
  ],
  "year": 2015,
  "readMinutes": 3,
@@ -51,5 +51,9 @@
    "t": "p",
    "html": "The students nestled into their homes for the week and cooked their dinners. Pizza, chicken nuggets, and pancakes seem to be favorites among the group. A few students opted to walk into town for a nice dinner out. It was another beautiful day in Ireland!"
   }
+ ],
+ "counties": [
+  "galway",
+  "clare"
  ]
 }

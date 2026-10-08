@@ -10,7 +10,11 @@
   "summer-diaries"
  ],
  "places": [
-  "waterford"
+  "waterford-city",
+  "tramore",
+  "cahir-castle",
+  "croke-park",
+  "kilkenny"
  ],
  "year": 2013,
  "readMinutes": 6,
@@ -114,5 +118,11 @@
    "t": "p",
    "html": "To echo in Gru’s words…, life is definitely good!"
   }
+ ],
+ "counties": [
+  "waterford",
+  "tipperary",
+  "dublin",
+  "kilkenny"
  ]
 }

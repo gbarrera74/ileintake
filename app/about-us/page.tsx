@@ -46,6 +46,14 @@ export default function AboutPage() {
             <h2 style={{ marginTop: 14 }}>Founded on a Simple Belief</h2>
             <p>The Irish Life Experience was founded on the belief that cultural exploration can play an important role in helping to develop a young adult&apos;s identity. Since 1998, our executives, managers, teachers, and counselors have successfully led countless groups of students abroad.</p>
             <p>Our experienced team is dedicated to helping students learn about different cultures and traditions — while maintaining the highest level of education, safety, and fun.</p>
+            <p>The superior experience and safety the Irish Life Experience provides is matched only by the selection of educational classes, workshops, and fun-filled Irish tours provided to each student. We look forward to meeting you soon!</p>
+            <div className="ila-sign">
+              <Image src="/images/team-taryn-harrison.png" alt="Taryn Harrison" width={72} height={72} />
+              <div>
+                <span className="ila-sign-name">Taryn Harrison</span>
+                <span className="ila-sign-role">President &amp; Founder</span>
+              </div>
+            </div>
           </div>
         </div>
       </section>

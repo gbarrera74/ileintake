@@ -10,8 +10,10 @@
   "summer-diaries"
  ],
  "places": [
-  "northern-ireland",
-  "dublin"
+  "giants-causeway",
+  "belfast",
+  "carrick-a-rede",
+  "croke-park"
  ],
  "year": 2014,
  "readMinutes": 5,
@@ -71,5 +73,9 @@
    "t": "p",
    "html": "And so ended another COOL, WOW, AWESOME day, with the kids going to sleep with good thoughts, yellow auras and the promise of another great day tomorrow as the cock crows at the break of dawn."
   }
+ ],
+ "counties": [
+  "antrim",
+  "dublin"
  ]
 }

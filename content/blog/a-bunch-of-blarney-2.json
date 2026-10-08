@@ -10,8 +10,8 @@
   "summer-diaries"
  ],
  "places": [
-  "cork-blarney",
-  "dublin"
+  "blarney-castle",
+  "dublin-city"
  ],
  "year": 2015,
  "readMinutes": 4,
@@ -71,5 +71,9 @@
    "t": "p",
    "html": "Today was a great day because the kids got to relax and really bond while cooking together. The next couple days are filled with adventures!"
   }
+ ],
+ "counties": [
+  "cork",
+  "dublin"
  ]
 }

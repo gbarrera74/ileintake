@@ -10,7 +10,9 @@
   "summer-diaries"
  ],
  "places": [
-  "northern-ireland"
+  "giants-causeway",
+  "dunluce-castle",
+  "carrick-a-rede"
  ],
  "year": 2024,
  "readMinutes": 3,
@@ -78,51 +80,61 @@
      "src": "/wp-images/2024/07/IMG_0346-scaled.webp",
      "alt": "Group at Giants Causeway--2024",
      "w": 1400,
-     "h": 1050
+     "h": 1050,
+     "caption": "We love the Giant's Causeway!"
     },
     {
      "t": "img",
      "src": "/wp-images/2024/07/IMG_0301-scaled.webp",
      "alt": "Dunluce Castle Group--2024",
      "w": 1400,
-     "h": 1050
+     "h": 1050,
+     "caption": "Dunluce Castle!"
     },
     {
      "t": "img",
      "src": "/wp-images/2024/07/IMG_2021_Original-scaled.webp",
      "alt": "Tim, Patrick, and Hauk--2024",
      "w": 1050,
-     "h": 1400
+     "h": 1400,
+     "caption": "Tim, Patrick, and Hauk on Rede Island"
     },
     {
      "t": "img",
      "src": "/wp-images/2024/07/IMG_0341-scaled.webp",
      "alt": "Danny and Alex--2024",
      "w": 1050,
-     "h": 1400
+     "h": 1400,
+     "caption": "Danny and Alex on Giant's Causeway"
     },
     {
      "t": "img",
      "src": "/wp-images/2024/07/IMG_2032_Original-scaled.webp",
      "alt": "Olivia, Rede Island, 2024",
      "w": 1050,
-     "h": 1400
+     "h": 1400,
+     "caption": "Olivia!!"
     },
     {
      "t": "img",
      "src": "/wp-images/2024/07/IMG_0330-scaled.webp",
      "alt": "Giant's Causeway--2024",
      "w": 1050,
-     "h": 1400
+     "h": 1400,
+     "caption": "Giant's Causeway from afar...such a magical day"
     },
     {
      "t": "img",
      "src": "/wp-images/2024/07/IMG_0307-scaled.webp",
      "alt": "Lauren--Causeway--2024",
      "w": 1050,
-     "h": 1400
+     "h": 1400,
+     "caption": "Lauren!!"
     }
    ]
   }
+ ],
+ "counties": [
+  "antrim"
  ]
 }

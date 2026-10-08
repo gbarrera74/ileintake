@@ -10,7 +10,8 @@
   "summer-diaries"
  ],
  "places": [
-  "waterford"
+  "waterford-city",
+  "waterford-greenway"
  ],
  "year": 2019,
  "readMinutes": 2,
@@ -106,5 +107,8 @@
     }
    ]
   }
+ ],
+ "counties": [
+  "waterford"
  ]
 }

@@ -11,7 +11,7 @@
  ],
  "places": [
   "kilkenny",
-  "cashel"
+  "cahir-castle"
  ],
  "year": 2014,
  "readMinutes": 5,
@@ -68,5 +68,9 @@
    "t": "p",
    "html": "The students then had some free time to hang out and pack up their suitcases. Today was our last full day in Waterford as we leave for Dublin tomorrow after lunch! Up the Dubs!"
   }
+ ],
+ "counties": [
+  "kilkenny",
+  "tipperary"
  ]
 }

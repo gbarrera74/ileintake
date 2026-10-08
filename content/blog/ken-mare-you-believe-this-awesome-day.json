@@ -10,7 +10,10 @@
   "summer-diaries"
  ],
  "places": [
-  "killarney-kerry"
+  "ring-of-kerry",
+  "killarney",
+  "muckross-house",
+  "torc-waterfall"
  ],
  "year": 2023,
  "readMinutes": 3,
@@ -84,5 +87,8 @@
     }
    ]
   }
+ ],
+ "counties": [
+  "kerry"
  ]
 }

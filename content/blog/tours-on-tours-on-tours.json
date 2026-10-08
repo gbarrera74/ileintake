@@ -10,7 +10,10 @@
   "summer-diaries"
  ],
  "places": [
-  "dublin"
+  "croke-park",
+  "kilmainham-gaol",
+  "epic-museum",
+  "kings-hospital"
  ],
  "year": 2022,
  "readMinutes": 3,
@@ -80,5 +83,8 @@
     }
    ]
   }
+ ],
+ "counties": [
+  "dublin"
  ]
 }

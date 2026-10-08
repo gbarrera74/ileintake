@@ -11,8 +11,9 @@
   "holidays"
  ],
  "places": [
-  "cork-blarney",
-  "killarney-kerry"
+  "blarney-castle",
+  "killarney",
+  "the-burren"
  ],
  "year": 2014,
  "readMinutes": 4,
@@ -57,5 +58,10 @@
    "t": "p",
    "html": "To all the parents who are reading this-you should be very proud-we are looking after an amazing group of students!"
   }
+ ],
+ "counties": [
+  "cork",
+  "kerry",
+  "clare"
  ]
 }

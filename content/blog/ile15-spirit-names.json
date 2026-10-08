@@ -10,8 +10,8 @@
   "summer-diaries"
  ],
  "places": [
-  "killarney-kerry",
-  "cliffs-of-moher"
+  "killarney",
+  "ring-of-kerry"
  ],
  "year": 2015,
  "readMinutes": 6,
@@ -159,5 +159,8 @@
    "t": "p",
    "html": "Another amazing day in the #ILE15 books."
   }
+ ],
+ "counties": [
+  "kerry"
  ]
 }

@@ -17,8 +17,9 @@ const APPLYING: Faq[] = [
   { q: 'Is acceptance competitive?', a: 'Yes. We look for intelligent, independent, motivated, enthusiastic, and well-rounded young men and women with a genuine passion for experiencing new cultures.' },
   { q: 'When should I submit my application?', a: 'As soon as possible, to avoid capacity limits. The final deadline is April 1st, though applications may continue if space remains (sometimes with increased fares or a waiting list).' },
   { q: 'When will I find out if I have been accepted?', a: 'Once your completed application, recommendations, and deposit are received, it should take about 2–3 weeks to review and notify you of the decision.' },
+  { q: 'After I’m accepted, when will I hear from the Irish Life Experience?', a: 'A packet of information and contracts goes out to students and parents a few weeks after acceptance — please complete it promptly. Once you have paid in full, you will receive the program handbook by email at the beginning of June, with everything students and parents need to know. Our team is always happy to answer questions in between.' },
   { q: 'Can I bring a friend or relative with me?', a: 'Absolutely! Most students attend on their own, but some choose to bring a friend along — and nearly everyone returns home with lifelong friends.' },
-  { q: 'Can I speak with past students and parents?', a: 'Yes. Our Alumni Ambassadors act as advocates for the program, and prospective families can connect with past students directly to ask first-hand questions.' },
+  { q: 'Can I speak with past students and parents?', a: 'Yes. Our alumni are our best advocates. Prospective families can read our Alumni Ambassadors’ stories on the Alumni page, and our team can put you in touch with past students and parents for first-hand answers.' },
 ]
 
 const COST: Faq[] = [
@@ -42,6 +43,8 @@ const LIFE: Faq[] = [
 const SAFETY: Faq[] = [
   { q: 'How are students supervised?', a: 'Coordinators, teachers, and counselors supervise students, with a staff member on duty at all times and a typical student-to-staff ratio of 7:1.' },
   { q: 'Are staff qualified in First Aid?', a: 'Yes. Every staff member is required to be trained in CPR and First Aid, with emergency-response training during orientation.' },
+  { q: 'Who are the coordinators?', a: 'Our leaders are full-time coordinators for the Irish Life Experience, each with extensive knowledge of Europe, who have led countless groups of students abroad since 1998. They share a single-minded dedication to excellence and an absolute focus on the safety of the program and its participants.' },
+  { q: 'Who are the counselors?', a: 'Counselors are college graduates with a passion for education and travel. Most are alumni of the program who have studied other cultures in college, studied abroad, and have experience working with teenagers. They are responsible adults whose priority is keeping every student safe and helping them have the experience of a lifetime.' },
   { q: 'How will I reach my child in an emergency?', a: "Parents receive the Irish Life Experience Coordinator's mobile number before departure. It's reserved for emergency purposes only." },
   { q: 'Is health insurance included?', a: 'No. Participants must carry valid international health coverage for the duration of the program and submit proof before departure.' },
   { q: 'What happens if my child gets sick abroad?', a: 'We take precautions to keep students in a safe environment with well-prepared meals and adequate rest. When care is needed, staff arrange medical attention, accompany the student, and alert the family.' },
@@ -51,6 +54,7 @@ const SAFETY: Faq[] = [
 const COMMS: Faq[] = [
   { q: 'How do students communicate with home?', a: 'Students have limited phone access during the program. An international data plan or WiFi hotspots are the easiest way to stay in touch with family overseas.' },
   { q: 'Can students bring a cell phone?', a: 'Yes, cell phones are allowed — though they can be a distraction. We encourage students to step outside their everyday world and be present for the experience.' },
+  { q: 'Can students bring a laptop?', a: 'We understand life may not feel complete without a laptop back home, but we find one unnecessary on the Irish Life Experience — and laptops are heavy and cumbersome to travel with. A phone covers everything students need.' },
   { q: 'When can parents expect to hear from their child?', a: 'Students are very busy with classes and tours the first week, so please be patient as they settle into their new environment.' },
   { q: 'What is the best way to carry money?', a: 'Carry a limited amount of cash and use a credit/debit card as needed. Notify your bank in advance, and make infrequent larger ATM withdrawals rather than frequent small ones.' },
 ]
@@ -62,6 +66,7 @@ const TRAVEL: Faq[] = [
   { q: 'Can parents attend the program?', a: 'The program is reserved for students only. Parents may meet their child afterward and travel together — Juniper Tours offers a specially designed package at a discounted rate.' },
   { q: 'Can my child visit family in Ireland?', a: 'Students with Irish relatives may visit during free time, as long as it does not interfere with required classes and tours, with a pre-approved parental permission slip.' },
   { q: 'What if I want to extend my trip?', a: 'Extending is common and even encouraged, arranged through Juniper Tours. Any difference in airfare from an itinerary change is the responsibility of the passenger.' },
+  { q: 'What if my child has to come home early for a personal reason?', a: 'The Irish Life Experience reviews these circumstances case by case. In most situations, parents are responsible for the cost of a one-way ticket home, and our staff help arrange the travel.' },
 ]
 
 const GROUPS: { title: string; items: Faq[] }[] = [

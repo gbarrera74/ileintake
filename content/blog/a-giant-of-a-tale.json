@@ -10,7 +10,9 @@
   "summer-diaries"
  ],
  "places": [
-  "northern-ireland"
+  "giants-causeway",
+  "carrick-a-rede",
+  "belfast"
  ],
  "year": 2017,
  "readMinutes": 5,
@@ -124,5 +126,8 @@
    "t": "p",
    "html": "Thought for the day: Although we visited a UNESCO site, the discovery of the day was not this but FANTA LEMON-check that out!"
   }
+ ],
+ "counties": [
+  "antrim"
  ]
 }

@@ -11,7 +11,7 @@
  ],
  "places": [
   "glendalough",
-  "waterford"
+  "waterford-city"
  ],
  "year": 2015,
  "readMinutes": 5,
@@ -108,5 +108,9 @@
    "t": "p",
    "html": "When asked what her favorite part of the day was, Molly said she simply enjoyed meeting everyone. “I was nervous at first to come on the ILE, but after meeting everyone the first day, I think we are already a big family!” The ILE Team couldn’t agree more."
   }
+ ],
+ "counties": [
+  "wicklow",
+  "waterford"
  ]
 }

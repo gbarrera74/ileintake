@@ -28,7 +28,9 @@ export default function ArchivePage({ kind, k, page = 1 }: { kind: ArchiveKind; 
       subtitle={a.subtitle}
       image={a.image}
       activeTopic={a.activeTopic}
-      crumbs={[{ label: 'Blog', href: '/blog/' }, { label: a.name }]}
+      activeCounty={a.activeCounty}
+      subnav={a.subnav}
+      crumbs={[{ label: 'Blog', href: '/blog/' }, ...a.trail]}
     />
   )
 }

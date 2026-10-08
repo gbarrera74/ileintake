@@ -10,7 +10,9 @@
   "summer-diaries"
  ],
  "places": [
-  "galway"
+  "bunratty",
+  "galway-city",
+  "killarney"
  ],
  "year": 2024,
  "readMinutes": 2,
@@ -38,23 +40,31 @@
      "src": "/wp-images/2024/07/20240719_124112_Original-scaled.webp",
      "alt": "Bunratty Castle Guy--2024",
      "w": 1050,
-     "h": 1400
+     "h": 1400,
+     "caption": "Bunratty Castle!"
     },
     {
      "t": "img",
      "src": "/wp-images/2024/07/20240719_125620_Original-scaled.webp",
      "alt": "Bunratty Castle Group--2024",
      "w": 1050,
-     "h": 1400
+     "h": 1400,
+     "caption": "Yay!"
     },
     {
      "t": "img",
      "src": "/wp-images/2024/07/20240719_132021_Original-scaled.webp",
      "alt": "Errol, Grace, and Cat at Bunratty--2024",
      "w": 1050,
-     "h": 1400
+     "h": 1400,
+     "caption": "You'll have to ask these guys for this story..."
     }
    ]
   }
+ ],
+ "counties": [
+  "clare",
+  "galway",
+  "kerry"
  ]
 }

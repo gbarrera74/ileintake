@@ -10,7 +10,10 @@
   "summer-diaries"
  ],
  "places": [
-  "galway"
+  "galway-city",
+  "connemara",
+  "kylemore-abbey",
+  "the-burren"
  ],
  "year": 2011,
  "readMinutes": 5,
@@ -91,5 +94,9 @@
    "t": "p",
    "html": "It was a great day for the ILE!"
   }
+ ],
+ "counties": [
+  "galway",
+  "clare"
  ]
 }

@@ -10,7 +10,7 @@
   "summer-diaries"
  ],
  "places": [
-  "waterford"
+  "waterford-city"
  ],
  "year": 2015,
  "readMinutes": 6,
@@ -100,5 +100,8 @@
    "t": "p",
    "html": "Overall, the day was filled with joy and excitement. The ILE Team is excited to be experiencing this with an amazing group of kids. Each of them has found a way to make the ILE Team smile and laugh."
   }
+ ],
+ "counties": [
+  "waterford"
  ]
 }

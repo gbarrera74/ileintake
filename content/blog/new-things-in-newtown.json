@@ -10,7 +10,8 @@
   "summer-diaries"
  ],
  "places": [
-  "waterford"
+  "waterford-city",
+  "guinness-storehouse"
  ],
  "year": 2024,
  "readMinutes": 3,
@@ -54,37 +55,46 @@
      "src": "/wp-images/2024/07/IMG_0117-scaled.webp",
      "alt": "",
      "w": 1400,
-     "h": 1050
+     "h": 1050,
+     "caption": "Waterford Quays"
     },
     {
      "t": "img",
      "src": "/wp-images/2024/07/IMG_5429-scaled.webp",
      "alt": "",
      "w": 1400,
-     "h": 1050
+     "h": 1050,
+     "caption": "The Millennium Plaza, Mark's Tour"
     },
     {
      "t": "img",
      "src": "/wp-images/2024/07/IMG_5421-scaled.webp",
      "alt": "",
      "w": 1050,
-     "h": 1400
+     "h": 1400,
+     "caption": "Reginald's Tower, Mark's Tour"
     },
     {
      "t": "img",
      "src": "/wp-images/2024/07/IMG_0114-scaled.webp",
      "alt": "",
      "w": 1400,
-     "h": 1050
+     "h": 1050,
+     "caption": "Waterford Quays, Mark's Tour"
     },
     {
      "t": "img",
      "src": "/wp-images/2024/07/IMG_5423-scaled.webp",
      "alt": "",
      "w": 1050,
-     "h": 1400
+     "h": 1400,
+     "caption": "Parker, Olivia, Kaylee, Liam, and Natalie with the Thomas Meagher Statue!"
     }
    ]
   }
+ ],
+ "counties": [
+  "waterford",
+  "dublin"
  ]
 }

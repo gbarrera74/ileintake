@@ -10,7 +10,9 @@
   "summer-diaries"
  ],
  "places": [
-  "dublin"
+  "guinness-storehouse",
+  "kings-hospital",
+  "croke-park"
  ],
  "year": 2019,
  "readMinutes": 2,
@@ -78,5 +80,8 @@
     }
    ]
   }
+ ],
+ "counties": [
+  "dublin"
  ]
 }

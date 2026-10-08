@@ -10,8 +10,12 @@
   "summer-diaries"
  ],
  "places": [
-  "dublin",
-  "galway"
+  "howth",
+  "dublin-city",
+  "galway-city",
+  "croke-park",
+  "epic-museum",
+  "kilkenny"
  ],
  "year": 2018,
  "readMinutes": 4,
@@ -78,5 +82,10 @@
    "t": "p",
    "html": "We returned to King’s Hospital for dinner, drama and dance. Not much is new on that front — the food remains excellent, the kids remain engaged and enthusiastic. Everyone can’t wait to present their final performances."
   }
+ ],
+ "counties": [
+  "dublin",
+  "galway",
+  "kilkenny"
  ]
 }

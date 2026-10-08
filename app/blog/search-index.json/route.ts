@@ -1,5 +1,5 @@
 import { allPosts, getPost } from '@/lib/blog/posts'
-import { getPlace, getTopic } from '@/lib/blog/taxonomy'
+import { getCounty, getDestination, getTopic } from '@/lib/blog/taxonomy'
 
 // Built once at build time; the search page fetches it on demand.
 export const dynamic = 'force-static'
@@ -20,7 +20,7 @@ export function GET() {
       i: p.isoDate,
       e: p.excerpt,
       c: p.cover,
-      g: [...p.topics.map((t) => getTopic(t)?.label), ...p.places.map((x) => getPlace(x)?.label), String(p.year)].filter(Boolean),
+      g: [...p.topics.map((t) => getTopic(t)?.label), ...p.counties.map((x) => getCounty(x)?.label), ...p.places.map((x) => getDestination(x)?.label), String(p.year)].filter(Boolean),
       // First ~120 words is plenty to match on without shipping every post.
       b: body.split(' ').slice(0, 120).join(' '),
     }

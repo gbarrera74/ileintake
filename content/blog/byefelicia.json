@@ -10,7 +10,7 @@
   "summer-diaries"
  ],
  "places": [
-  "cliffs-of-moher"
+  "glendalough"
  ],
  "year": 2015,
  "readMinutes": 4,
@@ -129,5 +129,8 @@
    "t": "p",
    "html": "The ILE went back to the bus, before settling in for the long journey to Glendalough and Waterford. The #ILE15 Group was complete."
   }
+ ],
+ "counties": [
+  "wicklow"
  ]
 }

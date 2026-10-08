@@ -10,8 +10,9 @@
   "alumni-stories"
  ],
  "places": [
-  "dublin",
-  "cork-blarney"
+  "cork-city",
+  "dingle",
+  "trinity-book-of-kells"
  ],
  "year": 2022,
  "readMinutes": 3,
@@ -70,5 +71,10 @@
     }
    ]
   }
+ ],
+ "counties": [
+  "cork",
+  "kerry",
+  "dublin"
  ]
 }

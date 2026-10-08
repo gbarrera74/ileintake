@@ -10,8 +10,10 @@
   "summer-diaries"
  ],
  "places": [
-  "waterford",
-  "dublin"
+  "waterford-city",
+  "dublin-city",
+  "guinness-storehouse",
+  "kings-hospital"
  ],
  "year": 2023,
  "readMinutes": 3,
@@ -80,30 +82,38 @@
      "src": "/wp-images/2023/07/20230707_100148_844331.webp",
      "alt": "",
      "w": 1400,
-     "h": 1050
+     "h": 1050,
+     "caption": "Goodbye Newtown, hello Dublin!"
     },
     {
      "t": "img",
      "src": "/wp-images/2023/07/20230708_084726_8D8F80.webp",
      "alt": "",
      "w": 1050,
-     "h": 1400
+     "h": 1400,
+     "caption": "Shawn teaching everyone how to do cheer stunts."
     },
     {
      "t": "img",
      "src": "/wp-images/2023/07/20230708_083415_F675C7.webp",
      "alt": "",
      "w": 1050,
-     "h": 1400
+     "h": 1400,
+     "caption": "...They're really good cheerleaders, I must say!"
     },
     {
      "t": "img",
      "src": "/wp-images/2023/07/20230707_162301_9B4A21.webp",
      "alt": "",
      "w": 1050,
-     "h": 1400
+     "h": 1400,
+     "caption": "Clare and Cass eating a toastie on the food tour."
     }
    ]
   }
+ ],
+ "counties": [
+  "waterford",
+  "dublin"
  ]
 }

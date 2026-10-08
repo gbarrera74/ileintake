@@ -10,9 +10,10 @@
   "summer-diaries"
  ],
  "places": [
-  "dublin",
-  "northern-ireland",
-  "killarney-kerry"
+  "dublin-city",
+  "killarney",
+  "kings-hospital",
+  "giants-causeway"
  ],
  "year": 2015,
  "readMinutes": 4,
@@ -94,5 +95,10 @@
    "t": "p",
    "html": "And then it was time to pack up and get ready for our next adventure. Killarney watch out-we are arriving tomorrow!"
   }
+ ],
+ "counties": [
+  "dublin",
+  "kerry",
+  "antrim"
  ]
 }

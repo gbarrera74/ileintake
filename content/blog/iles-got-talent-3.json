@@ -10,8 +10,7 @@
   "summer-diaries"
  ],
  "places": [
-  "dublin",
-  "cliffs-of-moher"
+  "kings-hospital"
  ],
  "year": 2023,
  "readMinutes": 4,
@@ -68,7 +67,8 @@
      "src": "/wp-images/2023/07/IMG_5173.webp",
      "alt": "",
      "w": 786,
-     "h": 1400
+     "h": 1400,
+     "caption": "Although we don't have many pictures of today, here are some pics of some of the wonderful talents we had!"
     },
     {
      "t": "img",
@@ -79,5 +79,8 @@
     }
    ]
   }
+ ],
+ "counties": [
+  "dublin"
  ]
 }

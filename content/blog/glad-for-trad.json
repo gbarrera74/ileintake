@@ -10,9 +10,7 @@
   "summer-diaries"
  ],
  "places": [
-  "cliffs-of-moher",
-  "galway",
-  "dublin"
+  "galway-city"
  ],
  "year": 2023,
  "readMinutes": 2,
@@ -57,16 +55,21 @@
      "src": "/wp-images/2023/07/IMG_3794-scaled.webp",
      "alt": "",
      "w": 1400,
-     "h": 1050
+     "h": 1050,
+     "caption": "The drama groups!!!"
     },
     {
      "t": "img",
      "src": "/wp-images/2023/07/IMG_5227.webp",
      "alt": "",
      "w": 786,
-     "h": 1400
+     "h": 1400,
+     "caption": "The fantastic Trad players!"
     }
    ]
   }
+ ],
+ "counties": [
+  "galway"
  ]
 }

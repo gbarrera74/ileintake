@@ -11,7 +11,7 @@
  ],
  "places": [
   "glendalough",
-  "dublin"
+  "dublin-city"
  ],
  "year": 2024,
  "readMinutes": 4,
@@ -59,23 +59,30 @@
      "src": "/wp-images/2024/07/IMG_0110-scaled.webp",
      "alt": "",
      "w": 1050,
-     "h": 1400
+     "h": 1400,
+     "caption": "The drive home from Glendalough"
     },
     {
      "t": "img",
      "src": "/wp-images/2024/07/IMG_0108-scaled.webp",
      "alt": "",
      "w": 1400,
-     "h": 1050
+     "h": 1050,
+     "caption": "The lovely Glendalough Lower Lake (and ducks)"
     },
     {
      "t": "img",
      "src": "/wp-images/2024/07/IMG_5384-scaled.webp",
      "alt": "",
      "w": 1400,
-     "h": 1050
+     "h": 1050,
+     "caption": "Welcome, ILE Class of 2024!! We love you all already!"
     }
    ]
   }
+ ],
+ "counties": [
+  "wicklow",
+  "dublin"
  ]
 }

@@ -5,6 +5,7 @@ import CtaBand from '@/components/CtaBand'
 import JsonLd from '@/lib/seo/JsonLd'
 import { breadcrumb, SITE } from '@/lib/seo/schemas'
 import { paginate, type PostMeta } from '@/lib/blog/posts'
+import type { Archive } from '@/lib/blog/archives'
 import { getTopic } from '@/lib/blog/taxonomy'
 import PostCard, { ARROW } from './PostCard'
 import Pagination from './Pagination'
@@ -21,10 +22,12 @@ export type ListingProps = {
   subtitle: string
   image?: string
   activeTopic?: string
+  activeCounty?: string
+  subnav?: Archive['subnav']
   crumbs?: { label: string; href?: string }[]
 }
 
-export default function BlogListing({ posts, page, base, eyebrow, title, name, subtitle, image, activeTopic, crumbs }: ListingProps) {
+export default function BlogListing({ posts, page, base, eyebrow, title, name, subtitle, image, activeTopic, activeCounty, subnav, crumbs }: ListingProps) {
   const { items, pages } = paginate(posts, page)
   // The newest story gets a feature card on the very first blog page only.
   const feature = base === '/blog/' && page === 1 ? items[0] : undefined
@@ -53,13 +56,27 @@ export default function BlogListing({ posts, page, base, eyebrow, title, name, s
       <JsonLd data={collection} />
       <JsonLd data={breadcrumb([
         { name: 'Blog', path: '/blog/' },
+        ...trail.filter((c) => c.href && c.href !== '/blog/').map((c) => ({ name: c.label, path: c.href! })),
         ...(base !== '/blog/' ? [{ name, path: base }] : []),
       ])} />
       <PageHero eyebrow={eyebrow} title={title} subtitle={subtitle} image={image} breadcrumb={trail} />
 
       <section className="ile-section ile-section--cream ilb-listing">
         <div className="ile-container">
-          <BlogToolbar active={activeTopic} />
+          <BlogToolbar active={activeTopic} activeCounty={activeCounty} />
+
+          {subnav && (
+            <nav className="ilb-subnav" aria-label={subnav.heading}>
+              <h2>{subnav.heading}</h2>
+              <div className="ilb-chips">
+                {[subnav.all, ...subnav.links].map((l) => (
+                  <Link key={l.href} href={l.href} className={`ilb-chip ilb-chip--place${l.active ? ' is-active' : ''}`} aria-current={l.active ? 'page' : undefined}>
+                    {l.label}<span className="ilb-chip-n">{l.count}</span>
+                  </Link>
+                ))}
+              </div>
+            </nav>
+          )}
 
           <p className="ilb-count">
             {posts.length} {posts.length === 1 ? 'story' : 'stories'}

@@ -10,7 +10,10 @@
   "summer-diaries"
  ],
  "places": [
-  "killarney-kerry"
+  "ring-of-kerry",
+  "killarney",
+  "torc-waterfall",
+  "muckross-house"
  ],
  "year": 2024,
  "readMinutes": 3,
@@ -54,30 +57,37 @@
      "src": "/wp-images/2024/07/IMG_0534-scaled.webp",
      "alt": "Torc Waterfall--2024",
      "w": 1050,
-     "h": 1400
+     "h": 1400,
+     "caption": "Torc Waterfall!"
     },
     {
      "t": "img",
      "src": "/wp-images/2024/07/IMG_0554-scaled.webp",
      "alt": "View from Kerry--2024",
      "w": 1400,
-     "h": 1050
+     "h": 1050,
+     "caption": "One of the many fab views from the bus"
     },
     {
      "t": "img",
      "src": "/wp-images/2024/07/IMG_0569-scaled.webp",
      "alt": "Group Pic--Ladies View--2024",
      "w": 1400,
-     "h": 1050
+     "h": 1050,
+     "caption": "Group pic at Lady's View! We love group pics."
     },
     {
      "t": "img",
      "src": "/wp-images/2024/07/IMG_0563-scaled.webp",
      "alt": "View from Kissane--2024",
      "w": 1400,
-     "h": 1050
+     "h": 1050,
+     "caption": "View from Kissane Farm, and Mr. Sweep."
     }
    ]
   }
+ ],
+ "counties": [
+  "kerry"
  ]
 }

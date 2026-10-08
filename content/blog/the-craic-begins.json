@@ -11,8 +11,8 @@
  ],
  "places": [
   "glendalough",
-  "waterford",
-  "dublin"
+  "waterford-city",
+  "dublin-city"
  ],
  "year": 2013,
  "readMinutes": 5,
@@ -88,5 +88,10 @@
    "t": "p",
    "html": "Eventually, it was time to retire to bed and get ready for their first class day. Oiche Mhaith-Good Night from Waterford!"
   }
+ ],
+ "counties": [
+  "wicklow",
+  "waterford",
+  "dublin"
  ]
 }

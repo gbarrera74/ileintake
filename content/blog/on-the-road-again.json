@@ -10,7 +10,9 @@
   "summer-diaries"
  ],
  "places": [
-  "dublin"
+  "dublin-city",
+  "irish-national-heritage-park",
+  "kings-hospital"
  ],
  "year": 2019,
  "readMinutes": 2,
@@ -71,5 +73,9 @@
     }
    ]
   }
+ ],
+ "counties": [
+  "dublin",
+  "wexford"
  ]
 }

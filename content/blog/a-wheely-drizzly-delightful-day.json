@@ -42,23 +42,29 @@
      "src": "/wp-images/2024/07/20240722_124737_Original-scaled.webp",
      "alt": "Kaylee and Gerry--Aran Islands--2024",
      "w": 1400,
-     "h": 1050
+     "h": 1050,
+     "caption": "Our Kaylee and Gerry at Dun Aengus :)"
     },
     {
      "t": "img",
      "src": "/wp-images/2024/07/20240722_103451_Original-scaled.webp",
      "alt": "Taryn and Cash--Aran Islands--2024",
      "w": 1050,
-     "h": 1400
+     "h": 1400,
+     "caption": "Our Taryn and Cash on the ferry :)"
     },
     {
      "t": "img",
      "src": "/wp-images/2024/07/IMG_0780.webp",
      "alt": "Group Pic Aran Islands--2024",
      "w": 1400,
-     "h": 896
+     "h": 896,
+     "caption": "We're cold but great!"
     }
    ]
   }
+ ],
+ "counties": [
+  "galway"
  ]
 }

@@ -10,7 +10,7 @@
   "summer-diaries"
  ],
  "places": [
-  "waterford"
+  "waterford-city"
  ],
  "year": 2017,
  "readMinutes": 3,
@@ -76,5 +76,8 @@
    "t": "p",
    "html": "A wonderful day had by all-needless to say!"
   }
+ ],
+ "counties": [
+  "waterford"
  ]
 }

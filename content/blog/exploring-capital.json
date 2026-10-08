@@ -10,7 +10,7 @@
   "summer-diaries"
  ],
  "places": [
-  "dublin"
+  "dublin-city"
  ],
  "year": 2014,
  "readMinutes": 4,
@@ -35,5 +35,8 @@
    "t": "p",
    "html": "Nobody realized that there was going to be a disco in the auditorium until we walked past and heard the bass knocking the door down. The students quickly turned their swagger up a few notches then got back down to dance the night away. The auditorium turned into a melting pot of American, Spanish, Italian, and Irish students with very different styles of dancing with everything that you’d expect to see at a dance; lasers, strobe lights, fog machines and tons of enthusiasm. Maybe I’m a little biased, but I’m pretty sure our students had the most fun. The disco ended around 11 PM and everyone was exhausted so most of the students took showers and hung out in a common room at the bottom of our dorm. Aaron led a sing along on the piano and Stephen sent us to sleep tinkling the ivories with a beautiful lullaby."
   }
+ ],
+ "counties": [
+  "dublin"
  ]
 }

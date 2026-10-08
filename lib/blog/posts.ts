@@ -32,7 +32,8 @@ export type PostMeta = {
   excerpt: string
   cover: string       // always set — falls back to the topic image
   topics: string[]
-  places: string[]
+  places: string[]    // destination slugs (lib/blog/taxonomy.ts DESTINATIONS)
+  counties: string[]  // county slugs, derived from places
   year: number
   readMinutes: number
   /** Kept for the home page cards, which show a single label. */
@@ -103,6 +104,7 @@ function escapeHtml(s: string) {
 
 export const postsInTopic = (slug: string) => allPosts().filter((p) => p.topics.includes(slug))
 export const postsInPlace = (slug: string) => allPosts().filter((p) => p.places.includes(slug))
+export const postsInCounty = (slug: string) => allPosts().filter((p) => p.counties.includes(slug))
 export const postsInYear = (year: number) => allPosts().filter((p) => p.year === year)
 
 /** Years that have posts, newest first. */
@@ -118,6 +120,7 @@ export function relatedPosts(post: PostMeta, n = 3): PostMeta[] {
       p,
       score:
         p.places.filter((x) => post.places.includes(x)).length * 3 +
+        p.counties.filter((x) => post.counties.includes(x)).length +
         p.topics.filter((x) => post.topics.includes(x)).length * 2 +
         (p.year === post.year ? 2 : 0),
     }))

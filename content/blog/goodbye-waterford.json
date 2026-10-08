@@ -10,8 +10,9 @@
   "summer-diaries"
  ],
  "places": [
-  "waterford",
-  "dublin"
+  "waterford-city",
+  "irish-national-heritage-park",
+  "dublin-city"
  ],
  "year": 2022,
  "readMinutes": 3,
@@ -73,5 +74,10 @@
    "w": 1050,
    "h": 1400
   }
+ ],
+ "counties": [
+  "waterford",
+  "wexford",
+  "dublin"
  ]
 }

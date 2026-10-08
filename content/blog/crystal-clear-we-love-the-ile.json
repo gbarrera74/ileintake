@@ -10,7 +10,8 @@
   "summer-diaries"
  ],
  "places": [
-  "waterford"
+  "waterford-crystal",
+  "waterford-city"
  ],
  "year": 2024,
  "readMinutes": 2,
@@ -42,51 +43,61 @@
      "src": "/wp-images/2024/07/IMG_0125-scaled.webp",
      "alt": "Waterford Crystal Glassblowing--2024",
      "w": 1400,
-     "h": 1050
+     "h": 1050,
+     "caption": "Step One--Glassblowing"
     },
     {
      "t": "img",
      "src": "/wp-images/2024/07/IMG_0129-scaled.webp",
      "alt": "Waterford Crystal, Quality Control--2024",
      "w": 1400,
-     "h": 1050
+     "h": 1050,
+     "caption": "Step Two--Quality Control"
     },
     {
      "t": "img",
      "src": "/wp-images/2024/07/IMG_0132-scaled.webp",
      "alt": "Waterford Crystal, Cutting--2024",
      "w": 1050,
-     "h": 1400
+     "h": 1400,
+     "caption": "This Cutter was still learning, he's part of a 10-year apprentice program"
     },
     {
      "t": "img",
      "src": "/wp-images/2024/07/IMG_0136-scaled.webp",
      "alt": "Mark's Hurling Workshop, 2024",
      "w": 1400,
-     "h": 1050
+     "h": 1050,
+     "caption": "Coach Mark's iconic Hurling Workshop"
     },
     {
      "t": "img",
      "src": "/wp-images/2024/07/IMG_0126-scaled.webp",
      "alt": "Waterford Crystal Glassblowing--2024",
      "w": 1400,
-     "h": 1050
+     "h": 1050,
+     "caption": "It takes at least 6 years to become a master craftsman/woman!"
     },
     {
      "t": "img",
      "src": "/wp-images/2024/07/IMG_0130-scaled.webp",
      "alt": "Waterford Crystal, Cutting--2024",
      "w": 1050,
-     "h": 1400
+     "h": 1400,
+     "caption": "Step Three--Cutting"
     },
     {
      "t": "img",
      "src": "/wp-images/2024/07/IMG_0135-scaled.webp",
      "alt": "Waterford, 2024",
      "w": 1050,
-     "h": 1400
+     "h": 1400,
+     "caption": "View from outside Waterford Crystal"
     }
    ]
   }
+ ],
+ "counties": [
+  "waterford"
  ]
 }

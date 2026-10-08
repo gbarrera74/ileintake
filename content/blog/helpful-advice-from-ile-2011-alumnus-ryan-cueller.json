@@ -9,9 +9,7 @@
  "topics": [
   "alumni-stories"
  ],
- "places": [
-  "dublin"
- ],
+ "places": [],
  "year": 2012,
  "readMinutes": 3,
  "legacyCategories": [
@@ -74,5 +72,6 @@
    "t": "p",
    "html": "-Ryan Cuellar-Chicago, IL-ILE 2011"
   }
- ]
+ ],
+ "counties": []
 }

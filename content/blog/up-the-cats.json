@@ -10,10 +10,9 @@
   "summer-diaries"
  ],
  "places": [
+  "croke-park",
   "kilkenny",
-  "dublin",
-  "cork-blarney",
-  "cliffs-of-moher"
+  "cork-city"
  ],
  "year": 2023,
  "readMinutes": 2,
@@ -105,5 +104,10 @@
     }
    ]
   }
+ ],
+ "counties": [
+  "dublin",
+  "kilkenny",
+  "cork"
  ]
 }

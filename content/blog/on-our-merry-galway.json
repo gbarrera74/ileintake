@@ -10,7 +10,7 @@
   "summer-diaries"
  ],
  "places": [
-  "galway"
+  "galway-city"
  ],
  "year": 2024,
  "readMinutes": 2,
@@ -41,5 +41,8 @@
    "w": 1400,
    "h": 779
   }
+ ],
+ "counties": [
+  "galway"
  ]
 }

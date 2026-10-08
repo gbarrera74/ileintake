@@ -10,7 +10,10 @@
   "summer-diaries"
  ],
  "places": [
-  "dublin"
+  "guinness-storehouse",
+  "dublin-city",
+  "trinity-book-of-kells",
+  "croke-park"
  ],
  "year": 2015,
  "readMinutes": 4,
@@ -92,5 +95,8 @@
    "t": "p",
    "html": "Next up…, Croker for the Leinster Finals!!!"
   }
+ ],
+ "counties": [
+  "dublin"
  ]
 }

@@ -10,8 +10,9 @@
   "summer-diaries"
  ],
  "places": [
-  "dublin",
-  "aran-islands"
+  "croke-park",
+  "aran-islands",
+  "kings-hospital"
  ],
  "year": 2017,
  "readMinutes": 7,
@@ -77,5 +78,9 @@
    "t": "p",
    "html": "As another eventful day drew to a close, Scones went to check on the girls to make sure that everybody was in their respective rooms with the lights out. She channeled her inner-demon and sang them lullabies in “literally the creepiest voice I’ve ever heard” according to Brigid. Lauren missed the whole thing because she was sleep walking, around campus with no shoes on."
   }
+ ],
+ "counties": [
+  "dublin",
+  "galway"
  ]
 }

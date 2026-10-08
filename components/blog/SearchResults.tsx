@@ -21,7 +21,7 @@ function score(e: Entry, terms: string[]): number {
   return total
 }
 
-const SUGGESTIONS = ['Blarney', 'Galway', 'Croke Park', 'Cliffs of Moher', 'Riverdance', 'Christmas', 'alumni advice', '2019']
+const SUGGESTIONS = ['County Kerry', 'Galway', 'Blarney', 'Croke Park', 'Cliffs of Moher', 'Giant’s Causeway', 'Christmas', '2019']
 
 export default function SearchResults() {
   const [q, setQ] = useState(useSearchParams().get('q') ?? '')
@@ -90,7 +90,7 @@ export default function SearchResults() {
         </ul>
       )}
       {index && q.trim() && !results.length && (
-        <p className="ilb-empty">No stories match that search. Try a place like “Dublin”, a year like “2015”, or browse the topics below.</p>
+        <p className="ilb-empty">No stories match that search. Try a county like “Kerry”, a place like “Dingle”, a year like “2015”, or browse by county below.</p>
       )}
     </div>
   )

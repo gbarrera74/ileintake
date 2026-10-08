@@ -10,7 +10,7 @@
   "summer-diaries"
  ],
  "places": [
-  "dublin"
+  "kilmainham-gaol"
  ],
  "year": 2019,
  "readMinutes": 2,
@@ -79,5 +79,8 @@
     }
    ]
   }
+ ],
+ "counties": [
+  "dublin"
  ]
 }

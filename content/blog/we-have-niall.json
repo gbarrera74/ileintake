@@ -10,7 +10,9 @@
   "summer-diaries"
  ],
  "places": [
-  "dublin"
+  "dublin-city",
+  "croke-park",
+  "kings-hospital"
  ],
  "year": 2015,
  "readMinutes": 5,
@@ -99,5 +101,8 @@
    "t": "p",
    "html": "The ILE concluded the evening with some announcements, preparing their laundry, and getting ready for their last class day tomorrow."
   }
+ ],
+ "counties": [
+  "dublin"
  ]
 }

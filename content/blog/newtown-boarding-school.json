@@ -9,7 +9,9 @@
  "topics": [
   "irish-culture"
  ],
- "places": [],
+ "places": [
+  "waterford-city"
+ ],
  "year": 2017,
  "readMinutes": 1,
  "legacyCategories": [
@@ -27,5 +29,8 @@
    "t": "p",
    "html": "Counselor Tyler has been having quite a lot of fun getting aerial views of some beautiful areas in Ireland. We wanted to share with everyone how truly beautiful the campus of Newtown Boarding School is in Waterford. What a deadly shot!"
   }
+ ],
+ "counties": [
+  "waterford"
  ]
 }

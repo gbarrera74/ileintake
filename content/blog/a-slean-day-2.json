@@ -11,7 +11,9 @@
  ],
  "places": [
   "dingle",
-  "galway"
+  "connemara",
+  "kylemore-abbey",
+  "galway-city"
  ],
  "year": 2022,
  "readMinutes": 3,
@@ -73,5 +75,9 @@
    "w": 1049,
    "h": 1400
   }
+ ],
+ "counties": [
+  "kerry",
+  "galway"
  ]
 }

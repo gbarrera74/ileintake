@@ -10,8 +10,10 @@
   "summer-diaries"
  ],
  "places": [
-  "galway",
-  "cliffs-of-moher"
+  "galway-city",
+  "bunratty",
+  "connemara",
+  "the-burren"
  ],
  "year": 2018,
  "readMinutes": 3,
@@ -89,5 +91,9 @@
    "t": "p",
    "html": "Students prepared dinners for themselves or ate in town and had free time until the curfew at 10. Everyone drifted off to sleep to prepare for another fun filled day tomorrow in Connemara."
   }
+ ],
+ "counties": [
+  "galway",
+  "clare"
  ]
 }

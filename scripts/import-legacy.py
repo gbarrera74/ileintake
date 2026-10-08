@@ -28,12 +28,16 @@ from pathlib import Path
 
 from PIL import Image, ImageOps
 
+from places import counties_for, destinations_for, post_text
+
 OLD = Path(sys.argv[1] if len(sys.argv) > 1 else '../ile-old').resolve()
 ROOT = Path(__file__).resolve().parent.parent
 OUT_BLOG = ROOT / 'content/blog'
 OUT_PAGES = ROOT / 'content/pages'
 IMG_OUT = ROOT / 'public/wp-images'
 DIMS_CACHE = ROOT / 'scripts/.image-dims.json'
+# Thin legacy posts that are 301-redirected rather than imported.
+RETIRED_POSTS = json.loads((ROOT / 'content/redirects.json').read_text())['retiredPosts']
 
 warnings: list[str] = []
 
@@ -283,12 +287,13 @@ def tree_blocks(tree: list[dict], drop_headings: set[str] = frozenset()) -> list
             elif t == 'image':
                 src = resolve_img(n.get('src'))
                 if src:
-                    imgs.append({'t': 'img', 'src': src, 'alt': n.get('alt') or ''})
+                    imgs.append({'t': 'img', 'src': src, 'alt': n.get('alt') or '', **({'caption': n['caption']} if n.get('caption') else {})})
             elif t in ('gallery', 'image-carousel', 'media-carousel'):
                 for s in n.get('images') or []:
                     src = resolve_img(s if isinstance(s, str) else s.get('src'))
+                    cap = None if isinstance(s, str) else s.get('caption')
                     if src:
-                        imgs.append({'t': 'img', 'src': src, 'alt': ''})
+                        imgs.append({'t': 'img', 'src': src, 'alt': '' if isinstance(s, str) else s.get('alt') or '', **({'caption': cap} if cap else {})})
             elif t == 'video':
                 v = video_block(n.get('url'))
                 if v:
@@ -439,23 +444,6 @@ TOPICS = {
     'program-news': 'Program News',
 }
 
-# place slug -> (label, pattern)
-PLACES = {
-    'waterford': ('Waterford', r'waterford|newtown|tramore|dunmore|déise|deise'),
-    'dublin': ('Dublin', r'dublin|croke park|guinness|king.?s hospital|howth|trinity college|kilmainham'),
-    'killarney-kerry': ('Killarney & Kerry', r'killarney|kerry|muckross|torc|ring of kerry|kenmare|gap of dunloe'),
-    'dingle': ('Dingle', r'dingle|slea head|slean|fungie|inch beach'),
-    'galway': ('Galway', r'galway|eyre square|salthill|connemara|kylemore'),
-    'aran-islands': ('Aran Islands', r'aran|inis m[oó]r|dun aengus|d[uú]n aonghasa'),
-    'cliffs-of-moher': ('Cliffs of Moher & the Burren', r'moher|burren|doolin|bunratty|clare\b'),
-    'cork-blarney': ('Cork & Blarney', r'\bcork\b|blarney|kinsale|cobh|fota'),
-    'kilkenny': ('Kilkenny', r'kilkenny'),
-    'cashel': ('Rock of Cashel', r'cashel|cahir'),
-    'glendalough': ('Glendalough & Wicklow', r'glendalough|wicklow|powerscourt'),
-    'northern-ireland': ('Northern Ireland', r'belfast|giant.?s causeway|derry|carrick-a-rede|northern ireland'),
-}
-
-
 def classify(slug: str, title: str, cats: list[str], text: str) -> tuple[list[str], int | None]:
     t = f'{slug} {title}'.lower()
     cl = [c.lower() for c in cats]
@@ -481,20 +469,6 @@ def classify(slug: str, title: str, cats: list[str], text: str) -> tuple[list[st
     if not topics:
         topics.append('summer-diaries' if 'student blog' in cl else 'irish-culture')
     return list(dict.fromkeys(topics)), year
-
-
-def places_for(title: str, text: str, topics: list[str]) -> list[str]:
-    if not ({'summer-diaries', 'alumni-stories'} & set(topics)):
-        return []
-    hay = f'{title} {text}'.lower()
-    found = []
-    for slug, (_, pat) in PLACES.items():
-        n_title = len(re.findall(pat, title.lower()))
-        n_body = len(re.findall(pat, hay))
-        if n_title or n_body >= 2:
-            found.append((n_title * 5 + n_body, slug))
-    found.sort(reverse=True)
-    return [s for _, s in found[:4]]
 
 
 # ── posts ─────────────────────────────────────────────────────────────────
@@ -532,26 +506,6 @@ def excerpt_of(blocks: list[dict], n: int = 165) -> str:
     return cut + '…'
 
 
-# 2009-era posts whose forms were lost long before this migration (they are
-# blank on the WordPress site too). Keep the URLs alive with a pointer.
-_APPLY = {'t': 'button', 'href': '/apply/', 'label': 'Start your application'}
-_CONTACT = {'t': 'button', 'href': '/contact/', 'label': 'Contact the ILE team'}
-RETIRED = {
-    'parents-application': [
-        {'t': 'p', 'html': 'This printable parent application and approval form has been retired. Parents now review and approve their student’s application as part of our online application.'},
-        _APPLY],
-    'application-teacher': [
-        {'t': 'p', 'html': 'Interested in teaching on the Irish Life Experience? This older application form has been retired — please get in touch and we will send you the current details for teaching positions.'},
-        _CONTACT],
-    'application-counselor': [
-        {'t': 'p', 'html': 'Interested in joining the Irish Life Experience as a counselor or advisor? This older application form has been retired — please get in touch and we will send you the current details.'},
-        _CONTACT],
-    'transfer-of-participant-agreement': [
-        {'t': 'p', 'html': 'Need to transfer a place on the program to another participant? Please contact our team directly and we will walk you through the current transfer process and paperwork.'},
-        _CONTACT],
-}
-
-
 def import_posts():
     OUT_BLOG.mkdir(parents=True, exist_ok=True)
     tree_dir = OLD / 'src/content/blogpages'
@@ -559,6 +513,8 @@ def import_posts():
     for f in sorted((OLD / 'src/content/blog').glob('*.mdx')):
         fm, body = frontmatter(f.read_text())
         slug = fm.get('slug') or f.stem
+        if slug in RETIRED_POSTS:  # redirected instead (see next.config.ts)
+            continue
         tree_file = tree_dir / f'{slug}.json'
         if tree_file.exists():
             blocks = tree_blocks(json.loads(tree_file.read_text())['blocks'])
@@ -587,17 +543,15 @@ def import_posts():
             'excerpt': html.unescape(fm['excerpt']).strip() if fm.get('excerpt') else excerpt_of(blocks),
             'cover': cover,
             'topics': topics,
-            'places': places_for(title, text, topics),
+            'places': destinations_for(title, post_text(blocks), topics),
             'year': year or y,
             'readMinutes': max(1, -(-words // 200)),  # ceil, ~200 wpm
             'legacyCategories': fm.get('categories') or [],
             'blocks': blocks,
         }
+        post['counties'] = counties_for(post['places'])
         if not blocks:
-            post['blocks'] = RETIRED.get(slug) or []
-            post['excerpt'] = post['excerpt'] or excerpt_of(post['blocks'])
-            if not post['blocks']:
-                warnings.append(f'empty post: {slug}')
+            warnings.append(f'empty post: {slug}')
         posts.append(post)
     return posts
 

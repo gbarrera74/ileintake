@@ -10,8 +10,8 @@
   "summer-diaries"
  ],
  "places": [
-  "galway",
-  "dublin"
+  "croke-park",
+  "galway-city"
  ],
  "year": 2024,
  "readMinutes": 1,
@@ -43,23 +43,30 @@
      "src": "/wp-images/2024/07/IMG_0526.webp",
      "alt": "Croke Park Match--2024",
      "w": 1400,
-     "h": 774
+     "h": 774,
+     "caption": "Croke Park!!!"
     },
     {
      "t": "img",
      "src": "/wp-images/2024/07/IMG_0514.webp",
      "alt": "Eva and Grace--2024",
      "w": 1130,
-     "h": 1400
+     "h": 1400,
+     "caption": "Eva and Grace! Up Donegal!"
     },
     {
      "t": "img",
      "src": "/wp-images/2024/07/IMG_0513.webp",
      "alt": "Nolan, Brogan, and Danny--2024",
      "w": 1227,
-     "h": 1400
+     "h": 1400,
+     "caption": "Nolan, Brogan, and Danny!"
     }
    ]
   }
+ ],
+ "counties": [
+  "dublin",
+  "galway"
  ]
 }

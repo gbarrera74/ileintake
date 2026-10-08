@@ -10,7 +10,8 @@
   "summer-diaries"
  ],
  "places": [
-  "dublin",
+  "dublin-city",
+  "croke-park",
   "kilkenny"
  ],
  "year": 2014,
@@ -47,5 +48,9 @@
    "t": "p",
    "html": "Our bus ride home was full of chats, games, and even a few songs. As we closed in on Waterford, we spotted a full double rainbow, bright as can be. Our Irish friends thought we were a bit silly as everyone was suddenly up to the windows snapping shots of this “rare” sight. We got back to the Newton School around 9 PM. The students had a few hours of free time to hang out together in the common areas before going off to bed."
   }
+ ],
+ "counties": [
+  "dublin",
+  "kilkenny"
  ]
 }

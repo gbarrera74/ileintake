@@ -11,10 +11,11 @@
   "program-news"
  ],
  "places": [
-  "northern-ireland",
-  "dublin",
-  "cork-blarney",
-  "aran-islands"
+  "dublin-city",
+  "aran-islands",
+  "blarney-castle",
+  "cliffs-of-moher",
+  "giants-causeway"
  ],
  "year": 2009,
  "readMinutes": 26,
@@ -359,5 +360,12 @@
    "t": "p",
    "html": "-Aine K., Winchester, MA-Student 2002"
   }
+ ],
+ "counties": [
+  "dublin",
+  "galway",
+  "cork",
+  "clare",
+  "antrim"
  ]
 }

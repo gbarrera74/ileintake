@@ -10,7 +10,8 @@
   "summer-diaries"
  ],
  "places": [
-  "waterford"
+  "irish-national-heritage-park",
+  "waterford-city"
  ],
  "year": 2013,
  "readMinutes": 4,
@@ -117,5 +118,9 @@
    "provider": "youtube",
    "id": "rpt2HVBenCE"
   }
+ ],
+ "counties": [
+  "wexford",
+  "waterford"
  ]
 }

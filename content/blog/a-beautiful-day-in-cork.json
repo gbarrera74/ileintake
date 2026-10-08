@@ -10,8 +10,9 @@
   "summer-diaries"
  ],
  "places": [
-  "cork-blarney",
-  "waterford"
+  "cork-city",
+  "waterford-city",
+  "kinsale"
  ],
  "year": 2019,
  "readMinutes": 2,
@@ -125,5 +126,9 @@
    "t": "p",
    "html": "Pictured: Our loved little Daniel (Benny the Jet as we call him.)"
   }
+ ],
+ "counties": [
+  "cork",
+  "waterford"
  ]
 }

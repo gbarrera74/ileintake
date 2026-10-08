@@ -10,8 +10,8 @@
   "summer-diaries"
  ],
  "places": [
-  "kilkenny",
-  "cashel"
+  "cahir-castle",
+  "kilkenny"
  ],
  "year": 2015,
  "readMinutes": 6,
@@ -112,5 +112,9 @@
    "t": "p",
    "html": "The students all seem to be having a great time-loads of smiles and laughter, stories and friendships! We are so happy to be here and can’t wait to see what lies ahead on #ILE15!!"
   }
+ ],
+ "counties": [
+  "tipperary",
+  "kilkenny"
  ]
 }

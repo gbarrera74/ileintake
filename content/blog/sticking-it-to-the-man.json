@@ -10,8 +10,9 @@
   "summer-diaries"
  ],
  "places": [
-  "waterford",
-  "dublin"
+  "waterford-city",
+  "irish-national-heritage-park",
+  "kings-hospital"
  ],
  "year": 2018,
  "readMinutes": 3,
@@ -70,5 +71,10 @@
    "t": "p",
    "html": "Now that we have access to more reliable WiFi, please continue checking the blog for photos and updates!"
   }
+ ],
+ "counties": [
+  "waterford",
+  "wexford",
+  "dublin"
  ]
 }

@@ -9,10 +9,7 @@
  "topics": [
   "summer-diaries"
  ],
- "places": [
-  "northern-ireland",
-  "dublin"
- ],
+ "places": [],
  "year": 2013,
  "readMinutes": 2,
  "legacyCategories": [
@@ -120,5 +117,6 @@
    "t": "p",
    "html": "The theory then was that we would all have an early night before our 6am start in the morning, but we had the bonus of a King’s Hospital Ghost Tour. Mack stepped in to protect Sarah B. bravely saying, “Have no fear, I’ll be here.” Apologies for terrifying your kids half to death-the doctor has assured us that the heart attacks were relatively minor."
   }
- ]
+ ],
+ "counties": []
 }

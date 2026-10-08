@@ -10,7 +10,7 @@
   "summer-diaries"
  ],
  "places": [
-  "waterford"
+  "waterford-city"
  ],
  "year": 2013,
  "readMinutes": 4,
@@ -108,5 +108,8 @@
    "t": "p",
    "html": "It was a busy day and we decided to end it with a great game of soccer in which everyone participated-either playing or cheering. Dan said he saw some impeccable goal keeping from Devin (AKA Gru) and Mel. The ILE’ers had a blast and capped off the night with the Inbetweeners’ movie. What a great day!"
   }
+ ],
+ "counties": [
+  "waterford"
  ]
 }

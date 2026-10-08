@@ -11,7 +11,8 @@
  ],
  "places": [
   "dingle",
-  "killarney-kerry"
+  "killarney",
+  "muckross-house"
  ],
  "year": 2014,
  "readMinutes": 5,
@@ -56,5 +57,8 @@
    "t": "p",
    "html": "The group walked home around 11 and with Angie and Taryn’s winnings, they bought Twisters for all of the students. A fab day had by all!"
   }
+ ],
+ "counties": [
+  "kerry"
  ]
 }

@@ -10,7 +10,9 @@
   "summer-diaries"
  ],
  "places": [
-  "waterford"
+  "waterford-city",
+  "newgrange",
+  "waterford-crystal"
  ],
  "year": 2012,
  "readMinutes": 4,
@@ -107,5 +109,9 @@
    "t": "p",
    "html": "Finally the night ended with the Michael Collins’ movie, since the students would be traveling to Cork the next day. Kelly said it was a great movie and she teared up a little at the end. “The movie is one of my favorites,” said Liam."
   }
+ ],
+ "counties": [
+  "waterford",
+  "meath"
  ]
 }

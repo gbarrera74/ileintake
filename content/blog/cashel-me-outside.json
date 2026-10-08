@@ -10,8 +10,9 @@
   "summer-diaries"
  ],
  "places": [
-  "cashel",
-  "waterford",
+  "rock-of-cashel",
+  "cahir-castle",
+  "waterford-city",
   "kilkenny"
  ],
  "year": 2018,
@@ -89,5 +90,10 @@
    "w": 1400,
    "h": 932
   }
+ ],
+ "counties": [
+  "tipperary",
+  "waterford",
+  "kilkenny"
  ]
 }

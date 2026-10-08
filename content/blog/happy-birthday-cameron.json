@@ -10,7 +10,7 @@
   "summer-diaries"
  ],
  "places": [
-  "waterford"
+  "waterford-city"
  ],
  "year": 2022,
  "readMinutes": 2,
@@ -69,5 +69,8 @@
     }
    ]
   }
+ ],
+ "counties": [
+  "waterford"
  ]
 }

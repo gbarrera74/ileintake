@@ -33,6 +33,7 @@ export default function Gallery({ images, label = 'Photo gallery' }: { images: I
         {images.map((img, i) => (
           <button key={img.src + i} type="button" role="listitem" className="ilb-gallery-item" onClick={() => setOpen(i)} aria-label={`Open photo ${i + 1} of ${images.length}${img.alt ? `: ${img.alt}` : ''}`}>
             <Image src={img.src} alt={img.alt} width={img.w} height={img.h} sizes="(max-width: 560px) 50vw, (max-width: 980px) 33vw, 260px" />
+            {img.caption && <span className="ilb-gallery-cap">{img.caption}</span>}
           </button>
         ))}
       </div>
@@ -42,7 +43,7 @@ export default function Gallery({ images, label = 'Photo gallery' }: { images: I
           onTouchEnd={(e) => { if (touchX !== null) { const dx = e.changedTouches[0].clientX - touchX; if (Math.abs(dx) > 50) step(dx < 0 ? 1 : -1) } setTouchX(null) }}>
           <figure onClick={(e) => e.stopPropagation()}>
             <Image src={cur.src} alt={cur.alt} width={cur.w} height={cur.h} sizes="100vw" priority />
-            <figcaption>{cur.alt && <span>{cur.alt}</span>}<span className="ilb-lightbox-count">{open! + 1} / {images.length}</span></figcaption>
+            <figcaption>{(cur.caption || cur.alt) && <span>{cur.caption || cur.alt}</span>}<span className="ilb-lightbox-count">{open! + 1} / {images.length}</span></figcaption>
           </figure>
           <button type="button" className="ilb-lightbox-btn ilb-lightbox-close" onClick={close} aria-label="Close">×</button>
           {images.length > 1 && <>

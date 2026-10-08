@@ -9,7 +9,11 @@
  "topics": [
   "irish-culture"
  ],
- "places": [],
+ "places": [
+  "waterford-city",
+  "kinsale",
+  "waterford-crystal"
+ ],
  "year": 2017,
  "readMinutes": 3,
  "legacyCategories": [
@@ -81,5 +85,9 @@
    "t": "p",
    "html": "Miley and Taryn decided that they would give the students a fright and scare them after each team returned to campus. The ILE Staff has some amazing slo-mo footage of great reactions. Miley and Taryn are scared that the students might retaliate;). Once Casey had judged and found the winning team, the group of Abby, Brigid, Bridget, Garret, and Lauren bagged themselves some beautiful Waterford flags and second place had to settle for a 2 pound gummy banana. Poor Aubrey, Hannah, Peirce, and Rose did not find it a-peeling. Pun intended. It’s going to be a big trip to Cork and Kinsale tomorrow, so it was time for some much needed shut eye."
   }
+ ],
+ "counties": [
+  "waterford",
+  "cork"
  ]
 }

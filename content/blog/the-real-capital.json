@@ -10,7 +10,8 @@
   "summer-diaries"
  ],
  "places": [
-  "cork-blarney"
+  "cork-city",
+  "kinsale"
  ],
  "year": 2013,
  "readMinutes": 2,
@@ -53,5 +54,8 @@
    "t": "p",
    "html": "It’s “Y’All” by the way, which came as a surprise to the Southerners on the trip."
   }
+ ],
+ "counties": [
+  "cork"
  ]
 }

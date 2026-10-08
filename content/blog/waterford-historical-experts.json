@@ -10,8 +10,8 @@
   "summer-diaries"
  ],
  "places": [
-  "waterford",
-  "cliffs-of-moher"
+  "waterford-city",
+  "waterford-crystal"
  ],
  "year": 2022,
  "readMinutes": 2,
@@ -43,5 +43,8 @@
    "w": 1050,
    "h": 1400
   }
+ ],
+ "counties": [
+  "waterford"
  ]
 }

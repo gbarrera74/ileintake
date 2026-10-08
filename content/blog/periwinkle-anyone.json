@@ -10,8 +10,10 @@
   "summer-diaries"
  ],
  "places": [
+  "the-burren",
   "cliffs-of-moher",
-  "galway"
+  "galway-city",
+  "dingle"
  ],
  "year": 2015,
  "readMinutes": 4,
@@ -88,5 +90,10 @@
    "t": "p",
    "html": "After a long, rainy day, the students were excited to sit on the warm bus and go back to their apartments. The students ended their day by cooking meals and enjoying each other’s company. We’re excited to see what adventures lie ahead tomorrow!"
   }
+ ],
+ "counties": [
+  "clare",
+  "galway",
+  "kerry"
  ]
 }

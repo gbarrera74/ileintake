@@ -10,8 +10,10 @@
   "summer-diaries"
  ],
  "places": [
-  "northern-ireland",
-  "cliffs-of-moher"
+  "carrick-a-rede",
+  "giants-causeway",
+  "cliffs-of-moher",
+  "dunluce-castle"
  ],
  "year": 2018,
  "readMinutes": 3,
@@ -77,5 +79,9 @@
    "t": "p",
    "html": "As did the staff."
   }
+ ],
+ "counties": [
+  "antrim",
+  "clare"
  ]
 }

@@ -10,7 +10,9 @@
   "summer-diaries"
  ],
  "places": [
-  "dublin"
+  "dublin-city",
+  "kings-hospital",
+  "epic-museum"
  ],
  "year": 2019,
  "readMinutes": 2,
@@ -101,5 +103,8 @@
     }
    ]
   }
+ ],
+ "counties": [
+  "dublin"
  ]
 }

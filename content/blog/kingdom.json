@@ -10,7 +10,11 @@
   "summer-diaries"
  ],
  "places": [
-  "killarney-kerry"
+  "killarney",
+  "muckross-house",
+  "ring-of-kerry",
+  "aran-islands",
+  "torc-waterfall"
  ],
  "year": 2014,
  "readMinutes": 4,
@@ -65,5 +69,9 @@
    "t": "p",
    "html": "All in all, it was another busy, but enjoyable day for everyone!"
   }
+ ],
+ "counties": [
+  "kerry",
+  "galway"
  ]
 }

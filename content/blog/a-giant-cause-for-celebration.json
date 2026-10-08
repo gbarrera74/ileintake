@@ -10,7 +10,8 @@
   "summer-diaries"
  ],
  "places": [
-  "northern-ireland"
+  "giants-causeway",
+  "carrick-a-rede"
  ],
  "year": 2023,
  "readMinutes": 3,
@@ -120,5 +121,8 @@
     }
    ]
   }
+ ],
+ "counties": [
+  "antrim"
  ]
 }

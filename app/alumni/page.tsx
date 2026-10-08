@@ -15,8 +15,33 @@ const ARROW = <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke
 
 const WAYS = [
   { t: 'Alumni Ambassadors', d: 'Prospective families can connect with our Ambassadors — past students who answer first-hand questions about life on the program.', href: '#ambassadors', cta: 'Meet our ambassadors' },
-  { t: 'Reconnect with Friends', d: 'Lost touch with friends from your summer? Our alumni community helps you find each other again, year after year.', href: '/contact/', cta: 'Get in touch' },
-  { t: 'Alumni Stories', d: 'From published authors to those who built a life in Ireland, our alumni carry their experience into everything they do.', href: '/blog/topic/alumni-stories/', cta: 'Read alumni stories' },
+  { t: 'Reconnect with Friends', d: 'Lost touch with friends from your summer? Over the years, many groups have set up their own Instagram and Facebook pages. If you can’t find yours, reach out and our team will help.', href: '/contact/', cta: 'Get in touch' },
+  { t: 'Alumni Stories', d: 'From published authors to those who built a life in Ireland, our alumni carry their experience into everything they do.', href: '#stories', cta: 'Read alumni stories' },
+]
+
+// Restored from the old /alumni/ page, in the alumni's own words.
+const STORIES = [
+  {
+    t: 'Durham Family Thoughts',
+    lead: 'The Durham family has been a huge supporter of this program for decades — starting with four siblings, and now four from the next generation.',
+    more: 'This is not just a tourist trip to Ireland. This is an opportunity of a lifetime. Traveling to Ireland, learning the history and culture, making new friends, learning self-reliance, and gaining independence are just a few of the benefits. Simply put, this program is priceless. Listen to Maureen and give the gift of a lifetime to a special teen in your life!',
+  },
+  {
+    t: 'A New Book from an Alumna Author',
+    lead: 'Elevation and Beyond, by Marcy Gannon (Irish Life Experience / Irish Way alumna, 1993), is the true story of the birth of an unreasonable devotion to a rock band.',
+    more: 'It is one fan’s voyage through life within the context of that devotion, following an arcing, sometimes looping, path from self-centered isolation to connection and integration. It begins in an Irish Catholic family in the eighties, where the author first hears U2 on her older siblings’ vinyl. After a traumatic brain injury in adolescence, the only light through the depression that followed was Bono singing alone at a darkened bar in the 1992 video for “One.” From there, the chase begins — from a teenage bedroom wallpapered with U2 to seeing them live again, and again, and again. Available on Amazon.',
+    href: '/blog/hot-off-the-press-from-alumna-author/', cta: 'Read the announcement',
+  },
+  {
+    t: 'Irish Dance Journals',
+    lead: 'Calling all Irish dancers! ILE alumna, counselor, and dancer extraordinaire Casey O’Connor Kelly has published three Irish Dance Journals on Amazon.',
+    more: 'They are sprinkled with coloring pages, inspiration, and tips to encourage you along the way to meeting your dance goals. Order them, check them out, and keep practicing those 1, 2, 3’s!',
+  },
+  {
+    t: 'Alumna Starts Life in Ireland',
+    lead: '“Ireland has become my home this past year, and what a year it has been. My journey started here at 17 with the ILE program.”',
+    more: '“They say all roads lead to Ireland, and for me this rings true. If it was not for the ILE, I would have never met some of my nearest and dearest friends, eventually meeting the love of my life, and recently giving birth to my miracle Irish baby. As a teenager, you never picture what your life will be like 20 years after a summer of a lifetime abroad. I have lived, loved, and breathed the Irish air, and now it is my new home. Thank you so much to the ILE for some of the biggest Irish blessings I could have ever asked for. There is so much to discover in Ireland that you might just discover yourself and your future.” — Katy Farrell O’Connor',
+  },
 ]
 
 export default function AlumniPage() {
@@ -46,7 +71,33 @@ export default function AlumniPage() {
         </div>
       </section>
 
-      <section id="ambassadors" className="ile-section ile-section--white">
+      <section id="stories" className="ile-section ile-section--white">
+        <div className="ile-container">
+          <div className="ile-center">
+            <span className="ile-eyebrow">Alumni Stories</span>
+            <h2 className="ile-h2">Where an Irish Summer Leads</h2>
+            <p className="ile-lead">Throughout the years, our alumni have played a tremendous part in the success of this program. Here are a few of their stories.</p>
+          </div>
+          <div className="ilp-grid-2" style={{ marginTop: 44 }}>
+            {STORIES.map((st) => (
+              <article className="ilm-card ilv-partner" key={st.t}>
+                <h3>{st.t}</h3>
+                <p>{st.lead}</p>
+                <details className="ilt-more">
+                  <summary>Read the full story</summary>
+                  <p>{st.more}</p>
+                </details>
+                {st.href && <Link href={st.href} className="ilm-post-more">{st.cta} {ARROW}</Link>}
+              </article>
+            ))}
+          </div>
+          <div className="ile-center" style={{ marginTop: 36 }}>
+            <Link href="/blog/topic/alumni-stories/" className="ile-btn ile-btn--ghost">More alumni stories on the blog {ARROW}</Link>
+          </div>
+        </div>
+      </section>
+
+      <section id="ambassadors" className="ile-section ile-section--cream">
         <div className="ile-container">
           <div className="ile-center">
             <span className="ile-eyebrow">Alumni Ambassadors</span>

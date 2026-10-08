@@ -10,8 +10,11 @@
   "summer-diaries"
  ],
  "places": [
-  "dublin",
-  "killarney-kerry"
+  "croke-park",
+  "dublin-city",
+  "kilmainham-gaol",
+  "guinness-storehouse",
+  "kilkenny"
  ],
  "year": 2022,
  "readMinutes": 4,
@@ -80,5 +83,9 @@
     }
    ]
   }
+ ],
+ "counties": [
+  "dublin",
+  "kilkenny"
  ]
 }

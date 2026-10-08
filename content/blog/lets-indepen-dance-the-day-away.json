@@ -10,8 +10,10 @@
   "summer-diaries"
  ],
  "places": [
-  "cashel",
-  "waterford"
+  "cahir-castle",
+  "rock-of-cashel",
+  "waterford-city",
+  "kilkenny"
  ],
  "year": 2023,
  "readMinutes": 5,
@@ -104,58 +106,71 @@
      "src": "/wp-images/2023/07/IMG_3659-scaled.webp",
      "alt": "",
      "w": 1400,
-     "h": 1050
+     "h": 1050,
+     "caption": "From inside the walls of  Cahir Castle"
     },
     {
      "t": "img",
      "src": "/wp-images/2023/07/IMG_4613-scaled.webp",
      "alt": "",
      "w": 1050,
-     "h": 1400
+     "h": 1400,
+     "caption": "The view from on top of Cahir Castle"
     },
     {
      "t": "img",
      "src": "/wp-images/2023/07/IMG_4641-scaled.webp",
      "alt": "",
      "w": 1400,
-     "h": 1050
+     "h": 1050,
+     "caption": "The lovely rose gardens on the grounds of Killkenny Castle"
     },
     {
      "t": "img",
      "src": "/wp-images/2023/07/IMG_4608-scaled.webp",
      "alt": "",
      "w": 1400,
-     "h": 1050
+     "h": 1050,
+     "caption": "Cahir!"
     },
     {
      "t": "img",
      "src": "/wp-images/2023/07/IMG_4642-scaled.webp",
      "alt": "",
      "w": 1400,
-     "h": 1050
+     "h": 1050,
+     "caption": "Killkenny Castle"
     },
     {
      "t": "img",
      "src": "/wp-images/2023/07/IMG_4618-scaled.webp",
      "alt": "",
      "w": 1400,
-     "h": 1050
+     "h": 1050,
+     "caption": "The gorgeous view of The Rock of Cashel"
     },
     {
      "t": "img",
      "src": "/wp-images/2023/07/IMG_4615-scaled.webp",
      "alt": "",
      "w": 1050,
-     "h": 1400
+     "h": 1400,
+     "caption": "The lovely (pollinator-friendly) Cahir Castle"
     },
     {
      "t": "img",
      "src": "/wp-images/2023/07/IMG_4650-scaled.webp",
      "alt": "",
      "w": 1050,
-     "h": 1400
+     "h": 1400,
+     "caption": "The incredible antlers of an Irish Elk! These guys weren't actually elk, but a type of prehistoric deer. They stood about 7 feet tall--at the SHOULDER. Imagine seeing that walking around your backyard! There have been thousands of antlers found preserved in bogs, so most antlers are in storage. But sometimes you get to see these beautiful specimens on display!"
     }
    ]
   }
+ ],
+ "counties": [
+  "tipperary",
+  "waterford",
+  "kilkenny"
  ]
 }

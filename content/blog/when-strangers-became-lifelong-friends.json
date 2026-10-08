@@ -10,7 +10,7 @@
   "alumni-stories"
  ],
  "places": [
-  "northern-ireland"
+  "giants-causeway"
  ],
  "year": 2008,
  "readMinutes": 2,
@@ -34,5 +34,8 @@
    "t": "p",
    "html": "– Laura Travers, Eastchester, NY – Student, 2006"
   }
+ ],
+ "counties": [
+  "antrim"
  ]
 }

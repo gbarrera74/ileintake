@@ -10,7 +10,8 @@
   "summer-diaries"
  ],
  "places": [
-  "northern-ireland"
+  "dunluce-castle",
+  "giants-causeway"
  ],
  "year": 2022,
  "readMinutes": 2,
@@ -72,5 +73,8 @@
     }
    ]
   }
+ ],
+ "counties": [
+  "antrim"
  ]
 }

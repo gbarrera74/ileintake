@@ -10,8 +10,10 @@
   "summer-diaries"
  ],
  "places": [
-  "dublin",
-  "waterford"
+  "dublin-city",
+  "waterford-city",
+  "guinness-storehouse",
+  "trinity-book-of-kells"
  ],
  "year": 2015,
  "readMinutes": 4,
@@ -84,5 +86,9 @@
    "t": "p",
    "html": "The students were exhausted by the end of the long day. Laura said she couldn’t wait to get into bed! The students were sad to leave their home at Newtown School, but were looking forward to starting their new adventure in Dublin. Onto the second lag of our trip! Up the Dubs!"
   }
+ ],
+ "counties": [
+  "dublin",
+  "waterford"
  ]
 }

@@ -10,8 +10,7 @@
   "summer-diaries"
  ],
  "places": [
-  "waterford",
-  "cliffs-of-moher"
+  "waterford-city"
  ],
  "year": 2023,
  "readMinutes": 3,
@@ -56,23 +55,29 @@
      "src": "/wp-images/2023/07/IMG_4802-scaled.webp",
      "alt": "",
      "w": 1050,
-     "h": 1400
+     "h": 1400,
+     "caption": "Brigid's Cross Workshop--these guys are amazing!"
     },
     {
      "t": "img",
      "src": "/wp-images/2023/07/IMG_4794-scaled.webp",
      "alt": "",
      "w": 1050,
-     "h": 1400
+     "h": 1400,
+     "caption": "We will get rushes soon, but for now, pipe cleaners make due for colorful creations."
     },
     {
      "t": "img",
      "src": "/wp-images/2023/07/20230705_172142_282E11.webp",
      "alt": "",
      "w": 787,
-     "h": 1400
+     "h": 1400,
+     "caption": "It's just splendid here!"
     }
    ]
   }
+ ],
+ "counties": [
+  "waterford"
  ]
 }

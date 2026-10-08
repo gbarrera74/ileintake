@@ -10,8 +10,7 @@
   "summer-diaries"
  ],
  "places": [
-  "dingle",
-  "cliffs-of-moher"
+  "dingle"
  ],
  "year": 2015,
  "readMinutes": 3,
@@ -106,5 +105,8 @@
    "t": "p",
    "html": "Another top notch day. The students are all becoming very close and as Molly said…, “Some of these people feel like my best friends and I have only known them for three weeks!” The ILE is truly magical."
   }
+ ],
+ "counties": [
+  "kerry"
  ]
 }

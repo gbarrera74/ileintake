@@ -10,6 +10,7 @@
   "summer-diaries"
  ],
  "places": [
+  "the-burren",
   "cliffs-of-moher"
  ],
  "year": 2019,
@@ -100,5 +101,8 @@
     }
    ]
   }
+ ],
+ "counties": [
+  "clare"
  ]
 }

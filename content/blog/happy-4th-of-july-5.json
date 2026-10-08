@@ -10,8 +10,8 @@
   "summer-diaries"
  ],
  "places": [
-  "cork-blarney",
-  "cliffs-of-moher"
+  "kinsale",
+  "cork-city"
  ],
  "year": 2015,
  "readMinutes": 4,
@@ -102,5 +102,8 @@
    "t": "p",
    "html": "The disappointment of leaving Cork was a little bit too much for some students who didn’t feel too well on the bus journey back to Waterford. The only thing we could use to bribe them back on to the bus was the promise of some celebratory pizza and candy for the 4th of July. Once the theatre was decorated in some appropriate blue, white, and red stars Evan wasted no time in rushing down to be the first to grab some pizza. It took a few staff members to convince him that other students needed to get a slice as well, but eventually the candy was enough of a temptation to pull him away from the pizza line. After giving all of the students a lovely sugar rush with chocolate, Coke, Fanta, and popcorn-they all settled in with their pajamas on and their duvets in hand to watch The Breakfast Club. …A real American classic for the day that was in it."
   }
+ ],
+ "counties": [
+  "cork"
  ]
 }

@@ -10,7 +10,7 @@
   "summer-diaries"
  ],
  "places": [
-  "waterford"
+  "waterford-city"
  ],
  "year": 2018,
  "readMinutes": 3,
@@ -100,5 +100,8 @@
    "t": "p",
    "html": "Keep checking our blog, more is coming!"
   }
+ ],
+ "counties": [
+  "waterford"
  ]
 }

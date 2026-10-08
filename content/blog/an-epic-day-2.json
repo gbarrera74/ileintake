@@ -10,7 +10,9 @@
   "summer-diaries"
  ],
  "places": [
-  "dublin"
+  "croke-park",
+  "epic-museum",
+  "kilmainham-gaol"
  ],
  "year": 2023,
  "readMinutes": 3,
@@ -123,5 +125,8 @@
     }
    ]
   }
+ ],
+ "counties": [
+  "dublin"
  ]
 }

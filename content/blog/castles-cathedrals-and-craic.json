@@ -10,8 +10,9 @@
   "summer-diaries"
  ],
  "places": [
+  "rock-of-cashel",
   "kilkenny",
-  "cashel"
+  "cahir-castle"
  ],
  "year": 2022,
  "readMinutes": 2,
@@ -66,5 +67,9 @@
     }
    ]
   }
+ ],
+ "counties": [
+  "tipperary",
+  "kilkenny"
  ]
 }

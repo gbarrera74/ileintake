@@ -10,9 +10,10 @@
   "summer-diaries"
  ],
  "places": [
-  "dublin",
-  "cork-blarney",
-  "killarney-kerry"
+  "dublin-city",
+  "blarney-castle",
+  "killarney",
+  "kings-hospital"
  ],
  "year": 2019,
  "readMinutes": 3,
@@ -88,5 +89,10 @@
     }
    ]
   }
+ ],
+ "counties": [
+  "dublin",
+  "cork",
+  "kerry"
  ]
 }

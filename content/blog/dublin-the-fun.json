@@ -10,7 +10,7 @@
   "summer-diaries"
  ],
  "places": [
-  "dublin"
+  "dublin-city"
  ],
  "year": 2024,
  "readMinutes": 2,
@@ -46,7 +46,8 @@
      "src": "/wp-images/2024/07/IMG_0528.webp",
      "alt": "The Trad Band--2024",
      "w": 1400,
-     "h": 1051
+     "h": 1051,
+     "caption": "Look at them play! So so good."
     },
     {
      "t": "img",
@@ -57,5 +58,8 @@
     }
    ]
   }
+ ],
+ "counties": [
+  "dublin"
  ]
 }

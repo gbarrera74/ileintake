@@ -10,9 +10,9 @@
   "summer-diaries"
  ],
  "places": [
-  "waterford",
-  "dublin",
-  "glendalough"
+  "waterford-city",
+  "kings-hospital",
+  "wicklow-mountains"
  ],
  "year": 2024,
  "readMinutes": 2,
@@ -48,37 +48,47 @@
      "src": "/wp-images/2024/07/IMG_0274-scaled.webp",
      "alt": "Group at Tree Walk--2024",
      "w": 1400,
-     "h": 1050
+     "h": 1050,
+     "caption": "Group Picture at the Tree Walk!"
     },
     {
      "t": "img",
      "src": "/wp-images/2024/07/IMG_1974_Original-scaled.webp",
      "alt": "Treetop Walk--2024",
      "w": 1400,
-     "h": 1050
+     "h": 1050,
+     "caption": "The Spiral Walk and Slide"
     },
     {
      "t": "img",
      "src": "/wp-images/2024/07/IMG_1968_Original-scaled.webp",
      "alt": "Treetop Walk Group--2024",
      "w": 1400,
-     "h": 1050
+     "h": 1050,
+     "caption": "Look how high up they are!"
     },
     {
      "t": "img",
      "src": "/wp-images/2024/07/IMG_0276-scaled.webp",
      "alt": "View from treetop walk--2024",
      "w": 1400,
-     "h": 1009
+     "h": 1009,
+     "caption": "The View! Holy Cow."
     },
     {
      "t": "img",
      "src": "/wp-images/2024/07/IMG_0282-scaled.webp",
      "alt": "Taryn and Nolan--2024",
      "w": 1050,
-     "h": 1400
+     "h": 1400,
+     "caption": "Our Taryn and Nolan"
     }
    ]
   }
+ ],
+ "counties": [
+  "waterford",
+  "dublin",
+  "wicklow"
  ]
 }

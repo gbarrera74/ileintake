@@ -9,7 +9,7 @@ import PostBody from '@/components/blog/PostBody'
 import JsonLd from '@/lib/seo/JsonLd'
 import { breadcrumb, SITE } from '@/lib/seo/schemas'
 import { allPosts, getPost, neighbours, relatedPosts } from '@/lib/blog/posts'
-import { getPlace, getTopic } from '@/lib/blog/taxonomy'
+import { getCounty, getDestination, getTopic } from '@/lib/blog/taxonomy'
 
 export const dynamicParams = false
 
@@ -33,7 +33,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       description: post.excerpt,
       publishedTime: post.isoDate,
       authors: [post.author],
-      tags: [...post.topics.map((t) => getTopic(t)?.label), ...post.places.map((p) => getPlace(p)?.label)].filter(Boolean) as string[],
+      tags: [...post.topics.map((t) => getTopic(t)?.label), ...post.counties.map((c) => getCounty(c)?.label), ...post.places.map((p) => getDestination(p)?.label)].filter(Boolean) as string[],
       images: [{ url: post.cover }],
     },
   }
@@ -49,7 +49,8 @@ export default async function BlogPostPage({ params }: Props) {
   if (!post) notFound()
 
   const topics = post.topics.map(getTopic).filter((t) => t !== undefined)
-  const places = post.places.map(getPlace).filter((p) => p !== undefined)
+  const counties = post.counties.map(getCounty).filter((c) => c !== undefined)
+  const places = post.places.map(getDestination).filter((p) => p !== undefined)
   const { newer, older } = neighbours(post.slug)
   const related = relatedPosts(post, 3)
   const words = post.blocks.reduce((n, b) => n + ('html' in b ? b.html.split(/\s+/).length : 0), 0)
@@ -66,7 +67,7 @@ export default async function BlogPostPage({ params }: Props) {
     publisher: { '@id': `${SITE.url}/#organization` },
     mainEntityOfPage: { '@type': 'WebPage', '@id': `${SITE.url}/blog/${post.slug}/` },
     articleSection: topics[0]?.label,
-    keywords: [...topics.map((t) => t.label), ...places.map((p) => p.label), String(post.year)].join(', '),
+    keywords: [...topics.map((t) => t.label), ...counties.map((c) => c.label), ...places.map((p) => p.label), String(post.year)].join(', '),
     ...(words > 0 && { wordCount: words }),
   }
 
@@ -104,7 +105,8 @@ export default async function BlogPostPage({ params }: Props) {
 
           <div className="ilb-tags" aria-label="Filed under">
             {topics.map((t) => <Link key={t.slug} href={`/blog/topic/${t.slug}/`} className="ilb-chip">{t.label}</Link>)}
-            {places.map((p) => <Link key={p.slug} href={`/blog/place/${p.slug}/`} className="ilb-chip ilb-chip--place">{PIN}{p.label}</Link>)}
+            {counties.map((c) => <Link key={c.slug} href={`/blog/county/${c.slug}/`} className="ilb-chip ilb-chip--place">{PIN}{c.label}</Link>)}
+            {places.map((p) => <Link key={p.slug} href={`/blog/place/${p.slug}/`} className="ilb-chip ilb-chip--place">{p.label}</Link>)}
             <Link href={`/blog/year/${post.year}/`} className="ilb-chip ilb-chip--year">{post.year}</Link>
           </div>
 

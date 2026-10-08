@@ -10,7 +10,7 @@
   "summer-diaries"
  ],
  "places": [
-  "galway"
+  "galway-city"
  ],
  "year": 2015,
  "readMinutes": 3,
@@ -65,5 +65,8 @@
    "t": "p",
    "html": "The ILE Staff feels so grateful to have had such an amazing group of students to spend their summer with. Tomorrow will be filled with tears, but tonight, we’ll just enjoy each other’s company."
   }
+ ],
+ "counties": [
+  "galway"
  ]
 }

@@ -1267,6 +1267,96 @@ select.ilm-input { appearance: none; -webkit-appearance: none; cursor: pointer;
 .ilb-explore-years { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0 18px; }
 .ilb-explore-years a:hover { color: var(--ile-green-700); }
 
+/* County chips, destination sub-filters, and the /blog/counties/ index */
+.ilb-chips--counties { align-items: center; }
+.ilb-chips-label {
+  font-family: var(--font-head); font-size: 12px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase;
+  color: var(--ile-green-700); padding-right: 4px; white-space: nowrap; flex-shrink: 0; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--ile-line);
+}
+.ilb-chips-label:hover { text-decoration-color: var(--ile-green); }
+.ilb-chip-n {
+  font-size: 11.5px; font-weight: 700; color: var(--ile-green-700); background: var(--ile-white);
+  border-radius: 999px; padding: 1px 7px; margin-left: 2px;
+}
+.ilb-chip.is-active .ilb-chip-n { color: var(--ile-green-900); }
+.ilb-subnav {
+  margin-top: 28px; padding: 22px 24px; background: var(--ile-white);
+  border: 1px solid var(--ile-line); border-radius: var(--ile-radius);
+  display: flex; flex-direction: column; gap: 14px;
+}
+.ilb-subnav h2 {
+  font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; text-align: center;
+  color: var(--ile-ink-muted); font-family: var(--font-head);
+}
+.ilb-explore-more { display: inline-block; margin-top: 14px; font-family: var(--font-head); font-weight: 700; font-size: 14px; color: var(--ile-green-700); }
+.ilb-explore-more:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+.ilb-province { margin-top: 56px; }
+.ilb-province-h { display: flex; align-items: center; gap: 18px; font-size: 14px; letter-spacing: 3px; text-transform: uppercase; color: var(--ile-green-700); font-family: var(--font-head); }
+.ilb-province-h::before, .ilb-province-h::after { content: ''; flex: 1; height: 1px; background: var(--ile-line); }
+.ilb-county-grid { margin-top: 28px; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 28px; }
+.ilb-county {
+  background: var(--ile-white); border: 1px solid var(--ile-line); border-radius: var(--ile-radius);
+  overflow: hidden; display: flex; flex-direction: column; min-width: 0;
+}
+.ilb-county-head { position: relative; display: block; color: #fff; }
+.ilb-county-img { position: relative; aspect-ratio: 16 / 9; max-width: 100%; overflow: hidden; background: var(--ile-green-900); }
+.ilb-county-img img { transition: transform 0.7s var(--ile-ease); }
+.ilb-county-head:hover .ilb-county-img img { transform: scale(1.05); }
+.ilb-county-title {
+  position: absolute; inset: auto 0 0 0; padding: 40px 20px 16px;
+  background: linear-gradient(to top, rgba(12, 40, 18, 0.85), rgba(12, 40, 18, 0));
+  display: flex; align-items: baseline; justify-content: space-between; gap: 10px;
+}
+.ilb-county-title h3 { color: #fff; font-size: 22px; }
+.ilb-county-title span { font-family: var(--font-head); font-size: 12.5px; font-weight: 700; white-space: nowrap; opacity: 0.9; }
+.ilb-county > p { padding: 16px 20px 0; font-size: 14.5px; line-height: 1.65; color: var(--ile-ink-muted); }
+.ilb-county-places { list-style: none; margin: 0; padding: 14px 20px 20px; display: flex; flex-wrap: wrap; gap: 8px; }
+.ilb-county-places a {
+  display: inline-flex; align-items: center; gap: 6px; font-family: var(--font-head); font-weight: 700; font-size: 12.5px;
+  color: var(--ile-green-900); background: #F1F7EA; border: 1px solid #D5E8C2; border-radius: 999px; padding: 5px 11px;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+.ilb-county-places a:hover { border-color: var(--ile-green); color: var(--ile-green-700); }
+.ilb-county-places span { color: var(--ile-green-700); font-weight: 700; font-size: 11px; }
+
+/* Classes: syllabus topics */
+.ilc-topics { margin: 14px 0 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; line-height: 1.55; color: var(--ile-ink); }
+.ilc-topics li::marker { color: var(--ile-green); }
+.ilc-topics--cols { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 24px; }
+
+/* About: President's welcome */
+.ila-sign { margin-top: 24px; display: inline-flex; align-items: center; gap: 14px; text-align: left; }
+.ila-sign img { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; background: var(--ile-cream-deep); }
+.ila-sign-name { display: block; font-family: var(--font-script, var(--font-head)); font-size: 28px; color: var(--ile-green-900); line-height: 1.1; }
+.ila-sign-role { display: block; font-family: var(--font-head); font-size: 12px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--ile-ink-muted); margin-top: 4px; }
+
+/* Travel partners */
+.ilv-partners { margin-top: 44px; }
+.ilv-partner { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; text-align: left; min-width: 0; }
+.ilv-partner h3 { font-size: 22px; }
+.ilv-partner p { font-size: 14.5px; line-height: 1.7; color: var(--ile-ink-muted); }
+.ilv-partner .ilv-code, .ilv-partner .ilv-phone { color: var(--ile-ink); }
+.ilv-partner .ilv-code strong { font-family: var(--font-head); letter-spacing: 1px; background: var(--ile-gold-soft); color: var(--ile-green-900); padding: 2px 8px; border-radius: 6px; }
+.ilv-partner .ile-btn { margin-top: auto; }
+
+/* Tours page: county groups with expandable descriptions */
+.ilt-jump { margin-top: 32px; }
+.ilt-county { margin-top: 56px; scroll-margin-top: calc(var(--ile-header-h) + 24px); }
+.ilt-grid { margin-top: 28px; }
+.ilt-item { padding: 20px 22px; background: var(--ile-cream); border: 1px solid var(--ile-line); border-radius: var(--ile-radius-sm); display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.ilt-item h4 { font-size: 16.5px; }
+.ilt-short { font-size: 13.5px; color: var(--ile-ink-muted); line-height: 1.6; }
+.ilt-card .ilt-short { font-size: 14px; line-height: 1.65; }
+.ilt-more summary { cursor: pointer; font-family: var(--font-head); font-weight: 700; font-size: 13px; color: var(--ile-green-700); list-style: none; display: inline-flex; align-items: center; gap: 6px; }
+.ilt-more summary::-webkit-details-marker { display: none; }
+.ilt-more summary::after { content: '+'; font-size: 15px; line-height: 1; }
+.ilt-more[open] summary::after { content: '–'; }
+.ilt-more summary:focus-visible { outline: 3px solid var(--ile-green); outline-offset: 2px; border-radius: 4px; }
+.ilt-more p { margin-top: 8px; font-size: 14px; line-height: 1.7; color: var(--ile-ink); }
+.ilt-stories { margin-top: auto; padding-top: 6px; font-family: var(--font-head); font-weight: 700; font-size: 13px; color: var(--ile-green-900); }
+.ilt-stories:hover { color: var(--ile-green-700); text-decoration: underline; text-underline-offset: 3px; }
+
 /* Article */
 .ilb-article { margin-left: auto; margin-right: auto; }
 .ilb-article a { color: var(--ile-green-700); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
@@ -1308,6 +1398,11 @@ select.ilm-input { appearance: none; -webkit-appearance: none; cursor: pointer;
 }
 .ilb-gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s var(--ile-ease), filter 0.3s ease; }
 .ilb-gallery-item:hover img { transform: scale(1.05); filter: brightness(1.05); }
+.ilb-gallery-cap {
+  position: absolute; inset: auto 0 0 0; padding: 22px 10px 8px; text-align: left;
+  font-size: 12.5px; line-height: 1.35; font-weight: 600; color: #fff;
+  background: linear-gradient(to top, rgba(12, 40, 18, 0.82), rgba(12, 40, 18, 0));
+}
 .ilb-gallery-item:focus-visible { outline: 3px solid var(--ile-gold); outline-offset: 2px; }
 .ilb-gallery-heading { margin: 0 0 32px; }
 .ilb-gallery-heading ~ .ilb-gallery-heading { margin-top: 64px; }

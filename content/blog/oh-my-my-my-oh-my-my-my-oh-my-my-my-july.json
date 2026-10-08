@@ -10,7 +10,10 @@
   "summer-diaries"
  ],
  "places": [
-  "waterford"
+  "waterford-crystal",
+  "glendalough",
+  "newgrange",
+  "trinity-book-of-kells"
  ],
  "year": 2013,
  "readMinutes": 3,
@@ -69,5 +72,11 @@
    "t": "p",
    "html": "By the time we had finished the soccer match, everyone was completely bushed and ready for a nice early night before the excitement of tomorrow’s trip to the People’s Republic."
   }
+ ],
+ "counties": [
+  "waterford",
+  "wicklow",
+  "meath",
+  "dublin"
  ]
 }

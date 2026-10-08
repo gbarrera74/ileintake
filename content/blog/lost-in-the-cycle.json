@@ -10,7 +10,8 @@
   "summer-diaries"
  ],
  "places": [
-  "waterford"
+  "waterford-city",
+  "waterford-greenway"
  ],
  "year": 2022,
  "readMinutes": 3,
@@ -136,5 +137,8 @@
    "w": 1400,
    "h": 1050
   }
+ ],
+ "counties": [
+  "waterford"
  ]
 }

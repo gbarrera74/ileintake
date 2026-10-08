@@ -10,7 +10,9 @@
   "summer-diaries"
  ],
  "places": [
-  "galway"
+  "kylemore-abbey",
+  "connemara",
+  "galway-city"
  ],
  "year": 2024,
  "readMinutes": 2,
@@ -68,5 +70,8 @@
     }
    ]
   }
+ ],
+ "counties": [
+  "galway"
  ]
 }

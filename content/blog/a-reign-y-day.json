@@ -10,7 +10,8 @@
   "summer-diaries"
  ],
  "places": [
-  "cashel",
+  "cahir-castle",
+  "rock-of-cashel",
   "kilkenny"
  ],
  "year": 2024,
@@ -99,5 +100,9 @@
     }
    ]
   }
+ ],
+ "counties": [
+  "tipperary",
+  "kilkenny"
  ]
 }

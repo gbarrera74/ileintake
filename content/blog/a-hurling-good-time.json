@@ -10,7 +10,8 @@
   "summer-diaries"
  ],
  "places": [
-  "dublin"
+  "dublin-city",
+  "kilkenny"
  ],
  "year": 2019,
  "readMinutes": 1,
@@ -56,5 +57,9 @@
     }
    ]
   }
+ ],
+ "counties": [
+  "dublin",
+  "kilkenny"
  ]
 }

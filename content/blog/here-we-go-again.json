@@ -10,7 +10,9 @@
   "summer-diaries"
  ],
  "places": [
-  "aran-islands"
+  "aran-islands",
+  "irish-national-heritage-park",
+  "the-burren"
  ],
  "year": 2018,
  "readMinutes": 4,
@@ -105,5 +107,10 @@
    "w": 1400,
    "h": 1050
   }
+ ],
+ "counties": [
+  "galway",
+  "wexford",
+  "clare"
  ]
 }

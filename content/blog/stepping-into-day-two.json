@@ -10,7 +10,7 @@
   "summer-diaries"
  ],
  "places": [
-  "waterford"
+  "waterford-crystal"
  ],
  "year": 2019,
  "readMinutes": 2,
@@ -81,5 +81,8 @@
     }
    ]
   }
+ ],
+ "counties": [
+  "waterford"
  ]
 }

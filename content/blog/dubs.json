@@ -10,7 +10,8 @@
   "summer-diaries"
  ],
  "places": [
-  "dublin"
+  "dublin-city",
+  "kings-hospital"
  ],
  "year": 2014,
  "readMinutes": 4,
@@ -43,5 +44,8 @@
    "t": "p",
    "html": "<strong><em>Editor’s Note: Taryn had some amazing pictures from this day. However, she was walking, eating beets (Her favorite.), and trying to take pictures at the same time. Unfortunately, she tripped and landed on the camera. When she was trying to fix it-all of the pictures from this day were deleted. Don’t worry-we have some amazing pictures of our students coming up in the next few blogs.</strong></em>"
   }
+ ],
+ "counties": [
+  "dublin"
  ]
 }

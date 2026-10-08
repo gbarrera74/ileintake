@@ -10,7 +10,7 @@
   "summer-diaries"
  ],
  "places": [
-  "dublin"
+  "guinness-storehouse"
  ],
  "year": 2024,
  "readMinutes": 2,
@@ -46,7 +46,8 @@
      "src": "/wp-images/2024/07/IMG_0411-scaled.webp",
      "alt": "View from Gravity Bar--2024",
      "w": 1400,
-     "h": 1050
+     "h": 1050,
+     "caption": "View from Guinness skybar"
     },
     {
      "t": "img",
@@ -67,23 +68,29 @@
      "src": "/wp-images/2024/07/IMG_0407-scaled.webp",
      "alt": "Nitrogen Lights, Guinness--2024",
      "w": 1050,
-     "h": 1400
+     "h": 1400,
+     "caption": "The Nitrogen Bubble Display in Guinness..so relaxing"
     },
     {
      "t": "img",
      "src": "/wp-images/2024/07/IMG_0416-scaled.webp",
      "alt": "Guinness Winners Group--2024",
      "w": 1400,
-     "h": 1050
+     "h": 1050,
+     "caption": "Congrats to the County Winners!"
     },
     {
      "t": "img",
      "src": "/wp-images/2024/07/IMG_0402-scaled.webp",
      "alt": "Barley, Guinness, 2024",
      "w": 1400,
-     "h": 1050
+     "h": 1050,
+     "caption": "The Barley Display in Guinness Factory."
     }
    ]
   }
+ ],
+ "counties": [
+  "dublin"
  ]
 }

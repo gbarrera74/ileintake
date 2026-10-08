@@ -10,7 +10,11 @@
   "summer-diaries"
  ],
  "places": [
-  "dublin"
+  "dublin-city",
+  "croke-park",
+  "guinness-storehouse",
+  "kilkenny",
+  "trinity-book-of-kells"
  ],
  "year": 2013,
  "readMinutes": 5,
@@ -112,5 +116,9 @@
    "t": "p",
    "html": "Highlight of today? The laundry came back."
   }
+ ],
+ "counties": [
+  "dublin",
+  "kilkenny"
  ]
 }

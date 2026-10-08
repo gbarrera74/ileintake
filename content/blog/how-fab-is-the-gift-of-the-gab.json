@@ -11,8 +11,8 @@
   "holidays"
  ],
  "places": [
-  "killarney-kerry",
-  "cork-blarney"
+  "killarney",
+  "blarney-castle"
  ],
  "year": 2023,
  "readMinutes": 3,
@@ -75,5 +75,9 @@
     }
    ]
   }
+ ],
+ "counties": [
+  "kerry",
+  "cork"
  ]
 }

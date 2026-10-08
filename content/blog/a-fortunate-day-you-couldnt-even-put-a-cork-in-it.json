@@ -10,7 +10,8 @@
   "summer-diaries"
  ],
  "places": [
-  "cork-blarney"
+  "cork-city",
+  "kinsale"
  ],
  "year": 2024,
  "readMinutes": 2,
@@ -46,65 +47,77 @@
      "src": "/wp-images/2024/07/IMG_0235-scaled.webp",
      "alt": "Kinsale--2024",
      "w": 1400,
-     "h": 1050
+     "h": 1050,
+     "caption": "The View of Kinsale from Charles Fort"
     },
     {
      "t": "img",
      "src": "/wp-images/2024/07/IMG_0222-scaled.webp",
      "alt": "Charles Fort--2024",
      "w": 1400,
-     "h": 1050
+     "h": 1050,
+     "caption": "Charles Fort"
     },
     {
      "t": "img",
      "src": "/wp-images/2024/07/IMG_0231-scaled.webp",
      "alt": "Clare and Mini Mark--2024",
      "w": 1050,
-     "h": 1400
+     "h": 1400,
+     "caption": "Our Clare and Our Mini Mark"
     },
     {
      "t": "img",
      "src": "/wp-images/2024/07/IMG_0251.webp",
      "alt": "Olivia and Finola--2024",
      "w": 1400,
-     "h": 1039
+     "h": 1039,
+     "caption": "Olivia and Finola--awhh"
     },
     {
      "t": "img",
      "src": "/wp-images/2024/07/IMG_0229-scaled.webp",
      "alt": "Group Pic at Charles Fort--2024",
      "w": 1400,
-     "h": 1050
+     "h": 1050,
+     "caption": "Group Pic at Charles Fort!"
     },
     {
      "t": "img",
      "src": "/wp-images/2024/07/IMG_0227-scaled.webp",
      "alt": "Charles Fort--2024",
      "w": 1050,
-     "h": 1400
+     "h": 1400,
+     "caption": "Charles Fort--The Lusitania sank 8km off this coast!"
     },
     {
      "t": "img",
      "src": "/wp-images/2024/07/IMG_0253.webp",
      "alt": "Neassa, Cork Walking Tour--2024",
      "w": 1072,
-     "h": 1400
+     "h": 1400,
+     "caption": "Neassa giving the lovely Cork Walking Tour"
     },
     {
      "t": "img",
      "src": "/wp-images/2024/07/IMG_0250.webp",
      "alt": "James, Aiden, Errol, Cecilia, Joy, Kate, and Parker--Kinsale--2024",
      "w": 1400,
-     "h": 1026
+     "h": 1026,
+     "caption": "James, Aiden, Errol, Cecilia, Joy, Kate, and Parker in Kinsale"
     },
     {
      "t": "img",
      "src": "/wp-images/2024/07/IMG_0249.webp",
      "alt": "Aiden and puppy--2024",
      "w": 1077,
-     "h": 1400
+     "h": 1400,
+     "caption": "Aiden and his new best friend"
     }
    ]
   }
+ ],
+ "counties": [
+  "cork"
  ]
 }

@@ -1,0 +1,21 @@
+{
+  "_comment": "301s for old irishlifeexperience.com URLs that no longer have a page of their own. Read by next.config.ts; scripts/import-legacy.py skips any blog post listed under retiredPosts.",
+  "retiredPosts": {
+    "parents-application": "/apply/",
+    "application-teacher": "/contact/",
+    "application-counselor": "/contact/",
+    "transfer-of-participant-agreement": "/contact/",
+    "covid-19-protocol": "/parents/faq/",
+    "irish-christmas-blessings": "/blog/topic/holidays/"
+  },
+  "paths": {
+    "/high-school/tours/": "/students/tours/",
+    "/quotes/aubrie-h/": "/testimonials/",
+    "/when-strangers-became-lifelong-friends/": "/blog/when-strangers-became-lifelong-friends/",
+    "/the-summer-that-changed-my-life/": "/blog/the-summer-that-changed-my-life/",
+    "/the-most-enlightening-experience-of-my-life/": "/blog/the-most-enlightening-experience-of-my-life/",
+    "/download-the-top-10-ideas-fundraising-study-abroad/": "/blog/top-10-fundraising-ideas/",
+    "/blog/top-10-fundraising-ideas-study-abroad/": "/blog/top-10-fundraising-ideas/",
+    "/blog/page/25/": "/blog/page/24/"
+  }
+}

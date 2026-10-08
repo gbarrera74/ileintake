@@ -10,7 +10,9 @@
   "summer-diaries"
  ],
  "places": [
-  "cliffs-of-moher"
+  "the-burren",
+  "cliffs-of-moher",
+  "dingle"
  ],
  "year": 2018,
  "readMinutes": 4,
@@ -107,5 +109,9 @@
    "t": "p",
    "html": "We headed home in the evening thoroughly tired out. Rather than brave the stove, a few students ordered out for pizza and even the counselors found a take-away place. Tomorrow we visit one of my absolute favorite places on earth and we all can’t wait to show the students what we have in store for them!"
   }
+ ],
+ "counties": [
+  "clare",
+  "kerry"
  ]
 }

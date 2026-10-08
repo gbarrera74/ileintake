@@ -9,9 +9,7 @@
  "topics": [
   "summer-diaries"
  ],
- "places": [
-  "cliffs-of-moher"
- ],
+ "places": [],
  "year": 2023,
  "readMinutes": 3,
  "legacyCategories": [
@@ -69,5 +67,6 @@
     }
    ]
   }
- ]
+ ],
+ "counties": []
 }

@@ -10,9 +10,8 @@
   "summer-diaries"
  ],
  "places": [
-  "cork-blarney",
-  "killarney-kerry",
-  "dublin"
+  "blarney-castle",
+  "killarney"
  ],
  "year": 2018,
  "readMinutes": 2,
@@ -63,5 +62,9 @@
    "t": "p",
    "html": "Students got themselves situated and unpacked and then the cooking began! The air smelled delicious for the rest of the night. We all fell asleep early that night with the promise of a sleep in for the next morning."
   }
+ ],
+ "counties": [
+  "cork",
+  "kerry"
  ]
 }

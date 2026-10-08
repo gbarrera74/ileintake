@@ -10,8 +10,10 @@
   "summer-diaries"
  ],
  "places": [
-  "galway",
-  "cliffs-of-moher"
+  "galway-city",
+  "bunratty",
+  "cliffs-of-moher",
+  "the-burren"
  ],
  "year": 2014,
  "readMinutes": 3,
@@ -48,5 +50,9 @@
    "t": "p",
    "html": "The students were wrecked tired after their day of traveling, so there weren’t too many shenanigans going on for the evening. Everybody wanted to be…, in David’s words…, bright eyed and bushy tailed for their Burren hike and their trip to the Cliffs of Moher. It was an early night all round."
   }
+ ],
+ "counties": [
+  "galway",
+  "clare"
  ]
 }

@@ -10,7 +10,12 @@
   "summer-diaries"
  ],
  "places": [
-  "dublin"
+  "guinness-storehouse",
+  "dublin-city",
+  "trinity-book-of-kells",
+  "kings-hospital",
+  "croke-park",
+  "howth"
  ],
  "year": 2014,
  "readMinutes": 8,
@@ -51,5 +56,8 @@
    "t": "p",
    "html": "The students returned to King’s Hospital around 11:30 PM pretty tired and went straight to bed as they prepared for their lie in and Croke Park Tour/Howth Walk the next day."
   }
+ ],
+ "counties": [
+  "dublin"
  ]
 }

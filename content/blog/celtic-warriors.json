@@ -10,7 +10,8 @@
   "summer-diaries"
  ],
  "places": [
-  "dublin"
+  "belfast",
+  "guinness-storehouse"
  ],
  "year": 2012,
  "readMinutes": 2,
@@ -42,5 +43,9 @@
    "t": "p",
    "html": "The Guinness was flowing and there was much to be celebrated on the Emerald Isle this week. Meanwhile, the Celtic Warriors are already looking ahead to Rio 2016."
   }
+ ],
+ "counties": [
+  "antrim",
+  "dublin"
  ]
 }

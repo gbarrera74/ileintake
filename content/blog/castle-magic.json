@@ -11,8 +11,8 @@
  ],
  "places": [
   "kilkenny",
-  "cashel",
-  "cork-blarney"
+  "cahir-castle",
+  "cork-city"
  ],
  "year": 2017,
  "readMinutes": 3,
@@ -92,5 +92,10 @@
    "t": "p",
    "html": "Earlier in the day, Taryn had snuck off to the joke shop and bought some fake poo…, yep…, and gave it to Tippy’s roommates who placed it by her bed! She screamed and they all had a good laugh. They left it outside their door over night and the cleaning ladies thought it was real in the morning! Luckily Shona was there to scoop it up for them."
   }
+ ],
+ "counties": [
+  "kilkenny",
+  "tipperary",
+  "cork"
  ]
 }

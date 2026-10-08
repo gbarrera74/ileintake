@@ -10,8 +10,8 @@
   "summer-diaries"
  ],
  "places": [
-  "waterford",
-  "dublin"
+  "croke-park",
+  "waterford-crystal"
  ],
  "year": 2014,
  "readMinutes": 4,
@@ -75,5 +75,9 @@
    "t": "p",
    "html": "With the satisfaction of knowing the US might yet have a future in soccer everyone was able to retire to bed happy."
   }
+ ],
+ "counties": [
+  "dublin",
+  "waterford"
  ]
 }

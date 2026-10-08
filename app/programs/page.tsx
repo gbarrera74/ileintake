@@ -194,7 +194,7 @@ export default function ProgramsPage() {
               </div>
             ))}
           </div>
-          <div className="ilm-cities-path">Waterford <span>→</span> Dublin <span>→</span> Galway</div>
+          <div className="ilm-cities-path">Waterford <span>→</span> Dublin <span>→</span> Killarney <span>→</span> Galway</div>
         </div>
       </section>
 

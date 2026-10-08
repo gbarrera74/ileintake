@@ -10,8 +10,9 @@
   "summer-diaries"
  ],
  "places": [
-  "dublin",
-  "galway"
+  "croke-park",
+  "dublin-city",
+  "galway-city"
  ],
  "year": 2013,
  "readMinutes": 5,
@@ -73,5 +74,9 @@
    "t": "p",
    "html": "That evening, the film Michael Collins was played for the students-an Irish classic, with Liam Neeson and Julia Roberts. It depicts the story of one of the most notable and admired men in Irish history. Collins negotiated the free state with British politicians in 1921 and played a major role in the Irish civil war in 1922. Michael Collins was assassinated in a famous ambush at Beal na Blath in Cork in 1922. The students were wrecked tired from their day in the sun at Croke Park and just about managed to stay awake for the end of the film and then hit the hay."
   }
+ ],
+ "counties": [
+  "dublin",
+  "galway"
  ]
 }

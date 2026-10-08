@@ -10,8 +10,8 @@
   "summer-diaries"
  ],
  "places": [
-  "waterford",
-  "dublin"
+  "waterford-city",
+  "kings-hospital"
  ],
  "year": 2017,
  "readMinutes": 4,
@@ -102,5 +102,9 @@
    "t": "p",
    "html": "Cool, wow, awesome."
   }
+ ],
+ "counties": [
+  "waterford",
+  "dublin"
  ]
 }

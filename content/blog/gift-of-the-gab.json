@@ -11,8 +11,10 @@
   "holidays"
  ],
  "places": [
-  "cork-blarney",
-  "waterford"
+  "kinsale",
+  "blarney-castle",
+  "cork-city",
+  "waterford-city"
  ],
  "year": 2022,
  "readMinutes": 2,
@@ -56,5 +58,9 @@
     }
    ]
   }
+ ],
+ "counties": [
+  "cork",
+  "waterford"
  ]
 }

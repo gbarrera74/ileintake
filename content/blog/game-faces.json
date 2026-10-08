@@ -11,8 +11,8 @@
  ],
  "places": [
   "kilkenny",
-  "dublin",
-  "galway"
+  "galway-city",
+  "croke-park"
  ],
  "year": 2018,
  "readMinutes": 3,
@@ -53,5 +53,10 @@
    "t": "p",
    "html": "It was a long day and we headed back to Waterford tired and content. We apologize for the lack of posts and pictures so far, as we are still trying to sort out the WiFi situation."
   }
+ ],
+ "counties": [
+  "kilkenny",
+  "galway",
+  "dublin"
  ]
 }

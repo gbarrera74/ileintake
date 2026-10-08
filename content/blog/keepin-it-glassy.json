@@ -10,7 +10,8 @@
   "summer-diaries"
  ],
  "places": [
-  "waterford"
+  "waterford-city",
+  "waterford-crystal"
  ],
  "year": 2023,
  "readMinutes": 4,
@@ -147,28 +148,32 @@
      "src": "/wp-images/2023/07/IMG_0142-2-scaled.webp",
      "alt": "",
      "w": 1400,
-     "h": 1050
+     "h": 1050,
+     "caption": "First step--blowing the glass"
     },
     {
      "t": "img",
      "src": "/wp-images/2023/07/IMG_0146-scaled.webp",
      "alt": "",
      "w": 1400,
-     "h": 1050
+     "h": 1050,
+     "caption": "Second Step--cutting and polishing the glass after it's out of the kiln"
     },
     {
      "t": "img",
      "src": "/wp-images/2023/07/IMG_0148-scaled.webp",
      "alt": "",
      "w": 1050,
-     "h": 1400
+     "h": 1400,
+     "caption": "Third step--cutting the designs into the Crystal pieces. There are over 600 cuts! In order to become a master cutter, you need to make a \"Master's Bowl\" that includes all 600 cuts."
     },
     {
      "t": "img",
      "src": "/wp-images/2023/07/IMG_4571-scaled.webp",
      "alt": "",
      "w": 1050,
-     "h": 1400
+     "h": 1400,
+     "caption": "The finished crystal pieces. These are the more decorated pieces that are made with extreme intricacy. It takes 11 years to become a master at making one of these pieces!"
     },
     {
      "t": "img",
@@ -182,9 +187,13 @@
      "src": "/wp-images/2023/07/IMG_20230701_215121-scaled.webp",
      "alt": "",
      "w": 1400,
-     "h": 1050
+     "h": 1050,
+     "caption": "It was a great day!"
     }
    ]
   }
+ ],
+ "counties": [
+  "waterford"
  ]
 }

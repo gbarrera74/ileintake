@@ -43,8 +43,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     changeFrequency: 'yearly' as const,
     priority: 0.6,
   }))
-  // Topic, place, and year hubs — the archive's entry points for crawlers.
-  const archiveEntries: MetadataRoute.Sitemap = (['topic', 'place', 'year'] as const).flatMap((kind) =>
+  // Topic, county, destination, and year hubs — the archive's entry points for crawlers.
+  const archiveEntries: MetadataRoute.Sitemap = (['topic', 'county', 'place', 'year'] as const).flatMap((kind) =>
     archiveKeys(kind).map((key) => ({
       url: `${SITE_URL}/blog/${kind}/${key}/`,
       lastModified: now,
@@ -52,6 +52,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: kind === 'year' ? 0.4 : 0.5,
     })),
   )
+  archiveEntries.push({ url: `${SITE_URL}/blog/counties/`, lastModified: now, changeFrequency: 'monthly', priority: 0.6 })
   const ambassadorEntries: MetadataRoute.Sitemap = ambassadors().map((a) => ({
     url: `${SITE_URL}/${a.slug}/`,
     changeFrequency: 'yearly' as const,

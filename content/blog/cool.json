@@ -10,8 +10,9 @@
   "summer-diaries"
  ],
  "places": [
-  "cork-blarney",
-  "waterford"
+  "cork-city",
+  "kinsale",
+  "waterford-city"
  ],
  "year": 2014,
  "readMinutes": 2,
@@ -44,5 +45,9 @@
    "t": "p",
    "html": "Happy 4th of July!"
   }
+ ],
+ "counties": [
+  "cork",
+  "waterford"
  ]
 }

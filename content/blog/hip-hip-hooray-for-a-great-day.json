@@ -10,8 +10,9 @@
   "summer-diaries"
  ],
  "places": [
-  "dublin",
-  "waterford"
+  "dublin-city",
+  "waterford-city",
+  "croke-park"
  ],
  "year": 2013,
  "readMinutes": 3,
@@ -92,5 +93,9 @@
    "t": "p",
    "html": "Hip Hip Hooray for a great day."
   }
+ ],
+ "counties": [
+  "dublin",
+  "waterford"
  ]
 }

@@ -10,7 +10,7 @@
   "summer-diaries"
  ],
  "places": [
-  "cork-blarney"
+  "kinsale"
  ],
  "year": 2018,
  "readMinutes": 3,
@@ -80,5 +80,8 @@
    "t": "p",
    "html": "Happy Fourth of July!"
   }
+ ],
+ "counties": [
+  "cork"
  ]
 }

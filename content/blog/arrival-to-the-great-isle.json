@@ -10,9 +10,9 @@
   "summer-diaries"
  ],
  "places": [
-  "waterford",
-  "glendalough",
-  "dublin"
+  "waterford-city",
+  "dublin-city",
+  "glendalough"
  ],
  "year": 2019,
  "readMinutes": 1,
@@ -93,5 +93,10 @@
     }
    ]
   }
+ ],
+ "counties": [
+  "waterford",
+  "dublin",
+  "wicklow"
  ]
 }

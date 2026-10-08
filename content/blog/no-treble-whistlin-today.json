@@ -10,7 +10,7 @@
   "summer-diaries"
  ],
  "places": [
-  "dublin"
+  "dublin-city"
  ],
  "year": 2024,
  "readMinutes": 2,
@@ -43,7 +43,11 @@
    "src": "/wp-images/2024/07/IMG_1986_Original-1-scaled.webp",
    "alt": "Brogan, Alex, Darcy, and Mary--tin whistle workshop 2024",
    "w": 1400,
-   "h": 1050
+   "h": 1050,
+   "caption": "Look at these awesome tin whistlers!"
   }
+ ],
+ "counties": [
+  "dublin"
  ]
 }

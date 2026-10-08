@@ -10,8 +10,8 @@
   "summer-diaries"
  ],
  "places": [
-  "waterford",
-  "glendalough"
+  "glendalough",
+  "waterford-city"
  ],
  "year": 2022,
  "readMinutes": 2,
@@ -66,5 +66,9 @@
    "w": 1400,
    "h": 1050
   }
+ ],
+ "counties": [
+  "wicklow",
+  "waterford"
  ]
 }

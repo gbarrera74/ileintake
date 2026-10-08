@@ -10,7 +10,7 @@
   "summer-diaries"
  ],
  "places": [
-  "waterford"
+  "waterford-city"
  ],
  "year": 2014,
  "readMinutes": 6,
@@ -78,5 +78,8 @@
    "t": "p",
    "html": "The students were absolutely wrecked after such a full day, so it was agreed they would watch half of the Michael Collins movie and it would be finished another night. Katie may have initially thought she was about to watch a film on Phil Collins, but nonetheless was very impressed when she learned who Michael Collins was, one of the main Irish leaders during both the War of Independence and the Irish Civil War. The students crashed as soon as their heads hit the pillows and everyone had said Oiche Mhaith (Good Night!)."
   }
+ ],
+ "counties": [
+  "waterford"
  ]
 }

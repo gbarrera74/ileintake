@@ -10,6 +10,7 @@
   "summer-diaries"
  ],
  "places": [
+  "the-burren",
   "cliffs-of-moher"
  ],
  "year": 2022,
@@ -80,5 +81,8 @@
    "w": 1400,
    "h": 933
   }
+ ],
+ "counties": [
+  "clare"
  ]
 }

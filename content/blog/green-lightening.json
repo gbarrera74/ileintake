@@ -10,7 +10,7 @@
   "summer-diaries"
  ],
  "places": [
-  "cashel",
+  "cahir-castle",
   "kilkenny"
  ],
  "year": 2013,
@@ -117,5 +117,9 @@
    "provider": "youtube",
    "id": "42NgFC2PNAU"
   }
+ ],
+ "counties": [
+  "tipperary",
+  "kilkenny"
  ]
 }

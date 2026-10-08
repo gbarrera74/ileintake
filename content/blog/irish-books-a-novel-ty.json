@@ -9,7 +9,12 @@
  "topics": [
   "irish-culture"
  ],
- "places": [],
+ "places": [
+  "dublin-city",
+  "guinness-storehouse",
+  "kilmainham-gaol",
+  "waterford-crystal"
+ ],
  "year": 2021,
  "readMinutes": 6,
  "legacyCategories": [
@@ -195,5 +200,9 @@
     }
    ]
   }
+ ],
+ "counties": [
+  "dublin",
+  "waterford"
  ]
 }

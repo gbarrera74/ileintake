@@ -10,8 +10,7 @@
   "summer-diaries"
  ],
  "places": [
-  "waterford",
-  "cliffs-of-moher"
+  "waterford-city"
  ],
  "year": 2024,
  "readMinutes": 2,
@@ -51,30 +50,37 @@
      "src": "/wp-images/2024/07/IMG_0254-scaled.webp",
      "alt": "Celtic Keychains Workshop--2024",
      "w": 1400,
-     "h": 1050
+     "h": 1050,
+     "caption": "Celtic Keychains Workshop!"
     },
     {
      "t": "img",
      "src": "/wp-images/2024/07/IMG_0256-scaled.webp",
      "alt": "Theo, Celtic Keychains Workshop--2024",
      "w": 1050,
-     "h": 1400
+     "h": 1400,
+     "caption": "Look at that dragonfly!"
     },
     {
      "t": "img",
      "src": "/wp-images/2024/07/IMG_0255-1-scaled.webp",
      "alt": "Celtic Keychains Workshop--2024",
      "w": 1400,
-     "h": 1050
+     "h": 1050,
+     "caption": "Some lovely Irish designs here!"
     },
     {
      "t": "img",
      "src": "/wp-images/2024/07/IMG_0257-scaled.webp",
      "alt": "Tea, Newtown, 2024",
      "w": 1050,
-     "h": 1400
+     "h": 1400,
+     "caption": "Tea! With the soda bread!"
     }
    ]
   }
+ ],
+ "counties": [
+  "waterford"
  ]
 }

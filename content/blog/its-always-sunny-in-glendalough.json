@@ -11,7 +11,8 @@
  ],
  "places": [
   "glendalough",
-  "waterford"
+  "waterford-city",
+  "waterford-crystal"
  ],
  "year": 2018,
  "readMinutes": 4,
@@ -56,5 +57,9 @@
    "t": "p",
    "html": "That was also the first night of our culturally enriching dance and drama classes! Casey, our amazing Irish dance instructor, started the students off with the Walls of Limerick to warm them up. Then for drama, the students began writing limericks — or at least contemplating them. To wrap up a long and fast paced day, we slowed down to watch <em>The Greatest Showman</em> and drift off to sleep. Photos are coming soon, we promise! This is a great group of kids."
   }
+ ],
+ "counties": [
+  "wicklow",
+  "waterford"
  ]
 }

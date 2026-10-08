@@ -9,9 +9,7 @@
  "topics": [
   "summer-diaries"
  ],
- "places": [
-  "cliffs-of-moher"
- ],
+ "places": [],
  "year": 2021,
  "readMinutes": 1,
  "legacyCategories": [
@@ -41,5 +39,6 @@
    "w": 1400,
    "h": 875
   }
- ]
+ ],
+ "counties": []
 }

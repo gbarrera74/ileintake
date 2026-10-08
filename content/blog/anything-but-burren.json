@@ -10,6 +10,7 @@
   "summer-diaries"
  ],
  "places": [
+  "the-burren",
   "cliffs-of-moher"
  ],
  "year": 2024,
@@ -65,5 +66,8 @@
     }
    ]
   }
+ ],
+ "counties": [
+  "clare"
  ]
 }

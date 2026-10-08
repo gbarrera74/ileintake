@@ -10,7 +10,10 @@
   "summer-diaries"
  ],
  "places": [
-  "dublin"
+  "croke-park",
+  "dublin-city",
+  "howth",
+  "waterford-crystal"
  ],
  "year": 2014,
  "readMinutes": 4,
@@ -50,5 +53,9 @@
    "t": "p",
    "html": "The students made it an early night, as they prepared for the longest day of the trip northbound."
   }
+ ],
+ "counties": [
+  "dublin",
+  "waterford"
  ]
 }

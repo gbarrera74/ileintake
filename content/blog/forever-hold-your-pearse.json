@@ -10,7 +10,9 @@
   "summer-diaries"
  ],
  "places": [
-  "dublin"
+  "kilmainham-gaol",
+  "dublin-city",
+  "kings-hospital"
  ],
  "year": 2018,
  "readMinutes": 3,
@@ -89,5 +91,8 @@
    "t": "p",
    "html": "The rest of the night was spent packing and preparing for an early morning ride to Killarney!"
   }
+ ],
+ "counties": [
+  "dublin"
  ]
 }

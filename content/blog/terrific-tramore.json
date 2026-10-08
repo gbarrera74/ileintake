@@ -10,8 +10,8 @@
   "summer-diaries"
  ],
  "places": [
-  "waterford",
-  "cliffs-of-moher"
+  "tramore",
+  "dingle"
  ],
  "year": 2015,
  "readMinutes": 4,
@@ -93,5 +93,9 @@
    "t": "p",
    "html": "We are having a brilliant time with our #ILE15 students!"
   }
+ ],
+ "counties": [
+  "waterford",
+  "kerry"
  ]
 }

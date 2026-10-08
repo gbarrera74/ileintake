@@ -10,7 +10,8 @@
   "summer-diaries"
  ],
  "places": [
-  "cork-blarney"
+  "kinsale",
+  "cork-city"
  ],
  "year": 2017,
  "readMinutes": 5,
@@ -123,5 +124,8 @@
    "t": "p",
    "html": "With all the sugar and excitement bed time may have been pushed out ever so slightly, never an issue though as it’s usually Taryn that keeps everybody up with her chats, jokes, and singsongs. Back to celebrating Ireland for the next 20 days. America will have to wait."
   }
+ ],
+ "counties": [
+  "cork"
  ]
 }

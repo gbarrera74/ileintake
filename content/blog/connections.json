@@ -10,7 +10,8 @@
   "summer-diaries"
  ],
  "places": [
-  "dublin"
+  "dublin-city",
+  "kilmainham-gaol"
  ],
  "year": 2018,
  "readMinutes": 3,
@@ -84,5 +85,8 @@
    "t": "p",
    "html": "After the session, students went off to bed contemplative and exhausted from a long, spectacular day. Our stay in Dublin has almost come to an end."
   }
+ ],
+ "counties": [
+  "dublin"
  ]
 }

@@ -10,7 +10,7 @@
   "summer-diaries"
  ],
  "places": [
-  "dublin"
+  "dublin-city"
  ],
  "year": 2014,
  "readMinutes": 3,
@@ -54,5 +54,8 @@
    "t": "p",
    "html": "Without a doubt, it was another fabulous day in Dublin!"
   }
+ ],
+ "counties": [
+  "dublin"
  ]
 }

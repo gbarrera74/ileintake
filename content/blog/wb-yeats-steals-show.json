@@ -10,8 +10,9 @@
   "summer-diaries"
  ],
  "places": [
-  "killarney-kerry",
-  "dublin"
+  "killarney",
+  "dublin-city",
+  "the-burren"
  ],
  "year": 2014,
  "readMinutes": 5,
@@ -64,5 +65,10 @@
    "t": "p",
    "html": "It was an early night, as the students crashed pretty quickly. They were excited to get to their new home and looked forward to a new day’s adventure."
   }
+ ],
+ "counties": [
+  "kerry",
+  "dublin",
+  "clare"
  ]
 }

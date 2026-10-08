@@ -10,7 +10,8 @@
   "summer-diaries"
  ],
  "places": [
-  "dublin"
+  "croke-park",
+  "dublin-city"
  ],
  "year": 2015,
  "readMinutes": 4,
@@ -80,5 +81,8 @@
    "t": "p",
    "html": "Oíche Mhaith! Good Night!"
   }
+ ],
+ "counties": [
+  "dublin"
  ]
 }

@@ -10,7 +10,8 @@
   "summer-diaries"
  ],
  "places": [
-  "galway"
+  "galway-city",
+  "bunratty"
  ],
  "year": 2019,
  "readMinutes": 2,
@@ -67,5 +68,9 @@
     }
    ]
   }
+ ],
+ "counties": [
+  "galway",
+  "clare"
  ]
 }

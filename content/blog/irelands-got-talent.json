@@ -9,7 +9,9 @@
  "topics": [
   "summer-diaries"
  ],
- "places": [],
+ "places": [
+  "facebook-hq"
+ ],
  "year": 2019,
  "readMinutes": 2,
  "legacyCategories": [
@@ -87,5 +89,8 @@
     }
    ]
   }
+ ],
+ "counties": [
+  "dublin"
  ]
 }

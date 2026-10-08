@@ -10,7 +10,10 @@
   "summer-diaries"
  ],
  "places": [
-  "killarney-kerry"
+  "ring-of-kerry",
+  "killarney",
+  "torc-waterfall",
+  "muckross-house"
  ],
  "year": 2018,
  "readMinutes": 3,
@@ -80,5 +83,8 @@
    "t": "p",
    "html": "Once again safely ensconced at the Gleneagle, students had free time to cook dinner or go into town. Kennedy, Clare and Paige decided to head to the movies while others hung out in each other’s apartments. Tomorrow will be another amazing day."
   }
+ ],
+ "counties": [
+  "kerry"
  ]
 }

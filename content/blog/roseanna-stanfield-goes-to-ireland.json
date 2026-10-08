@@ -9,7 +9,9 @@
  "topics": [
   "alumni-stories"
  ],
- "places": [],
+ "places": [
+  "blarney-castle"
+ ],
  "year": 2012,
  "readMinutes": 2,
  "legacyCategories": [
@@ -51,5 +53,8 @@
    "t": "p",
    "html": "Thank you so much for your support!"
   }
+ ],
+ "counties": [
+  "cork"
  ]
 }

@@ -10,8 +10,10 @@
   "summer-diaries"
  ],
  "places": [
-  "galway",
-  "cliffs-of-moher"
+  "connemara",
+  "galway-city",
+  "kylemore-abbey",
+  "dingle"
  ],
  "year": 2018,
  "readMinutes": 3,
@@ -95,5 +97,9 @@
    "t": "p",
    "html": "After saying a final goodbye to the donkeys, Martin’s tractor pulled us back down the hill and we boarded the bus back to Galway."
   }
+ ],
+ "counties": [
+  "galway",
+  "kerry"
  ]
 }

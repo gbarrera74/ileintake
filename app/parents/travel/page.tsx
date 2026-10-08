@@ -6,7 +6,7 @@ import CtaBand from '@/components/CtaBand'
 export const metadata: Metadata = {
   title: 'Travel',
   description:
-    'How students travel to Ireland — group flights from Logan Airport (BOS), counselors who meet connecting students, what to bring, and options to extend the trip.',
+    'How students travel to Ireland — group flights from Logan Airport (BOS), counselors who meet connecting students, what to bring, and our Juniper Tours and Landmark Educational Tours travel partners.',
 }
 
 const STEPS = [
@@ -21,6 +21,33 @@ const BRING = [
   'A signed Participant & Parent Release',
   '$500–$700 in recommended spending money',
   'A debit/credit card (with your bank notified of travel)',
+]
+
+const PARTNERS = [
+  {
+    name: 'Juniper Tours',
+    region: 'Our Premier European Partnership',
+    logo: '/images/partners/juniper.png',
+    url: 'https://junipertours.com/',
+    phone: '877-774-3256',
+    code: 'ILEPARENT',
+    body: [
+      'Juniper Tours is a boutique, custom tour operator specializing in Europe’s finest destinations. Each package includes accommodations, transportation, and day tours tailored to the traveler, with an emphasis on culturally immersive, authentic experiences that lean toward luxury.',
+      'All of Juniper’s partners abroad are locally headquartered, owned, and operated, so every custom package gives back to the people who call your destination home. Parents of ILE students receive a special discount.',
+    ],
+  },
+  {
+    name: 'Landmark Educational Tours',
+    region: 'Our Premier United States Partnership',
+    logo: '/images/partners/landmark.png',
+    url: 'https://landmarkeducationaltours.com/',
+    phone: '888-886-2781',
+    code: undefined,
+    body: [
+      'Landmark Educational Tours shares a passion for travel that helps others explore the landmarks of the world — an experiential education that stays with students long after they return.',
+      'Landmark is committed to safe, memorable trips, with seasoned leaders who handle every detail for group trip organizers.',
+    ],
+  },
 ]
 
 export default function TravelPage() {
@@ -70,13 +97,25 @@ export default function TravelPage() {
         </div>
       </section>
 
-      <section className="ile-section ile-section--cream-deep ile-center">
-        <div className="ile-container">
+      <section className="ile-section ile-section--cream-deep">
+        <div className="ile-container ile-center">
           <span className="ile-eyebrow">Make a Trip of It</span>
-          <h2 className="ile-h2">Extend the Adventure</h2>
-          <p className="ile-lead">Many families turn the program into a longer trip. Our partner Juniper Tours designs custom European itineraries for ILE families — and parents receive a discounted rate. Any airfare difference from an itinerary change is the traveler’s responsibility.</p>
-          <div style={{ marginTop: 28 }}>
-            <a href="https://junipertours.com" target="_blank" rel="noopener noreferrer" className="ile-btn ile-btn--ghost">Explore Juniper Tours</a>
+          <h2 className="ile-h2">Our Travel Partners</h2>
+          <p className="ile-lead">Many families turn the program into a longer trip. Our partners design custom itineraries for ILE families. Any airfare difference from an itinerary change is the traveler’s responsibility.</p>
+        </div>
+        <div className="ile-container">
+          <div className="ilp-grid-2 ilv-partners">
+            {PARTNERS.map((p) => (
+              <article key={p.name} className="ilm-card ilv-partner">
+                <Image src={p.logo} alt={p.name} width={220} height={80} style={{ height: 56, width: 'auto' }} />
+                <span className="ile-eyebrow">{p.region}</span>
+                <h3>{p.name}</h3>
+                {p.body.map((t) => <p key={t}>{t}</p>)}
+                {p.code && <p className="ilv-code">ILE parent discount code: <strong>{p.code}</strong></p>}
+                <p className="ilv-phone">Free travel consultation: <strong>{p.phone}</strong></p>
+                <a href={p.url} target="_blank" rel="noopener noreferrer" className="ile-btn ile-btn--ghost">Take Me There</a>
+              </article>
+            ))}
           </div>
         </div>
       </section>
