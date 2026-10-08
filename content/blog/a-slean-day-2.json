@@ -1,0 +1,77 @@
+{
+ "slug": "a-slean-day-2",
+ "title": "A Slean Day",
+ "isoDate": "2022-07-19",
+ "date": "July 19, 2022",
+ "author": "ILE Diary",
+ "excerpt": "The Irish Life Experience students had a lovely day exploring Connemara and all it has to offer...",
+ "cover": "/wp-images/2022/07/image-3-1.webp",
+ "topics": [
+  "summer-diaries"
+ ],
+ "places": [
+  "dingle",
+  "galway"
+ ],
+ "year": 2022,
+ "readMinutes": 3,
+ "legacyCategories": [
+  "High School 2022",
+  "Student Blog"
+ ],
+ "blocks": [
+  {
+   "t": "p",
+   "html": "Today there was a weather advisory for extreme heat. It was a beautiful clear day with highs in the 70's complementing the natural beauty of Connemara. The group took a pit stop near a lake so that they could capture some of the beauty. Connemara is not a county but a cultural region in County Galway. It is predominantly Gaeltacht (An area where the primary language spoken is Irish Gaelic.)."
+  },
+  {
+   "t": "p",
+   "html": "The Irish Life Experience drove to Kylemore Abbey. This picturesque castle was built in 1868 as a private home for the family of Mitchell Henry, a wealthy doctor from London. He and his wife, Margret. moved to Ireland after traveling here on their honeymoon in the mid-1840's. Margret fell in love with Ireland's land and culture, so he promptly built her the acropolis. Amelia and Maeve walked to the gardens and said they were absolutely stunning."
+  },
+  {
+   "t": "p",
+   "html": "For the remainder of the 1800's, the Castle was used as a primary home for the Henry family. It was then sold to the Duke of Manchester at the turn of the century. It was purchased by the Irish Benedict Nuns in 1920 and then used as an all-girls school until 2010. It is now used as a museum and picture destination."
+  },
+  {
+   "t": "p",
+   "html": "After exploring the grounds and enjoying a treat at the cafe, the group drove out into the hillside to visit Clifden-a lovely town and then our final stop for the day: Dan O’Hara’s Homestead. The cottage here is a rebuilt replica of the original, which was a pre-famine farm destroyed by an angry landlord."
+  },
+  {
+   "t": "p",
+   "html": "Martin, the owner of the homestead, drove the students in his tractor up the hill to the cottage and told us about the region's history in great detail. He discussed technology, emigration, and language, and it was enthralling. Before entering the cottage, he demonstrated the art of cutting turf using a slean (Pronounced “Schlong.),\" which is a traditional tool. Inside the cottage, Martin told the group what life would have been like for Dan and his family. Natalie picked some rushes for making more St. Bridgid’s Crosses with the help of Martin, and then they drove back to the main building with Keira in the passenger seat of the tractor. At this point, they were able to go see the sheep and horse near the gift shop. On the way back to Galway, Natalie was our tour guide filling the time with fun facts about Montana and observations along the drive. Many students walked into town, and others went to their apartments to cook dinner."
+  },
+  {
+   "t": "gallery",
+   "images": [
+    {
+     "t": "img",
+     "src": "/wp-images/2021/07/DSC04663-scaled.webp",
+     "alt": "Kylemore Abbey-2013",
+     "w": 1400,
+     "h": 1050
+    },
+    {
+     "t": "img",
+     "src": "/wp-images/2022/07/image-4.webp",
+     "alt": "Kylemore Abbey-Rock Skipping 2022",
+     "w": 1400,
+     "h": 1049
+    },
+    {
+     "t": "img",
+     "src": "/wp-images/2022/07/image.webp",
+     "alt": "Dan O'Hara's-Group Walking 2022",
+     "w": 1400,
+     "h": 1385
+    }
+   ]
+  },
+  {
+   "t": "img",
+   "src": "/wp-images/2022/07/image-3.webp",
+   "alt": "Dan O'Hara's-Group 2022",
+   "w": 1049,
+   "h": 1400
+  }
+ ]
+}

@@ -1,0 +1,52 @@
+{
+ "slug": "belfast-a-must-see-movie",
+ "title": "Belfast-A Must-See Movie",
+ "isoDate": "2021-11-14",
+ "date": "November 14, 2021",
+ "author": "The ILE Team",
+ "excerpt": "Belfast will tear at the heart strings and linger in the memory...",
+ "cover": "/wp-images/2021/11/download.webp",
+ "topics": [
+  "irish-culture"
+ ],
+ "places": [],
+ "year": 2021,
+ "readMinutes": 2,
+ "legacyCategories": [
+  "Ireland",
+  "Student Blog"
+ ],
+ "blocks": [
+  {
+   "t": "p",
+   "html": "\"We all have a story to tell. But what makes each one different is not how the story ends, but rather, the place where it begins.\" Granny in <em>Belfast</em>"
+  },
+  {
+   "t": "p",
+   "html": "Opening in theaters on November 12th, <em>Belfast</em> is the winner of the TIFF People's Choice Award and might be the triumph movie of the year. Everyone has a story from childhood that will forever remain a vivid memory, but Director Kenneth Branagh has created a heartfelt story from his mind to be one of the glories of this year's cinema."
+  },
+  {
+   "t": "p",
+   "html": "The main character, Buddy, grew up during the Troubles in Northern Ireland between the Catholics and the Protestants when violence seemed unescapable. Buddy's family members were Protestants living in harmony with their Catholic neighbors in a Catholic neighborhood-a neighborhood that was getting attacked by Protestants."
+  },
+  {
+   "t": "p",
+   "html": "While the family is living in the epicenter of a civil war, the story is about so much more. It is about the normalcy of everyday life in a city that craves the interlude of peace. With a star-studded cast, the emotion that builds in this movie will tear at the heart strings and linger in the memory that will give you a glimpse of the history of Northern Ireland."
+  },
+  {
+   "t": "p",
+   "html": "For the last 15 years, the Irish Life Experience has offered a <a href=\"/students/workshops/\">workshop</a> of the Troubles and continues to bring students to some of the gems of Ireland-Belfast and the Antrim Coast. This gives the Irish Life Experience a better understanding of Northern Ireland's tumultuous past and how far they have come as a nation. <a href=\"/apply/\">Apply</a> to the program today, grab your friends, and head to the movies to see <em>Belfast</em>-this must-see film of the year!"
+  },
+  {
+   "t": "p",
+   "html": "<em>Written by Taryn Harrison</em>"
+  },
+  {
+   "t": "img",
+   "src": "/wp-images/2021/11/MV5BODMwYTYyY2ItOWQ5Yi00OTI1LTllYTQtYTdlNWM4YzJhYTM0XkEyXkFqcGdeQXVyMTA2MDU0NjM5._V1_.webp",
+   "alt": "Belfast-Movie Cover",
+   "w": 945,
+   "h": 1400
+  }
+ ]
+}

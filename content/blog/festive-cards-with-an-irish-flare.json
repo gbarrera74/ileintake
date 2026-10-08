@@ -1,0 +1,96 @@
+{
+ "slug": "festive-cards-with-an-irish-flare",
+ "title": "Festive Cards with an Irish Flare",
+ "isoDate": "2021-11-29",
+ "date": "November 29, 2021",
+ "author": "The ILE Team",
+ "excerpt": "Make this Holiday Season special with heartfelt wishes and festive touches from Ireland...",
+ "cover": "/wp-images/2021/11/il_340x270.3510282133_aths.webp",
+ "topics": [
+  "holidays"
+ ],
+ "places": [],
+ "year": 2021,
+ "readMinutes": 1,
+ "legacyCategories": [
+  "Ireland"
+ ],
+ "blocks": [
+  {
+   "t": "p",
+   "html": "This year be sure to send holiday wishes with adorable cards from a very creative artist in Ireland. They are the perfect way to wish your loved ones a Merry Christmas and Happy New Year."
+  },
+  {
+   "t": "p",
+   "html": "Susan McGing studied in the creative stream of the DIT Postgrad Diploma in Advertising. She has worked as a content creator and copywriter for clients such as EPIC, Fáilte Ireland, Tourism Ireland, and Trinity College."
+  },
+  {
+   "t": "p",
+   "html": "Susan's biggest passion lies with storytelling, as she thrives from brainstorming with a team and telling a story through exciting work."
+  },
+  {
+   "t": "p",
+   "html": "She currently works as a freelance illustrator, running her own illustration shop (Susan Illustrates) where she sells cards, commissions, and prints of her own designs."
+  },
+  {
+   "t": "p",
+   "html": "You can check out her <a href=\"https://www.etsy.com/shop/susanillustrates/\" target=\"_blank\" rel=\"noopener noreferrer\">Etsy Shop</a> where you can purchase her cards. They will definitely be a nice touch of Irish flare this Holiday Season."
+  },
+  {
+   "t": "p",
+   "html": "<em>Written by Taryn Harrison</em>"
+  },
+  {
+   "t": "gallery",
+   "images": [
+    {
+     "t": "img",
+     "src": "/wp-images/2021/11/il_340x270.3510290235_e2by.webp",
+     "alt": "Merry Crispmas",
+     "w": 340,
+     "h": 270
+    },
+    {
+     "t": "img",
+     "src": "/wp-images/2021/11/il_340x270.3510282133_aths.webp",
+     "alt": "Stay Blessed",
+     "w": 340,
+     "h": 270
+    },
+    {
+     "t": "img",
+     "src": "/wp-images/2021/11/il_340x270.3462654034_eo7p.webp",
+     "alt": "Hope It's Cracker",
+     "w": 340,
+     "h": 270
+    }
+   ]
+  },
+  {
+   "t": "gallery",
+   "images": [
+    {
+     "t": "img",
+     "src": "/wp-images/2021/11/il_340x270.3462659776_p5hm.webp",
+     "alt": "Favorite Fruitcake",
+     "w": 340,
+     "h": 270
+    },
+    {
+     "t": "img",
+     "src": "/wp-images/2021/11/il_340x270.3462657114_simb.webp",
+     "alt": "Merry Christmas from Dublin",
+     "w": 340,
+     "h": 270
+    },
+    {
+     "t": "img",
+     "src": "/wp-images/2021/11/il_340x270.3510286443_r2sh.webp",
+     "alt": "Merry Christmas",
+     "w": 340,
+     "h": 270
+    }
+   ]
+  }
+ ]
+}

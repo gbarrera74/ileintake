@@ -1,0 +1,80 @@
+{
+ "slug": "today-was-so-da-bomb",
+ "title": "Today was “so-da” bomb",
+ "isoDate": "2024-07-07",
+ "date": "July 7, 2024",
+ "author": "ILE Diary",
+ "excerpt": "Today was a super chill day, which was well needed after our tiring tour day yesterday. The morning was spent in breakfast and classes, followed by a lovely colorful dinner...",
+ "cover": "/wp-images/2024/07/IMG_0255-1-scaled.webp",
+ "topics": [
+  "summer-diaries"
+ ],
+ "places": [
+  "waterford",
+  "cliffs-of-moher"
+ ],
+ "year": 2024,
+ "readMinutes": 2,
+ "legacyCategories": [
+  "Student Blog"
+ ],
+ "blocks": [
+  {
+   "t": "p",
+   "html": "Hey all! Today was a super chill day, which was well needed after our tiring tour day yesterday. The morning was spent in breakfast and classes, followed by a lovely colorful dinner (cabbage, potatoes, carrots, stuffing, turkey, and gravy). The sun graced us with its presence almost all day, so kids had the choice to head out to Waterford for some free time, which most did. At 2:30, there was a Celtic keychains workshop with shrinky-dinks, which 17 people came to! Everyone was really impressed with their art talents. Then at 4:00 was an Irish Soda Bread Workshop with our most lovely Kaylee."
+  },
+  {
+   "t": "p",
+   "html": "Then at 5, our lovely Clare put together a Waterford Scavenger Hunt, with tasks like \"find a sign in Irish,\" \"find a non-Irish license plate,\" and \"take a photo with a city official.\"--amazing job to everyone!"
+  },
+  {
+   "t": "p",
+   "html": "At tea, everyone got to sample the soda bread and agreed it was quite magnificent! Whoop! Also for tea was pesto pasta, quiche, and salad."
+  },
+  {
+   "t": "p",
+   "html": "Then we had dance and drama. Everyone's working on their music videos still, which are going great, and Clare finished teaching everyone the Walls of Limerick dance! They're great, you guys."
+  },
+  {
+   "t": "p",
+   "html": "Then everyone had the evening to themselves, which was punctuated by a bittersweet task...packing. For tomorrow we leave Newtown :( and head off for Dublin! :)"
+  },
+  {
+   "t": "p",
+   "html": "That's all for now folks! Sleep well!"
+  },
+  {
+   "t": "gallery",
+   "images": [
+    {
+     "t": "img",
+     "src": "/wp-images/2024/07/IMG_0254-scaled.webp",
+     "alt": "Celtic Keychains Workshop--2024",
+     "w": 1400,
+     "h": 1050
+    },
+    {
+     "t": "img",
+     "src": "/wp-images/2024/07/IMG_0256-scaled.webp",
+     "alt": "Theo, Celtic Keychains Workshop--2024",
+     "w": 1050,
+     "h": 1400
+    },
+    {
+     "t": "img",
+     "src": "/wp-images/2024/07/IMG_0255-1-scaled.webp",
+     "alt": "Celtic Keychains Workshop--2024",
+     "w": 1400,
+     "h": 1050
+    },
+    {
+     "t": "img",
+     "src": "/wp-images/2024/07/IMG_0257-scaled.webp",
+     "alt": "Tea, Newtown, 2024",
+     "w": 1050,
+     "h": 1400
+    }
+   ]
+  }
+ ]
+}

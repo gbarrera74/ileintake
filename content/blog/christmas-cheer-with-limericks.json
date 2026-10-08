@@ -1,0 +1,134 @@
+{
+ "slug": "christmas-cheer-with-limericks",
+ "title": "Christmas Cheer with Limericks",
+ "isoDate": "2021-12-05",
+ "date": "December 5, 2021",
+ "author": "The ILE Team",
+ "excerpt": "This Holiday Season,  use these limericks to spice up your Christmas with some Irish humor and wit...",
+ "cover": "/wp-images/2021/11/maxresdefault-1.webp",
+ "topics": [
+  "holidays"
+ ],
+ "places": [],
+ "year": 2021,
+ "readMinutes": 2,
+ "legacyCategories": [
+  "Ireland"
+ ],
+ "blocks": [
+  {
+   "t": "p",
+   "html": "A limerick is often comical in nature and is composed of five-line stanzas. It adheres to a strict rhyme scheme and bouncy rhythm, typically making it east to memorize."
+  },
+  {
+   "t": "p",
+   "html": "The scheme is an AABBA structure with an accentual pattern that contains sets of double weakly-stressed syllables."
+  },
+  {
+   "t": "list",
+   "ordered": true,
+   "items": [
+    "-/--/--/",
+    "-/--/--/",
+    "-/--/",
+    "-/--/",
+    "-/--/--/"
+   ]
+  },
+  {
+   "t": "p",
+   "html": "While the etymology of the word \"limerick\" has inspired some debate, historians agree it does make reference to the Irish city and county of Limerick. However, the poems trace more back to England. Some credit William Shakespeare, some Mother Goose nursery rhymes, and some Edward Lear's self-illustrated <em>Book of Nonsense </em>in 1846."
+  },
+  {
+   "t": "p",
+   "html": "Here are some Irish Christmas limericks to sum up the humor and wisdom of the Irish people and to help you spice up the Holiday Season."
+  },
+  {
+   "t": "p",
+   "html": "Dust off the rhyming dictionary, polish up your puns, and share your best limerick with us. Our mailbox is waiting."
+  },
+  {
+   "t": "p",
+   "html": "<em>A jolly gent from the North Pole,</em>"
+  },
+  {
+   "t": "p",
+   "html": "<em>Had a red stocking with a hole.</em>"
+  },
+  {
+   "t": "p",
+   "html": "<em>Mrs. Claus stitched it,</em>"
+  },
+  {
+   "t": "p",
+   "html": "<em>On the fireplace hitched it,</em>"
+  },
+  {
+   "t": "p",
+   "html": "<em>Then filled it with a lump of coal. </em>"
+  },
+  {
+   "t": "p",
+   "html": "<em>For Christmas, it is Barbies and Kens,</em>"
+  },
+  {
+   "t": "p",
+   "html": "<em>And bicycles, game boys, and light pens.</em>"
+  },
+  {
+   "t": "p",
+   "html": "<em>But Dad wrote a letter,</em>"
+  },
+  {
+   "t": "p",
+   "html": "<em>Told Santa he would be better,</em>"
+  },
+  {
+   "t": "p",
+   "html": "<em>Deliver a Mercedes-Benz!</em>"
+  },
+  {
+   "t": "p",
+   "html": "<em>When Rudolph got hurt in a fight,</em>"
+  },
+  {
+   "t": "p",
+   "html": "<em>He could not lead Santa that night.</em>"
+  },
+  {
+   "t": "p",
+   "html": "<em>Too much Christmas cheer, </em>"
+  },
+  {
+   "t": "p",
+   "html": "<em>And eggnog, and beer,</em>"
+  },
+  {
+   "t": "p",
+   "html": "<em>His red nose was shiny, all night!</em>"
+  },
+  {
+   "t": "p",
+   "html": "<em>Written by Taryn Harrison</em>"
+  },
+  {
+   "t": "gallery",
+   "images": [
+    {
+     "t": "img",
+     "src": "/wp-images/2021/11/maxresdefault.webp",
+     "alt": "Limerick",
+     "w": 1400,
+     "h": 787
+    },
+    {
+     "t": "img",
+     "src": "/wp-images/2021/11/Santa-Claus-Meets-Leprechaun.webp",
+     "alt": "Santa Claus Meets Leprechaun",
+     "w": 1285,
+     "h": 1400
+    }
+   ]
+  }
+ ]
+}

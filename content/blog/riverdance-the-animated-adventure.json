@@ -1,0 +1,65 @@
+{
+ "slug": "riverdance-the-animated-adventure",
+ "title": "Riverdance:  The Animated Adventure",
+ "isoDate": "2021-12-27",
+ "date": "December 27, 2021",
+ "author": "The ILE Team",
+ "excerpt": "Available on Netflix on January 14th, 2022, Riverdance:  The Animated Adventure is a wonderful story for young and old generations alike...",
+ "cover": "/wp-images/2021/12/maxresdefault.webp",
+ "topics": [
+  "irish-culture"
+ ],
+ "places": [],
+ "year": 2021,
+ "readMinutes": 1,
+ "legacyCategories": [
+  "Ireland",
+  "Student Blog"
+ ],
+ "blocks": [
+  {
+   "t": "p",
+   "html": "We have all fallen in love with Riverdance, right? This theatrical stage show which debuted in 1994 during the Eurovision Song Contest recently had its 26th anniversary. And now after many years of this cultural phenomenon spreading joy throughout the world, <em>Riverdance: The Animated Adventure</em> is captivating a new generation."
+  },
+  {
+   "t": "p",
+   "html": "Available on Netflix on January 14th, 2022, Riverdance is a beautifully animated story following an Irish boy, named Keegan, and a Spanish girl, named Moya. After the loss of Keegan's grandfather, he and Moya learn to dance with a magical herd of spirit deer. They learn to appreciate Riverdance as a celebration of life."
+  },
+  {
+   "t": "p",
+   "html": "Not only does it feature spectacular Irish dancing and a new score by Grammy winner, Bill Whelan, but it is honoring the art of tradition. It recognizes heritage-both culturally and spiritually and how values are passed down through generations. It emphasizes how strength in community is important and teaches young adults some important life lessons."
+  },
+  {
+   "t": "p",
+   "html": "It will be an uplifting film to watch with younger children and encourage us to focus on the celebrations of life..., and dance. Grab the popcorn and enjoy."
+  },
+  {
+   "t": "p",
+   "html": "<em>Written by Taryn Harrison</em>"
+  },
+  {
+   "t": "gallery",
+   "images": [
+    {
+     "t": "img",
+     "src": "/wp-images/2021/12/maxresdefault.webp",
+     "alt": "Riverdance #1",
+     "w": 1400,
+     "h": 787
+    },
+    {
+     "t": "img",
+     "src": "/wp-images/2021/12/Riverdance-Animated-Adventure.webp",
+     "alt": "Riverdance #2",
+     "w": 1400,
+     "h": 816
+    }
+   ]
+  },
+  {
+   "t": "video",
+   "provider": "youtube",
+   "id": "ZN6TgXnNVGQ"
+  }
+ ]
+}

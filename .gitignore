@@ -58,3 +58,6 @@ REFERENCE-ILE-CONTENT.md
 .lead-log.jsonl
 .contact-log.jsonl
 .form-errors.jsonl
+
+# local Python env for scripts/import-legacy.py
+.venv

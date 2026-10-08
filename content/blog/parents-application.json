@@ -1,0 +1,29 @@
+{
+ "slug": "parents-application",
+ "title": "Parent’s Application and Approval",
+ "isoDate": "2009-11-04",
+ "date": "November 4, 2009",
+ "author": "The ILE Team",
+ "excerpt": "This printable parent application and approval form has been retired. Parents now review and approve their student’s application as part of our online application.",
+ "cover": null,
+ "topics": [
+  "program-news"
+ ],
+ "places": [],
+ "year": 2009,
+ "readMinutes": 1,
+ "legacyCategories": [
+  "Applications"
+ ],
+ "blocks": [
+  {
+   "t": "p",
+   "html": "This printable parent application and approval form has been retired. Parents now review and approve their student’s application as part of our online application."
+  },
+  {
+   "t": "button",
+   "href": "/apply/",
+   "label": "Start your application"
+  }
+ ]
+}

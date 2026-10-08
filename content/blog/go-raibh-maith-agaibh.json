@@ -1,0 +1,58 @@
+{
+ "slug": "go-raibh-maith-agaibh",
+ "title": "Go Raibh Maith Agaibh!",
+ "isoDate": "2013-06-04",
+ "date": "June 4, 2013",
+ "author": "The ILE Team",
+ "excerpt": "Go Raibh Maith Agaibh-Thank You to all of our 2012 Donors and Partners! Without YOUR help the Irish Life Experience would not be possible. A special thank you to…",
+ "cover": "/wp-images/2011/11/mail.webp",
+ "topics": [
+  "program-news"
+ ],
+ "places": [],
+ "year": 2013,
+ "readMinutes": 2,
+ "legacyCategories": [
+  "Donors"
+ ],
+ "blocks": [
+  {
+   "t": "gallery",
+   "images": [
+    {
+     "t": "img",
+     "src": "/wp-images/2011/11/mail.webp",
+     "alt": "",
+     "w": 1400,
+     "h": 433
+    },
+    {
+     "t": "img",
+     "src": "/wp-images/2011/10/orange-eagle.webp",
+     "alt": "",
+     "w": 1400,
+     "h": 1184
+    },
+    {
+     "t": "img",
+     "src": "/wp-images/2011/10/tenontours2.webp",
+     "alt": "",
+     "w": 1400,
+     "h": 651
+    }
+   ]
+  },
+  {
+   "t": "p",
+   "html": "Go Raibh Maith Agaibh-Thank You to all of our 2012 Donors and Partners! Without YOUR help the Irish Life Experience would not be possible."
+  },
+  {
+   "t": "p",
+   "html": "A special thank you to Jack Foley and <a href=\"http://www.aerlingus.com/home/index.jsp\" target=\"_blank\" rel=\"noopener noreferrer\">Aer Lingus</a>, the Ancient Order of Hibernians in Binghamton, New York, Brian Farrell at <a href=\"http://www.burrencoaches.ie/\" target=\"_blank\" rel=\"noopener noreferrer\">Burren Coaches</a>, Kathleen O’Reilly-Wild and <a href=\"http://blogsgate.com/feisamerica/\" target=\"_blank\" rel=\"noopener noreferrer\">Feis America</a>, Margo Kopec and <a href=\"http://www.goinspired.com/\" target=\"_blank\" rel=\"noopener noreferrer\">Go Inspired</a>, Carol Buck and the <a href=\"http://www.iaci-usa.org/\" target=\"_blank\" rel=\"noopener noreferrer\">Irish American Cultural Institute</a>, Laci O’Connell, Dan Malloy, and the Board of the <a href=\"http://www.countywillirish.net/\" target=\"_blank\" rel=\"noopener noreferrer\">Irish American Society of County Will</a>, James O’Connor and the Shamrock Club of Columbus, Ohio, the St. Patrick’s Day Parade of Morris County, Bryan Lewis and the Staff at <a href=\"http://www.tenontours.com\" target=\"_blank\" rel=\"noopener noreferrer\">Tenon Tours</a>, Carole Baker, Barbara Brown, Cynthia and Stephen Byram, Kendall Drew, Scott Faulkner, Katie Fleming, Mary and Stephen Ford, Una Galligan, Ellen Brennan Hearn, Carolyn Heinz, Colleen and Jim Hennessey in loving memory of Ann Hennessey, Jennifer Holloway, Ali Kelly, Aine Kennedy, Orla Kennedy, Vinnie Lewis, Brigid Lundy, Carolyn and Dan McCarthy, Stephanie Molettiere, Tara Niedermeier, Steve and Terry Redman, Dominique Roberts, Mary and Robert Ross in cherished honor of Hazel and John Morrissey, Matt Stannard, Denise Swearingen, Jan Toth, Kevin Walsh, James and Toni Ann Wisnewski, and Karla Zarn."
+  },
+  {
+   "t": "p",
+   "html": "The Irish Life Experience appreciates your help in preserving Irish culture for the youth of today. Your generosity will insure the dreams of many more young adults come true with an educational and magical experience and the summer of a lifetime in Ireland."
+  }
+ ]
+}

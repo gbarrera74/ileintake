@@ -1,0 +1,75 @@
+{
+ "slug": "meet-connor-mulvaney",
+ "title": "Meet Connor Mulvaney",
+ "isoDate": "2025-05-05",
+ "date": "May 5, 2025",
+ "author": "The ILE Team",
+ "excerpt": "I am excited to visit Ireland for the first time and spend more time with an amazing group of...",
+ "cover": "/wp-images/2025/05/cm3-scaled.webp",
+ "topics": [
+  "meet-the-team"
+ ],
+ "places": [],
+ "year": 2025,
+ "readMinutes": 1,
+ "legacyCategories": [
+  "High School 2025",
+  "Student Blog"
+ ],
+ "blocks": [
+  {
+   "t": "p",
+   "html": "It is O-FISH-AL! Connor Mulvaney will be joining the Irish Life Experience Dream Team for the 2025 Summer Program!"
+  },
+  {
+   "t": "p",
+   "html": "Hi!"
+  },
+  {
+   "t": "p",
+   "html": "My name is Connor, and I am originally from Everett, Washington. I went to school at Montana State University. Go Cats!"
+  },
+  {
+   "t": "p",
+   "html": "I am currently a High School Computer Science Teacher in Polson, Montana."
+  },
+  {
+   "t": "p",
+   "html": "I enjoy learning about all things science and computer-related. When not in the classroom, I like to spend time outside biking, floating, fishing, and hiking."
+  },
+  {
+   "t": "p",
+   "html": "I am excited to visit Ireland for the first time and spend more time with an amazing group of people-both staff and students!"
+  },
+  {
+   "t": "p",
+   "html": "I know we will have a fin-tastic time!"
+  },
+  {
+   "t": "img",
+   "src": "/wp-images/2025/05/cm1-scaled.webp",
+   "alt": "Connor Fishing",
+   "w": 1050,
+   "h": 1400
+  },
+  {
+   "t": "gallery",
+   "images": [
+    {
+     "t": "img",
+     "src": "/wp-images/2025/05/cm3-scaled.webp",
+     "alt": "Connor Candid",
+     "w": 1050,
+     "h": 1400
+    },
+    {
+     "t": "img",
+     "src": "/wp-images/2025/05/cm2-scaled.webp",
+     "alt": "Connor Rafting",
+     "w": 1400,
+     "h": 1050
+    }
+   ]
+  }
+ ]
+}

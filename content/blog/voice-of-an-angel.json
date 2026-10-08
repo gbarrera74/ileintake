@@ -1,0 +1,29 @@
+{
+ "slug": "voice-of-an-angel",
+ "title": "Voice of an Angel",
+ "isoDate": "2013-07-13",
+ "date": "July 13, 2013",
+ "author": "ILE Diary",
+ "excerpt": "Here are some tunes from the ILE’s favorite new singer-Laura Moynihan!",
+ "cover": null,
+ "topics": [
+  "summer-diaries"
+ ],
+ "places": [],
+ "year": 2013,
+ "readMinutes": 1,
+ "legacyCategories": [
+  "High School 2013"
+ ],
+ "blocks": [
+  {
+   "t": "p",
+   "html": "Here are some tunes from the ILE’s favorite new singer-Laura Moynihan!"
+  },
+  {
+   "t": "video",
+   "provider": "youtube",
+   "id": "gULThhTcMxo"
+  }
+ ]
+}

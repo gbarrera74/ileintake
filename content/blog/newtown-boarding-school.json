@@ -1,0 +1,31 @@
+{
+ "slug": "newtown-boarding-school",
+ "title": "Newtown Boarding School",
+ "isoDate": "2017-07-05",
+ "date": "July 5, 2017",
+ "author": "The ILE Team",
+ "excerpt": "Counselor Tyler has been having quite a lot of fun getting aerial views of some beautiful areas in Ireland. We wanted to share with everyone how truly beautiful the…",
+ "cover": "/wp-images/2017/07/19667558_1502382883153061_2298107367785337681_o.webp",
+ "topics": [
+  "irish-culture"
+ ],
+ "places": [],
+ "year": 2017,
+ "readMinutes": 1,
+ "legacyCategories": [
+  "Uncategorized"
+ ],
+ "blocks": [
+  {
+   "t": "img",
+   "src": "/wp-images/2017/07/19667558_1502382883153061_2298107367785337681_o.webp",
+   "alt": "",
+   "w": 1400,
+   "h": 1050
+  },
+  {
+   "t": "p",
+   "html": "Counselor Tyler has been having quite a lot of fun getting aerial views of some beautiful areas in Ireland. We wanted to share with everyone how truly beautiful the campus of Newtown Boarding School is in Waterford. What a deadly shot!"
+  }
+ ]
+}

@@ -1,0 +1,53 @@
+{
+ "slug": "phrases-in-gaelic-this-holiday-season",
+ "title": "Phrases in Gaelic this Holiday Season",
+ "isoDate": "2021-12-07",
+ "date": "December 7, 2021",
+ "author": "The ILE Team",
+ "excerpt": "Impress your loved ones this Holiday Season with a few phrases in Gaelic...",
+ "cover": "/wp-images/2021/12/santa-claus-orig.webp",
+ "topics": [
+  "holidays"
+ ],
+ "places": [],
+ "year": 2021,
+ "readMinutes": 1,
+ "legacyCategories": [
+  "Ireland"
+ ],
+ "blocks": [
+  {
+   "t": "p",
+   "html": "Would you like to impress your loved ones this Holiday Season and learn a few phrases in Gaelic? Now is your chance!"
+  },
+  {
+   "t": "p",
+   "html": "<strong>Christmas happiness be with you! </strong> Nollaig shona duit! <em>&lt;&lt;Noll-ag hunna ditch&gt;&gt; </em>"
+  },
+  {
+   "t": "p",
+   "html": "<strong>A happy and prosperous Christmas to you! </strong>Nollaig faoi shéan is faoi shaonas duit! &lt;&lt;<em>Noll-ag fwee shee-an iss fwee show-nas-ditch</em>&gt;&gt;"
+  },
+  {
+   "t": "p",
+   "html": "<strong>The blessings of Christmas be with you!</strong> Beannachtaí na Nollag duit! <em>&lt;&lt;Ban-ach-tee na noll-ag ditch&gt;&gt;</em>"
+  },
+  {
+   "t": "p",
+   "html": "<strong>Happy New Year! </strong>Athbhliain faoi mhaise duit! <em>&lt;&lt;Ah-vleen fwee vosh-ah ditch&gt;&gt;</em>"
+  },
+  {
+   "t": "p",
+   "html": "<strong>Season's Greetings! </strong>Beannachtaí an tSéasúir! <em>&lt;&lt;Ban-ach-tee on tay-sur&gt;&gt;</em>"
+  },
+  {
+   "t": "p",
+   "html": "<em>Written by Taryn Harrison</em>"
+  },
+  {
+   "t": "video",
+   "provider": "youtube",
+   "id": "rGKjAtHoxTc"
+  }
+ ]
+}

@@ -1,0 +1,69 @@
+{
+ "slug": "liam-neeson-narrates-ireland-documentary",
+ "title": "Liam Neeson Narrates Ireland Documentary",
+ "isoDate": "2021-12-13",
+ "date": "December 13, 2021",
+ "author": "The ILE Team",
+ "excerpt": "An incredible documentary opening in theaters on February 11th and narrated by Liam Neeson that will make you fall in love with Ireland all over again...",
+ "cover": "/wp-images/2021/12/105490956_neeseongettyimages-905741790.webp",
+ "topics": [
+  "irish-culture"
+ ],
+ "places": [],
+ "year": 2021,
+ "readMinutes": 2,
+ "legacyCategories": [
+  "Ireland",
+  "Student Blog"
+ ],
+ "blocks": [
+  {
+   "t": "p",
+   "html": "Mark your calendars, because on February 11th, 2022, <em>Ireland,</em> will be opening in IMAX theaters. It is a must-see."
+  },
+  {
+   "t": "p",
+   "html": "Tourism Ireland is a proud global sponsor of this incredible documentary and helping to promote this amazing film around the country. Niall Gibbons, Chief Executive of Tourism Ireland, said \"This comes at an ideal time for us as we restart travel to the island of Ireland. It will play a significant part in the recovery of tourism from the United States and will be shining a spotlight on Ireland's rich history, culture, heritage, and spectacular scenery.\""
+  },
+  {
+   "t": "p",
+   "html": "As the movie follows writer Manchán Magan on a cross-country adventure exploring the island of Ireland's history, culture, and stunning landscapes-it also is connecting people of Irish descent around the world to their homeland. And what a better storyteller to tie it all together, then Northern Ireland's own, Liam Neeson. The richness in Neeson's voice captivates audiences and enhances the richness in history and culture and the picturesque landscapes of this special country. \"There is a movement in Ireland to reconnect with our heritage, to rediscover what it means to be Irish, and I am delighted to help bring joy and diversity to all that Ireland has to offer,\" Neeson said."
+  },
+  {
+   "t": "p",
+   "html": "We hope <em>Ireland </em>will leave a lasting impression on you and you will fall in love with it all over again, while signing up for the <a href=\"/apply/\">Irish Life Experience</a> or booking a trip to Ireland with <a href=\"https://junipertours.com/\" target=\"_blank\" rel=\"noopener noreferrer\">Juniper Tours.</a>"
+  },
+  {
+   "t": "p",
+   "html": "Éirinn go Brách."
+  },
+  {
+   "t": "p",
+   "html": "<em>Written by Taryn Harrison</em>"
+  },
+  {
+   "t": "gallery",
+   "images": [
+    {
+     "t": "img",
+     "src": "/wp-images/2021/07/landscape-2315014_1920.webp",
+     "alt": "Irish Road",
+     "w": 1400,
+     "h": 932
+    },
+    {
+     "t": "img",
+     "src": "/wp-images/2021/12/105490956_neeseongettyimages.webp",
+     "alt": "Liam Neeson",
+     "w": 1400,
+     "h": 787
+    }
+   ]
+  },
+  {
+   "t": "video",
+   "provider": "youtube",
+   "id": "wQZQWbLqKSc"
+  }
+ ]
+}

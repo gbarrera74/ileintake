@@ -4,52 +4,71 @@ import Image from 'next/image'
 import { notFound } from 'next/navigation'
 import CtaBand from '@/components/CtaBand'
 import Clover from '@/components/Clover'
+import PostCard from '@/components/blog/PostCard'
+import PostBody from '@/components/blog/PostBody'
 import JsonLd from '@/lib/seo/JsonLd'
 import { breadcrumb, SITE } from '@/lib/seo/schemas'
-import { POSTS, getPost } from '@/lib/blog/posts'
+import { allPosts, getPost, neighbours, relatedPosts } from '@/lib/blog/posts'
+import { getPlace, getTopic } from '@/lib/blog/taxonomy'
+
+export const dynamicParams = false
 
 export function generateStaticParams() {
-  return POSTS.map((p) => ({ slug: p.slug }))
+  return allPosts().map((p) => ({ slug: p.slug }))
 }
 
-export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+type Props = { params: Promise<{ slug: string }> }
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params
   const post = getPost(slug)
   if (!post) return { title: 'Not Found' }
   return {
     title: post.title,
     description: post.excerpt,
+    alternates: { canonical: `/blog/${post.slug}/` },
     openGraph: {
       type: 'article',
       title: post.title,
       description: post.excerpt,
       publishedTime: post.isoDate,
       authors: [post.author],
+      tags: [...post.topics.map((t) => getTopic(t)?.label), ...post.places.map((p) => getPlace(p)?.label)].filter(Boolean) as string[],
+      images: [{ url: post.cover }],
     },
   }
 }
 
+const PIN = <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z" /><circle cx="12" cy="10" r="3" /></svg>
+
 const ARROW_L = <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><line x1="19" y1="12" x2="5" y2="12" /><polyline points="12 19 5 12 12 5" /></svg>
 
-export default async function BlogPostPage({ params }: { params: Promise<{ slug: string }> }) {
+export default async function BlogPostPage({ params }: Props) {
   const { slug } = await params
   const post = getPost(slug)
   if (!post) notFound()
 
-  // Article JSON-LD helps Google's Article rich results.
+  const topics = post.topics.map(getTopic).filter((t) => t !== undefined)
+  const places = post.places.map(getPlace).filter((p) => p !== undefined)
+  const { newer, older } = neighbours(post.slug)
+  const related = relatedPosts(post, 3)
+  const words = post.blocks.reduce((n, b) => n + ('html' in b ? b.html.split(/\s+/).length : 0), 0)
+
+  // BlogPosting JSON-LD for Google's article results.
   const articleSchema = {
     '@context': 'https://schema.org',
-    '@type': 'Article',
+    '@type': 'BlogPosting',
     headline: post.title,
     description: post.excerpt,
     datePublished: post.isoDate,
     image: `${SITE.url}${post.cover}`,
-    author: { '@type': 'Organization', name: post.author },
+    author: { '@type': 'Organization', name: post.author === 'ILE Diary' ? 'Irish Life Experience' : post.author },
     publisher: { '@id': `${SITE.url}/#organization` },
     mainEntityOfPage: { '@type': 'WebPage', '@id': `${SITE.url}/blog/${post.slug}/` },
+    articleSection: topics[0]?.label,
+    keywords: [...topics.map((t) => t.label), ...places.map((p) => p.label), String(post.year)].join(', '),
+    ...(words > 0 && { wordCount: words }),
   }
-
-  const related = POSTS.filter((p) => p.slug !== post.slug).slice(0, 3)
 
   return (
     <main>
@@ -63,14 +82,15 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
           <nav className="ilp-breadcrumb" aria-label="Breadcrumb">
             <Link href="/">Home</Link>
             <span><span className="ilp-breadcrumb-sep">/</span><Link href="/blog/">Blog</Link></span>
-            <span><span className="ilp-breadcrumb-sep">/</span><span className="ilp-breadcrumb-current">{post.title}</span></span>
+            {topics[0] && <span><span className="ilp-breadcrumb-sep">/</span><Link href={`/blog/topic/${topics[0].slug}/`}>{topics[0].label}</Link></span>}
           </nav>
           <span className="ilp-hero-clover"><Clover size={26} /></span>
-          {post.tag && <span className="ile-eyebrow">{post.tag}</span>}
+          {topics[0] && <span className="ile-eyebrow">{topics[0].label}</span>}
           <h1>{post.title}</h1>
           <p className="ilp-hero-sub">
             <time dateTime={post.isoDate}>{post.date}</time>
             {post.author && <> · {post.author}</>}
+            <> · {post.readMinutes} min read</>
           </p>
         </div>
       </section>
@@ -78,31 +98,39 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
       {/* Article body */}
       <section className="ile-section ile-section--cream">
         <div className="ile-container">
-          <article className="ilp-prose ilp-prose--center" style={{ margin: '0 auto' }}>
-            {post.body.map((para, i) => <p key={i}>{para}</p>)}
+          <article className="ilp-prose ilp-prose--center ilb-article">
+            <PostBody blocks={post.blocks} />
           </article>
-          <div className="ile-center" style={{ marginTop: 48 }}>
+
+          <div className="ilb-tags" aria-label="Filed under">
+            {topics.map((t) => <Link key={t.slug} href={`/blog/topic/${t.slug}/`} className="ilb-chip">{t.label}</Link>)}
+            {places.map((p) => <Link key={p.slug} href={`/blog/place/${p.slug}/`} className="ilb-chip ilb-chip--place">{PIN}{p.label}</Link>)}
+            <Link href={`/blog/year/${post.year}/`} className="ilb-chip ilb-chip--year">{post.year}</Link>
+          </div>
+
+          {(newer || older) && (
+            <nav className="ilb-prevnext" aria-label="More stories">
+              {older ? (
+                <Link href={`/blog/${older.slug}/`} rel="prev"><span>← Previous story</span><strong>{older.title}</strong></Link>
+              ) : <span />}
+              {newer ? (
+                <Link href={`/blog/${newer.slug}/`} rel="next" className="is-next"><span>Next story →</span><strong>{newer.title}</strong></Link>
+              ) : <span />}
+            </nav>
+          )}
+
+          <div className="ile-center" style={{ marginTop: 40 }}>
             <Link href="/blog/" className="ile-btn ile-btn--ghost">{ARROW_L} Back to all stories</Link>
           </div>
         </div>
       </section>
 
-      {/* Related */}
       {related.length > 0 && (
         <section className="ile-section ile-section--white">
           <div className="ile-container">
-            <h2 className="ile-h2 ile-center" style={{ marginBottom: 36 }}>More Stories</h2>
-            <div className="ilm-blog-grid">
-              {related.map((p) => (
-                <Link href={`/blog/${p.slug}/`} className="ilm-post" key={p.slug}>
-                  <div className="ilm-post-img"><Image src={p.cover} alt={p.title} width={800} height={520} sizes="(max-width: 900px) 100vw, 33vw" style={{ width: '100%', height: '100%', objectFit: 'cover' }} /></div>
-                  <div className="ilm-post-body">
-                    <div className="ilm-post-date">{p.date}</div>
-                    <h3>{p.title}</h3>
-                    <p>{p.excerpt}</p>
-                  </div>
-                </Link>
-              ))}
+            <h2 className="ile-h2 ile-center">More Stories Like This</h2>
+            <div className="ilm-blog-grid ilb-related">
+              {related.map((p) => <PostCard key={p.slug} post={p} />)}
             </div>
           </div>
         </section>

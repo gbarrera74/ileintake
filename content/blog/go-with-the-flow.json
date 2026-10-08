@@ -1,0 +1,53 @@
+{
+ "slug": "go-with-the-flow",
+ "title": "Go with the Flow!",
+ "isoDate": "2021-12-24",
+ "date": "December 24, 2021",
+ "author": "The ILE Team",
+ "excerpt": "This is one of the most natural and unique attractions in Ireland.  It can be found far off the beaten track and it is nestled deeply below...",
+ "cover": "/wp-images/2021/12/Donegal-Waterfall-1.webp",
+ "topics": [
+  "irish-culture"
+ ],
+ "places": [],
+ "year": 2021,
+ "readMinutes": 2,
+ "legacyCategories": [
+  "Ireland",
+  "Student Blog"
+ ],
+ "blocks": [
+  {
+   "t": "p",
+   "html": "Tucked away in Largy, Donegal is an incredible secret waterfall. It is one of the most natural and unique attractions in Ireland. It can be found far off the beaten track and it is nestled deeply below the majestic Slieve Leauge cliffs."
+  },
+  {
+   "t": "p",
+   "html": "The waterfall is about 3 miles from Killybegs and about 3 1/2 miles east of the town of Kilcar. It is in a cave near the Atlantic Ocean, so it is <strong>VERY</strong> important to check the timetable for tides, as it can be dangerous. However, if you time it just right, then the scenery will be well worth it."
+  },
+  {
+   "t": "p",
+   "html": "The waterfall is about 165 feet and while it is not a huge cascade, you can sometimes see how the sun finds a perfect breakthrough in the cave's opening and highlights this beautiful masterpiece. And as always, one of the most important things to remember is to preserve the area and leave no trace behind."
+  },
+  {
+   "t": "p",
+   "html": "If you are lucky and patient enough to find it on your next trip with <a href=\"https://junipertours.com/\" target=\"_blank\" rel=\"noopener noreferrer\">Juniper Tours</a>, then you will see why this is such a magical destination and a sight to behold. Good and luck and do not listen to TLC when you are trying to discover this amazing waterfall."
+  },
+  {
+   "t": "p",
+   "html": "<em>Written by Taryn Harrison</em>"
+  },
+  {
+   "t": "img",
+   "src": "/wp-images/2021/12/Donegal-Waterfall.webp",
+   "alt": "Secret Waterfall",
+   "w": 1400,
+   "h": 1035
+  },
+  {
+   "t": "video",
+   "provider": "youtube",
+   "id": "-cYCSwjMbRc"
+  }
+ ]
+}

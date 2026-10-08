@@ -1,0 +1,82 @@
+{
+ "slug": "land-a-special-gift-with-landmark",
+ "title": "Land a Special Gift with Landmark",
+ "isoDate": "2021-12-23",
+ "date": "December 23, 2021",
+ "author": "The ILE Team",
+ "excerpt": "Our premier United States Partner is offering a very generous Holiday Special to an incredible destination...",
+ "cover": "/wp-images/2021/10/landmark.webp",
+ "topics": [
+  "holidays"
+ ],
+ "places": [],
+ "year": 2021,
+ "readMinutes": 1,
+ "legacyCategories": [
+  "Student Blog"
+ ],
+ "blocks": [
+  {
+   "t": "p",
+   "html": "Our premier United States Partner is offering a very generous Holiday Special to Irish Life Experience applicants, alumni, family, and friends."
+  },
+  {
+   "t": "p",
+   "html": "<a href=\"https://landmarkeducationaltours.com/\" target=\"_blank\" rel=\"noopener noreferrer\">Landmark Educational Tours</a> is offering <strong>$729</strong> per paying traveler to Washington, DC for groups of 50 students and 5 teachers within 250 miles of this amazing destination."
+  },
+  {
+   "t": "p",
+   "html": "The package includes:"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "Roundtrip ground transportation.",
+    "Paid attractions with two guided monument tours.",
+    "Arlington National Cemetery Tram, Ford's Theatre, George Washington's Mount Vernon Estate, and the International Spy Museum.",
+    "2 nights of hotel accommodations.",
+    "8 meals-2 breakfasts, 3 lunches, and 3 sit-down dinners.",
+    "Landmark Tour Manager.",
+    "Landmark's 24-hour Emergency Hotline.",
+    "Landmark string bag, reusable water bottle, and safety bracelet.",
+    "All taxes and gratuities."
+   ]
+  },
+  {
+   "t": "p",
+   "html": "<a href=\"https://landmarkeducationaltours.com/\" target=\"_blank\" rel=\"noopener noreferrer\">Landmark Educational Tours</a> passion is travel to help others along the way to explore the landmarks of the world. It is an experiential education that remains a unique, but impactful experience for students."
+  },
+  {
+   "t": "p",
+   "html": "When you choose to embark with <a href=\"http://www.landmarkeducationaltours.com/\" target=\"_blank\" rel=\"noopener noreferrer\">Landmark Educational Tours</a>, they are committed to providing a safe and memorable experience for all travelers. They offer elite service from their seasoned travelers to leaders that provide a solution to group trip organizers’ travel needs."
+  },
+  {
+   "t": "p",
+   "html": "Please call 888-886-2781 for more information on this amazing offer and to learn about available travel dates."
+  },
+  {
+   "t": "p",
+   "html": "<em>Written by Taryn Harrison</em>"
+  },
+  {
+   "t": "gallery",
+   "images": [
+    {
+     "t": "img",
+     "src": "/wp-images/2021/12/GettyImages-497322993-598b2ad403f4020010ae0a08.webp",
+     "alt": "Washington DC #1",
+     "w": 1400,
+     "h": 934
+    },
+    {
+     "t": "img",
+     "src": "/wp-images/2021/12/0117fd912c6e5a1af39040c74df4bac7.webp",
+     "alt": "Washington DC #2",
+     "w": 1400,
+     "h": 787
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,78 @@
+{
+ "slug": "meet-clare-broderick",
+ "title": "Meet Clare Broderick",
+ "isoDate": "2025-05-06",
+ "date": "May 6, 2025",
+ "author": "The ILE Team",
+ "excerpt": "The talented, Clare Broderick, will be joining the Irish Life Experience Team as a...",
+ "cover": "/wp-images/2022/05/IMG_5065.webp",
+ "topics": [
+  "meet-the-team"
+ ],
+ "places": [],
+ "year": 2025,
+ "readMinutes": 2,
+ "legacyCategories": [
+  "High School 2025",
+  "Student Blog"
+ ],
+ "blocks": [
+  {
+   "t": "p",
+   "html": "Hi Y'all!"
+  },
+  {
+   "t": "p",
+   "html": "I am Clare Broderick, originally from Chicago and now living in New York City. I went to Vanderbilt University to get a degree in biomedical engineering before moving to New York City four years ago to work in life sciences strategy consulting."
+  },
+  {
+   "t": "p",
+   "html": "In my free time, I am the captain of my intramural kickball team, the office expert on happy hours and social events, and an avid Taylor Swift fan."
+  },
+  {
+   "t": "p",
+   "html": "My first experience with the Irish Life Experience was in 2015 after my junior year of high school. I absolutely loved getting to travel and see the country my dad talks so highly about. My sisters had gone on the program before me and I could not believe it was finally my turn! I made incredible friends and have been eternally grateful for the program that changed my life."
+  },
+  {
+   "t": "p",
+   "html": "I was thrilled to come back last summer as the Irish Dance Teacher and continue that role this year! I love teaching the students to dance, especially those who have no experience. I grew up dancing with the Mullane Godley School and competed at the regional, national, and world levels. This past year, I found the New York Studio of Irish Step Dance to continue dancing! I love to perform for St. Paddy's Day and have absolutely loved getting back into dancing as an adult. I hope I can pass just some of the joy dancing gives me onto the students in a short few weeks."
+  },
+  {
+   "t": "p",
+   "html": "I absolutely cannot wait for Irish Life Experience 2025! It is going to be an amazing summer and I am honored to return to experience it again."
+  },
+  {
+   "t": "img",
+   "src": "/wp-images/2022/05/IMG_6666.webp",
+   "alt": "Headshot-Clare Broderick",
+   "w": 931,
+   "h": 1400
+  },
+  {
+   "t": "gallery",
+   "images": [
+    {
+     "t": "img",
+     "src": "/wp-images/2023/05/IMG_2436.webp",
+     "alt": "Giant's Causeway-Clare 2015",
+     "w": 1050,
+     "h": 1400
+    },
+    {
+     "t": "img",
+     "src": "/wp-images/2023/05/48EB1283-7671-4AD7-B07B-8312B41751FE.webp",
+     "alt": "Giant's Causeway-Clare 2022",
+     "w": 1120,
+     "h": 1400
+    },
+    {
+     "t": "img",
+     "src": "/wp-images/2023/05/IMG_5407-rotated.webp",
+     "alt": "Irish Dancing-Clare and Sisters",
+     "w": 1050,
+     "h": 1400
+    }
+   ]
+  }
+ ]
+}

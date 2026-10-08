@@ -1,0 +1,47 @@
+{
+ "slug": "special-holiday-offer-for-travel",
+ "title": "Special Holiday Offer for Travel",
+ "isoDate": "2021-12-13",
+ "date": "December 13, 2021",
+ "author": "The ILE Team",
+ "excerpt": "Are you looking for an amazing and relaxing getaway to a tropical destination?  Now is your chance to book an incredible vacation...",
+ "cover": "/wp-images/2021/10/goblue.webp",
+ "topics": [
+  "holidays"
+ ],
+ "places": [],
+ "year": 2021,
+ "readMinutes": 1,
+ "legacyCategories": [
+  "Student Blog"
+ ],
+ "blocks": [
+  {
+   "t": "p",
+   "html": "Go Blue Tours is one of are incredible partners and a fantastic company specializing in Spring Break Tours to beautiful and popular spots, such as the Bahamas, Cabo, Cancun, Puerto Vallarta, and Punta Cana."
+  },
+  {
+   "t": "p",
+   "html": "They pride themselves in only offering top notch excursions, resorts, and travel arrangements at the lowest prices. If you find the same package at a lower price, they will also price match the vacation."
+  },
+  {
+   "t": "p",
+   "html": "They also know the best options for Spring Breakers looking to enjoy the nightlife and for families looking for a relaxing and friendly getaway. They been doing this a long time and are the experts in the industry."
+  },
+  {
+   "t": "p",
+   "html": "This Holiday Season, they are offering <strong>$100 OFF</strong> per person to any Irish Life Experience alumni and parents of students to help plan their dream vacation if booked by January 1st, 2022. You will need to reference your booking code or confirmation of participation."
+  },
+  {
+   "t": "p",
+   "html": "What a wonderful offer to take advantage of with <a href=\"https://gobluetours.com/\" target=\"_blank\" rel=\"noopener noreferrer\">Go Blue Tours</a> during the Irish Life Experience Advent-ure."
+  },
+  {
+   "t": "img",
+   "src": "/wp-images/2021/10/goblue.webp",
+   "alt": "Go Blue Tours Logo",
+   "w": 1400,
+   "h": 1366
+  }
+ ]
+}

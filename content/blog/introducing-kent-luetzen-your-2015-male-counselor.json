@@ -1,0 +1,51 @@
+{
+ "slug": "introducing-kent-luetzen-your-2015-male-counselor",
+ "title": "Introducing Kent Luetzen-Your 2015 Male Counselor",
+ "isoDate": "2015-04-12",
+ "date": "April 12, 2015",
+ "author": "The ILE Team",
+ "excerpt": "Raised in the quiet state of North Dakota, Kent was ready to get out and explore the rest of the world. He got his first international experience when he was a…",
+ "cover": "/wp-images/2015/04/image1.webp",
+ "topics": [
+  "meet-the-team"
+ ],
+ "places": [],
+ "year": 2015,
+ "readMinutes": 2,
+ "legacyCategories": [
+  "High School 2015"
+ ],
+ "blocks": [
+  {
+   "t": "gallery",
+   "images": [
+    {
+     "t": "img",
+     "src": "/wp-images/2015/04/image1.webp",
+     "alt": "Kent Luetzen",
+     "w": 1382,
+     "h": 1400
+    },
+    {
+     "t": "img",
+     "src": "/wp-images/2015/04/image2.webp",
+     "alt": "image2",
+     "w": 1400,
+     "h": 1037
+    }
+   ]
+  },
+  {
+   "t": "p",
+   "html": "Raised in the quiet state of North Dakota, Kent was ready to get out and explore the rest of the world. He got his first international experience when he was a junior in high school, where he spent three weeks traveling Italy with his family. Since then he has been infected with the travel bug. During college, at the University of North Dakota, he was involved with the Study Abroad Program. He spent six months in Australia and fell in love with surfing, marine wildlife, and the beach. After graduating college in 2014, he spent the summer in Norway where he was a contestant in Norway’s number one reality show, “Alt For Norge.”"
+  },
+  {
+   "t": "p",
+   "html": "Besides traveling, Kent enjoys photography, watching movies, skiing, camping, music, social media, and being outside in the sun. Some random facts about Kent are that he likes watching the Bachelor and Survivor, he is claustrophobic, he is good at impersonating people’s dance moves, and he likes the smell of dirt."
+  },
+  {
+   "t": "p",
+   "html": "He currently lives in Polson, Montana working in Special Education at the the Polson Middle School. In his future, he plans on working behind the scenes in film and TV as a Production Assistant. Kent is very excited to be a part of #ILE15 this summer and can’t wait to make some amazing memories!"
+  }
+ ]
+}

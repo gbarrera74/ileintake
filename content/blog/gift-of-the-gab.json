@@ -1,0 +1,60 @@
+{
+ "slug": "gift-of-the-gab",
+ "title": "Gift of the Gab",
+ "isoDate": "2022-07-09",
+ "date": "July 9, 2022",
+ "author": "ILE Diary",
+ "excerpt": "Many of our students do not need the \"gift of the gab,\" but they had the opportunity to kiss...",
+ "cover": "/wp-images/2022/07/image-4.webp",
+ "topics": [
+  "summer-diaries",
+  "holidays"
+ ],
+ "places": [
+  "cork-blarney",
+  "waterford"
+ ],
+ "year": 2022,
+ "readMinutes": 2,
+ "legacyCategories": [
+  "High School 2022",
+  "Student Blog"
+ ],
+ "blocks": [
+  {
+   "t": "p",
+   "html": "Today, the students jumped onto the bus right after a quick breakfast. Then, the group drove to Kinsale in County Cork and toured Charles Fort. Once the tour ended, the group went into the beautiful seaside town of Kinsale. Students had the opportunity to shop at a local farmer’s market and indulged in some delicious ice-cream."
+  },
+  {
+   "t": "p",
+   "html": "The next stop was Blarney Castle. Students were excited to climb to the top of the castle and kiss the Blarney Stone, where legend says they are bestowed with the gift of the gab. They did seem pretty talkative after. Sorry parents! The grounds were beautiful, with a garden to explore."
+  },
+  {
+   "t": "p",
+   "html": "Once the Irish Life Experience loaded the bus, they headed to the city of Cork for dinner. Everyone was given a stipend for dinner and they took off to explore the bustling metropolis at their own pace. They got back on the bus at 7:15 PM and made the drive back to Waterford. The journey back to Waterford was eventful-filled with lots of singing and mad dance moves from Miles and Taryn."
+  },
+  {
+   "t": "p",
+   "html": "Kids jumped off the bus, ready to continue their fun by playing some basketball on campus. All we can say is that we think that the Blarney Stone did in fact work!"
+  },
+  {
+   "t": "gallery",
+   "images": [
+    {
+     "t": "img",
+     "src": "/wp-images/2022/07/image.webp",
+     "alt": "Charles Fort-Packed Lunch Group 2022",
+     "w": 1400,
+     "h": 1385
+    },
+    {
+     "t": "img",
+     "src": "/wp-images/2022/07/image.webp",
+     "alt": "Charles Fort-Group 2022",
+     "w": 1400,
+     "h": 1385
+    }
+   ]
+  }
+ ]
+}

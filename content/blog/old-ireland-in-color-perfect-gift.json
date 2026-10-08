@@ -1,0 +1,78 @@
+{
+ "slug": "old-ireland-in-color-perfect-gift",
+ "title": "Old Ireland in Color-Perfect Gift!",
+ "isoDate": "2021-12-10",
+ "date": "December 10, 2021",
+ "author": "The ILE Team",
+ "excerpt": "If you are looking for the perfect Irish gift, then look no further.  Old Ireland in Color will bring you so much visual joy...",
+ "cover": "/wp-images/2021/11/35468482-8929173-image-a-21_1604927683046.webp",
+ "topics": [
+  "holidays"
+ ],
+ "places": [],
+ "year": 2021,
+ "readMinutes": 1,
+ "legacyCategories": [
+  "Ireland"
+ ],
+ "blocks": [
+  {
+   "t": "p",
+   "html": "<em>Old Ireland in Colour</em> celebrates the rich history of Ireland and the Irish through a color restoration of stunning images of all walks of Irish life, and the Irish abroad, throughout the nineteenth and twentieth centuries."
+  },
+  {
+   "t": "p",
+   "html": "With over 170 photographs from all four provinces meticulously colorized by John Breslin through a combination of cutting-edge artificial intelligence technology and his own historical research, each image has been exquisitely transformed and brought to life. Each breathtaking picture has been captioned by historian, Sarah-Ann-Buckley, and revitalizes scenes we thought we knew."
+  },
+  {
+   "t": "p",
+   "html": "Since the project began, it has gone viral on social media-gaining more than 45,000 followers on Facebook and 55,000 followers on Instagram."
+  },
+  {
+   "t": "p",
+   "html": "If you are looking for the perfect Irish gift, then look no further. You can purchase it on Amazon for about $25. I guarantee it will bring you a lot of visual joy and make someone in your life very happy."
+  },
+  {
+   "t": "p",
+   "html": "<em>Written by Taryn Harrison</em>"
+  },
+  {
+   "t": "gallery",
+   "images": [
+    {
+     "t": "img",
+     "src": "/wp-images/2021/11/35468482-8929173-image-a-21_1604927683046.webp",
+     "alt": "Boys",
+     "w": 1400,
+     "h": 995
+    },
+    {
+     "t": "img",
+     "src": "/wp-images/2021/11/61XPQUdx0VL.webp",
+     "alt": "Irish Ladies in Claddagh",
+     "w": 1400,
+     "h": 1013
+    }
+   ]
+  },
+  {
+   "t": "gallery",
+   "images": [
+    {
+     "t": "img",
+     "src": "/wp-images/2021/11/57abe9c3b44b810ef53ed7516ae2a0f1.webp",
+     "alt": "Irish Ladies with Cart",
+     "w": 1400,
+     "h": 1034
+    },
+    {
+     "t": "img",
+     "src": "/wp-images/2021/11/619h4wpK0EL.webp",
+     "alt": "Hurling Team",
+     "w": 1400,
+     "h": 1055
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,29 @@
+{
+ "slug": "application-counselor",
+ "title": "Application – Counselor/Advisor",
+ "isoDate": "2009-11-05",
+ "date": "November 5, 2009",
+ "author": "The ILE Team",
+ "excerpt": "Interested in joining the Irish Life Experience as a counselor or advisor? This older application form has been retired — please get in touch and we will send you…",
+ "cover": null,
+ "topics": [
+  "program-news"
+ ],
+ "places": [],
+ "year": 2009,
+ "readMinutes": 1,
+ "legacyCategories": [
+  "Applications"
+ ],
+ "blocks": [
+  {
+   "t": "p",
+   "html": "Interested in joining the Irish Life Experience as a counselor or advisor? This older application form has been retired — please get in touch and we will send you the current details."
+  },
+  {
+   "t": "button",
+   "href": "/contact/",
+   "label": "Contact the ILE team"
+  }
+ ]
+}

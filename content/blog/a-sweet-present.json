@@ -1,0 +1,43 @@
+{
+ "slug": "a-sweet-present",
+ "title": "A Sweet Present",
+ "isoDate": "2021-12-15",
+ "date": "December 15, 2021",
+ "author": "The ILE Team",
+ "excerpt": "Have you heard of Selection Boxes?  See why the Irish love these special gifts...",
+ "cover": "/wp-images/2021/12/71TC0NqxtiL._SL1000_.webp",
+ "topics": [
+  "holidays"
+ ],
+ "places": [],
+ "year": 2021,
+ "readMinutes": 1,
+ "legacyCategories": [
+  "Ireland"
+ ],
+ "blocks": [
+  {
+   "t": "p",
+   "html": "Many Irish people have selected this tradition as one of their favorites. Have you heard of it? While quite foreign to Americans, every Holiday Season grocery stores around the Emerald Isle stock these mouth-melting treasures, called Selection Boxes."
+  },
+  {
+   "t": "p",
+   "html": "It is no surprise that these rectangle shaped gifts filled with delicious chocolate bars are always a hit carefully wrapped underneath the tree. And what could be better than indulging in some sugary goodness, while opening presents, and watching movies with your family on Christmas morning?"
+  },
+  {
+   "t": "p",
+   "html": "From Aeros, to Crunchies, to Curly Wurlies, there is a plethora to choose from on Amazon. We hope Santa will not disappoint and you will consider asking him for these delicious treats. We know you will like it a choco-late."
+  },
+  {
+   "t": "p",
+   "html": "<em>Written by Taryn Harrison</em>"
+  },
+  {
+   "t": "img",
+   "src": "/wp-images/2021/12/Mondelez-ditches-plastic-trays-from-its-selection-boxes-in-UK-Ireland-this-Christmas.webp",
+   "alt": "Selection Box #2",
+   "w": 1400,
+   "h": 1155
+  }
+ ]
+}

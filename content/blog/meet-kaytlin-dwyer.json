@@ -1,0 +1,71 @@
+{
+ "slug": "meet-kaytlin-dwyer",
+ "title": "Meet Kaytlin Dwyer",
+ "isoDate": "2026-05-07",
+ "date": "May 7, 2026",
+ "author": "The ILE Team",
+ "excerpt": "I am especially looking forward to making lasting memories, building connections, and celebrating Irish culture in a whole new way...",
+ "cover": "/wp-images/2026/05/OVERALLFAV-1-scaled.webp",
+ "topics": [
+  "meet-the-team"
+ ],
+ "places": [],
+ "year": 2026,
+ "readMinutes": 1,
+ "legacyCategories": [
+  "High School 2026",
+  "Student Blog"
+ ],
+ "blocks": [
+  {
+   "t": "p",
+   "html": "Hello!"
+  },
+  {
+   "t": "p",
+   "html": "My name is Kaytlin Dwyer, and I am from Springdale, Arkansas. I am a graduating senior at the University of Arkansas, where I majored in Anthropology, a field that has deepened my appreciation for culture, history, and human connection."
+  },
+  {
+   "t": "p",
+   "html": "I am also an Open Champion Irish dancer and have been competing and performing for 17 years. Irish dance has been such a meaningful part of my life, shaping not only my discipline and work ethic but also my love for Irish culture and traditions."
+  },
+  {
+   "t": "p",
+   "html": "This will be my first time traveling to Ireland, which makes this experience even more special. I am incredibly excited to finally visit a place that has been such a big part of my life through dance. I feel so grateful to share this journey with such an amazing group, and I can not wait to meet everyone, teach some Irish dance, and experience all that Ireland has to offer together."
+  },
+  {
+   "t": "p",
+   "html": "I am especially looking forward to making lasting memories, building connections, and celebrating Irish culture in a whole new way!"
+  },
+  {
+   "t": "p",
+   "html": "See you soon!"
+  },
+  {
+   "t": "img",
+   "src": "/wp-images/2026/05/OVERALLFAV-scaled.webp",
+   "alt": "Kaytlin D. at University of Arkansas Headshot",
+   "w": 933,
+   "h": 1400
+  },
+  {
+   "t": "gallery",
+   "images": [
+    {
+     "t": "img",
+     "src": "/wp-images/2026/05/Screenshot-2026-05-06-at-10.22.58-AM.webp",
+     "alt": "Kaytlin D. Irish Dancing",
+     "w": 930,
+     "h": 1400
+    },
+    {
+     "t": "img",
+     "src": "/wp-images/2026/05/1Fave-scaled.webp",
+     "alt": "A woman in a red dress and high heels stands smiling near a black stone fountain with statues of wild boars on rocks behind her.",
+     "w": 933,
+     "h": 1400
+    }
+   ]
+  }
+ ]
+}

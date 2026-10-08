@@ -1,0 +1,115 @@
+{
+ "slug": "meet-joy-smits",
+ "title": "Meet Joy Smits",
+ "isoDate": "2026-05-06",
+ "date": "May 6, 2026",
+ "author": "The ILE Team",
+ "excerpt": "I am especially excited to help new students feel welcomed, comfortable, and ready to make the most of their experience in Ireland...",
+ "cover": "/wp-images/2026/05/IMG_0887-scaled.webp",
+ "topics": [
+  "meet-the-team"
+ ],
+ "places": [],
+ "year": 2026,
+ "readMinutes": 2,
+ "legacyCategories": [
+  "High School 2026",
+  "Student Blog"
+ ],
+ "blocks": [
+  {
+   "t": "p",
+   "html": "Hi!"
+  },
+  {
+   "t": "p",
+   "html": "My name is Joy Smits, and I went on the Irish Life Experience in 2024 and will be returning this summer as one of your Junior Counselors."
+  },
+  {
+   "t": "p",
+   "html": "I am originally from Shoreline, Washington, and I am going to be a Junior at Gonzaga University, where I am studying Marketing. I have always been really interested in sports and entertainment, and after I graduate, I hope to work in the sports industry in some capacity."
+  },
+  {
+   "t": "p",
+   "html": "I love going to concerts, spending time with friends, and watching basketball-especially when I get to cheer on my favorite teams with people I love. I am so excited to head back to Ireland with the ILE, reconnect with the program, and make even more amazing memories this summer."
+  },
+  {
+   "t": "p",
+   "html": "A few fun facts about me: I love hot dogs, I have set a goal to read 25 books this year, and I really enjoy watercolor painting in my free time. My go-to karaoke song is “Valerie,” and one of my long-term dreams is to learn how to do a backflip (Safely, of course!)."
+  },
+  {
+   "t": "p",
+   "html": "I can not wait to meet everyone, share this experience, and help make this summer just as special as the last one!"
+  },
+  {
+   "t": "p",
+   "html": "Go Zags!"
+  },
+  {
+   "t": "img",
+   "src": "/wp-images/2026/05/92A068DC-E5B7-48F8-AADB-3BEDD261F35D.webp",
+   "alt": "Joy S. at the Rock of Cashel",
+   "w": 1400,
+   "h": 1400
+  },
+  {
+   "t": "gallery",
+   "images": [
+    {
+     "t": "img",
+     "src": "/wp-images/2026/05/IMG_1509-scaled.webp",
+     "alt": "Joy S. at the Poulnabrone Dolmen",
+     "w": 1400,
+     "h": 933
+    },
+    {
+     "t": "img",
+     "src": "/wp-images/2026/05/IMG_1249-scaled.webp",
+     "alt": "Joy S. at Croke Park",
+     "w": 1400,
+     "h": 933
+    },
+    {
+     "t": "img",
+     "src": "/wp-images/2026/05/IMG_0893-scaled.webp",
+     "alt": "Joy S. at the Giant's Causeway",
+     "w": 1400,
+     "h": 933
+    }
+   ]
+  },
+  {
+   "t": "gallery",
+   "images": [
+    {
+     "t": "img",
+     "src": "/wp-images/2026/05/IMG_0955-scaled.webp",
+     "alt": "Joy S. at Gonzaga",
+     "w": 1050,
+     "h": 1400
+    },
+    {
+     "t": "img",
+     "src": "/wp-images/2026/05/IMG_6464-preview-scaled.webp",
+     "alt": "Joy S. and Friend at Gonzaga",
+     "w": 1050,
+     "h": 1400
+    },
+    {
+     "t": "img",
+     "src": "/wp-images/2026/05/IMG_6367-preview-scaled.webp",
+     "alt": "Joy S. Selfie",
+     "w": 1050,
+     "h": 1400
+    },
+    {
+     "t": "img",
+     "src": "/wp-images/2026/05/DSC02719-scaled.webp",
+     "alt": "Joy S. and Friends at Gonzaga",
+     "w": 1400,
+     "h": 1050
+    }
+   ]
+  }
+ ]
+}

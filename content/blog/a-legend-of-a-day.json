@@ -1,0 +1,76 @@
+{
+ "slug": "a-legend-of-a-day",
+ "title": "A Legend of a Day",
+ "isoDate": "2022-07-18",
+ "date": "July 18, 2022",
+ "author": "ILE Diary",
+ "excerpt": "The Giant's Causeway and Antrim Coast tour is always a popular adventure for many of the Irish Life Experience students and...",
+ "cover": "/wp-images/2022/07/July-14-5.webp",
+ "topics": [
+  "summer-diaries"
+ ],
+ "places": [
+  "northern-ireland"
+ ],
+ "year": 2022,
+ "readMinutes": 2,
+ "legacyCategories": [
+  "High School 2022",
+  "Student Blog"
+ ],
+ "blocks": [
+  {
+   "t": "p",
+   "html": "Today started with an early wake up, but the students said it was one of their favorite days so far. The students were introduced to the beauty of the Antrim coast in Northern Ireland. The bus loaded up at 8:00 AM to set off for a busy day of exploration."
+  },
+  {
+   "t": "p",
+   "html": "The group started with the Dark Hedges, a beautiful path of beech trees that were featured in HBO’s <em>Game of Thrones. </em>The kids had a chance to walk the path, stretch their legs, and get some photos. There was a field of cows along the path, and some students even fed the cows some grass. Keira said seeing the cows reminded her of home and was so happy to feed them."
+  },
+  {
+   "t": "p",
+   "html": "The students enjoyed a picnic lunch at the site of Dunluce Castle. Dunluce was originally built in the 13th-century, but the current remaining structure dates back to the 16th and 17th-century. After filling their bellies and getting some photos of the historic site, they continued on their tour of Northern Ireland."
+  },
+  {
+   "t": "p",
+   "html": "Next up was the Giant’s Causeway, a favorite stop for every ILE'er. Legend has it that Irish hero Fionn mac Cumhaill created the bridge to fight a giant in Scotland, but upon realizing his size Fionn ran back along the Causeway so fast it disintegrated under his feet. The students had time to walk along the coast and relax on the rocks."
+  },
+  {
+   "t": "p",
+   "html": "After all of the hiking today, the kids were rewarded with free time in the small town of Ballycastle. They were given a stipend for dinner, and they were off to explore. It was another exhausting day, but the students boarded the bus back to Dublin with smiles on their faces."
+  },
+  {
+   "t": "img",
+   "src": "/wp-images/2022/07/July-14-1-e1658184240727.webp",
+   "alt": "Dark Hedges-Students Walking 2022",
+   "w": 1050,
+   "h": 1400
+  },
+  {
+   "t": "gallery",
+   "images": [
+    {
+     "t": "img",
+     "src": "/wp-images/2022/07/July-14.webp",
+     "alt": "Dunluce Castle-2022",
+     "w": 1400,
+     "h": 1050
+    },
+    {
+     "t": "img",
+     "src": "/wp-images/2022/07/July-14.webp",
+     "alt": "Giant's Organ-Group 2022",
+     "w": 1400,
+     "h": 1050
+    },
+    {
+     "t": "img",
+     "src": "/wp-images/2022/07/July-14.webp",
+     "alt": "Giant's Causeway-2022",
+     "w": 1400,
+     "h": 1050
+    }
+   ]
+  }
+ ]
+}

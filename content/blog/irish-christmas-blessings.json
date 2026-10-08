@@ -1,0 +1,82 @@
+{
+ "slug": "irish-christmas-blessings",
+ "title": "Irish Christmas Blessings",
+ "isoDate": "2021-12-24",
+ "date": "December 24, 2021",
+ "author": "The ILE Team",
+ "excerpt": "Enjoy a few beautiful Irish Christmas blessings this Holiday Season.",
+ "cover": "/wp-images/2021/12/80EDB0F2-645C-49B4-9E17-5E054666B8DA.webp",
+ "topics": [
+  "holidays"
+ ],
+ "places": [],
+ "year": 2021,
+ "readMinutes": 1,
+ "legacyCategories": [
+  "Ireland",
+  "Student Blog"
+ ],
+ "blocks": [
+  {
+   "t": "gallery",
+   "images": [
+    {
+     "t": "img",
+     "src": "/wp-images/2021/12/Pinterest-Size-May-the-Blessings-of-Christmas-be-With-You.webp",
+     "alt": "Irish Christmas Blessing #1",
+     "w": 932,
+     "h": 1400
+    },
+    {
+     "t": "img",
+     "src": "/wp-images/2021/12/Pinterest-Size-The-Light-of-the-Christmas-Star-to-you.webp",
+     "alt": "Irish Christmas Blessing #2",
+     "w": 932,
+     "h": 1400
+    }
+   ]
+  },
+  {
+   "t": "gallery",
+   "images": [
+    {
+     "t": "img",
+     "src": "/wp-images/2021/12/Pinterest-Size-May-you-be-blessed-with-the-spirit-of-the-season.webp",
+     "alt": "Irish Christmas Blessing #3",
+     "w": 932,
+     "h": 1400
+    },
+    {
+     "t": "img",
+     "src": "/wp-images/2021/12/Pinterest-Size-This-Christmas-may-you-have…-Walls-for-the-wind-.webp",
+     "alt": "Irish Christmas Blessing #4",
+     "w": 932,
+     "h": 1400
+    }
+   ]
+  },
+  {
+   "t": "gallery",
+   "images": [
+    {
+     "t": "img",
+     "src": "/wp-images/2021/12/Pinterest-Size-The-Magic-of-Christmas-Lingers-On.webp",
+     "alt": "Irish Christmas Blessing #5",
+     "w": 932,
+     "h": 1400
+    },
+    {
+     "t": "img",
+     "src": "/wp-images/2021/12/Pinterest-Size-May-you-never-forget-what-is-worth-remembering-Portrait-Greeting-Card.webp",
+     "alt": "Irish Christmas Blessing #6",
+     "w": 932,
+     "h": 1400
+    }
+   ]
+  },
+  {
+   "t": "p",
+   "html": "Thank you, Irish American Mom!"
+  }
+ ]
+}

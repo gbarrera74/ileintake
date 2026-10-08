@@ -1,0 +1,56 @@
+{
+ "slug": "meet-sarah-klaus",
+ "title": "Meet Sarah Klaus",
+ "isoDate": "2025-05-05",
+ "date": "May 5, 2025",
+ "author": "The ILE Team",
+ "excerpt": "I am honored and excited to Irish-up my summer with Irish Life Experience. I can't wait to meet everyone...",
+ "cover": "/wp-images/2025/05/IMG_2461-scaled.webp",
+ "topics": [
+  "meet-the-team"
+ ],
+ "places": [],
+ "year": 2025,
+ "readMinutes": 1,
+ "legacyCategories": [
+  "High School 2025",
+  "Student Blog"
+ ],
+ "blocks": [
+  {
+   "t": "p",
+   "html": "Hi Everyone!"
+  },
+  {
+   "t": "p",
+   "html": "Sarah Klaus here! Originally from Colorado, but I now reside in Western Montana, where I teach 4th Grade."
+  },
+  {
+   "t": "p",
+   "html": "In my free time, I enjoy biking, crafting, napping, and skiing. I consider myself a semi-professional bad-joke-teller with a long-term life goal of never growing up."
+  },
+  {
+   "t": "p",
+   "html": "I am honored and excited to Irish-up my summer with Irish Life Experience. I can't wait to meet everyone in a few short weeks!"
+  },
+  {
+   "t": "gallery",
+   "images": [
+    {
+     "t": "img",
+     "src": "/wp-images/2025/05/IMG_2461-scaled.webp",
+     "alt": "Sarah Candid",
+     "w": 1400,
+     "h": 1050
+    },
+    {
+     "t": "img",
+     "src": "/wp-images/2025/05/received_320131662698077-scaled.webp",
+     "alt": "Sarah Headstand",
+     "w": 1400,
+     "h": 1050
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,71 @@
+{
+ "slug": "meet-liam-bevan",
+ "title": "Meet Liam Bevan",
+ "isoDate": "2026-05-05",
+ "date": "May 5, 2026",
+ "author": "The ILE Team",
+ "excerpt": "I am one of your Junior Counselors and I can not wait to meet you all this summer...",
+ "cover": "/wp-images/2026/05/IMG_2272-scaled.webp",
+ "topics": [
+  "meet-the-team"
+ ],
+ "places": [],
+ "year": 2026,
+ "readMinutes": 1,
+ "legacyCategories": [
+  "High School 2026",
+  "Student Blog"
+ ],
+ "blocks": [
+  {
+   "t": "p",
+   "html": "Hi Everyone!"
+  },
+  {
+   "t": "p",
+   "html": "I’m Liam, and I will be one of your Junior Counselors helping you adjust to Ireland! I will be 17 at the time that we leave for Ireland, and I am super excited to meet you all!"
+  },
+  {
+   "t": "p",
+   "html": "I am from southwest Montana, and have been doing the Irish Life Experience Program for two years, making this my third. I am super excited to see everyone going to a new (Or familiar) place!"
+  },
+  {
+   "t": "p",
+   "html": "I am currently a Ski Patroller in training and am a certified Wilderness First Responder. I like to ski, go driving, and play games with my friends. A fun fact about me is that although I am from Montana, I go to school on the East Coast."
+  },
+  {
+   "t": "p",
+   "html": "And a personal tip from me is to make sure to bring a card game so that you can find common interests with some of the other travelers!"
+  },
+  {
+   "t": "p",
+   "html": "See you soon!"
+  },
+  {
+   "t": "img",
+   "src": "/wp-images/2026/05/IMG_2977-scaled.webp",
+   "alt": "Liam B. at Ladies View",
+   "w": 1400,
+   "h": 933
+  },
+  {
+   "t": "gallery",
+   "images": [
+    {
+     "t": "img",
+     "src": "/wp-images/2026/05/IMG_3089-scaled.webp",
+     "alt": "Joey and Liam at Inch Beach",
+     "w": 1400,
+     "h": 933
+    },
+    {
+     "t": "img",
+     "src": "/wp-images/2026/05/IMG_3358-scaled.webp",
+     "alt": "Liam and Taryn at the Cliffs of Moher",
+     "w": 1400,
+     "h": 933
+    }
+   ]
+  }
+ ]
+}

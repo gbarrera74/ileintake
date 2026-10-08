@@ -1,0 +1,52 @@
+{
+ "slug": "meet-helen-tonra",
+ "title": "Meet Helen Tonra",
+ "isoDate": "2025-05-12",
+ "date": "May 12, 2025",
+ "author": "The ILE Team",
+ "excerpt": "Travel, both long-term and short-term, has opened my eyes to the world, and I have enjoyed making friends from all over. For me...",
+ "cover": "/wp-images/2024/02/1-1.webp",
+ "topics": [
+  "meet-the-team"
+ ],
+ "places": [],
+ "year": 2025,
+ "readMinutes": 1,
+ "legacyCategories": [
+  "High School 2025",
+  "Student Blog"
+ ],
+ "blocks": [
+  {
+   "t": "p",
+   "html": "Hi Everyone!"
+  },
+  {
+   "t": "p",
+   "html": "I was born and raised in Dublin but have strong family connections to Mayo and Kerry where I was lucky to spend a lot of time growing up. I took a year out of my studies in University College Dublin before my third year and worked abroad in the US in Chicago and then on Catalina Island, which was amazing."
+  },
+  {
+   "t": "p",
+   "html": "I also spent some time after graduation living in Seville, Spain, where I worked with American High School Students on a Study Abroad Program."
+  },
+  {
+   "t": "p",
+   "html": "I am now pursuing a Master's Degree to be a Secondary School Teacher and hope to qualify in 2025. I currently live in a boarding school in Dublin and help out with the students, which I love."
+  },
+  {
+   "t": "p",
+   "html": "Travel, both long-term and short-term, has opened my eyes to the world, and I have enjoyed making friends from all over. For me, though, there is no place like home, and I have a real love for Irish history and culture. There’s nowhere more beautiful than Ireland in the sunshine!"
+  },
+  {
+   "t": "p",
+   "html": "Looking forward to meeting all of the 2025 ILE Students very soon."
+  },
+  {
+   "t": "img",
+   "src": "/wp-images/2024/02/1.webp",
+   "alt": "Helen Candid #2",
+   "w": 1050,
+   "h": 1400
+  }
+ ]
+}

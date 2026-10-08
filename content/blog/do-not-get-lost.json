@@ -1,0 +1,66 @@
+{
+ "slug": "do-not-get-lost",
+ "title": "Do Not Get Lost!",
+ "isoDate": "2021-12-02",
+ "date": "December 2, 2021",
+ "author": "The ILE Team",
+ "excerpt": "With over 60 of the best attractions to visit on the Emerald Isle, Scratchable Map Ireland is the best souvenir for everyone...",
+ "cover": "/wp-images/2021/12/Scratchable_Map_Ireland_Web-Ready_12_of_62-scaled.webp",
+ "topics": [
+  "irish-culture"
+ ],
+ "places": [],
+ "year": 2021,
+ "readMinutes": 1,
+ "legacyCategories": [
+  "Ireland",
+  "Student Blog"
+ ],
+ "blocks": [
+  {
+   "t": "p",
+   "html": "Many people have bought maps from Bono and U2 and have realized they are rubbish. All of the streets have no name and you will never find what you are looking for unless it is under the Joshua Tree."
+  },
+  {
+   "t": "p",
+   "html": "We have found the perfect solution for you. With over 60 of the best attractions to visit on the Emerald Isle, Scratchable Map Ireland is a unique souvenir for everyone."
+  },
+  {
+   "t": "p",
+   "html": "Irish-owned, by Paul O'Dwyer and hand drawn by talented artist, Cian Corcoran the map contains the must-see places to visit spread throughout the 32 counties of the island. From castles to cliffs and museums to monuments, Ireland has it all."
+  },
+  {
+   "t": "p",
+   "html": "Scratch off the attractions that you have visited to reveal beautiful pictures and use the map to plan your next adventure with the Irish Life Experience and <a href=\"https://junipertours.com/\" target=\"_blank\" rel=\"noopener noreferrer\">Juniper Tours</a>."
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "Visit the passage tomb at Newgrange that is older than the pyramids of Egypt.",
+    "Ride Europe’s largest wooden roller coaster at Tayto Park.",
+    "Climb the 618 steps of the wild island of Skellig Michael to visit its 6th century monastery."
+   ]
+  },
+  {
+   "t": "p",
+   "html": "It truly is a great way to teach yourself geography, track your travels, and have a wonderful keepsake to treasure forever when you order one from their fabulous <a href=\"https://scratchablemapireland.com/collections/all-products\" target=\"_blank\" rel=\"noopener noreferrer\">website</a>."
+  },
+  {
+   "t": "p",
+   "html": "<em>Written by Taryn Harrison</em>"
+  },
+  {
+   "t": "img",
+   "src": "/wp-images/2021/12/Scratchable_Map_Ireland_Web-Ready_12_of_62-scaled.webp",
+   "alt": "",
+   "w": 1400,
+   "h": 933
+  },
+  {
+   "t": "video",
+   "provider": "youtube",
+   "id": "Fsnzb38-NVY"
+  }
+ ]
+}

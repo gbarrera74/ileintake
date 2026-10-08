@@ -1,0 +1,36 @@
+{
+ "slug": "elementor-9873",
+ "title": "ILE Music Videos",
+ "isoDate": "2022-07-09",
+ "date": "July 9, 2022",
+ "author": "ILE Diary",
+ "excerpt": "The students worked hard this week creating wonderful music videos to famous Irish songs...",
+ "cover": "/wp-images/2021/07/mark-lawson-A3KAMmKPq98-unsplash-scaled-1.webp",
+ "topics": [
+  "summer-diaries"
+ ],
+ "places": [],
+ "year": 2022,
+ "readMinutes": 1,
+ "legacyCategories": [
+  "High School 2022",
+  "Student Blog"
+ ],
+ "blocks": [
+  {
+   "t": "video",
+   "provider": "youtube",
+   "id": "ZZ5UI1B6sCg"
+  },
+  {
+   "t": "video",
+   "provider": "youtube",
+   "id": "3OBTC8HhKXw"
+  },
+  {
+   "t": "video",
+   "provider": "youtube",
+   "id": "CUcBHJ8X_M4"
+  }
+ ]
+}

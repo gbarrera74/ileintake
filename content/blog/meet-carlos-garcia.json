@@ -1,0 +1,71 @@
+{
+ "slug": "meet-carlos-garcia",
+ "title": "Meet Carlos Garcia",
+ "isoDate": "2023-05-16",
+ "date": "May 16, 2023",
+ "author": "The ILE Team",
+ "excerpt": "Carlos Garcia from Chihuahua, Mexico is thrilled to be returning to Ireland with the Irish Life Experience Program.  He had an amazing time...",
+ "cover": "/wp-images/2023/05/14115669_10154193280909130_8849996953552968123_o.webp",
+ "topics": [
+  "meet-the-team"
+ ],
+ "places": [],
+ "year": 2023,
+ "readMinutes": 2,
+ "legacyCategories": [
+  "High School 2023",
+  "Student Blog"
+ ],
+ "blocks": [
+  {
+   "t": "p",
+   "html": "¡Hola!"
+  },
+  {
+   "t": "p",
+   "html": "Carlos Perez joins the Irish Life Experience as a Counselor this summer."
+  },
+  {
+   "t": "p",
+   "html": "Carlos is a remote digital freelancer with a passion for traveling and playing video games. He was born in Chihuahua, Mexico, and grew up in Tijuana and the Sacramento, California area. In 2016, he had the opportunity to participate in the Irish Life Experience program, which ignited his passion for exploring new cultures and countries."
+  },
+  {
+   "t": "p",
+   "html": "After finishing high school, Carlos pursued a degree in Mechanical Engineering at a local university. During his studies, he discovered his unrelated passion for Digital Marketing and started working on freelance projects for real estate companies across the US. In 2020, he established himself as a digital marketing service provider for various real estate businesses."
+  },
+  {
+   "t": "p",
+   "html": "When he is not working he loves spending time outdoors, whether it be fishing, horseback riding, or off-roading in the Tarahumara Sierra. He is always looking forward to new adventures and experiences, and he is excited to see where his freelance career and travels will take him in the future."
+  },
+  {
+   "t": "p",
+   "html": "Carlos is thrilled to be returning to Ireland with the Irish Life Experience Program. He had an amazing time in 2016 and is excited to create an unforgettable experience for new students."
+  },
+  {
+   "t": "img",
+   "src": "/wp-images/2023/05/IMG_20210629_212137_2-scaled.webp",
+   "alt": "Mexico-Carlos 2023",
+   "w": 1050,
+   "h": 1400
+  },
+  {
+   "t": "gallery",
+   "images": [
+    {
+     "t": "img",
+     "src": "/wp-images/2023/05/14196181_10154193141989130_5320173448148361594_o.webp",
+     "alt": "Giant's Causeway-Carlos 2016",
+     "w": 1400,
+     "h": 932
+    },
+    {
+     "t": "img",
+     "src": "/wp-images/2023/05/14231948_10154196340779130_3924746938594169003_o.webp",
+     "alt": "Dingle Peninsula-Carlos 2016",
+     "w": 1400,
+     "h": 932
+    }
+   ]
+  }
+ ]
+}

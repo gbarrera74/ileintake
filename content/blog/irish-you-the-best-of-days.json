@@ -1,0 +1,118 @@
+{
+ "slug": "irish-you-the-best-of-days",
+ "title": "Irish you the best of days!",
+ "isoDate": "2023-07-10",
+ "date": "July 10, 2023",
+ "author": "ILE Diary",
+ "excerpt": "Maidin mhaith daoibh go léir as Baile Átha Cliath! Good morning to you all from Dublin...",
+ "cover": "/wp-images/2023/07/IMG_9768-scaled.webp",
+ "topics": [
+  "summer-diaries"
+ ],
+ "places": [
+  "dublin"
+ ],
+ "year": 2023,
+ "readMinutes": 3,
+ "legacyCategories": [
+  "High School 2023",
+  "Student Blog"
+ ],
+ "blocks": [
+  {
+   "t": "p",
+   "html": "<strong>A Beginner's Guide to Irish Phrases</strong>"
+  },
+  {
+   "t": "p",
+   "html": "<em>*The Irish language has the belief that every greeting and farewell should be a blessing, which is just the sweetest, hence why the \"hellos\" translate to \"May God/God and Mary be with you.\"*<br></em>"
+  },
+  {
+   "t": "p",
+   "html": "<strong>Dia dhuit</strong><em>--Hello</em>"
+  },
+  {
+   "t": "p",
+   "html": "<strong>Dia is muire dhuit</strong><em>--response to 'hello'</em>"
+  },
+  {
+   "t": "p",
+   "html": "<strong>Conas atá tú</strong>?--<em>How are you?</em>"
+  },
+  {
+   "t": "p",
+   "html": "<strong>Tá mé</strong>______---<em>I am_____...</em>"
+  },
+  {
+   "t": "p",
+   "html": "<strong>...go maith</strong>--.<em>..good</em>"
+  },
+  {
+   "t": "p",
+   "html": "<strong>...go hainnis</strong>--.<em>..miserable </em>(I sure hope you aren't!)"
+  },
+  {
+   "t": "p",
+   "html": "<strong>...ceart go leor</strong>-<em>-OK</em>"
+  },
+  {
+   "t": "p",
+   "html": "<strong>...go diail</strong>--<em>...wonderful</em>"
+  },
+  {
+   "t": "p",
+   "html": "<strong>Agus tú féin? Conas tánn tú?</strong>--<em>And you? How are you?</em>"
+  },
+  {
+   "t": "p",
+   "html": "<strong>Slán!</strong>-<em>-Goodbye!</em>"
+  },
+  {
+   "t": "p",
+   "html": "Maidin mhaith daoibh go léir as Baile Átha Cliath! Good morning to you all from Dublin!"
+  },
+  {
+   "t": "p",
+   "html": "Everyone got up on this beautiful blustery Irish morning for their first full day in Dublin! We all headed down to breakfast, where we had a great selection of cereals, yogurt, milk, fruit, granola, and scones with jam and butter! Mmmm."
+  },
+  {
+   "t": "p",
+   "html": "Then, we got to meet the wonderful Máire O' Shaughnessy--our new Gaelic and Irish Literature teacher for the week. Máire also plays Gaelic Football for her county--Meath! She started off by teaching everyone the beginnings to the Irish language (a guide is written out on the left), then started teaching us about some classic Irish writers, starting off with Oscar Wilde (he's cool, but pretty weird)."
+  },
+  {
+   "t": "p",
+   "html": "Then, everyone headed off to dinner--rice, curry, chicken (or a vegetarian noodle salad option), fresh salad with lots of veggies, and fruit. Everyone agrees that the food here is great."
+  },
+  {
+   "t": "p",
+   "html": "Then everyone had some free time, where they were able to go to the Liffey Valley Shopping Center, about a 5-minute walk from King's Hospital. Some people deigned for just relaxing, playing sports, or calling home until tea time--where we had the choice of either beef burgers or chicken patty burgers, salad, chips (fries), and a brownie."
+  },
+  {
+   "t": "p",
+   "html": "Finally, we ended the day with a fantastic tin whistle workshop by our one and only Kaylee! She is such an amazing teacher. About 15 people (some with no previous musical experience), learned how to collectively play an entire song on the tin whistle under Kaylee's wise tutelage (Did I mention that the workshop was only 40 minutes?!). We also had some lovely Drama and Dance! We all started working on our final project--a theatrical presentation on a historical Irish figure! The prize is AMAZING, so everyone is getting pretty competitive..."
+  },
+  {
+   "t": "p",
+   "html": "Goodnight to everyone from the King's Hospital!"
+  },
+  {
+   "t": "gallery",
+   "images": [
+    {
+     "t": "img",
+     "src": "/wp-images/2023/07/IMG_9768-scaled.webp",
+     "alt": "",
+     "w": 1050,
+     "h": 1400
+    },
+    {
+     "t": "img",
+     "src": "/wp-images/2023/07/IMG_9763-scaled.webp",
+     "alt": "",
+     "w": 1050,
+     "h": 1400
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,78 @@
+{
+ "slug": "meet-clare-konen",
+ "title": "Meet Clare Konen",
+ "isoDate": "2025-05-05",
+ "date": "May 5, 2025",
+ "author": "The ILE Team",
+ "excerpt": "I cannot wait to return with all these wonderful people and meet the 2025 Irish Life Experience students...",
+ "cover": "/wp-images/2025/05/20230727_175132_740A51.webp",
+ "topics": [
+  "meet-the-team"
+ ],
+ "places": [],
+ "year": 2025,
+ "readMinutes": 1,
+ "legacyCategories": [
+  "High School 2025",
+  "Student Blog"
+ ],
+ "blocks": [
+  {
+   "t": "p",
+   "html": "Hi!"
+  },
+  {
+   "t": "p",
+   "html": "My name is Clare Konen, and I was born and raised in Montana with a huge family. I did not have many traveling opportunities until the Irish Life Experience of 2023."
+  },
+  {
+   "t": "p",
+   "html": "I was encouraged to sign up for the Program by my dad, who wanted me to explore more of the world and find a passion."
+  },
+  {
+   "t": "p",
+   "html": "I graduated Polson High School last year, and I am currently a Barista at Starbucks in Kalispell, Montana."
+  },
+  {
+   "t": "p",
+   "html": "I am going to be starting school and would like to pursue a degree to become a Surgical Technologist. In the meantime, I enjoy spending my time reading, with my KitchenAid, friends, and family."
+  },
+  {
+   "t": "p",
+   "html": "Other than the perfect camping spot on a river, Ireland became one of my safe spaces, and I cannot wait to return with all these wonderful people and meet the 2025 Irish Life Experience students!"
+  },
+  {
+   "t": "img",
+   "src": "/wp-images/2025/05/20230727_175132_740A51.webp",
+   "alt": "Clare K. on Bus",
+   "w": 1400,
+   "h": 933
+  },
+  {
+   "t": "gallery",
+   "images": [
+    {
+     "t": "img",
+     "src": "/wp-images/2025/05/IMG_6231-rotated.webp",
+     "alt": "Clare K. with Brother and Dad",
+     "w": 1050,
+     "h": 1400
+    },
+    {
+     "t": "img",
+     "src": "/wp-images/2025/05/IMG_6302-scaled.webp",
+     "alt": "Princess Clare K.",
+     "w": 1050,
+     "h": 1400
+    },
+    {
+     "t": "img",
+     "src": "/wp-images/2025/05/IMG_5792-preview-1-scaled.webp",
+     "alt": "Clare K. with Cowboy Hat",
+     "w": 1050,
+     "h": 1400
+    }
+   ]
+  }
+ ]
+}

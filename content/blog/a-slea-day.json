@@ -1,0 +1,89 @@
+{
+ "slug": "a-slea-day",
+ "title": "A Slea Day!",
+ "isoDate": "2024-07-18",
+ "date": "July 18, 2024",
+ "author": "ILE Diary",
+ "excerpt": "Hey hey hey!!! Though a drizzly rain greeted us this morning, the sun shone bright the rest of the day, which was a good thing, as today is such a fantastic day. The Dingle Peninsula...",
+ "cover": "/wp-images/2024/07/IMG_0643-scaled.webp",
+ "topics": [
+  "summer-diaries"
+ ],
+ "places": [
+  "dingle"
+ ],
+ "year": 2024,
+ "readMinutes": 2,
+ "legacyCategories": [
+  "Student Blog"
+ ],
+ "blocks": [
+  {
+   "t": "p",
+   "html": "Hey hey hey!!! Though a drizzly rain greeted us this morning, the sun shone bright the rest of the day, which was a good thing, as today is such a fantastic day. The Dingle Peninsula!!!! Students had time for a bit of a lie-in, and lots of the apartments deigned to make a delicious breakfast spread. This included both Irish breakfasts and Cuban breakfasts! Then it was time to skiddaddle onto the bus. Our first stop was Dingle Town, an hour's drive away, and the home to a very famous dolphin! Colorful shops lined the quay, and as the sun made a happy appearance, students opted for a fried Mars Bar, Murphy's ice cream (brown bread and Dingle Sea Salt being some of the best flavors!), or other fun treats and souvenirs."
+  },
+  {
+   "t": "p",
+   "html": "Then the drive continued on, and the views were nothing short of extraordinary. Below hundred-foot drops of sheer cliffs, the ocean churned and swelled. Wildflowers lined the roadway, swaying in the perpetual Irish breeze. There were occasional photo stops, each one more amazing than the last."
+  },
+  {
+   "t": "p",
+   "html": "Then it was time for Inch Beach! Almost all of the kids jumped in (yay!) and the views from the ocean were incredible."
+  },
+  {
+   "t": "p",
+   "html": "Optional free time in Killarney followed, though most deigned for a hot shower and time to fix dinner. Then, one final surprise...the Michael Collins drama group got to go watch Celtic Steps as their prize for winning the drama presentations! Go them!! Danny, Finola, Tim, Cece, Theo, Mary, and Joy all enjoyed watching the amazing Irish dancers, musicians, and singers."
+  },
+  {
+   "t": "p",
+   "html": "Then it was time for bed. Sleep well! Tomorrow...Galway!"
+  },
+  {
+   "t": "gallery",
+   "images": [
+    {
+     "t": "img",
+     "src": "/wp-images/2024/07/IMG_0605-scaled.webp",
+     "alt": "View on Dingle--2024",
+     "w": 1050,
+     "h": 1400
+    },
+    {
+     "t": "img",
+     "src": "/wp-images/2024/07/IMG_0622-scaled.webp",
+     "alt": "Slea Head--2024",
+     "w": 1050,
+     "h": 1400
+    },
+    {
+     "t": "img",
+     "src": "/wp-images/2024/07/IMG_0626-scaled.webp",
+     "alt": "Cat, Danny, and Finola--2024",
+     "w": 1050,
+     "h": 1400
+    },
+    {
+     "t": "img",
+     "src": "/wp-images/2024/07/IMG_0643-scaled.webp",
+     "alt": "Michael Collins winner group at Celtic Steps--2024",
+     "w": 1400,
+     "h": 1050
+    },
+    {
+     "t": "img",
+     "src": "/wp-images/2024/07/IMG_0641-scaled.webp",
+     "alt": "Celtic Steps--2024",
+     "w": 1400,
+     "h": 1050
+    },
+    {
+     "t": "img",
+     "src": "/wp-images/2024/07/IMG_0640-1-scaled.webp",
+     "alt": "Celtic Steps group--2024",
+     "w": 1050,
+     "h": 1400
+    }
+   ]
+  }
+ ]
+}

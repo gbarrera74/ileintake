@@ -1,0 +1,29 @@
+{
+ "slug": "transfer-of-participant-agreement",
+ "title": "Transfer of Participant Agreement",
+ "isoDate": "2009-03-24",
+ "date": "March 24, 2009",
+ "author": "The ILE Team",
+ "excerpt": "Need to transfer a place on the program to another participant? Please contact our team directly and we will walk you through the current transfer process and…",
+ "cover": null,
+ "topics": [
+  "program-news"
+ ],
+ "places": [],
+ "year": 2009,
+ "readMinutes": 1,
+ "legacyCategories": [
+  "Uncategorized"
+ ],
+ "blocks": [
+  {
+   "t": "p",
+   "html": "Need to transfer a place on the program to another participant? Please contact our team directly and we will walk you through the current transfer process and paperwork."
+  },
+  {
+   "t": "button",
+   "href": "/contact/",
+   "label": "Contact the ILE team"
+  }
+ ]
+}

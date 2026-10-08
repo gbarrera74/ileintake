@@ -1,0 +1,74 @@
+{
+ "slug": "meet-tyler-krell",
+ "title": "Meet Tyler Krell",
+ "isoDate": "2026-05-07",
+ "date": "May 7, 2026",
+ "author": "The ILE Team",
+ "excerpt": "I am here to help make this an unforgettable experience-can not wait to meet you all and explore the Emerald Isle together...",
+ "cover": "/wp-images/2026/05/IMG_0887-scaled.webp",
+ "topics": [
+  "meet-the-team"
+ ],
+ "places": [],
+ "year": 2026,
+ "readMinutes": 1,
+ "legacyCategories": [
+  "High School 2026",
+  "Student Blog"
+ ],
+ "blocks": [
+  {
+   "t": "p",
+   "html": "Hi Everyone!"
+  },
+  {
+   "t": "p",
+   "html": "I am Tyler, and I am excited for my fourth trip with the Irish Life Experience! I actually went on this program as a student, so I know how impactful and memorable it can be. Coming back as a Counselor for the third time is something I am really grateful for."
+  },
+  {
+   "t": "p",
+   "html": "I am from Montana and studied finance at Carroll College. I have had the chance to travel and work in a variety of places, including studying abroad in Australia. My background includes tech, travel, and financial services, where I now help people plan for their future."
+  },
+  {
+   "t": "p",
+   "html": "Outside of work, I enjoy hiking, traveling, photography, pottery, and officiating basketball."
+  },
+  {
+   "t": "p",
+   "html": "I am here to help make this an unforgettable experience-can not wait to meet you all and explore the Emerald Isle together."
+  },
+  {
+   "t": "img",
+   "src": "/wp-images/2026/05/IMG_0062-scaled.webp",
+   "alt": "Tyler K. Headshot",
+   "w": 1050,
+   "h": 1400
+  },
+  {
+   "t": "gallery",
+   "images": [
+    {
+     "t": "img",
+     "src": "/wp-images/2026/05/IMG_3519-scaled.webp",
+     "alt": "Taryn and TK in San Francisco",
+     "w": 1400,
+     "h": 787
+    },
+    {
+     "t": "img",
+     "src": "/wp-images/2026/05/C80086D7-5B0B-4225-8057-8C57DD318602.webp",
+     "alt": "Taryn and TK in Glacier",
+     "w": 1400,
+     "h": 1399
+    },
+    {
+     "t": "img",
+     "src": "/wp-images/2026/05/IMG_3446-scaled.webp",
+     "alt": "Tyler K. in Oregon",
+     "w": 1400,
+     "h": 787
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,57 @@
+{
+ "slug": "program-online-meet-and-greet",
+ "title": "Program Meet and Greet",
+ "isoDate": "2023-05-17",
+ "date": "May 17, 2023",
+ "author": "The ILE Team",
+ "excerpt": "Pretty soon we will be zooming all around Ireland, so what better way to get the trip started, then by zooming at home...",
+ "cover": "/wp-images/2022/03/zoom.webp",
+ "topics": [
+  "meet-the-team",
+  "program-news"
+ ],
+ "places": [],
+ "year": 2023,
+ "readMinutes": 1,
+ "legacyCategories": [
+  "High School 2023",
+  "Student Blog"
+ ],
+ "blocks": [
+  {
+   "t": "p",
+   "html": "With the 2023 Irish Life Experience just around the corner, we would like to invite parents and students to a very special online \"Meet and Greet.\""
+  },
+  {
+   "t": "p",
+   "html": "<strong>What</strong>: Join the Irish Life Experience Team and meet your ILE Staff and fellow participants from around the country."
+  },
+  {
+   "t": "p",
+   "html": "<strong>When</strong>: <strong>June 12th at 6:00 PM Eastern Standard Time.</strong>"
+  },
+  {
+   "t": "p",
+   "html": "<strong>Where</strong>: Zoom (An invitation will be sent out to parents' and participants' e-mails prior.)"
+  },
+  {
+   "t": "p",
+   "html": "<strong>Why</strong>: This will be a wonderful way to meet some of the students who will be attending the program and a good time to have any of your questions answered before the program departs."
+  },
+  {
+   "t": "p",
+   "html": "<strong>Schedule</strong>: Brief Introductions (Name, age, where you live, hobbies, and why you are looking forward to traveling to Ireland.) followed by Q &amp; A's."
+  },
+  {
+   "t": "p",
+   "html": "Pretty soon we will be zooming all around Ireland, so what better way to get the trip started, then by zooming at home."
+  },
+  {
+   "t": "img",
+   "src": "/wp-images/2022/03/zoom.webp",
+   "alt": "Zoom",
+   "w": 1400,
+   "h": 1000
+  }
+ ]
+}

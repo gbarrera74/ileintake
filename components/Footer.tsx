@@ -72,6 +72,7 @@ export default function Footer() {
             <Link href="/parents/">For Parents</Link>
             <Link href="/alumni/">Alumni</Link>
             <Link href="/blog/">Blog</Link>
+            <Link href="/gallery/">Gallery</Link>
           </div>
         </div>
 

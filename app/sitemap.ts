@@ -1,5 +1,7 @@
 import type { MetadataRoute } from 'next'
 import { POSTS } from '@/lib/blog/posts'
+import { archiveKeys } from '@/lib/blog/archives'
+import { ambassadors } from '@/lib/content/pages'
 
 import { SITE_URL } from '@/lib/seo/site'
 
@@ -21,6 +23,8 @@ const ROUTES = [
   '/apply/',
   '/contact/',
   '/blog/',
+  '/gallery/',
+  '/in-memoriam/',
   '/privacy-policy/',
   '/terms-of-service/',
 ]
@@ -39,5 +43,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
     changeFrequency: 'yearly' as const,
     priority: 0.6,
   }))
-  return [...staticEntries, ...blogEntries]
+  // Topic, place, and year hubs — the archive's entry points for crawlers.
+  const archiveEntries: MetadataRoute.Sitemap = (['topic', 'place', 'year'] as const).flatMap((kind) =>
+    archiveKeys(kind).map((key) => ({
+      url: `${SITE_URL}/blog/${kind}/${key}/`,
+      lastModified: now,
+      changeFrequency: 'monthly' as const,
+      priority: kind === 'year' ? 0.4 : 0.5,
+    })),
+  )
+  const ambassadorEntries: MetadataRoute.Sitemap = ambassadors().map((a) => ({
+    url: `${SITE_URL}/${a.slug}/`,
+    changeFrequency: 'yearly' as const,
+    priority: 0.5,
+  }))
+  return [...staticEntries, ...blogEntries, ...archiveEntries, ...ambassadorEntries]
 }

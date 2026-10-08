@@ -1,0 +1,65 @@
+{
+ "slug": "croke-aint-no-joke",
+ "title": "Croke Ain’t No Joke",
+ "isoDate": "2024-07-16",
+ "date": "July 16, 2024",
+ "author": "ILE Diary",
+ "excerpt": "Up Ireland!!!! Today is our very exciting CROKE PARK MATCH! Whooop! And....last day of classes! So many exciting things happening...",
+ "cover": "/wp-images/2024/07/IMG_0513.webp",
+ "topics": [
+  "summer-diaries"
+ ],
+ "places": [
+  "galway",
+  "dublin"
+ ],
+ "year": 2024,
+ "readMinutes": 1,
+ "legacyCategories": [
+  "Student Blog"
+ ],
+ "blocks": [
+  {
+   "t": "p",
+   "html": "Up Ireland!!!! Today is our very exciting CROKE PARK MATCH! Whooop! And....last day of classes! So many exciting things happening. Students had a lovely breakfast, finished up classes...then even got out early for match face painting! Maroon and white for Galway, and green and yellow for Donegal. Once they were decked out, our bus driver navigated the busy roads and we found our seats in Croke Park!!! We settled into our seats to watch the Junior Match--Nua Eabhrac (New York) and Londain (London). Up the States!!!! Cheers abound when New York won."
+  },
+  {
+   "t": "p",
+   "html": "After some concessions and 60,000 other people joining us in the stands, GALWAY and DONEGAL came out!!!! A riveting game! After a VERY close score, Galway just barely won. Woop!"
+  },
+  {
+   "t": "p",
+   "html": "Then it was time for a slow drive home with some fantastic people watching, some down time, a lovely tea, and our LAST Drama practice!! Tomorrow will be the performances, and we absolutely cannot wait for the results."
+  },
+  {
+   "t": "p",
+   "html": "Goodnight, all! Sleep tight and dream of Gaelic footballs and the cheers of thousands..."
+  },
+  {
+   "t": "gallery",
+   "images": [
+    {
+     "t": "img",
+     "src": "/wp-images/2024/07/IMG_0526.webp",
+     "alt": "Croke Park Match--2024",
+     "w": 1400,
+     "h": 774
+    },
+    {
+     "t": "img",
+     "src": "/wp-images/2024/07/IMG_0514.webp",
+     "alt": "Eva and Grace--2024",
+     "w": 1130,
+     "h": 1400
+    },
+    {
+     "t": "img",
+     "src": "/wp-images/2024/07/IMG_0513.webp",
+     "alt": "Nolan, Brogan, and Danny--2024",
+     "w": 1227,
+     "h": 1400
+    }
+   ]
+  }
+ ]
+}

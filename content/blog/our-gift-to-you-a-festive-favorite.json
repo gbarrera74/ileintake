@@ -1,0 +1,88 @@
+{
+ "slug": "our-gift-to-you-a-festive-favorite",
+ "title": "Our Gift to You-A Festive Favorite",
+ "isoDate": "2021-12-06",
+ "date": "December 6, 2021",
+ "author": "The ILE Team",
+ "excerpt": "Our Christmas gift to you-a festive favorite lip-smackingly delicious recipe...",
+ "cover": "/wp-images/2021/12/Irish-Cream-Recipe-Reverse-Engineered-sw.webp",
+ "topics": [
+  "holidays"
+ ],
+ "places": [],
+ "year": 2021,
+ "readMinutes": 1,
+ "legacyCategories": [
+  "Ireland"
+ ],
+ "blocks": [
+  {
+   "t": "p",
+   "html": "For those of you over the ripe age of 21, the Irish Life Experience has a festive favorite."
+  },
+  {
+   "t": "p",
+   "html": "Baileys is an Irish cream liqueur that is the perfect marriage of cream, finest spirts of whiskey, and a unique chocolatey blend."
+  },
+  {
+   "t": "p",
+   "html": "This Holiday Season we are going to give you our lip-smackingly delicious recipe to introduce to your family and friends."
+  },
+  {
+   "t": "p",
+   "html": "It will be the perfect beverage to bring to a Christmas party or to give out as gifts to loved ones."
+  },
+  {
+   "t": "p",
+   "html": "Ingredients:"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "1 cup of heavy cream or half and half.",
+    "1 14 oz can of sweetened condensed milk.",
+    "3 tablespoons of chocolate syrup.",
+    "1 teaspoon of instant coffee.",
+    "1 teaspoon of pure vanilla extract.",
+    "1 2/3 cup of Irish whiskey. We prefer Bushmills or Jameson."
+   ]
+  },
+  {
+   "t": "p",
+   "html": "Instructions:"
+  },
+  {
+   "t": "list",
+   "ordered": false,
+   "items": [
+    "Place the cream, sweetened condensed milk, instant coffee, chocolate syrup, and vanilla and mix on low speed for 30 seconds.",
+    "Add the whiskey with the bender going at give it a whirl on a slow speed for a few more seconds.",
+    "Transfer the Baileys to glasses and enjoy! Delish!"
+   ]
+  },
+  {
+   "t": "p",
+   "html": "<em>Written by Taryn Harrison</em>"
+  },
+  {
+   "t": "gallery",
+   "images": [
+    {
+     "t": "img",
+     "src": "/wp-images/2021/12/dreamstime_m_43527260.webp",
+     "alt": "Baileys",
+     "w": 1400,
+     "h": 900
+    },
+    {
+     "t": "img",
+     "src": "/wp-images/2021/12/Irish-Cream-Recipe-Reverse-Engineered-sw.webp",
+     "alt": "Baileys Glasses",
+     "w": 1400,
+     "h": 1002
+    }
+   ]
+  }
+ ]
+}
