@@ -10,13 +10,13 @@ export const dynamic = 'force-dynamic'
 //
 // Server environment:
 //   SENDGRID_API_KEY               SendGrid key (already authenticates the domain)
-//   APPLY_TO                       comma-separated recipients (falls back to INQUIRY_TO)
+//   APPLY_TO                       comma-separated recipients (default: tharryson@irishlifeexperience.com)
 //   INQUIRY_FROM                   sender, default website@irishlifeexperience.com
 //   HUBSPOT_PORTAL_ID              shared with /api/lead
 //   HUBSPOT_APPLICATION_FORM_GUID  a HubSpot form with the contact fields below
 
 const MAX_BODY_BYTES = 64 * 1024
-const RECIPIENTS = (process.env.APPLY_TO ?? process.env.INQUIRY_TO ?? '').split(',').map((s) => s.trim()).filter(Boolean)
+const RECIPIENTS = (process.env.APPLY_TO || 'tharryson@irishlifeexperience.com').split(',').map((s) => s.trim()).filter(Boolean)
 const FROM = process.env.INQUIRY_FROM ?? 'website@irishlifeexperience.com'
 const SG_KEY = process.env.SENDGRID_API_KEY
 const HS_TOKEN = process.env.HUBSPOT_PRIVATE_TOKEN
