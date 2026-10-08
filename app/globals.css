@@ -842,6 +842,10 @@ select.ilm-input { appearance: none; -webkit-appearance: none; cursor: pointer;
   content: ''; position: absolute; inset: 0; z-index: 1;
   background: linear-gradient(180deg, rgba(12,40,18,0.78) 0%, rgba(12,40,18,0.62) 60%, rgba(12,40,18,0.80) 100%);
 }
+.ilp-hero--light::after {
+  background: linear-gradient(180deg, rgba(12,40,18,0.55) 0%, rgba(12,40,18,0.38) 60%, rgba(12,40,18,0.55) 100%);
+}
+.ilp-hero--light h1, .ilp-hero--light .ilp-hero-sub { text-shadow: 0 2px 18px rgba(0,0,0,0.55); }
 .ilp-hero--photo-top .ilp-hero-img { object-position: 50% 0%; }
 .ilp-hero--photo-top .ilp-hero-inner { padding-bottom: 150px; }
 .ilp-hero-inner {

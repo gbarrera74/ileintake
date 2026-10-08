@@ -11,6 +11,7 @@ export default function PageHero({
   image,
   breadcrumb,
   photoTop = false,
+  lightOverlay = false,
 }: {
   eyebrow?: string
   title: React.ReactNode
@@ -19,9 +20,11 @@ export default function PageHero({
   breadcrumb?: Crumb[]
   /** Anchor the photo to its top edge and add room below the text, so subjects near the bottom stay clear of the wording. */
   photoTop?: boolean
+  /** Use a lighter tint over the photo so more of the scene shows through. */
+  lightOverlay?: boolean
 }) {
   return (
-    <section className={`ilp-hero${image ? ' ilp-hero--photo' : ''}${photoTop ? ' ilp-hero--photo-top' : ''}`}>
+    <section className={`ilp-hero${image ? ' ilp-hero--photo' : ''}${photoTop ? ' ilp-hero--photo-top' : ''}${lightOverlay ? ' ilp-hero--light' : ''}`}>
       {image && (
         <Image
           className="ilp-hero-img"
