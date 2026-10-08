@@ -10,15 +10,18 @@ export default function PageHero({
   subtitle,
   image,
   breadcrumb,
+  photoTop = false,
 }: {
   eyebrow?: string
   title: React.ReactNode
   subtitle?: React.ReactNode
   image?: string
   breadcrumb?: Crumb[]
+  /** Anchor the photo to its top edge and add room below the text, so subjects near the bottom stay clear of the wording. */
+  photoTop?: boolean
 }) {
   return (
-    <section className={`ilp-hero${image ? ' ilp-hero--photo' : ''}`}>
+    <section className={`ilp-hero${image ? ' ilp-hero--photo' : ''}${photoTop ? ' ilp-hero--photo-top' : ''}`}>
       {image && (
         <Image
           className="ilp-hero-img"
