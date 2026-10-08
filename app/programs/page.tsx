@@ -75,7 +75,7 @@ export default function ProgramsPage() {
               <h2>A Land That Stays With You</h2>
               <p>Our Irish Life Experience team has a deep affinity with Ireland, and we&apos;ve crafted the ultimate itinerary to make each student&apos;s journey not only unique — but unforgettable.</p>
               <p>Breathtaking landscapes and famously friendly, welcoming people leave everyone wanting to return for more <em>craic</em>. Over 25 days, students don&apos;t just visit Ireland — they live it.</p>
-              <Link href="/apply/" className="ile-btn ile-btn--primary">Apply Now {ARROW}</Link>
+              <Link href="/apply/#application" className="ile-btn ile-btn--primary">Apply Now {ARROW}</Link>
             </div>
           </div>
         </div>

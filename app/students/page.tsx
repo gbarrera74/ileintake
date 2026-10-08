@@ -54,7 +54,7 @@ export default function StudentsPage() {
           <h2 className="ile-h2">Experience the World &amp; Make Lifelong Friends</h2>
           <p className="ile-lead">You&apos;ll arrive as a traveler and leave with a second family — and a confidence that lasts long after the plane lands home.</p>
           <div style={{ marginTop: 30, display: 'flex', gap: 14, justifyContent: 'center', flexWrap: 'wrap' }}>
-            <Link href="/apply/" className="ile-btn ile-btn--gold">Apply Now</Link>
+            <Link href="/apply/#application" className="ile-btn ile-btn--gold">Apply Now</Link>
             <Link href="/contact/" className="ile-btn ile-btn--outline-light">Request Info</Link>
           </div>
         </div>

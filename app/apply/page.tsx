@@ -1,14 +1,15 @@
 import type { Metadata } from 'next'
 import PageHero from '@/components/PageHero'
 import CtaBand from '@/components/CtaBand'
+import ApplicationForm from '@/components/ApplicationForm'
 
 export const metadata: Metadata = {
   title: 'Apply',
   description:
-    'How to apply to the Irish Life Experience — complete the application, submit recommendations and a transcript, and reserve your spot with a $600 deposit. Decisions within 14 days.',
+    'Apply to the Irish Life Experience online — complete the student and parent application, submit recommendations and a transcript, and reserve your spot with a $600 deposit. Decisions within 14 days.',
 }
 
-const PORTAL = 'https://portal.irishlifeexperience.com/'
+const FORM = '#application'
 
 const STEPS = [
   { t: 'Complete the Application', d: 'Both the student and a parent/guardian fill out the application, including short essay responses about your motivation, interests, and what you hope to experience in Ireland.' },
@@ -53,7 +54,7 @@ export default function ApplyPage() {
             ))}
           </div>
           <div className="ile-center" style={{ marginTop: 44 }}>
-            <a href={PORTAL} target="_blank" rel="noopener noreferrer" className="ile-btn ile-btn--primary">Start Your Application</a>
+            <a href={FORM} className="ile-btn ile-btn--primary">Start Your Application</a>
           </div>
         </div>
       </section>
@@ -79,7 +80,18 @@ export default function ApplyPage() {
         </div>
       </section>
 
-      <CtaBand title="Questions Before You Apply?" text="We're happy to walk you and your student through anything at all." primary={{ label: 'Start Your Application', href: PORTAL }} secondary={{ label: 'Contact Our Team', href: '/contact/' }} />
+      <section id="application" className="ile-section ile-section--cream ilf-anchor" aria-labelledby="application-h">
+        <div className="ile-container ile-center" style={{ marginBottom: 40 }}>
+          <span className="ile-eyebrow">Step 1</span>
+          <h2 id="application-h" className="ile-h2">Start Your Application</h2>
+          <p className="ile-lead">The student and a parent or guardian should complete this together. Once it’s in, we’ll follow up about recommendations, your transcript, and the $600 deposit.</p>
+        </div>
+        <div className="ile-container">
+          <ApplicationForm />
+        </div>
+      </section>
+
+      <CtaBand title="Questions Before You Apply?" text="We're happy to walk you and your student through anything at all." primary={{ label: 'Start Your Application', href: FORM }} secondary={{ label: 'Contact Our Team', href: '/contact/' }} />
     </main>
   )
 }

@@ -114,7 +114,7 @@ export default function Header() {
 
           <div className="ileh-cta-group">
             <a href={PORTAL_URL} className="ileh-login">Login</a>
-            <Link href="/apply/" className="ileh-cta">Apply Now</Link>
+            <Link href="/apply/#application" className="ileh-cta">Apply Now</Link>
           </div>
 
           <button
@@ -150,7 +150,7 @@ export default function Header() {
           )
         })}
         <div className="ileh-m-cta">
-          <Link href="/apply/" className="ile-btn ile-btn--primary" onClick={() => setMobileOpen(false)}>Apply Now</Link>
+          <Link href="/apply/#application" className="ile-btn ile-btn--primary" onClick={() => setMobileOpen(false)}>Apply Now</Link>
           <a href={PORTAL_URL} className="ile-btn ile-btn--ghost">Login to Portal</a>
         </div>
       </div>

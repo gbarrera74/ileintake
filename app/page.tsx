@@ -77,7 +77,7 @@ export default function Home() {
               high schoolers discover Ireland&apos;s heritage, make lifelong friends, and grow in confidence.
             </p>
             <div className="ilm-hero-actions">
-              <Link href="/apply/" className="ile-btn ile-btn--gold">Apply Now</Link>
+              <Link href="/apply/#application" className="ile-btn ile-btn--gold">Apply Now</Link>
               <Link href="/programs/" className="ile-btn ile-btn--outline-light">Explore the Program {I.arrow}</Link>
             </div>
             <div className="ilm-hero-trust">

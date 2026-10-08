@@ -1320,6 +1320,39 @@ select.ilm-input { appearance: none; -webkit-appearance: none; cursor: pointer;
 .ilb-county-places a:hover { border-color: var(--ile-green); color: var(--ile-green-700); }
 .ilb-county-places span { color: var(--ile-green-700); font-weight: 700; font-size: 11px; }
 
+/* Application form (/apply/) */
+.ilf-anchor { scroll-margin-top: calc(var(--ile-header-h) + 8px); }
+.ilf-form { max-width: 920px; margin: 0 auto; text-align: left; }
+.ilf-form h3 { font-size: 28px; }
+.ilf-section { border: 0; margin: 0; padding: 28px 0 8px; border-top: 1px solid var(--ile-line); min-width: 0; }
+.ilf-section:first-of-type { border-top: 0; padding-top: 8px; }
+.ilf-section > legend { display: flex; align-items: center; gap: 12px; font-family: var(--font-head); font-weight: 700; font-size: 20px; color: var(--ile-green-900); padding: 0; margin-bottom: 6px; float: left; width: 100%; }
+.ilf-section > legend + * { clear: both; }
+.ilf-step { width: 32px; height: 32px; border-radius: 50%; background: var(--ile-green); color: #fff; font-size: 15px; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.ilf-intro { clear: both; font-size: 14px; color: var(--ile-ink-muted); margin: 0 0 14px; padding-top: 6px; }
+.ilf-grid { clear: both; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0 14px; padding-top: 10px; }
+.ilf-span-2 { grid-column: span 2; } .ilf-span-3 { grid-column: span 3; } .ilf-span-4 { grid-column: span 4; } .ilf-span-6 { grid-column: span 6; }
+.ilf-grid textarea.ilm-input { min-height: 110px; line-height: 1.6; }
+.ilf-choice { border: 0; padding: 0; min-width: 0; }
+.ilf-choice > legend { font-family: var(--font-head); font-size: 13px; font-weight: 700; color: var(--ile-ink); margin-bottom: 8px; padding: 0; }
+.ilf-choice > legend .req { color: var(--ile-coral); }
+.ilf-options { display: flex; flex-wrap: wrap; gap: 8px; }
+.ilf-option { position: relative; display: inline-flex; cursor: pointer; }
+.ilf-option input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.ilf-option span {
+  font-family: var(--font-head); font-weight: 700; font-size: 13.5px; color: var(--ile-green-900);
+  border: 1.5px solid var(--ile-line); background: var(--ile-white); border-radius: 999px; padding: 8px 16px;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+.ilf-option:hover span { border-color: var(--ile-green); }
+.ilf-option input:checked + span { background: var(--ile-green-900); border-color: var(--ile-green-900); color: #fff; }
+.ilf-option input:focus-visible + span { outline: 3px solid var(--ile-green); outline-offset: 2px; }
+.ilf-form > .ile-btn { margin-top: 20px; }
+@media (max-width: 720px) {
+  .ilf-grid { grid-template-columns: 1fr; }
+  .ilf-span-2, .ilf-span-3, .ilf-span-4, .ilf-span-6 { grid-column: 1 / -1; }
+}
+
 /* Classes: syllabus topics */
 .ilc-topics { margin: 14px 0 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; line-height: 1.55; color: var(--ile-ink); }
 .ilc-topics li::marker { color: var(--ile-green); }

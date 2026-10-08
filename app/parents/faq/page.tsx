@@ -98,7 +98,7 @@ export default function FaqPage() {
           </div>
         </section>
       ))}
-      <CtaBand title="Still Have Questions?" text="We'd love to help. Reach out and a real member of our team will get back to you." primary={{ label: 'Contact Us', href: '/contact/' }} secondary={{ label: 'Apply Now', href: '/apply/' }} />
+      <CtaBand title="Still Have Questions?" text="We'd love to help. Reach out and a real member of our team will get back to you." primary={{ label: 'Contact Us', href: '/contact/' }} secondary={{ label: 'Apply Now', href: '/apply/#application' }} />
     </main>
   )
 }

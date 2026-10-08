@@ -5,7 +5,7 @@ export default function CtaBand({
   eyebrow = "Céad Míle Fáilte",
   title = 'Ready for the Adventure of a Lifetime?',
   text = 'Spots fill quickly each summer. Apply today, or reach out with any questions — a real person will get back to you.',
-  primary = { label: 'Apply Now', href: '/apply/' },
+  primary = { label: 'Apply Now', href: '/apply/#application' },
   secondary = { label: 'Speak With Our Team', href: '/contact/' },
 }: {
   eyebrow?: string

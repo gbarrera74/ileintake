@@ -41,7 +41,7 @@ export default function Footer() {
           <span>✦</span> Trip Dates: June 28 – July 23, 2026
         </div>
         <div className="ilef-cta-actions">
-          <Link href="/apply/" className="ile-btn ile-btn--gold">Apply Now</Link>
+          <Link href="/apply/#application" className="ile-btn ile-btn--gold">Apply Now</Link>
           <Link href="/contact/" className="ile-btn ile-btn--outline-light">Speak With Our Team</Link>
         </div>
       </div>
@@ -92,7 +92,7 @@ export default function Footer() {
           <p className="ilef-about" style={{ marginBottom: 18 }}>
             Spots fill quickly each year. Apply today or reach out with any questions — we&apos;d love to hear from you.
           </p>
-          <Link href="/apply/" className="ile-btn ile-btn--primary">Start Your Application</Link>
+          <Link href="/apply/#application" className="ile-btn ile-btn--primary">Start Your Application</Link>
         </div>
       </div>
 

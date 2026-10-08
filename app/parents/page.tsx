@@ -86,7 +86,7 @@ export default function ParentsPage() {
         </div>
       </section>
 
-      <CtaBand title="Have a Question? Talk to a Real Person." text="We're happy to walk you through anything — safety, logistics, payments, or what your student's summer will look like." primary={{ label: 'Apply Now', href: '/apply/' }} secondary={{ label: 'Contact Our Team', href: '/contact/' }} />
+      <CtaBand title="Have a Question? Talk to a Real Person." text="We're happy to walk you through anything — safety, logistics, payments, or what your student's summer will look like." primary={{ label: 'Apply Now', href: '/apply/#application' }} secondary={{ label: 'Contact Our Team', href: '/contact/' }} />
     </main>
   )
 }
