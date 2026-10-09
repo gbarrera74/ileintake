@@ -848,6 +848,10 @@ select.ilm-input { appearance: none; -webkit-appearance: none; cursor: pointer;
 .ilp-hero--light h1, .ilp-hero--light .ilp-hero-sub { text-shadow: 0 2px 18px rgba(0,0,0,0.55); }
 .ilp-hero--photo-top .ilp-hero-img { object-position: 50% 0%; }
 .ilp-hero--photo-top .ilp-hero-inner { padding-top: calc(var(--ile-header-h) + 28px); padding-bottom: 84px; }
+/* The photo scales with screen width, so on wide screens grow the hero with it (and nudge the
+   photo up a little) to keep faces near the bottom of the photo in frame. */
+.ilp-hero--photo-top:not(.ilp-hero--text-low) { align-items: flex-start; min-height: max(56vh, calc(40vw - max(0px, 7.5vw - 84px))); }
+.ilp-hero--photo-top:not(.ilp-hero--text-low) .ilp-hero-img { object-position: 50% min(0px, calc(84px - 7.5vw)); }
 @media (min-width: 900px) {
   .ilp-hero--text-low .ilp-hero-img { object-position: 50% 38%; }
   .ilp-hero--text-low .ilp-hero-inner { padding-top: max(calc(var(--ile-header-h) + 56px), calc(15vw + 4px)); padding-bottom: 56px; }
