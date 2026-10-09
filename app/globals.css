@@ -877,18 +877,6 @@ select.ilm-input { appearance: none; -webkit-appearance: none; cursor: pointer;
 .ilp-breadcrumb-sep { color: rgba(255,255,255,0.4); margin: 0 2px; }
 .ilp-breadcrumb-current { color: var(--ile-gold-soft); }
 
-/* ── Reusable CTA band (mid/bottom of inner pages) ── */
-.ilp-cta {
-  background:
-    radial-gradient(800px 400px at 20% 0%, rgba(243,200,32,0.16), transparent 60%),
-    var(--ile-green-900);
-  padding: 84px 0;
-}
-.ilp-cta .ile-script { color: var(--ile-gold-soft); font-size: clamp(26px,3vw,34px); display: block; }
-.ilp-cta h2 { color: #fff; font-size: clamp(28px,4vw,44px); margin: 6px 0 12px; }
-.ilp-cta p { color: rgba(255,255,255,0.82); max-width: 56ch; margin: 0 auto 28px; font-size: 16.5px; line-height: 1.7; }
-.ilp-cta-actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
-
 /* ── Prose (text-heavy pages) ── */
 .ilp-prose { max-width: 760px; }
 .ilp-prose.ilp-prose--center { margin: 0 auto; }
@@ -1111,7 +1099,6 @@ select.ilm-input { appearance: none; -webkit-appearance: none; cursor: pointer;
 
 /* hero flourish clover */
 .ilp-hero-clover { color: var(--ile-gold); display: flex; justify-content: center; margin-bottom: 14px; }
-.ilm-cta-clover { color: var(--ile-gold-soft); display: flex; justify-content: center; margin-bottom: 10px; }
 
 /* ── Skip-to-content (a11y) ── */
 .ile-skip {
