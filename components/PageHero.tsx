@@ -13,6 +13,9 @@ export default function PageHero({
   photoTop = false,
   lightOverlay = false,
   textLow = false,
+  textLeft = false,
+  split = false,
+  className,
 }: {
   eyebrow?: string
   title: React.ReactNode
@@ -25,9 +28,15 @@ export default function PageHero({
   lightOverlay?: boolean
   /** On wider screens, drop the text below the top third of the photo so faces near the top stay clear. */
   textLow?: boolean
+  /** Left-align the text over a left-to-right fade, leaving the right side of the photo clear. */
+  textLeft?: boolean
+  /** On wider screens, put the text on solid green at left and the photo on the right half, blended in. Good for smaller or centred photos. */
+  split?: boolean
+  /** Extra class for page-specific hero tweaks. */
+  className?: string
 }) {
   return (
-    <section className={`ilp-hero${image ? ' ilp-hero--photo' : ''}${photoTop ? ' ilp-hero--photo-top' : ''}${lightOverlay ? ' ilp-hero--light' : ''}${textLow ? ' ilp-hero--text-low' : ''}`}>
+    <section className={`ilp-hero${image ? ' ilp-hero--photo' : ''}${photoTop ? ' ilp-hero--photo-top' : ''}${lightOverlay ? ' ilp-hero--light' : ''}${textLow ? ' ilp-hero--text-low' : ''}${textLeft || split ? ' ilp-hero--text-left' : ''}${split ? ' ilp-hero--split' : ''}${className ? ` ${className}` : ''}`}>
       {image && (
         <Image
           className="ilp-hero-img"

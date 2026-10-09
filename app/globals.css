@@ -856,6 +856,12 @@ select.ilm-input { appearance: none; -webkit-appearance: none; cursor: pointer;
   .ilp-hero--text-low .ilp-hero-img { object-position: 50% 38%; }
   .ilp-hero--text-low .ilp-hero-inner { padding-top: max(calc(var(--ile-header-h) + 56px), calc(15vw + 4px)); padding-bottom: 56px; }
 }
+.ilp-hero--text-left::after {
+  background: linear-gradient(90deg, rgba(12,40,18,0.88) 0%, rgba(12,40,18,0.7) 38%, rgba(12,40,18,0.18) 70%, rgba(12,40,18,0.08) 100%);
+}
+@media (max-width: 899px) {
+  .ilp-hero--text-left::after { background: linear-gradient(180deg, rgba(12,40,18,0.75) 0%, rgba(12,40,18,0.55) 60%, rgba(12,40,18,0.8) 100%); }
+}
 .ilp-hero-inner {
   position: relative; z-index: 2;
   max-width: var(--ile-max); margin: 0 auto; width: 100%;
@@ -1619,3 +1625,57 @@ select.ilm-input { appearance: none; -webkit-appearance: none; cursor: pointer;
   display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden;
 }
 .ilb-result p { -webkit-line-clamp: 2; line-clamp: 2; }
+
+/* text-left hero: rules placed after the base hero rules so they win */
+@media (min-width: 900px) {
+  .ilp-hero--text-left .ilp-hero-inner { text-align: left; }
+  .ilp-hero--text-left .ilp-hero-inner > * { max-width: 560px; }
+  .ilp-hero--text-left .ilp-breadcrumb,
+  .ilp-hero--text-left .ilp-hero-clover,
+  .ilp-hero--text-left .ile-eyebrow { justify-content: flex-start; }
+  .ilp-hero--text-left .ilp-hero-sub { margin-left: 0; }
+}
+
+/* ── Classes page ── */
+.ilc-subjects { margin-top: 52px; display: flex; flex-direction: column; gap: 18px; text-align: left; }
+.ilc-subject {
+  display: grid; grid-template-columns: 300px 1fr; gap: 40px; align-items: start;
+  background: var(--ile-white); border: 1px solid var(--ile-line); border-radius: var(--ile-radius);
+  padding: 30px 34px; transition: box-shadow 0.3s var(--ile-ease), transform 0.3s var(--ile-ease);
+}
+.ilc-subject:hover { box-shadow: var(--ile-shadow-lg); transform: translateY(-3px); }
+.ilc-subject-head { display: flex; gap: 18px; align-items: flex-start; }
+.ilc-subject-num { font-family: var(--font-head); font-weight: 700; font-size: 34px; line-height: 1; color: var(--ile-gold); min-width: 46px; }
+.ilc-subject h3 { font-size: 22px; margin: 2px 0 10px; }
+.ilc-hours { display: inline-block; font-family: var(--font-head); font-weight: 700; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; color: var(--ile-green-700); background: var(--ile-cream); padding: 5px 12px; border-radius: 999px; }
+.ilc-subject-body p { color: var(--ile-ink-muted); font-size: 15.5px; line-height: 1.75; margin: 0; }
+.ilc-more { margin-top: 14px; }
+.ilc-more summary { cursor: pointer; font-family: var(--font-head); font-weight: 700; font-size: 14px; color: var(--ile-green-700); list-style: none; display: inline-flex; align-items: center; gap: 8px; }
+.ilc-more summary::-webkit-details-marker { display: none; }
+.ilc-more summary::after { content: '+'; font-size: 18px; line-height: 1; transition: transform 0.25s var(--ile-ease); }
+.ilc-more[open] summary::after { transform: rotate(45deg); }
+.ilc-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; padding: 0; list-style: none; }
+.ilc-chips li { font-size: 13.5px; background: var(--ile-cream); color: var(--ile-ink); padding: 6px 13px; border-radius: 999px; }
+.ilc-creative-grid { margin-top: 52px; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; text-align: left; }
+.ilc-creative-grid .ilm-city h3 { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.ilc-creative-grid .ilc-hours { background: rgba(255,255,255,0.1); color: var(--ile-gold-soft); }
+.ilc-next-grid { margin: 52px auto 0; display: grid; grid-template-columns: 1fr 1fr; gap: 22px; max-width: 860px; }
+@media (max-width: 900px) {
+  .ilc-subject { grid-template-columns: 1fr; gap: 14px; padding: 24px; }
+  .ilc-creative-grid, .ilc-next-grid { grid-template-columns: 1fr; }
+}
+
+/* split hero: photo on the right, text on solid green at left */
+@media (min-width: 900px) {
+  .ilp-hero--split .ilp-hero-img { left: 40% !important; width: 60% !important; }
+  .ilp-hero--split::after {
+    background: linear-gradient(90deg, #0c2812 0%, rgba(12,40,18,0.97) 40%, rgba(12,40,18,0.45) 52%, rgba(12,40,18,0.08) 68%, rgba(12,40,18,0) 100%);
+  }
+}
+
+/* Classes hero: the students stand low in the frame. Grow the hero with width and pin the photo
+   so their faces sit below the text, with the ruin rising behind it. */
+@media (min-width: 900px) {
+  .ilc-hero { align-items: flex-start; min-height: max(56vh, calc(14vw + 460px)); }
+  .ilc-hero .ilp-hero-img { object-position: 50% min(0px, calc(460px - 42.7vw)); }
+}
