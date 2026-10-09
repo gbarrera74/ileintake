@@ -1,7 +1,6 @@
 import Link from 'next/link'
 import Image from 'next/image'
 import PageHero from '@/components/PageHero'
-import CtaBand from '@/components/CtaBand'
 import JsonLd from '@/lib/seo/JsonLd'
 import { breadcrumb, SITE } from '@/lib/seo/schemas'
 import { paginate, type PostMeta } from '@/lib/blog/posts'
@@ -98,7 +97,6 @@ export default function BlogListing({ posts, page, base, eyebrow, title, name, s
       </section>
 
       <ArchiveExplorer />
-      <CtaBand title="Want to Be Part of the Story?" />
     </main>
   )
 }
