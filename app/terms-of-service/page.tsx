@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import Link from 'next/link'
 import PageHero from '@/components/PageHero'
 import { SITE } from '@/lib/seo/schemas'
 
@@ -25,13 +26,13 @@ export default function TermsPage() {
             <p>Enrollment in the Irish Life Experience is subject to a separate Participant &amp; Parent Release, which will be provided during the application process. The applicable enrollment agreement (not these website Terms) governs the actual delivery of the program, cancellations, refunds, and participant responsibilities.</p>
 
             <h2>Payments &amp; Refunds</h2>
-            <p>Details of tuition, deposits, and payment deadlines are described on our <a href="/programs/">Programs</a> and <a href="/apply/">Apply</a> pages. Deposit refund terms are set out in the Participant &amp; Parent Release. If any information on this site conflicts with the signed enrollment paperwork, the enrollment paperwork controls.</p>
+            <p>Details of tuition, deposits, and payment deadlines are described on our <Link href="/programs/">Programs</Link> and <Link href="/apply/">Apply</Link> pages. Deposit refund terms are set out in the Participant &amp; Parent Release. If any information on this site conflicts with the signed enrollment paperwork, the enrollment paperwork controls.</p>
 
             <h2>Content Ownership</h2>
             <p>The content on this website — text, images, logos, and design — is the property of the Irish Life Experience or its licensors. You may not copy, redistribute, or use it for commercial purposes without our written permission.</p>
 
             <h2>User Submissions</h2>
-            <p>When you submit information through our forms (name, email, message, and similar), you confirm the information is accurate and you have the right to share it. See our <a href="/privacy-policy/">Privacy Policy</a> for how we handle personal information.</p>
+            <p>When you submit information through our forms (name, email, message, and similar), you confirm the information is accurate and you have the right to share it. See our <Link href="/privacy-policy/">Privacy Policy</Link> for how we handle personal information.</p>
 
             <h2>Third-Party Links</h2>
             <p>Our website may link to third-party sites, including our application portal at portal.irishlifeexperience.com. We are not responsible for the content, policies, or practices of external sites.</p>

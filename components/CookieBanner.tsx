@@ -1,5 +1,6 @@
 'use client'
 
+import Link from 'next/link'
 import { useEffect, useState } from 'react'
 
 const KEY = 'ile-consent-v1'
@@ -37,7 +38,7 @@ export default function CookieBanner() {
       <div className="ile-cookie-body">
         <p>
           We use cookies to understand how visitors use our site and to make it better. Analytics load only after you accept.{' '}
-          <a href="/privacy-policy/">Read our privacy policy →</a>
+          <Link href="/privacy-policy/">Read our privacy policy →</Link>
         </p>
         <div className="ile-cookie-actions">
           <button type="button" className="ile-btn ile-btn--ghost ile-btn--sm" onClick={() => decide('denied')}>Decline</button>
