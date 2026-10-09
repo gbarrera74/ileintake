@@ -2,7 +2,6 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import Image from 'next/image'
 import { notFound } from 'next/navigation'
-import CtaBand from '@/components/CtaBand'
 import Clover from '@/components/Clover'
 import PostCard from '@/components/blog/PostCard'
 import PostBody from '@/components/blog/PostBody'
@@ -138,7 +137,6 @@ export default async function BlogPostPage({ params }: Props) {
         </section>
       )}
 
-      <CtaBand title="Ready to Live a Story of Your Own?" />
     </main>
   )
 }

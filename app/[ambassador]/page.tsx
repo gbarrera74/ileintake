@@ -3,7 +3,6 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { notFound } from 'next/navigation'
 import PageHero from '@/components/PageHero'
-import CtaBand from '@/components/CtaBand'
 import PostBody from '@/components/blog/PostBody'
 import AmbassadorGrid from '@/components/AmbassadorGrid'
 import JsonLd from '@/lib/seo/JsonLd'
@@ -76,7 +75,6 @@ export default async function AmbassadorPage({ params }: Props) {
         </div>
       </section>
 
-      <CtaBand title="Write Your Own ILE Story" />
     </main>
   )
 }

@@ -1,6 +1,5 @@
 import type { Metadata } from 'next'
 import PageHero from '@/components/PageHero'
-import CtaBand from '@/components/CtaBand'
 
 export const metadata: Metadata = {
   title: 'Classes',
@@ -51,7 +50,6 @@ export default function ClassesPage() {
           </div>
         </div>
       </section>
-      <CtaBand title="Ready to Start Learning?" />
     </main>
   )
 }

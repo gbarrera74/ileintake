@@ -2,7 +2,6 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import Image from 'next/image'
 import PageHero from '@/components/PageHero'
-import CtaBand from '@/components/CtaBand'
 import BlogToolbar from '@/components/blog/BlogToolbar'
 import JsonLd from '@/lib/seo/JsonLd'
 import { breadcrumb } from '@/lib/seo/schemas'
@@ -73,7 +72,6 @@ export default function CountiesPage() {
           })}
         </div>
       </section>
-      <CtaBand title="Want to See It for Yourself?" />
     </main>
   )
 }

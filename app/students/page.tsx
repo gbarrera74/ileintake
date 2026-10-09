@@ -2,7 +2,6 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import Image from 'next/image'
 import PageHero from '@/components/PageHero'
-import CtaBand from '@/components/CtaBand'
 
 export const metadata: Metadata = {
   title: 'For Students',
@@ -81,7 +80,6 @@ export default function StudentsPage() {
         </div>
       </section>
 
-      <CtaBand title="Ready to Make This Summer Count?" />
     </main>
   )
 }

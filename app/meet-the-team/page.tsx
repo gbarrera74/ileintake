@@ -1,7 +1,6 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
 import PageHero from '@/components/PageHero'
-import CtaBand from '@/components/CtaBand'
 
 export const metadata: Metadata = {
   title: 'Meet the Team',
@@ -60,7 +59,6 @@ export default function TeamPage() {
           </div>
         </div>
       </section>
-      <CtaBand />
     </main>
   )
 }

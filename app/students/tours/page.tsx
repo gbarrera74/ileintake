@@ -1,6 +1,5 @@
 import type { Metadata } from 'next'
 import PageHero from '@/components/PageHero'
-import CtaBand from '@/components/CtaBand'
 import Link from 'next/link'
 import { TOURS, type Tour } from '@/lib/tours'
 import { COUNTIES, getDestination } from '@/lib/blog/taxonomy'
@@ -84,7 +83,6 @@ export default function ToursPage() {
         </div>
       </section>
 
-      <CtaBand title="Your Adventure Is Waiting" />
     </main>
   )
 }

@@ -1,7 +1,6 @@
 import type { Metadata } from 'next'
 import { Suspense } from 'react'
 import PageHero from '@/components/PageHero'
-import CtaBand from '@/components/CtaBand'
 import ArchiveExplorer from '@/components/blog/ArchiveExplorer'
 import SearchResults from '@/components/blog/SearchResults'
 
@@ -31,7 +30,6 @@ export default function BlogSearchPage() {
         </div>
       </section>
       <ArchiveExplorer />
-      <CtaBand title="Want to Be Part of the Story?" />
     </main>
   )
 }

@@ -1,6 +1,5 @@
 import type { Metadata } from 'next'
 import PageHero from '@/components/PageHero'
-import CtaBand from '@/components/CtaBand'
 import TestimonialCard from '@/components/TestimonialCard'
 import JsonLd from '@/lib/seo/JsonLd'
 import { breadcrumb } from '@/lib/seo/schemas'
@@ -50,7 +49,6 @@ export default function TestimonialsPage() {
         </div>
       </section>
 
-      <CtaBand title="Write Your Own Story" />
     </main>
   )
 }

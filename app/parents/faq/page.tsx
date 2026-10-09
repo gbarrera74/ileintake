@@ -1,6 +1,5 @@
 import type { Metadata } from 'next'
 import PageHero from '@/components/PageHero'
-import CtaBand from '@/components/CtaBand'
 import FaqAccordion, { type Faq } from '@/components/FaqAccordion'
 import JsonLd from '@/lib/seo/JsonLd'
 import { faqPage, breadcrumb } from '@/lib/seo/schemas'
@@ -98,7 +97,6 @@ export default function FaqPage() {
           </div>
         </section>
       ))}
-      <CtaBand title="Still Have Questions?" text="We'd love to help. Reach out and a real member of our team will get back to you." primary={{ label: 'Contact Us', href: '/contact/' }} secondary={{ label: 'Apply Now', href: '/apply/#application' }} />
     </main>
   )
 }

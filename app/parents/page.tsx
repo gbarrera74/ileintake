@@ -2,7 +2,6 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import Image from 'next/image'
 import PageHero from '@/components/PageHero'
-import CtaBand from '@/components/CtaBand'
 
 export const metadata: Metadata = {
   title: 'For Parents',
@@ -86,7 +85,6 @@ export default function ParentsPage() {
         </div>
       </section>
 
-      <CtaBand title="Have a Question? Talk to a Real Person." text="We're happy to walk you through anything — safety, logistics, payments, or what your student's summer will look like." primary={{ label: 'Apply Now', href: '/apply/#application' }} secondary={{ label: 'Contact Our Team', href: '/contact/' }} />
     </main>
   )
 }

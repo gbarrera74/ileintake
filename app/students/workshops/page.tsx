@@ -1,6 +1,5 @@
 import type { Metadata } from 'next'
 import PageHero from '@/components/PageHero'
-import CtaBand from '@/components/CtaBand'
 
 export const metadata: Metadata = {
   title: 'Workshops',
@@ -43,7 +42,6 @@ export default function WorkshopsPage() {
           ))}
         </div>
       </section>
-      <CtaBand title="Find Your New Favorite Thing" />
     </main>
   )
 }

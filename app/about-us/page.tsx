@@ -2,7 +2,6 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import Image from 'next/image'
 import PageHero from '@/components/PageHero'
-import CtaBand from '@/components/CtaBand'
 
 export const metadata: Metadata = {
   title: 'About Us',
@@ -104,7 +103,6 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <CtaBand />
     </main>
   )
 }

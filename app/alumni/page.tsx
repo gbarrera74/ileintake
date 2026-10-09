@@ -1,7 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import PageHero from '@/components/PageHero'
-import CtaBand from '@/components/CtaBand'
 import AmbassadorGrid from '@/components/AmbassadorGrid'
 import { ambassadors } from '@/lib/content/pages'
 
@@ -132,7 +131,6 @@ export default function AlumniPage() {
         </div>
       </section>
 
-      <CtaBand title="Send the Next Generation" text="Were you an ILE student? Help a young person in your life discover the magic of Ireland." />
     </main>
   )
 }

@@ -1,6 +1,5 @@
 import type { Metadata } from 'next'
 import PageHero from '@/components/PageHero'
-import CtaBand from '@/components/CtaBand'
 import PostBody from '@/components/blog/PostBody'
 import { getLegacyPage } from '@/lib/content/pages'
 
@@ -27,13 +26,6 @@ export default function InMemoriamPage() {
           </article>
         </div>
       </section>
-      <CtaBand
-        eyebrow="Always Part of the Family"
-        title="Share a Memory"
-        text="If you would like to share a memory or tribute with the ILE family, we would love to hear from you."
-        primary={{ label: 'Get in Touch', href: '/contact/' }}
-        secondary={{ label: 'Alumni', href: '/alumni/' }}
-      />
     </main>
   )
 }

@@ -1,7 +1,6 @@
 import type { Metadata } from 'next'
 import PageHero from '@/components/PageHero'
 import ProgramDatesBanner from '@/components/ProgramDatesBanner'
-import CtaBand from '@/components/CtaBand'
 import ApplicationForm from '@/components/ApplicationForm'
 
 export const metadata: Metadata = {
@@ -94,7 +93,6 @@ export default function ApplyPage() {
         </div>
       </section>
 
-      <CtaBand title="Questions Before You Apply?" text="We're happy to walk you and your student through anything at all." primary={{ label: 'Start Your Application', href: FORM }} secondary={{ label: 'Contact Our Team', href: '/contact/' }} />
     </main>
   )
 }

@@ -1,7 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import PageHero from '@/components/PageHero'
-import CtaBand from '@/components/CtaBand'
 import Gallery from '@/components/blog/Gallery'
 import { getLegacyPage } from '@/lib/content/pages'
 import { years } from '@/lib/blog/posts'
@@ -39,7 +38,6 @@ export default function GalleryPage() {
           </div>
         </div>
       </section>
-      <CtaBand title="Picture Yourself in Ireland" />
     </main>
   )
 }

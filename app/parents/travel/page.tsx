@@ -1,7 +1,6 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
 import PageHero from '@/components/PageHero'
-import CtaBand from '@/components/CtaBand'
 
 export const metadata: Metadata = {
   title: 'Travel',
@@ -120,7 +119,6 @@ export default function TravelPage() {
         </div>
       </section>
 
-      <CtaBand title="Have a Travel Question?" primary={{ label: 'Read the FAQ', href: '/parents/faq/' }} secondary={{ label: 'Contact Us', href: '/contact/' }} />
     </main>
   )
 }
