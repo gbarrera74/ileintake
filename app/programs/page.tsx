@@ -145,6 +145,24 @@ export default function ProgramsPage() {
         </div>
       </section>
 
+      {/* Three cities */}
+      <section className="ile-section ile-section--forest">
+        <div className="ile-container ile-center">
+          <span className="ile-eyebrow">The Journey</span>
+          <h2 className="ile-h2">Four Home Bases, One Summer</h2>
+          <div className="ilm-cities-grid">
+            {CITIES.map((c) => (
+              <div className="ilm-city" key={c.city}>
+                <div className="ilm-city-num">{c.n}</div>
+                <h3>{c.city}</h3>
+                <p>{c.d}</p>
+              </div>
+            ))}
+          </div>
+          <div className="ilm-cities-path">Waterford <span>→</span> Dublin <span>→</span> Killarney <span>→</span> Galway</div>
+        </div>
+      </section>
+
       {/* Curriculum */}
       <section className="ile-section ile-section--cream-deep">
         <div className="ile-container ile-center">
@@ -183,25 +201,6 @@ export default function ProgramsPage() {
           </div>
         </div>
       </section>
-
-      {/* Three cities */}
-      <section className="ile-section ile-section--forest">
-        <div className="ile-container ile-center">
-          <span className="ile-eyebrow">The Journey</span>
-          <h2 className="ile-h2">Four Home Bases, One Summer</h2>
-          <div className="ilm-cities-grid">
-            {CITIES.map((c) => (
-              <div className="ilm-city" key={c.city}>
-                <div className="ilm-city-num">{c.n}</div>
-                <h3>{c.city}</h3>
-                <p>{c.d}</p>
-              </div>
-            ))}
-          </div>
-          <div className="ilm-cities-path">Waterford <span>→</span> Dublin <span>→</span> Killarney <span>→</span> Galway</div>
-        </div>
-      </section>
-
     </main>
   )
 }

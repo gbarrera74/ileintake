@@ -847,7 +847,7 @@ select.ilm-input { appearance: none; -webkit-appearance: none; cursor: pointer;
 }
 .ilp-hero--light h1, .ilp-hero--light .ilp-hero-sub { text-shadow: 0 2px 18px rgba(0,0,0,0.55); }
 .ilp-hero--photo-top .ilp-hero-img { object-position: 50% 0%; }
-.ilp-hero--photo-top .ilp-hero-inner { padding-bottom: 150px; }
+.ilp-hero--photo-top .ilp-hero-inner { padding-top: calc(var(--ile-header-h) + 28px); padding-bottom: 84px; }
 @media (min-width: 900px) {
   .ilp-hero--text-low .ilp-hero-img { object-position: 50% 38%; }
   .ilp-hero--text-low .ilp-hero-inner { padding-top: max(calc(var(--ile-header-h) + 56px), calc(15vw + 4px)); padding-bottom: 56px; }
