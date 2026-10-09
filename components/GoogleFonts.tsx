@@ -37,7 +37,6 @@ export default function GoogleFonts() {
         }}
       />
       <noscript>
-        {/* eslint-disable-next-line @next/next/no-page-custom-font */}
         <link rel="stylesheet" href={FONT_HREF} />
       </noscript>
     </>

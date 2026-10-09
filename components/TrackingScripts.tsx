@@ -1,25 +1,25 @@
 'use client'
 
 import Script from 'next/script'
-import { useEffect, useState } from 'react'
+import { useSyncExternalStore } from 'react'
 
 const GA4_ID     = process.env.NEXT_PUBLIC_GA4_ID     // e.g. G-XXXXXXX
 const GADS_ID    = process.env.NEXT_PUBLIC_GOOGLE_ADS_ID // e.g. AW-XXXXXXXXXX
 const META_PIXEL = process.env.NEXT_PUBLIC_META_PIXEL_ID // e.g. 1234567890
 
+// Consent lives in localStorage; CookieBanner fires 'ile-consent' after writing it.
+function subscribe(onChange: () => void) {
+  window.addEventListener('ile-consent', onChange)
+  return () => window.removeEventListener('ile-consent', onChange)
+}
+const granted = () => localStorage.getItem('ile-consent-v1') === 'granted'
+
 // Loads GA4 / Google Ads / Meta Pixel only AFTER the visitor has granted
 // consent (via CookieBanner). Ships nothing at all when no IDs are set —
 // so on staging/local you just see zero third-party requests.
 export default function TrackingScripts() {
-  const [ok, setOk] = useState<boolean>(false)
-
-  useEffect(() => {
-    const initial = (typeof window !== 'undefined' && localStorage.getItem('ile-consent-v1')) as 'granted' | 'denied' | null
-    if (initial === 'granted') setOk(true)
-    const onConsent = (e: Event) => setOk((e as CustomEvent).detail === 'granted')
-    window.addEventListener('ile-consent', onConsent)
-    return () => window.removeEventListener('ile-consent', onConsent)
-  }, [])
+  // Server snapshot is false, so nothing ships in the HTML until the client confirms consent.
+  const ok = useSyncExternalStore(subscribe, granted, () => false)
 
   if (!ok) return null
 
