@@ -72,7 +72,7 @@ export default function ProgramsPage() {
         <div className="ile-container">
           <div className="ilp-split">
             <div className="ilp-split-media">
-              <Image src="/images/photo-1749.jpg" alt="Students laughing on a green Irish hillside" width={900} height={600} sizes="(max-width: 900px) 100vw, 50vw" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+              <Image src="/images/programs-lawn-laughs.jpg" alt="An ILE student laughing as she tumbles on the grass" width={2404} height={1602} sizes="(max-width: 900px) 100vw, 50vw" style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: '68% 50%' }} />
             </div>
             <div className="ilp-split-body">
               <span className="ile-eyebrow">Why Ireland</span>
