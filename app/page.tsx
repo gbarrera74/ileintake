@@ -1,3 +1,4 @@
+import type { Metadata } from 'next'
 import Link from 'next/link'
 import Image from 'next/image'
 import ProgramDatesBanner from '@/components/ProgramDatesBanner'
@@ -7,6 +8,11 @@ import { SITE } from '@/lib/seo/schemas'
 import { POSTS as ALL_POSTS } from '@/lib/blog/posts'
 import TestimonialCard from '@/components/TestimonialCard'
 import { STUDENTS as ALL_STUDENTS, PARENTS as ALL_PARENTS } from '@/lib/content/testimonials'
+
+// Resolved against metadataBase (SITE_URL) → https://irishlifeexperience.com/
+export const metadata: Metadata = {
+  alternates: { canonical: '/' },
+}
 
 /* ── inline icons ── */
 const I = {
