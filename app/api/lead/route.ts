@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { appendFile } from 'fs/promises'
 import { join } from 'path'
+import { IS_PRODUCTION } from '@/lib/seo/site'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -8,8 +9,13 @@ export const dynamic = 'force-dynamic'
 const LOG_PATH = join(process.cwd(), '.lead-log.jsonl')
 const MAX_BODY_BYTES = 8192
 const HS_TOKEN = process.env.HUBSPOT_PRIVATE_TOKEN
-const HS_PORTAL_ID = process.env.HUBSPOT_PORTAL_ID
-const HS_FORM_GUID = process.env.HUBSPOT_LEAD_FORM_GUID
+// The portal ID and form GUID are public (they appear in any HubSpot embed code),
+// so the live site uses them by default. Dev servers and preview tunnels don't,
+// so test submissions never land in the CRM; env vars override either way.
+const LIVE = process.env.NODE_ENV === 'production' && IS_PRODUCTION
+const HS_PORTAL_ID = process.env.HUBSPOT_PORTAL_ID || (LIVE ? '20930077' : undefined)
+// "Website - Request Information (irishlifeexperience.com)" in HubSpot → Marketing → Forms
+const HS_FORM_GUID = process.env.HUBSPOT_LEAD_FORM_GUID || (LIVE ? '65d5f642-a3d1-4ba1-b585-ed56b1004de5' : undefined)
 
 type Payload = {
   firstName?: string
