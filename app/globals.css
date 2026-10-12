@@ -1686,3 +1686,6 @@ select.ilm-input { appearance: none; -webkit-appearance: none; cursor: pointer;
 @media (min-width: 1100px) {
   .ilpa-hero .ilp-hero-img { object-position: 50% min(0px, calc(max(56vh, 510px) - 60px - 48vw)); }
 }
+
+/* Parents FAQ hero: standard height, with the photo shifted down so the students on the beach stay in frame. */
+.ilpf-hero .ilp-hero-img { object-position: 50% 78%; }

@@ -86,7 +86,9 @@ export default function FaqPage() {
         eyebrow="For Parents"
         title={<>Frequently Asked <em>Questions</em></>}
         subtitle="Everything we get asked most — from applying and payment to safety, daily life, and travel. Don't see your question? We're always happy to help."
-        image="/images/photo-8282.jpg"
+        image="/images/faq-hero-beach-walk.jpg"
+        lightOverlay
+        className="ilpf-hero"
         breadcrumb={[{ label: 'For Parents', href: '/parents/' }, { label: 'FAQ' }]}
       />
       {GROUPS.map((g, i) => (
