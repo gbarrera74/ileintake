@@ -42,9 +42,9 @@ const counties: ExplorerCounty[] = COUNTIES
 
 const PROVINCES = new Set(counties.map((c) => c.province)).size
 
-// The photo mosaic: the big-ticket days, each with a real ILE group photo.
-const MOSAIC = [
-  { tour: tour('Cliffs of Moher'), county: 'County Clare', image: '/images/ile-cliffs-of-moher-group.jpg', area: 'a' },
+// The photo mosaic: the big-ticket days, mostly with real ILE group photos.
+const MOSAIC: { tour: Tour; county: string; image: string; alt?: string; area: string }[] = [
+  { tour: tour('Cliffs of Moher'), county: 'County Clare', image: '/images/tours-cliffs-of-moher.jpg', alt: 'The Cliffs of Moher above the Atlantic on a sunny day', area: 'a' },
   { tour: tour("Giant's Causeway"), county: 'County Antrim', image: '/images/ile-giants-causeway-group.jpg', area: 'b' },
   { tour: tour('Croke Park Match'), county: 'Dublin', image: '/images/ile-croke-park.jpg', area: 'c' },
   { tour: tour('Kylemore Abbey'), county: 'Connemara, Galway', image: '/images/ile-kylemore-abbey-group.jpg', area: 'd' },
@@ -79,11 +79,11 @@ export default function ToursPage() {
             <h2 className="ile-h2">The Days They&apos;ll Talk About for Years</h2>
           </div>
           <div className="ilt-mosaic">
-            {MOSAIC.map(({ tour: t, county, image, area }) => {
+            {MOSAIC.map(({ tour: t, county, image, alt, area }) => {
               const stories = storiesFor(t)
               const inner = (
                 <>
-                  <Image src={image} alt={`ILE students at ${t.name}`} fill sizes={area === 'a' ? '(max-width: 900px) 100vw, 50vw' : '(max-width: 900px) 100vw, 25vw'} style={{ objectFit: 'cover' }} />
+                  <Image src={image} alt={alt ?? `ILE students at ${t.name}`} fill sizes={area === 'a' ? '(max-width: 900px) 100vw, 50vw' : '(max-width: 900px) 100vw, 25vw'} style={{ objectFit: 'cover' }} />
                   <div className="ilt-tile-body">
                     <span className="ilt-tile-kicker">{county}</span>
                     <h3>{t.name}</h3>
