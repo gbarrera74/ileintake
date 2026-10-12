@@ -1673,11 +1673,10 @@ select.ilm-input { appearance: none; -webkit-appearance: none; cursor: pointer;
   }
 }
 
-/* Classes hero: the students stand low in the frame. Grow the hero with width and pin the photo
-   so their faces sit below the text, with the ruin rising behind it. */
+/* Classes hero: standard height, with the photo shifted so the students' faces sit near the bottom,
+   below the text, with the ruin rising behind it. */
 @media (min-width: 900px) {
-  .ilc-hero { align-items: flex-start; min-height: max(56vh, calc(14vw + 460px)); }
-  .ilc-hero .ilp-hero-img { object-position: 50% min(0px, calc(460px - 42.7vw)); }
+  .ilc-hero .ilp-hero-img { object-position: 50% min(0px, calc(max(56vh, 475px) - 80px - 46vw)); }
 }
 
 /* Parents hero: standard height, with the photo shifted so the group's faces sit near the bottom,
@@ -1687,7 +1686,7 @@ select.ilm-input { appearance: none; -webkit-appearance: none; cursor: pointer;
 .ilpa-hero::after { background: linear-gradient(180deg, rgba(12,40,18,0.5) 0%, rgba(12,40,18,0.3) 55%, rgba(12,40,18,0.12) 100%); }
 .ilpa-hero .ilp-hero-sub { text-shadow: 0 1px 3px rgba(0,0,0,0.6), 0 2px 18px rgba(0,0,0,0.55); }
 @media (min-width: 1100px) {
-  .ilpa-hero .ilp-hero-img { object-position: 50% min(0px, calc(max(56vh, 510px) - 60px - 48vw)); }
+  .ilpa-hero .ilp-hero-img { object-position: 50% min(0px, calc(max(56vh, 475px) - 70px - 48vw)); }
 }
 
 /* Parents FAQ hero: standard height, with the photo shifted down so the students on the beach stay in frame. */
