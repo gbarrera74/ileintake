@@ -1696,3 +1696,10 @@ select.ilm-input { appearance: none; -webkit-appearance: none; cursor: pointer;
 @media (min-width: 1200px) {
   .ilpf-hero .ilp-hero-img { width: max(100%, calc(73vw + 610px)) !important; max-width: none; right: auto !important; object-position: 0% 78%; }
 }
+
+/* Programs hero: standard height, with the photo shifted so the students' faces sit near the bottom,
+   below the text, with Kilkenny Castle behind it. */
+.ilpg-hero .ilp-hero-img { object-position: 50% 30%; }
+@media (min-width: 900px) {
+  .ilpg-hero .ilp-hero-img { object-position: 50% min(0px, calc(max(56vh, 475px) - 100px - 33vw)); }
+}
