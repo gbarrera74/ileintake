@@ -1692,3 +1692,8 @@ select.ilm-input { appearance: none; -webkit-appearance: none; cursor: pointer;
 
 /* Parents FAQ hero: standard height, with the photo shifted down so the students on the beach stay in frame. */
 .ilpf-hero .ilp-hero-img { object-position: 50% 78%; }
+/* The students walk at 68–80% across the photo. On wider screens, scale the photo up from its left edge
+   just enough that they land to the right of the title (which spans about 387px either side of centre). */
+@media (min-width: 1200px) {
+  .ilpf-hero .ilp-hero-img { width: max(100%, calc(73vw + 610px)) !important; max-width: none; right: auto !important; object-position: 0% 78%; }
+}
