@@ -1758,10 +1758,6 @@ a.ilt-tile:focus-visible { outline: 3px solid var(--ile-gold); outline-offset: 3
 }
 
 /* ── Meet the Team ── */
-.iltm-hero .ilp-hero-img { object-position: 50% 45%; }
-@media (min-width: 900px) {
-  .iltm-hero .ilp-hero-img { object-position: 50% min(0px, calc(max(56vh, 475px) - 72px - 35vw)); }
-}
 .iltm-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; align-items: start; }
 .iltm-card {
   background: #fff; border: 1px solid var(--ile-line); border-radius: var(--ile-radius); box-shadow: var(--ile-shadow);

@@ -47,9 +47,6 @@ export default function TeamPage() {
         eyebrow="About Us"
         title={<>Meet the <em>Team</em></>}
         subtitle="With nearly 150 years of combined experience leading students around the world, our team has the knowledge and the know-how to make every summer unforgettable."
-        image="/images/ile-dunluce-castle-group.jpg"
-        lightOverlay
-        className="iltm-hero"
         breadcrumb={[{ label: 'About Us', href: '/about-us/' }, { label: 'Meet the Team' }]}
       />
       <section className="ile-section ile-section--cream">
