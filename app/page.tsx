@@ -3,6 +3,7 @@ import Link from 'next/link'
 import Image from 'next/image'
 import ProgramDatesBanner from '@/components/ProgramDatesBanner'
 import LeadForm from '@/components/home/LeadForm'
+import RequestInfo from '@/components/home/RequestInfo'
 import SectionDivider from '@/components/SectionDivider'
 import { SITE } from '@/lib/seo/schemas'
 import { allPosts } from '@/lib/blog/posts'
@@ -85,6 +86,7 @@ export default function Home() {
               high schoolers discover Ireland&apos;s heritage, make lifelong friends, and grow in confidence.
             </p>
             <div className="ilm-hero-actions">
+              <RequestInfo />
               <Link href="/apply/#application" className="ile-btn ile-btn--gold">Apply Now</Link>
               <Link href="/programs/" className="ile-btn ile-btn--outline-light">Explore the Program {I.arrow}</Link>
             </div>

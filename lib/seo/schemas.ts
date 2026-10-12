@@ -7,6 +7,8 @@ export const SITE = {
   phone: '+1-855-474-7454',
   phoneDisplay: '855-IRISH-LIFE',
   email: 'info@irishlifeexperience.com',
+  /** Taryn's booking page, linked from the hero Request Information form. Empty hides the link. */
+  consultationUrl: '',
   address: {
     street: '1 Central Street, Suite 205',
     city: 'Middleton',

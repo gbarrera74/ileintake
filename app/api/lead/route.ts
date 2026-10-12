@@ -19,6 +19,8 @@ type Payload = {
   studentGrade?: string
   programYear?: string
   message?: string
+  /** Which form sent it, e.g. 'hero-request-info'. Logged only. */
+  source?: string
   // honeypot — real users leave this empty
   company?: string
 }
@@ -30,19 +32,27 @@ const str = (v: unknown, max = 400): string | undefined => {
   return s.slice(0, max)
 }
 
-// Optional: forward to HubSpot Forms API when env vars are set.
-// Silently no-ops in staging (no keys) so the JSONL log is always the source of truth.
-async function forwardToHubspot(lead: Record<string, string>): Promise<void> {
-  if (!HS_TOKEN || !HS_PORTAL_ID || !HS_FORM_GUID) return
+// Forward to the HubSpot Forms API when env vars are set (the token is optional:
+// with it the secure endpoint is used). No-ops in staging (no keys) so the
+// JSONL log is always the source of truth.
+async function forwardToHubspot(lead: Record<string, string>, req: NextRequest, source: string): Promise<string> {
+  if (!HS_PORTAL_ID || !HS_FORM_GUID) return 'not-configured'
   const fields = Object.entries(lead).map(([name, value]) => ({ name, value }))
+  const hutk = req.cookies.get('hubspotutk')?.value
   try {
-    await fetch(`https://api.hsforms.com/submissions/v3/integration/submit/${HS_PORTAL_ID}/${HS_FORM_GUID}`, {
+    const res = await fetch(`https://api.hsforms.com/submissions/v3/integration/${HS_TOKEN ? 'secure/' : ''}submit/${HS_PORTAL_ID}/${HS_FORM_GUID}`, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${HS_TOKEN}` },
-      body: JSON.stringify({ fields, context: { pageUri: 'ile-lead-form' } }),
+      headers: { 'Content-Type': 'application/json', ...(HS_TOKEN && { Authorization: `Bearer ${HS_TOKEN}` }) },
+      body: JSON.stringify({
+        fields,
+        context: { pageUri: req.headers.get('referer') ?? 'https://irishlifeexperience.com/', pageName: source, ...(hutk && { hutk }) },
+      }),
       signal: AbortSignal.timeout(7000),
     })
-  } catch { /* logger captures success separately; HS is best-effort */ }
+    return res.ok ? 'sent' : `failed: ${res.status} ${(await res.text()).slice(0, 300)}`
+  } catch (e) {
+    return `failed: ${(e as Error).message}`
+  }
 }
 
 export async function POST(req: NextRequest) {
@@ -58,27 +68,28 @@ export async function POST(req: NextRequest) {
   const email = str(body.email, 200)
   const firstName = str(body.firstName, 100)
   const lastName = str(body.lastName, 100)
-  if (!email || !firstName || !lastName) {
+  const phone = str(body.phone, 60)
+  if (!email || !firstName || !lastName || !phone) {
     return NextResponse.json({ error: 'missing-required-fields' }, { status: 400 })
   }
 
-  const lead: Record<string, string> = { email, firstname: firstName, lastname: lastName }
-  const phone = str(body.phone, 60); if (phone) lead.phone = phone
+  const lead: Record<string, string> = { email, firstname: firstName, lastname: lastName, phone }
   const grade = str(body.studentGrade, 40); if (grade) lead.grade = grade
   const year = str(body.programYear, 20); if (year) lead.program_year = year
   const message = str(body.message, 800); if (message) lead.message = message
 
   const record = {
     ts: new Date().toISOString(),
-    source: 'lead-form',
+    source: str(body.source, 40) ?? 'lead-form',
     ip: req.headers.get('x-forwarded-for') ?? req.headers.get('cf-connecting-ip') ?? undefined,
     ua: req.headers.get('user-agent') ?? undefined,
     lead,
   }
 
-  console.error('[lead]', JSON.stringify(record))
   try { await appendFile(LOG_PATH, JSON.stringify(record) + '\n') } catch { /* ignore */ }
 
-  await forwardToHubspot(lead)
+  // HubSpot is best-effort: the lead is already in the log, so the visitor still gets a success.
+  const hubspot = await forwardToHubspot(lead, req, record.source)
+  console.error('[lead]', JSON.stringify({ ...record, hubspot }))
   return NextResponse.json({ ok: true }, { status: 200 })
 }

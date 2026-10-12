@@ -782,6 +782,38 @@ select.ilm-input { appearance: none; -webkit-appearance: none; cursor: pointer;
 .ilm-form-success h3 { margin-bottom: 8px; }
 .ilm-form-success p { font-size: 14.5px; color: var(--ile-ink-muted); }
 
+/* ── Hero Request Information modal (ilm-ri-) ── */
+.ilm-ri-dialog {
+  padding: 0; border: 0; background: transparent; max-width: 520px; width: calc(100% - 32px);
+  max-height: calc(100dvh - 32px); overflow: auto; margin: auto;
+}
+.ilm-ri-dialog::backdrop { background: rgba(10, 30, 15, 0.65); backdrop-filter: blur(3px); }
+.ilm-ri-dialog .ilm-form { position: relative; }
+.ilm-ri-close {
+  position: absolute; top: 16px; right: 16px; width: 36px; height: 36px; border-radius: 50%;
+  border: 0; background: var(--ile-cream); color: var(--ile-ink); cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+}
+.ilm-ri-close:hover { background: var(--ile-line); }
+.ilm-ri-close svg { width: 16px; height: 16px; }
+.ilm-ri-dialog h3 { padding-right: 40px; }
+.ilm-ri-consult {
+  display: flex; align-items: center; gap: 12px; margin-top: 16px; padding: 14px 16px;
+  border: 1.5px solid var(--ile-line); border-radius: 14px; color: var(--ile-ink);
+  font-size: 14px; line-height: 1.4; text-align: left; transition: border-color 0.2s ease, background 0.2s ease;
+}
+.ilm-ri-consult:hover { border-color: var(--ile-green); background: var(--ile-cream); }
+.ilm-ri-consult .ic {
+  width: 38px; height: 38px; border-radius: 11px; background: var(--ile-green); color: var(--ile-green-900);
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+.ilm-ri-consult .ic svg { width: 18px; height: 18px; }
+.ilm-ri-consult strong { font-family: var(--font-head); display: block; }
+@media (max-width: 560px) {
+  .ilm-ri-dialog .ilm-form { padding: 28px 20px; }
+  .ilm-ri-dialog .ilm-form-row { grid-template-columns: 1fr; gap: 0; }
+}
+
 /* ── Home responsive ── */
 @media (max-width: 980px) {
   .ilm-why-grid { grid-template-columns: repeat(2, 1fr); }
