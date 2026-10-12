@@ -6,6 +6,7 @@ import { breadcrumb } from '@/lib/seo/schemas'
 import { STUDENTS, PARENTS } from '@/lib/content/testimonials'
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/testimonials/' },
   title: 'Testimonials',
   description:
     'In their own words — students and parents on the Irish Life Experience. Read what families from across the US and Canada say about their summer in Ireland.',

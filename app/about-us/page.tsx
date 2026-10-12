@@ -4,6 +4,7 @@ import Image from 'next/image'
 import PageHero from '@/components/PageHero'
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/about-us/' },
   title: 'About Us',
   description:
     'Since 1998, the Irish Life Experience has helped North American high schoolers grow through cultural exploration in Ireland. Learn about our mission, values, and outcomes.',

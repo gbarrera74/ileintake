@@ -37,12 +37,12 @@ export default function CookieBanner() {
     <div className="ile-cookie" role="dialog" aria-live="polite" aria-label="Cookie consent">
       <div className="ile-cookie-body">
         <p>
-          We use cookies to understand how visitors use our site and to make it better. Analytics load only after you accept.{' '}
-          <Link href="/privacy-policy/">Read our privacy policy →</Link>
+          We use cookies to see how the site is used — analytics load only if you accept.{' '}
+          <Link href="/privacy-policy/">Privacy policy</Link>
         </p>
         <div className="ile-cookie-actions">
           <button type="button" className="ile-btn ile-btn--ghost ile-btn--sm" onClick={() => decide('denied')}>Decline</button>
-          <button type="button" className="ile-btn ile-btn--primary ile-btn--sm" onClick={() => decide('granted')}>Accept All</button>
+          <button type="button" className="ile-btn ile-btn--primary ile-btn--sm" onClick={() => decide('granted')}>Accept</button>
         </div>
       </div>
     </div>

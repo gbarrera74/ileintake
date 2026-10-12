@@ -1,9 +1,11 @@
 import type { Metadata } from 'next'
 import PageHero from '@/components/PageHero'
 import ProgramDatesBanner from '@/components/ProgramDatesBanner'
+import TrustBar from '@/components/TrustBar'
 import ApplicationForm from '@/components/ApplicationForm'
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/apply/' },
   title: 'Apply',
   description:
     'Apply to the Irish Life Experience online — complete the student and parent application, submit recommendations and a transcript, and reserve your spot with a $600 deposit. Decisions within 14 days.',
@@ -89,6 +91,7 @@ export default function ApplyPage() {
           <p className="ile-lead">The student and a parent or guardian should complete this together. Once it’s in, we’ll follow up about recommendations, your transcript, and the $600 deposit.</p>
         </div>
         <div className="ile-container">
+          <TrustBar quote />
           <ApplicationForm />
         </div>
       </section>

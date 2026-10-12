@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import PageHero from '@/components/PageHero'
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/parents/accommodations/' },
   title: 'Accommodations',
   description:
     'Where students stay on the Irish Life Experience — supervised boarding schools and apartments in Waterford (Newtown School), Dublin (King\'s Hospital), and Galway (Gort na Coiribe).',

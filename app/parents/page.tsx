@@ -4,6 +4,7 @@ import Image from 'next/image'
 import PageHero from '@/components/PageHero'
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/parents/' },
   title: 'For Parents',
   description:
     'Safety, accommodations, travel, and answers for parents. The Irish Life Experience pairs a fully chaperoned program with experienced staff so your student can explore Ireland with confidence.',

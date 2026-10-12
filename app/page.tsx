@@ -7,6 +7,7 @@ import SectionDivider from '@/components/SectionDivider'
 import { SITE } from '@/lib/seo/schemas'
 import { POSTS as ALL_POSTS } from '@/lib/blog/posts'
 import TestimonialCard from '@/components/TestimonialCard'
+import TrustBar from '@/components/TrustBar'
 import { STUDENTS as ALL_STUDENTS, PARENTS as ALL_PARENTS } from '@/lib/content/testimonials'
 
 // Resolved against metadataBase (SITE_URL) → https://irishlifeexperience.com/
@@ -21,8 +22,6 @@ const I = {
   friends: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" /></svg>,
   compass: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="9" /><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" /></svg>,
   arrow: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><line x1="5" y1="12" x2="19" y2="12" /><polyline points="12 5 19 12 12 19" /></svg>,
-  check: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12" /></svg>,
-  play: <svg viewBox="0 0 24 24"><polygon points="7 5 19 12 7 19 7 5" /></svg>,
   phone: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z" /></svg>,
   mail: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="2" y="4" width="20" height="16" rx="2" /><path d="m22 7-10 6L2 7" /></svg>,
 }
@@ -50,7 +49,7 @@ const CITIES = [
 
 // Real, verbatim reviews pulled from the shared testimonials data — never
 // reword or re-attribute these. Six shown here; the rest live on /testimonials/.
-const FEATURED_NAMES = ['Rowan M.', 'Eva L.', 'Cameron D.', 'Sean K.', 'Peggy L.', 'Amanda M.']
+const FEATURED_NAMES = ['Rowan M.', 'Sean K.', 'Peggy L.']
 const TESTIMONIALS = FEATURED_NAMES
   .map((n) => [...ALL_STUDENTS, ...ALL_PARENTS].find((t) => t.name === n))
   .filter((t): t is NonNullable<typeof t> => Boolean(t))
@@ -87,9 +86,7 @@ export default function Home() {
               <Link href="/apply/#application" className="ile-btn ile-btn--gold">Apply Now</Link>
               <Link href="/programs/" className="ile-btn ile-btn--outline-light">Explore the Program {I.arrow}</Link>
             </div>
-            <div className="ilm-hero-trust">
-              Trusted by families across the US &amp; Canada since 1998
-            </div>
+            <TrustBar tone="dark" />
           </div>
         </div>
         <div className="ilm-scroll">Scroll<span /></div>
@@ -122,35 +119,6 @@ export default function Home() {
                 <p>{c.d}</p>
               </div>
             ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ── INTRO ── */}
-      <section className="ile-section ile-section--white">
-        <div className="ile-container">
-          <div className="ilm-intro-grid">
-            <div className="ilm-intro-media">
-              <Image src="/images/photo-8282.jpg" alt="A group of ILE students by the Irish coast" width={1200} height={800} sizes="(max-width: 900px) 100vw, 50vw" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-              <div className="ilm-intro-badge"><strong>25</strong><span>Days of Adventure</span></div>
-            </div>
-            <div className="ilm-intro-body">
-              <span className="ile-eyebrow">Welcome to Ireland</span>
-              <div className="ile-script">Céad Míle Fáilte</div>
-              <h2>A Hundred Thousand Welcomes</h2>
-              <p>
-                The Irish Life Experience is a study-abroad program in Ireland offered to high school students.
-                During the summer, students are introduced to Ireland&apos;s magical landscape and rich heritage
-                through a variety of workshops, classes, and tours. Emphasizing culture, education, travel, safety,
-                and fun, our program ensures a unique and unforgettable journey for every student.
-              </p>
-              <div className="ilm-intro-feats">
-                {['Culture', 'Education', 'Travel', 'Safety', 'Fun'].map((f) => (
-                  <div className="ilm-intro-feat" key={f}>{I.check} {f}</div>
-                ))}
-              </div>
-              <Link href="/programs/" className="ile-btn ile-btn--primary">Discover the Program {I.arrow}</Link>
-            </div>
           </div>
         </div>
       </section>
@@ -198,21 +166,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ── VIDEO ── */}
-      <section className="ile-section ile-section--white">
-        <div className="ile-container ile-center">
-          <span className="ile-eyebrow">Press Play</span>
-          <h2 className="ile-h2">Our Magical Video</h2>
-          <p className="ile-lead">See the laughter, the landscapes, and the life-changing moments — straight from an ILE summer.</p>
-          <div className="ilm-video-frame">
-            <Image src="/images/photo-8282.jpg" alt="ILE students in Ireland" fill sizes="(max-width: 1220px) 100vw, 1220px" />
-            <a className="ilm-video-play" href={SITE.social.facebook} target="_blank" rel="noopener noreferrer" aria-label="Watch the ILE video">
-              <span>{I.play}</span>
-            </a>
-          </div>
-        </div>
-      </section>
-
       {/* ── TESTIMONIALS ── */}
       <section className="ile-section ile-section--cream">
         <div className="ile-container ile-center">
@@ -240,9 +193,9 @@ export default function Home() {
           <div className="ilm-gallery">
             <div className="ilm-gallery-item ilm-gallery-item--wide"><Image src="/images/ile-kylemore-abbey-group.jpg" alt="The ILE group at Kylemore Abbey" width={1600} height={900} sizes="(max-width: 900px) 100vw, 50vw" style={{ width: '100%', height: '100%', objectFit: 'cover' }} /></div>
             <div className="ilm-gallery-item ilm-gallery-item--tall"><Image src="/images/photo-1749.jpg" alt="Two students laughing in the Irish rain" width={800} height={1200} sizes="(max-width: 900px) 100vw, 25vw" style={{ width: '100%', height: '100%', objectFit: 'cover' }} /></div>
-            <div className="ilm-gallery-item ilm-gallery-item--tall"><Image src="/images/photo-1979.jpg" alt="Friends lying in a circle on the grass" width={800} height={1200} sizes="(max-width: 900px) 100vw, 25vw" style={{ width: '100%', height: '100%', objectFit: 'cover' }} /></div>
+            <div className="ilm-gallery-item ilm-gallery-item--tall"><Image src="/images/tours-aran-islands.jpg" alt="ILE students walking the clifftop on the Aran Islands" width={1067} height={1600} sizes="(max-width: 900px) 100vw, 25vw" style={{ width: '100%', height: '100%', objectFit: 'cover' }} /></div>
             <div className="ilm-gallery-item"><Image src="/images/ile-giants-causeway-group.jpg" alt="ILE students at the Giant's Causeway" width={800} height={600} sizes="(max-width: 900px) 100vw, 25vw" style={{ width: '100%', height: '100%', objectFit: 'cover' }} /></div>
-            <div className="ilm-gallery-item"><Image src="/images/photo-2063.jpg" alt="Two ILE students smiling together" width={800} height={600} sizes="(max-width: 900px) 100vw, 25vw" style={{ width: '100%', height: '100%', objectFit: 'cover' }} /></div>
+            <div className="ilm-gallery-item"><Image src="/images/ile-poulnabrone-group.jpg" alt="The ILE group at Poulnabrone dolmen in the Burren" width={800} height={600} sizes="(max-width: 900px) 100vw, 25vw" style={{ width: '100%', height: '100%', objectFit: 'cover' }} /></div>
           </div>
           <div className="ile-center" style={{ marginTop: 28 }}>
             <a href={SITE.social.instagram} target="_blank" rel="noopener noreferrer" className="ile-btn ile-btn--ghost">Follow on Instagram</a>

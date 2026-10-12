@@ -3,6 +3,7 @@ import Image from 'next/image'
 import PageHero from '@/components/PageHero'
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/parents/travel/' },
   title: 'Travel',
   description:
     'How students travel to Ireland — group flights from Logan Airport (BOS), counselors who meet connecting students, what to bring, and our Juniper Tours and Landmark Educational Tours travel partners.',

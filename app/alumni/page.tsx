@@ -5,6 +5,7 @@ import AmbassadorGrid from '@/components/AmbassadorGrid'
 import { ambassadors } from '@/lib/content/pages'
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/alumni/' },
   title: 'Alumni',
   description:
     'Once an ILE student, always part of the family. Connect with Alumni Ambassadors, reconnect with friends from your summer, and see how alumni stay involved.',

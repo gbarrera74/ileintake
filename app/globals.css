@@ -39,9 +39,9 @@ a { text-decoration: none; color: inherit; }
   --ile-line:        #E2DACB;  /* hairlines on cream */
 
   /* Type */
-  --font-head:   'Quicksand', ui-rounded, 'Segoe UI', sans-serif;
-  --font-body:   'Open Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --font-script: 'Dancing Script', 'Segoe Script', cursive;
+  --font-head:   var(--ff-head), 'Quicksand', ui-rounded, 'Segoe UI', sans-serif;
+  --font-body:   var(--ff-body), 'Open Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-script: var(--ff-script), 'Dancing Script', 'Segoe Script', cursive;
 
   /* System */
   --ile-max:    1220px;
@@ -133,7 +133,7 @@ p { margin: 0; }
 .ile-script {
   font-family: var(--font-script);
   font-weight: 700;
-  color: var(--ile-green);
+  color: var(--ile-green-700);
   line-height: 1;
 }
 
@@ -177,11 +177,12 @@ p { margin: 0; }
 
 .ile-btn--primary {
   background: var(--ile-green);
-  color: var(--ile-white);
+  color: var(--ile-green-900); /* dark text on the brand green passes contrast; white did not (2.4:1) */
   box-shadow: 0 14px 30px -12px rgba(116,184,67,0.7);
 }
 .ile-btn--primary:hover {
-  background: var(--ile-green-700);
+  background: var(--ile-green-900);
+  color: var(--ile-white);
   transform: translateY(-3px);
   box-shadow: 0 20px 38px -12px rgba(71,124,42,0.7);
 }
@@ -230,6 +231,7 @@ p { margin: 0; }
   font-family: var(--font-head);
 }
 .ileh-bar {
+  position: relative; z-index: 995; /* stay above the open mobile menu so the logo and close button show */
   transition: background 0.4s var(--ile-ease), box-shadow 0.4s var(--ile-ease), padding 0.4s var(--ile-ease);
   background: transparent;
 }
@@ -256,6 +258,8 @@ p { margin: 0; }
   transition: width 0.4s var(--ile-ease);
 }
 .ileh-wrap.is-scrolled .ileh-logo img { width: 132px; filter: none; }
+.ileh-wrap.is-menu-open .ileh-logo img { filter: none; }
+.ileh-wrap.is-menu-open .ileh-bar { background: var(--ile-cream); box-shadow: none; }
 
 /* nav */
 .ileh-nav { display: flex; align-items: center; gap: 2px; }
@@ -551,12 +555,6 @@ p { margin: 0; }
   max-width: 52ch;
 }
 .ilm-hero-actions { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 34px; }
-.ilm-hero-trust {
-  margin-top: 40px;
-  display: flex; align-items: center; gap: 10px;
-  color: rgba(255,255,255,0.82); font-size: 14.5px; font-family: var(--font-head); font-weight: 600;
-}
-.ilm-hero-stars { color: var(--ile-gold); letter-spacing: 2px; }
 
 .ilm-scroll {
   position: absolute; bottom: 26px; left: 50%; transform: translateX(-50%);
@@ -673,24 +671,6 @@ p { margin: 0; }
 .ilm-cities-path { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 40px; font-family: var(--font-head); font-weight: 700; color: rgba(255,255,255,0.85); flex-wrap: wrap; }
 .ilm-cities-path span { color: var(--ile-gold); }
 
-/* ── Video ── */
-.ilm-video-frame {
-  position: relative; margin-top: 34px; border-radius: 28px; overflow: hidden;
-  box-shadow: var(--ile-shadow-lg); aspect-ratio: 16 / 8;
-}
-.ilm-video-frame img { width: 100%; height: 100%; object-fit: cover; }
-.ilm-video-frame::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(12,40,18,0.5), rgba(12,40,18,0.15)); }
-.ilm-video-play {
-  position: absolute; inset: 0; z-index: 2; display: flex; align-items: center; justify-content: center;
-}
-.ilm-video-play span {
-  width: 88px; height: 88px; border-radius: 50%;
-  background: rgba(255,255,255,0.92); color: var(--ile-green-700);
-  display: flex; align-items: center; justify-content: center;
-  box-shadow: 0 18px 50px rgba(0,0,0,0.35); transition: transform 0.35s var(--ile-ease), background 0.3s ease;
-}
-.ilm-video-play:hover span { transform: scale(1.1); background: #fff; }
-.ilm-video-play svg { width: 34px; height: 34px; margin-left: 4px; fill: currentColor; }
 
 /* ── Testimonials ── */
 .ilm-tst-grid { margin-top: 36px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
@@ -1124,26 +1104,25 @@ select.ilm-input { appearance: none; -webkit-appearance: none; cursor: pointer;
 .ile-skip:focus { top: 12px; outline: 3px solid var(--ile-gold); }
 #site-content:focus { outline: none; }
 
-/* ── Cookie banner ── */
+/* ── Cookie banner: a slim bar along the bottom ── */
 .ile-cookie {
-  position: fixed; left: 20px; right: 20px; bottom: 20px;
+  position: fixed; left: 0; right: 0; bottom: 0;
   z-index: 9500;
-  background: var(--ile-white);
-  border: 1px solid var(--ile-line);
-  border-radius: var(--ile-radius);
-  padding: 20px 24px;
-  box-shadow: var(--ile-shadow-lg);
-  max-width: 640px; margin: 0 auto;
-  animation: ile-rise 0.5s var(--ile-ease) both;
+  background: rgba(255,255,255,0.97);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  border-top: 1px solid var(--ile-line);
+  padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+  box-shadow: 0 -8px 30px -18px rgba(12,40,18,0.35);
+  animation: ile-cookie-in 0.4s var(--ile-ease) both;
 }
-.ile-cookie-body { display: flex; flex-direction: column; gap: 14px; }
-.ile-cookie p { font-size: 14px; line-height: 1.6; color: var(--ile-ink); margin: 0; }
-.ile-cookie p a { color: var(--ile-green-700); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
-.ile-cookie-actions { display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap; }
+@keyframes ile-cookie-in { from { transform: translateY(100%); } to { transform: none; } }
+.ile-cookie-body { max-width: var(--ile-max); margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 10px 20px; flex-wrap: wrap; }
+.ile-cookie p { flex: 1 1 260px; font-size: 13px; line-height: 1.45; color: var(--ile-ink); margin: 0; }
+.ile-cookie p a { color: var(--ile-green-700); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+.ile-cookie-actions { display: flex; gap: 8px; flex-shrink: 0; }
+.ile-cookie .ile-btn--sm { padding: 7px 16px; font-size: 12.5px; }
 .ile-btn--sm { padding: 10px 18px; font-size: 13px; }
-@media (min-width: 640px) {
-  .ile-cookie-body { flex-direction: row; align-items: center; justify-content: space-between; gap: 24px; }
-}
+@media (prefers-reduced-motion: reduce) { .ile-cookie { animation: none; } }
 
 /* ── Active nav state ── */
 .ileh-link { position: relative; }
@@ -1766,3 +1745,25 @@ a.ilt-tile:focus-visible { outline: 3px solid var(--ile-gold); outline-offset: 3
   .ilx-banner { position: relative; top: 0; min-height: 260px; }
 }
 @media (prefers-reduced-motion: reduce) { .ilx-panel { animation: none; } .ilt-tile img { transition: none; } }
+
+/* ── Trust strip (homepage hero, Apply form) ── */
+.iltr-points { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px 22px; font-family: var(--font-head); font-weight: 600; font-size: 14px; }
+.iltr-points li { display: inline-flex; align-items: center; gap: 8px; }
+.iltr-check { width: 20px; height: 20px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.iltr--dark { margin-top: 32px; }
+.iltr--dark .iltr-points { color: rgba(255,255,255,0.9); text-shadow: 0 1px 8px rgba(0,0,0,0.35); }
+.iltr--dark .iltr-check { background: var(--ile-gold); color: var(--ile-green-900); }
+.iltr--light {
+  max-width: 900px; margin: 0 auto 28px; padding: 20px 26px; background: #fff; border: 1px solid var(--ile-line);
+  border-radius: var(--ile-radius); box-shadow: var(--ile-shadow); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px 32px; align-items: center;
+}
+.iltr--light .iltr-points { flex-direction: column; gap: 9px; color: var(--ile-green-900); }
+.iltr--light .iltr-check { background: var(--ile-green); color: var(--ile-green-900); }
+.iltr--light:not(:has(.iltr-quote)) { grid-template-columns: 1fr; }
+.iltr-quote { margin: 0; padding-left: 22px; border-left: 3px solid var(--ile-gold); }
+.iltr-quote blockquote { margin: 0; font-size: 16px; line-height: 1.6; font-style: italic; color: var(--ile-ink); }
+.iltr-quote figcaption { margin-top: 8px; font-family: var(--font-head); font-weight: 700; font-size: 13px; color: var(--ile-green-700); }
+@media (max-width: 720px) {
+  .iltr--light { grid-template-columns: 1fr; padding: 18px 20px; }
+  .iltr--dark .iltr-points { gap: 8px 16px; font-size: 13px; }
+}

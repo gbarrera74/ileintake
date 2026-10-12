@@ -3,6 +3,7 @@ import Image from 'next/image'
 import PageHero from '@/components/PageHero'
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/meet-the-team/' },
   title: 'Meet the Team',
   description:
     'Meet the people behind the Irish Life Experience — founder Taryn Harrison, finance director Gerardo Barrera, and Waterford-born history teacher Mark Cooney.',

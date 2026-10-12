@@ -2,13 +2,19 @@ import type { Metadata } from 'next'
 import './globals.css'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
-import GoogleFonts from '@/components/GoogleFonts'
+import { Quicksand, Open_Sans, Dancing_Script } from 'next/font/google'
 import CookieBanner from '@/components/CookieBanner'
 import TrackingScripts from '@/components/TrackingScripts'
 import JsonLd from '@/lib/seo/JsonLd'
 import { organization, website } from '@/lib/seo/schemas'
 
 import { SITE_URL, IS_PRODUCTION } from '@/lib/seo/site'
+
+// Self-hosted at build time by next/font: no request to Google, preloaded, and no
+// late font swap holding back the first paint of the hero headline.
+const fontHead = Quicksand({ subsets: ['latin'], variable: '--ff-head', display: 'swap' })
+const fontBody = Open_Sans({ subsets: ['latin'], style: ['normal', 'italic'], variable: '--ff-body', display: 'swap' })
+const fontScript = Dancing_Script({ subsets: ['latin'], variable: '--ff-script', display: 'swap' })
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -40,11 +46,8 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" className={`${fontHead.variable} ${fontBody.variable} ${fontScript.variable}`}>
       <body>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <GoogleFonts />
         <a href="#site-content" className="ile-skip">Skip to main content</a>
         <Header />
         <div id="site-content" tabIndex={-1}>{children}</div>

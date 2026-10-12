@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import PageHero from '@/components/PageHero'
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/students/workshops/' },
   title: 'Workshops',
   description:
     'Hands-on Irish workshops — Gaelic football and hurling, traditional music and dance, baking soda bread and boxty, Celtic crafts, and guided city walking tours.',

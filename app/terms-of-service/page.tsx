@@ -4,6 +4,7 @@ import PageHero from '@/components/PageHero'
 import { SITE } from '@/lib/seo/schemas'
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/terms-of-service/' },
   title: 'Terms of Service',
   description: 'Terms and conditions for using the Irish Life Experience website and services.',
   robots: { index: false, follow: true },

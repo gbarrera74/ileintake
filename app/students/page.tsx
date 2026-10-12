@@ -4,6 +4,7 @@ import Image from 'next/image'
 import PageHero from '@/components/PageHero'
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/students/' },
   title: 'For Students',
   description:
     'Classes, workshops, and tours across Ireland — see what awaits on the Irish Life Experience summer program, from Gaelic football to the Aran Islands.',

@@ -40,6 +40,7 @@ const NAV: NavItem[] = [
       { label: 'Meet the Team', href: '/meet-the-team/' },
       { label: 'Testimonials', href: '/testimonials/' },
       { label: 'Alumni', href: '/alumni/' },
+      { label: 'Gallery', href: '/gallery/' },
     ],
   },
   { label: 'Blog', href: '/blog/' },
@@ -76,11 +77,13 @@ export default function Header() {
 
   useEffect(() => {
     document.body.style.overflow = mobileOpen ? 'hidden' : ''
-    return () => { document.body.style.overflow = '' }
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setMobileOpen(false) }
+    if (mobileOpen) window.addEventListener('keydown', onKey)
+    return () => { document.body.style.overflow = ''; window.removeEventListener('keydown', onKey) }
   }, [mobileOpen])
 
   return (
-    <header className={`ileh-wrap${scrolled ? ' is-scrolled' : ''}`}>
+    <header className={`ileh-wrap${scrolled ? ' is-scrolled' : ''}${mobileOpen ? ' is-menu-open' : ''}`}>
       <div className="ileh-bar">
         <div className="ileh-inner">
           <Link href="/" className="ileh-logo" aria-label="Irish Life Experience — home">
@@ -119,7 +122,7 @@ export default function Header() {
 
           <button
             className={`ileh-burger${mobileOpen ? ' is-open' : ''}`}
-            aria-label="Toggle menu"
+            aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
             aria-expanded={mobileOpen}
             onClick={() => setMobileOpen((v) => !v)}
           >

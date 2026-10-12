@@ -4,6 +4,7 @@ import ContactForm from '@/components/ContactForm'
 import { SITE } from '@/lib/seo/schemas'
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/contact/' },
   title: 'Contact Us',
   description:
     'Get in touch with the Irish Life Experience. Call 855-IRISH-LIFE, email info@irishlifeexperience.com, or send us a message — a real person will reply.',

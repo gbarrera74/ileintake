@@ -7,6 +7,7 @@ import JsonLd from '@/lib/seo/JsonLd'
 import { programCourse, breadcrumb } from '@/lib/seo/schemas'
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/programs/' },
   title: 'The Program — 25-Day Summer in Ireland',
   description:
     'A 25-day all-inclusive summer study-abroad program in Ireland for high school students — classes, workshops, and guided tours across Waterford, Dublin, Killarney, and Galway. See what\'s included and pricing.',

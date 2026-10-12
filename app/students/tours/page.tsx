@@ -8,6 +8,7 @@ import { COUNTIES, getDestination } from '@/lib/blog/taxonomy'
 import { postsInPlace } from '@/lib/blog/posts'
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/students/tours/' },
   title: 'Tours & Excursions',
   description:
     'From the Cliffs of Moher and the Aran Islands to a live match at Croke Park and the Giant\'s Causeway — explore all 40+ guided tours and excursions of the Irish Life Experience, county by county.',

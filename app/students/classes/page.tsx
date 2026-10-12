@@ -4,6 +4,7 @@ import Image from 'next/image'
 import PageHero from '@/components/PageHero'
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/students/classes/' },
   title: 'Classes',
   description:
     'The Irish Life Experience curriculum: Gaelic language, Irish history, Irish-American history, Irish studies, literature, dance, and drama — taught where it all happened.',

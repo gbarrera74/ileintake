@@ -5,6 +5,7 @@ import JsonLd from '@/lib/seo/JsonLd'
 import { faqPage, breadcrumb } from '@/lib/seo/schemas'
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/parents/faq/' },
   title: 'Parent FAQ',
   description:
     'Answers to the questions parents ask most about the Irish Life Experience — eligibility, cost and payment, daily life, safety, communication, money, and travel.',

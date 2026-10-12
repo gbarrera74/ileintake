@@ -3,6 +3,7 @@ import PageHero from '@/components/PageHero'
 import { SITE } from '@/lib/seo/schemas'
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/privacy-policy/' },
   title: 'Privacy Policy',
   description: 'How the Irish Life Experience collects, uses, and protects your personal information.',
   robots: { index: false, follow: true },
