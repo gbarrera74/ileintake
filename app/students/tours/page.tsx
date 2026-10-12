@@ -96,7 +96,8 @@ export default function ToursPage() {
                 ? <Link key={t.name} href={stories.href} className={`ilt-tile ilt-tile--${area}`}>{inner}</Link>
                 : <div key={t.name} className={`ilt-tile ilt-tile--${area}`}>{inner}</div>
             })}
-            <div className="ilt-tile ilt-tile--e ilt-tile--text">
+            <div className="ilt-tile ilt-tile--e">
+              <Image src="/images/tours-aran-islands.jpg" alt="Walking the clifftop on the Aran Islands, with the Atlantic beyond" fill sizes="(max-width: 900px) 100vw, 25vw" style={{ objectFit: 'cover', objectPosition: '50% 40%' }} />
               <div className="ilt-tile-body">
                 <span className="ilt-tile-kicker">{ARAN.name}, Galway</span>
                 <h3>Sail to the Edge of Europe</h3>

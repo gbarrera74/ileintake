@@ -1717,11 +1717,7 @@ a.ilt-tile:focus-visible { outline: 3px solid var(--ile-gold); outline-offset: 3
 .ilt-tile p { font-size: 14px; line-height: 1.55; color: rgba(255,255,255,0.88); }
 .ilt-tile--a p { font-size: 16px; max-width: 46ch; }
 .ilt-tile-link { margin-top: 4px; font-family: var(--font-head); font-weight: 700; font-size: 13px; color: var(--ile-gold-soft); }
-.ilt-tile--text { background: radial-gradient(420px 260px at 100% 0%, rgba(248,219,107,0.28), transparent 60%), linear-gradient(160deg, var(--ile-green-700) 0%, var(--ile-green-900) 100%); }
-.ilt-tile--text::after { display: none; }
-.ilt-tile--text h3 { font-size: 24px; }
-.ilt-tile--text .ilt-tile-link:hover { text-decoration: underline; text-underline-offset: 3px; }
-.ilt-tile--b p, .ilt-tile--c p, .ilt-tile--d p { display: none; }
+.ilt-tile--b p, .ilt-tile--c p, .ilt-tile--d p, .ilt-tile--e p { display: none; }
 @media (max-width: 900px) {
   .ilt-mosaic { grid-template-columns: 1fr 1fr; grid-template-rows: 320px 240px 240px; grid-template-areas: "a a" "b c" "d e"; }
 }
