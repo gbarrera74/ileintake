@@ -4,8 +4,7 @@ import { useState } from 'react'
 import { logFormError } from '@/lib/forms/logger'
 
 // Submits to /api/lead — appends to .lead-log.jsonl and optionally forwards
-// to HubSpot when HUBSPOT_PRIVATE_TOKEN + HUBSPOT_PORTAL_ID + HUBSPOT_LEAD_FORM_GUID
-// env vars are set.
+// to HubSpot (the "Website - Request Information" form; see app/api/lead/route.ts).
 export default function LeadForm() {
   const [sent, setSent] = useState(false)
   const [busy, setBusy] = useState(false)
