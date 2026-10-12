@@ -1794,3 +1794,6 @@ a.ilt-tile:focus-visible { outline: 3px solid var(--ile-gold); outline-offset: 3
 @media (min-width: 900px) {
   .iltst-hero .ilp-hero-img { object-position: 50% min(0px, calc(max(56vh, 475px) - 80px - 42vw)); }
 }
+
+/* Accommodations hero: Kylemore Abbey, framed on the building with a sliver of the lake. */
+.ilac-hero .ilp-hero-img { object-position: 50% 42%; }

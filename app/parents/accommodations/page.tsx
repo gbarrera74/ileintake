@@ -39,7 +39,8 @@ export default function AccommodationsPage() {
         eyebrow="For Parents"
         title={<>Safe, Supervised <em>Homes Away From Home</em></>}
         subtitle="In each of the four locations, students stay in comfortable, well-located boarding schools and apartments — supervised around the clock."
-        image="/images/photo-1979.jpg"
+        image="/images/accom-kylemore-abbey.jpg"
+        className="ilac-hero"
         breadcrumb={[{ label: 'For Parents', href: '/parents/' }, { label: 'Accommodations' }]}
       />
       <section className="ile-section ile-section--cream">
