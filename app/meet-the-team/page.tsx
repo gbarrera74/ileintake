@@ -34,6 +34,12 @@ const TEAM = [
   },
 ]
 
+/** Opening two sentences as a teaser; the rest sits behind "Read full bio". */
+function splitBio(bio: string): string[] {
+  const sentences = bio.split(/(?<=[.!?])\s+(?=[A-Z])/)
+  return [sentences.slice(0, 2).join(' '), ...sentences.slice(2)]
+}
+
 export default function TeamPage() {
   return (
     <main>
@@ -41,22 +47,34 @@ export default function TeamPage() {
         eyebrow="About Us"
         title={<>Meet the <em>Team</em></>}
         subtitle="With nearly 150 years of combined experience leading students around the world, our team has the knowledge and the know-how to make every summer unforgettable."
-        image="/images/photo-1979.jpg"
+        image="/images/ile-dunluce-castle-group.jpg"
+        lightOverlay
+        className="iltm-hero"
         breadcrumb={[{ label: 'About Us', href: '/about-us/' }, { label: 'Meet the Team' }]}
       />
       <section className="ile-section ile-section--cream">
         <div className="ile-container">
-          <div className="ilp-team-grid">
-            {TEAM.map((m) => (
-              <div className="ilp-member" key={m.name}>
-                <div className="ilp-member-photo">
-                  <Image src={m.photo} alt={`${m.name}, ${m.role}`} width={400} height={400} sizes="(max-width: 900px) 100vw, 33vw" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-                </div>
-                <h3>{m.name}</h3>
-                <div className="ilp-member-role">{m.role} · {m.where}</div>
-                <p>{m.bio}</p>
-              </div>
-            ))}
+          <div className="iltm-grid">
+            {TEAM.map((m) => {
+              const [lead, ...rest] = splitBio(m.bio)
+              return (
+                <article className="iltm-card" key={m.name}>
+                  <div className="iltm-photo">
+                    <Image src={m.photo} alt={`${m.name}, ${m.role}`} width={300} height={300} sizes="150px" />
+                  </div>
+                  <h2 className="iltm-name">{m.name}</h2>
+                  <div className="iltm-role">{m.role}</div>
+                  <div className="iltm-where">{m.where}</div>
+                  <p className="iltm-lead">{lead}</p>
+                  {rest.length > 0 && (
+                    <details className="iltm-more">
+                      <summary>Read full bio</summary>
+                      <p>{rest.join(' ')}</p>
+                    </details>
+                  )}
+                </article>
+              )
+            })}
           </div>
         </div>
       </section>
