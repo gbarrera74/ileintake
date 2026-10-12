@@ -32,7 +32,9 @@ export default function ParentsPage() {
         eyebrow="For Parents"
         title={<>Book with <em>Confidence</em></>}
         subtitle="A fully chaperoned program, experienced staff who were once students themselves, and a track record since 1998 of bringing students home happier and more capable."
-        image="/images/photo-8282.jpg"
+        image="/images/parents-hero-killarney-group.jpg"
+        lightOverlay
+        className="ilpa-hero"
         breadcrumb={[{ label: 'For Parents' }]}
       />
 
@@ -66,7 +68,7 @@ export default function ParentsPage() {
               </ul>
             </div>
             <div className="ilp-split-media">
-              <Image src="/images/photo-1749.jpg" alt="Students enjoying Ireland safely with ILE" width={900} height={600} sizes="(max-width: 900px) 100vw, 50vw" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+              <Image src="/images/parents-two-students-caps.jpg" alt="Two smiling ILE students in baseball caps" width={2000} height={1333} sizes="(max-width: 900px) 100vw, 50vw" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
             </div>
           </div>
         </div>
