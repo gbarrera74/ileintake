@@ -20,7 +20,9 @@ export default function TestimonialsPage() {
         eyebrow="Testimonials"
         title={<>In Their Own <em>Words</em></>}
         subtitle="Summer after summer since 1998, the same story again and again: students who arrived curious and came home changed."
-        image="/images/photo-2063.jpg"
+        image="/images/testimonials-hero-guinness-gate.jpg"
+        lightOverlay
+        className="iltst-hero"
         breadcrumb={[{ label: 'Testimonials' }]}
       />
 
