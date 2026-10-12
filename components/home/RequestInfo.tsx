@@ -1,0 +1,116 @@
+'use client'
+
+import { useRef, useState } from 'react'
+import { logFormError } from '@/lib/forms/logger'
+import { SITE } from '@/lib/seo/schemas'
+
+// Hero "Request Information" button. Opens a short form in a modal <dialog>
+// that POSTs to /api/lead (logged, then forwarded to HubSpot), plus a link to
+// book a consultation on Taryn's calendar.
+export default function RequestInfo() {
+  const dialog = useRef<HTMLDialogElement>(null)
+  const [sent, setSent] = useState(false)
+  const [busy, setBusy] = useState(false)
+  const [err, setErr] = useState<string | null>(null)
+
+  const close = () => dialog.current?.close()
+
+  const consult = SITE.consultationUrl && (
+    <a className="ilm-ri-consult" href={SITE.consultationUrl} target="_blank" rel="noopener noreferrer">
+      <span className="ic" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" /><path d="M16 2v4M8 2v4M3 10h18" /></svg>
+      </span>
+      <span><strong>Prefer to talk?</strong> Book a free consultation with Taryn</span>
+    </a>
+  )
+
+  return (
+    <>
+      <button type="button" className="ile-btn ile-btn--light" onClick={() => dialog.current?.showModal()}>
+        Request Information
+      </button>
+
+      <dialog
+        ref={dialog}
+        className="ilm-ri-dialog"
+        aria-labelledby="ri-title"
+        // Click on the backdrop (the dialog element itself, outside the form card) closes it.
+        onClick={(e) => { if (e.target === e.currentTarget) close() }}
+      >
+        <div className="ilm-form">
+          <button type="button" className="ilm-ri-close" aria-label="Close" onClick={close}>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round"><path d="M6 6l12 12M18 6L6 18" /></svg>
+          </button>
+
+          {sent ? (
+            <div className="ilm-form-success">
+              <span className="chk">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
+              </span>
+              <h3 id="ri-title">Go raibh maith agat!</h3>
+              <p>Thank you — your request is on its way. A member of our team will be in touch within 1–2 business days.</p>
+              {consult}
+            </div>
+          ) : (
+            <form onSubmit={async (e) => {
+              e.preventDefault()
+              if (busy) return
+              setBusy(true); setErr(null)
+              const fd = new FormData(e.currentTarget)
+              const payload = {
+                firstName: String(fd.get('firstName') ?? ''),
+                lastName:  String(fd.get('lastName') ?? ''),
+                email:     String(fd.get('email') ?? ''),
+                phone:     String(fd.get('phone') ?? ''),
+                company:   String(fd.get('company') ?? ''),
+                source:    'hero-request-info',
+              }
+              try {
+                const res = await fetch('/api/lead/', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
+                if (!res.ok) throw new Error(`HTTP ${res.status}`)
+                setSent(true)
+              } catch (e) {
+                logFormError('hero-request-info', e, undefined, payload)
+                setErr("Sorry — we couldn't send that just now. Please email info@irishlifeexperience.com or try again.")
+              } finally {
+                setBusy(false)
+              }
+            }}>
+              <h3 id="ri-title">Request Information</h3>
+              <p className="ilm-form-sub">Leave your details and we&apos;ll send you everything about the program.</p>
+
+              <div className="ilm-form-row">
+                <div className="ilm-field">
+                  <label htmlFor="ri-first">First Name <span className="req">*</span></label>
+                  <input id="ri-first" name="firstName" className="ilm-input" required autoComplete="given-name" />
+                </div>
+                <div className="ilm-field">
+                  <label htmlFor="ri-last">Last Name <span className="req">*</span></label>
+                  <input id="ri-last" name="lastName" className="ilm-input" required autoComplete="family-name" />
+                </div>
+              </div>
+              <div className="ilm-field">
+                <label htmlFor="ri-email">Email <span className="req">*</span></label>
+                <input id="ri-email" name="email" type="email" className="ilm-input" required autoComplete="email" />
+              </div>
+              <div className="ilm-field">
+                <label htmlFor="ri-phone">Phone <span className="req">*</span></label>
+                <input id="ri-phone" name="phone" type="tel" className="ilm-input" required autoComplete="tel" />
+              </div>
+
+              {/* honeypot — bots fill hidden fields; humans never see it */}
+              <input type="text" name="company" tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ position: 'absolute', left: '-9999px', width: 1, height: 1, opacity: 0 }} />
+
+              <button type="submit" className="ile-btn ile-btn--primary" disabled={busy} aria-busy={busy}>
+                {busy ? 'Sending…' : 'Request Information'}
+              </button>
+              {err && <p className="ilm-form-error" role="alert">{err}</p>}
+              {consult}
+              <p className="ilm-form-note">We respect your privacy. Your information is never shared or sold.</p>
+            </form>
+          )}
+        </div>
+      </dialog>
+    </>
+  )
+}
