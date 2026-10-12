@@ -2,6 +2,7 @@ import { allPosts } from '@/lib/blog/posts'
 import { SITE } from '@/lib/seo/schemas'
 
 export const dynamic = 'force-static'
+export const revalidate = 3600 // scheduled posts appear on their date
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 

@@ -22,6 +22,9 @@ export type Block =
   | { t: 'gallery'; images: Img[] }
   | { t: 'video'; provider: 'youtube' | 'vimeo'; id: string }
   | { t: 'button'; href: string; label: string }
+  // Rendered Markdown from scripts/import-ile-posts.mjs (our own content in
+  // content/blog-src/): headings, lists, tables, the fact box and CTAs.
+  | { t: 'html'; html: string }
 
 export type PostMeta = {
   slug: string
@@ -38,9 +41,16 @@ export type PostMeta = {
   readMinutes: number
   /** Kept for the home page cards, which show a single label. */
   tag?: string
+  // Set on posts from scripts/import-ile-posts.mjs.
+  seoTitle?: string      // <title>, already sized for search results
+  description?: string   // meta description
+  lastmod?: string
+  coverAlt?: string
+  ogImage?: string       // 1200×630 share image
+  draft?: boolean
 }
 
-export type BlogPost = PostMeta & { blocks: Block[] }
+export type BlogPost = PostMeta & { blocks: Block[]; jsonLd?: Record<string, unknown>[] }
 
 const DIR = path.join(process.cwd(), 'content/blog')
 
@@ -75,27 +85,52 @@ function finish(p: Raw): PostMeta {
 
 let cache: PostMeta[] | null = null
 
-/** Every post, newest first. */
-export function allPosts(): PostMeta[] {
+/** Every post including drafts and scheduled ones, newest first. */
+function everyPost(): PostMeta[] {
   if (cache) return cache
   const raw = JSON.parse(fs.readFileSync(path.join(DIR, '_index.json'), 'utf8')) as Raw[]
   cache = raw.map(finish).sort((a, b) => (a.isoDate < b.isoDate ? 1 : a.isoDate > b.isoDate ? -1 : 0))
   return cache
 }
 
-/** Same list under the old name the home page and sitemap import. */
-export const POSTS: PostMeta[] = allPosts()
+/**
+ * Today in Boston, as YYYY-MM-DD. Scheduled posts go live at midnight
+ * Eastern on their isoDate; pages that list posts set `revalidate = 3600`
+ * so they appear without a rebuild. BLOG_NOW=2026-11-01 previews a date.
+ */
+export function today(): string {
+  return process.env.BLOG_NOW ?? new Date().toLocaleDateString('en-CA', { timeZone: 'America/New_York' })
+}
+
+export const isLive = (p: PostMeta) => !p.draft && p.isoDate <= today()
+
+/** Every published post, newest first. */
+export function allPosts(): PostMeta[] {
+  return everyPost().filter(isLive)
+}
 
 export function getPost(slug: string): BlogPost | undefined {
   const meta = allPosts().find((p) => p.slug === slug)
   if (!meta) return undefined
   const file = path.join(DIR, `${slug}.json`)
-  let blocks: Block[] = fs.existsSync(file) ? (JSON.parse(fs.readFileSync(file, 'utf8')).blocks as Block[]) : []
+  const data = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : {}
+  let blocks: Block[] = (data.blocks ?? []).map(unlinkUnpublished)
   if (!blocks.length) {
     const curated = CURATED.find((c) => c.slug === slug)
     blocks = (curated?.body ?? []).map((html) => ({ t: 'p' as const, html: escapeHtml(html) }))
   }
-  return { ...meta, blocks }
+  return { ...meta, blocks, ...(data.jsonLd && { jsonLd: data.jsonLd }) }
+}
+
+// A post may link to one that is scheduled later or held as a draft; show
+// that link as plain text until its target goes live, so it never 404s.
+function unlinkUnpublished(b: Block): Block {
+  if (b.t !== 'html') return b
+  const html = b.html.replace(/<a href="\/blog\/([a-z0-9-]+)\/"[^>]*>(.*?)<\/a>/g, (link, slug: string, text: string) => {
+    const target = everyPost().find((p) => p.slug === slug)
+    return target && !isLive(target) ? text : link
+  })
+  return { ...b, html }
 }
 
 function escapeHtml(s: string) {

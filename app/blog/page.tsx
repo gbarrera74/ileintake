@@ -2,6 +2,8 @@ import type { Metadata } from 'next'
 import BlogListing from '@/components/blog/BlogListing'
 import { allPosts } from '@/lib/blog/posts'
 
+export const revalidate = 3600 // scheduled posts appear on their date
+
 export const metadata: Metadata = {
   title: 'Blog — Stories From Every ILE Summer',
   description:

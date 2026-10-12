@@ -3,6 +3,7 @@ import { getCounty, getDestination, getTopic } from '@/lib/blog/taxonomy'
 
 // Built once at build time; the search page fetches it on demand.
 export const dynamic = 'force-static'
+export const revalidate = 3600 // scheduled posts appear on their date
 
 export function GET() {
   const index = allPosts().map((p) => {

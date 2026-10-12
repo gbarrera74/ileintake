@@ -1,0 +1,167 @@
+{
+ "slug": "irish-life-experience-itinerary-25-days",
+ "title": "25 Days in Ireland: The Complete Day-by-Day Itinerary",
+ "seoTitle": "25 Days in Ireland: ILE Itinerary Day by Day (2027)",
+ "description": "Waterford, Killarney, Galway, Dublin — every base, every tour, and what a class day looks like on ILE's 25-day summer program. June 28 – July 23, 2027.",
+ "isoDate": "2026-10-28",
+ "lastmod": "2026-10-28",
+ "date": "October 28, 2026",
+ "author": "Taryn Harrison",
+ "excerpt": "Waterford, Killarney, Galway, Dublin — every base, every tour, and what a class day looks like on ILE's 25-day summer program. June 28 – July 23, 2027.",
+ "cover": "/images/ile-cliffs-of-moher-group.jpg",
+ "coverAlt": "The Cliffs of Moher, one of the stops on the ILE itinerary",
+ "ogImage": "/images/blog/irish-life-experience-itinerary-25-days.jpg",
+ "topics": [
+  "for-parents"
+ ],
+ "places": [],
+ "year": 2026,
+ "readMinutes": 5,
+ "counties": [],
+ "draft": true,
+ "jsonLd": [
+  {
+   "@context": "https://schema.org",
+   "@type": "Article",
+   "headline": "25 Days in Ireland: The Complete Day-by-Day Itinerary",
+   "description": "Waterford, Killarney, Galway, Dublin — every base, every tour, and what a class day looks like on ILE's 25-day summer program. June 28 – July 23, 2027.",
+   "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://irishlifeexperience.com/blog/irish-life-experience-itinerary-25-days/"
+   },
+   "datePublished": "2026-10-28",
+   "dateModified": "2026-10-28",
+   "author": {
+    "@type": "Person",
+    "name": "Taryn Harrison",
+    "url": "https://irishlifeexperience.com/meet-the-team/"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "Irish Life Experience",
+    "url": "https://irishlifeexperience.com",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://irishlifeexperience.com/images/ile-logo.png"
+    }
+   },
+   "about": {
+    "@type": "EducationEvent",
+    "name": "Irish Life Experience Summer 2027",
+    "startDate": "2027-06-28",
+    "endDate": "2027-07-23",
+    "location": {
+     "@type": "Country",
+     "name": "Ireland"
+    },
+    "organizer": {
+     "@type": "Organization",
+     "name": "Irish Life Experience"
+    },
+    "typicalAgeRange": "14-18",
+    "offers": [
+     {
+      "@type": "Offer",
+      "price": "6050",
+      "priceCurrency": "USD",
+      "validThrough": "2027-01-01",
+      "url": "https://irishlifeexperience.com/apply/"
+     },
+     {
+      "@type": "Offer",
+      "price": "6550",
+      "priceCurrency": "USD",
+      "url": "https://irishlifeexperience.com/apply/"
+     }
+    ]
+   },
+   "keywords": "Irish Life Experience itinerary, 25 days in Ireland itinerary, summer program Ireland itinerary high school, what do you do on a summer study abroad program"
+  },
+  {
+   "@context": "https://schema.org",
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Where does the Irish Life Experience go?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Four bases — Waterford, Killarney, Galway, and Dublin — with tours into Kilkenny, Tipperary, Wexford, Cork, Kerry, Clare, Galway, Meath or Wicklow, and Antrim in Northern Ireland. More than 40 sites in all."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How many days are tours versus classes?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Most days combine a morning of classes with an afternoon tour. About seven days are full tour days on the coach."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Do students go to Northern Ireland?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. A full day on the Antrim coast covers the Giant's Causeway, Carrick-a-Rede, Dunluce Castle, and Titanic Belfast. A passport is required for all students."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is the itinerary the same every year?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The bases and the core sites are consistent. The order of tours shifts with weather, ferry schedules, and the Croke Park fixture list."
+     }
+    }
+   ]
+  }
+ ],
+ "blocks": [
+  {
+   "t": "html",
+   "html": "<p>The Irish Life Experience (ILE) runs 25 days, June 28 – July 23, 2027, across four bases in this order: Waterford in the southeast, Killarney in the southwest, Galway in the west, and Dublin to finish. Students take classes most mornings, tour most afternoons, and spend seven full days on the road seeing more than 40 sites across 12 counties. Below is a representative day-by-day schedule. The exact order of tours changes year to year with weather, match fixtures, and ferry times, so treat this as the shape of the summer rather than a timetable.</p>\n<aside class=\"ile-factbox\" aria-label=\"Key facts\">\n  <ul>\n    <li>25 days</li>\n    <li>4 bases</li>\n    <li>12 counties toured</li>\n    <li>40+ sites</li>\n    <li>classes in Irish language, history, Irish-American history, literature, dance, drama</li>\n    <li>1 live GAA match at Croke Park</li>\n    <li>2 laundry pick-ups</li>\n    <li>students cook for themselves in Killarney and Galway.</li>\n  </ul>\n</aside>\n\n<div class=\"ile-cta ile-cta--top\" data-cta=\"itinerary\">\n  <p>Download the sample 25-day itinerary as a one-page PDF.</p>\n  <a class=\"ile-cta__button\" href=\"https://irishlifeexperience.com/contact/?utm_source=blog&utm_medium=cta&utm_campaign=irish-life-experience-itinerary-25-days&utm_content=top\">Download the sample itinerary →</a>\n</div>"
+  },
+  {
+   "t": "html",
+   "html": "<h2>Day 0–1: Boston to Ireland</h2>\n<p><strong>June 28.</strong> The group meets at Boston Logan. Counselors meet students on connecting flights after security and walk them to the Aer Lingus check-in. Overnight flight. <strong>June 29:</strong> land in Ireland, coach to Waterford, orientation, first dinner together, early night.</p>"
+  },
+  {
+   "t": "img",
+   "src": "/images/ile-croke-park.jpg",
+   "alt": "Croke Park in Dublin, where students watch a live GAA match",
+   "w": 2560,
+   "h": 1354
+  },
+  {
+   "t": "html",
+   "html": "<h2>Base 1 — Waterford (about 6 days)</h2>\n<p>Waterford is where the program starts because it is a working city, not a tourist one. Students live in a boarding-school residence, meet their teachers, and settle into the rhythm: class in the morning, tour or workshop in the afternoon, dinner together, free time, bed check.</p>\n<table>\n<thead>\n<tr>\n<th>Day</th>\n<th>Morning</th>\n<th>Afternoon / full day</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>2</td>\n<td>Orientation; first Irish language and history classes</td>\n<td>Walking tour of Waterford&#39;s Viking Triangle; House of Waterford Crystal</td>\n</tr>\n<tr>\n<td>3</td>\n<td>Classes</td>\n<td>Hurling workshop; visit to Peter Flanagan&#39;s hurley workshop in Knockenduff — most students buy one</td>\n</tr>\n<tr>\n<td>4</td>\n<td>Classes</td>\n<td>Waterford Greenway cycle along the Comeragh Mountains and the River Suir</td>\n</tr>\n<tr>\n<td>5</td>\n<td>Full day</td>\n<td>Kilkenny Castle and city; Rock of Cashel and Cahir Castle (Co. Tipperary)</td>\n</tr>\n<tr>\n<td>6</td>\n<td>Classes; first laundry pick-up</td>\n<td>Tramore beach and amusement park</td>\n</tr>\n<tr>\n<td>7</td>\n<td>Full day</td>\n<td>Irish National Heritage Park (Co. Wexford) <em>or</em> Cork day: Blarney Castle, Kinsale, Charles Fort — depending on the year&#39;s routing</td>\n</tr>\n</tbody></table>\n<p>Read student diaries from this base: <a href=\"/blog/place/waterford-crystal/\">Waterford Crystal</a> · <a href=\"/blog/place/waterford-greenway/\">Waterford Greenway</a> · <a href=\"/blog/place/kilkenny/\">Kilkenny</a> · <a href=\"/blog/place/rock-of-cashel/\">Rock of Cashel</a>.</p>"
+  },
+  {
+   "t": "html",
+   "html": "<h2>Base 2 — Killarney (about 5 days)</h2>\n<p>The coach heads west. In Killarney students move into supervised apartments at Gleneagle, get a food allowance, and shop and cook with roommates — the week parents hear about most. Classes continue; the tours are Kerry&#39;s.</p>\n<table>\n<thead>\n<tr>\n<th>Day</th>\n<th>Morning</th>\n<th>Afternoon / full day</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>8</td>\n<td>Travel Waterford → Killarney (via Cork sites if not done on day 7)</td>\n<td>Settle in; supermarket run; first roommate dinner</td>\n</tr>\n<tr>\n<td>9</td>\n<td>Classes</td>\n<td>Killarney National Park: Ross Castle, Torc Waterfall hike, Muckross House and gardens</td>\n</tr>\n<tr>\n<td>10</td>\n<td>Full day</td>\n<td>Ring of Kerry; Kenmare stone circle</td>\n</tr>\n<tr>\n<td>11</td>\n<td>Full day</td>\n<td>Dingle Peninsula — Slea Head, beaches, the town</td>\n</tr>\n<tr>\n<td>12</td>\n<td>Classes; dance and drama workshops</td>\n<td>Free afternoon in Killarney town</td>\n</tr>\n</tbody></table>\n<p>Diaries: <a href=\"/blog/place/killarney/\">Killarney</a> · <a href=\"/blog/place/ring-of-kerry/\">Ring of Kerry</a> · <a href=\"/blog/place/dingle/\">Dingle</a> · <a href=\"/blog/place/torc-waterfall/\">Torc Waterfall</a>.</p>"
+  },
+  {
+   "t": "img",
+   "src": "/images/ile-dunluce-castle-group.jpg",
+   "alt": "The ILE group at Dunluce Castle on the Antrim coast",
+   "w": 2560,
+   "h": 1920
+  },
+  {
+   "t": "html",
+   "html": "<h2>Base 3 — Galway (about 6 days)</h2>\n<p>North through Clare to Galway, where students live in apartments at Gort na Coiribe, cook again, and spend their Irish-language classes preparing for the Aran Islands, where they will use it.</p>\n<table>\n<thead>\n<tr>\n<th>Day</th>\n<th>Morning</th>\n<th>Afternoon / full day</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>13</td>\n<td>Travel via Co. Clare</td>\n<td>Bunratty Castle and Folk Park; Cliffs of Moher</td>\n</tr>\n<tr>\n<td>14</td>\n<td>Classes</td>\n<td>Galway city walking tour; free time on Shop Street</td>\n</tr>\n<tr>\n<td>15</td>\n<td>Full day</td>\n<td>The Burren: guided walk, Aillwee Caves, Burren Birds of Prey Centre</td>\n</tr>\n<tr>\n<td>16</td>\n<td>Full day</td>\n<td>Aran Islands ferry to Inis Mór; Dún Aonghasa; Irish conversation with islanders</td>\n</tr>\n<tr>\n<td>17</td>\n<td>Full day</td>\n<td>Connemara: Kylemore Abbey; Dan O&#39;Hara&#39;s pre-Famine cottage under the Twelve Bens</td>\n</tr>\n<tr>\n<td>18</td>\n<td>Classes; music session</td>\n<td>Free afternoon; pack for Dublin</td>\n</tr>\n</tbody></table>\n<p>Diaries: <a href=\"/blog/place/cliffs-of-moher/\">Cliffs of Moher</a> · <a href=\"/blog/place/the-burren/\">The Burren</a> · <a href=\"/blog/place/aran-islands/\">Aran Islands</a> · <a href=\"/blog/place/kylemore-abbey/\">Kylemore Abbey</a> · <a href=\"/blog/place/connemara/\">Connemara</a>.</p>"
+  },
+  {
+   "t": "html",
+   "html": "<h2>Base 4 — Dublin (about 6 days)</h2>\n<p>The capital, a boarding-school residence again, the Irish history classes paying off at Kilmainham and the Book of Kells, a day across the border to the Antrim coast, and the match.</p>\n<table>\n<thead>\n<tr>\n<th>Day</th>\n<th>Morning</th>\n<th>Afternoon / full day</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>19</td>\n<td>Travel Galway → Dublin</td>\n<td>Dublin city tour with a local guide; second laundry pick-up</td>\n</tr>\n<tr>\n<td>20</td>\n<td>Classes</td>\n<td>Kilmainham Gaol; EPIC The Irish Emigration Museum</td>\n</tr>\n<tr>\n<td>21</td>\n<td>Full day</td>\n<td>Northern Ireland: Giant&#39;s Causeway, Carrick-a-Rede rope bridge, Dunluce Castle; Titanic Belfast</td>\n</tr>\n<tr>\n<td>22</td>\n<td>Classes</td>\n<td>Trinity College and the Book of Kells; Guinness Storehouse (soft drinks in the Gravity Bar)</td>\n</tr>\n<tr>\n<td>23</td>\n<td>Full day</td>\n<td>Newgrange <em>or</em> Glendalough; Croke Park Museum; <strong>live GAA match at Croke Park</strong> (fixture-dependent)</td>\n</tr>\n<tr>\n<td>24</td>\n<td>Classes; drama presentations and grades</td>\n<td>Howth cliff walk; final-night dinner; <em>Riverdance</em> (optional, extra cost)</td>\n</tr>\n<tr>\n<td>25</td>\n<td><strong>July 23</strong></td>\n<td>Coach to the airport; fly to Boston; counselors see connecting students to their gates</td>\n</tr>\n</tbody></table>\n<p>Diaries: <a href=\"/blog/place/croke-park/\">Croke Park</a> · <a href=\"/blog/place/kilmainham-gaol/\">Kilmainham Gaol</a> · <a href=\"/blog/place/giants-causeway/\">Giant&#39;s Causeway</a> · <a href=\"/blog/place/dublin-city/\">Dublin City</a>.</p>\n<div class=\"ile-cta ile-cta--mid\" data-cta=\"call\">\n  <p>Want the current year's confirmed schedule? Taryn sends it to families on request — book a call or email info@irishlifeexperience.com.</p>\n  <a class=\"ile-cta__button\" href=\"https://irishlifeexperience.com/contact/?utm_source=blog&utm_medium=cta&utm_campaign=irish-life-experience-itinerary-25-days&utm_content=mid\">Book a call with Taryn →</a>\n</div>"
+  },
+  {
+   "t": "html",
+   "html": "<h2>What a class day looks like</h2>\n<p><strong>8:00</strong> breakfast · <strong>9:00–12:00</strong> two classes (for example Irish language, then Irish history) with a break · <strong>12:00</strong> lunch · <strong>1:30–5:00</strong> tour, workshop (hurling, Gaelic football, music, dance), or supervised free time in town in groups · <strong>6:00</strong> dinner together · evening free time on campus · <strong>10:45</strong> in rooms · <strong>11:00</strong> lights out.</p>\n<p>Grades are based on attendance, participation, note-taking, the drama presentation, and completing three workshops. The classes are built for summer — interactive and short — and students get a grade and syllabus at the end.</p>"
+  },
+  {
+   "t": "html",
+   "html": "<h2>Frequently asked questions</h2>\n<p><strong>Where does the Irish Life Experience go?</strong>\nFour bases — Waterford, Killarney, Galway, and Dublin — with tours into Kilkenny, Tipperary, Wexford, Cork, Kerry, Clare, Galway, Meath or Wicklow, and Antrim in Northern Ireland. More than 40 sites in all.</p>\n<p><strong>How many days are tours versus classes?</strong>\nMost days combine a morning of classes with an afternoon tour. About seven days are full tour days on the coach.</p>\n<p><strong>Do students go to Northern Ireland?</strong>\nYes. A full day on the Antrim coast covers the Giant&#39;s Causeway, Carrick-a-Rede, Dunluce Castle, and Titanic Belfast. A passport is required for all students.</p>\n<p><strong>Is the itinerary the same every year?</strong>\nThe bases and the core sites are consistent. The order of tours shifts with weather, ferry schedules, and the Croke Park fixture list.</p>\n<div class=\"ile-cta ile-cta--end\" data-cta=\"apply\">\n  <p>The 2027 program runs June 28 – July 23 and the final application deadline is April 1.</p>\n  <a class=\"ile-cta__button\" href=\"https://irishlifeexperience.com/apply/?utm_source=blog&utm_medium=cta&utm_campaign=irish-life-experience-itinerary-25-days&utm_content=end#application\">Apply for Summer 2027 →</a>\n</div>"
+  }
+ ]
+}

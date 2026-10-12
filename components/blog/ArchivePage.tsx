@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import BlogListing from './BlogListing'
 import { getArchive, type ArchiveKind } from '@/lib/blog/archives'
+import { paginate } from '@/lib/blog/posts'
 
 export function archiveMetadata(kind: ArchiveKind, key: string, page = 1): Metadata {
   const a = getArchive(kind, key)
@@ -16,7 +17,7 @@ export function archiveMetadata(kind: ArchiveKind, key: string, page = 1): Metad
 
 export default function ArchivePage({ kind, k, page = 1 }: { kind: ArchiveKind; k: string; page?: number }) {
   const a = getArchive(kind, k)
-  if (!a || !Number.isInteger(page) || page < 1) notFound()
+  if (!a || !Number.isInteger(page) || page < 1 || page > paginate(a.posts, 1).pages) notFound()
   return (
     <BlogListing
       posts={a.posts}
