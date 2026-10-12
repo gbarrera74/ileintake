@@ -42,7 +42,7 @@ export default function ParentsPage() {
         <div className="ile-container ile-center">
           <span className="ile-eyebrow">Everything You Need</span>
           <h2 className="ile-h2">Start Here</h2>
-          <div className="ilp-grid-3 ilm-tracks-grid" style={{ marginTop: 48 }}>
+          <div className="ilp-grid-3 ilm-tracks-grid" style={{ marginTop: 32 }}>
             {AREAS.map((a) => (
               <Link href={a.href} className="ilm-track" key={a.t}>
                 <div className="ilm-track-kicker">{a.kicker}</div>

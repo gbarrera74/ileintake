@@ -120,7 +120,7 @@ export default async function BlogPostPage({ params }: Props) {
             </nav>
           )}
 
-          <div className="ile-center" style={{ marginTop: 40 }}>
+          <div className="ile-center" style={{ marginTop: 28 }}>
             <Link href="/blog/" className="ile-btn ile-btn--ghost">{ARROW_L} Back to all stories</Link>
           </div>
         </div>

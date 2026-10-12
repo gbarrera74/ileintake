@@ -62,7 +62,7 @@ export default function AboutPage() {
         <div className="ile-container ile-center">
           <span className="ile-eyebrow">Our Mission</span>
           <h2 className="ile-h2">Three Promises to Every Student</h2>
-          <div className="ilp-grid-3" style={{ marginTop: 44 }}>
+          <div className="ilp-grid-3" style={{ marginTop: 32 }}>
             {MISSION.map((m, i) => (
               <div className="ilm-card" key={i}>
                 <div className="ilm-card-ico" style={{ fontFamily: 'var(--font-head)', fontWeight: 700, fontSize: 24 }}>{i + 1}</div>

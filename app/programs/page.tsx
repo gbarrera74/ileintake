@@ -104,7 +104,7 @@ export default function ProgramsPage() {
           <h2 className="ile-h2">One Price, Everything Covered</h2>
           <p className="ile-lead">From the moment you leave Logan Airport to the day you return home, the essentials are taken care of.</p>
         </div>
-        <div className="ile-container" style={{ marginTop: 44 }}>
+        <div className="ile-container" style={{ marginTop: 32 }}>
           <div className="ilp-grid-2">
             <div className="ilp-infocard">
               <h3><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#5C9E32" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" /><polyline points="22 4 12 14.01 9 11.01" /></svg> What&apos;s Included</h3>
@@ -125,7 +125,7 @@ export default function ProgramsPage() {
           <h2 className="ile-h2">Program Pricing</h2>
           <p className="ile-lead">Apply and pay in full before January 1 to lock in the early rate. A $600 deposit secures your spot, with an additional $1,000 due by March 1.</p>
         </div>
-        <div className="ile-container" style={{ marginTop: 48 }}>
+        <div className="ile-container" style={{ marginTop: 32 }}>
           <div className="ilp-pricing">
             <div className="ilp-price ilp-price--featured">
               <span className="ilp-price-tag">Best Value</span>
@@ -169,14 +169,14 @@ export default function ProgramsPage() {
           <span className="ile-eyebrow">Learn</span>
           <h2 className="ile-h2">A Real Curriculum, Brought to Life</h2>
           <p className="ile-lead">Mornings of engaging classes and workshops, reinforced by afternoons exploring the very places the lessons describe.</p>
-          <div className="ilp-grid-4" style={{ marginTop: 44 }}>
+          <div className="ilp-grid-4" style={{ marginTop: 32 }}>
             {CLASSES.map((c) => (
               <div className="ilm-card" key={c} style={{ padding: '24px 22px' }}>
                 <h3 style={{ fontSize: 17 }}>{c}</h3>
               </div>
             ))}
           </div>
-          <div style={{ marginTop: 40 }}>
+          <div style={{ marginTop: 28 }}>
             <Link href="/students/classes/" className="ile-btn ile-btn--ghost">Explore the Classes {ARROW}</Link>
           </div>
         </div>
@@ -188,7 +188,7 @@ export default function ProgramsPage() {
           <span className="ile-eyebrow">Daily Rhythm</span>
           <h2 className="ile-h2">A Day in Your Summer</h2>
           <p className="ile-lead">Mornings to learn. Afternoons to explore. Evenings to remember.</p>
-          <div className="ilp-grid-4" style={{ marginTop: 48, textAlign: 'left' }}>
+          <div className="ilp-grid-4" style={{ marginTop: 32, textAlign: 'left' }}>
             {DAY.map((d) => (
               <div className="ilm-card" key={d.t} style={{ padding: '28px 26px' }}>
                 <div style={{ display: 'inline-flex', alignItems: 'baseline', gap: 8, marginBottom: 14 }}>

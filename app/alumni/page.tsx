@@ -58,7 +58,7 @@ export default function AlumniPage() {
         <div className="ile-container ile-center">
           <span className="ile-eyebrow">Stay Connected</span>
           <h2 className="ile-h2">Part of the Family for Life</h2>
-          <div className="ilp-grid-3" style={{ marginTop: 44 }}>
+          <div className="ilp-grid-3" style={{ marginTop: 32 }}>
             {WAYS.map((w) => (
               <div className="ilm-card" key={w.t}>
                 <h3 style={{ fontSize: 20, marginBottom: 10 }}>{w.t}</h3>
@@ -77,7 +77,7 @@ export default function AlumniPage() {
             <h2 className="ile-h2">Where an Irish Summer Leads</h2>
             <p className="ile-lead">Throughout the years, our alumni have played a tremendous part in the success of this program. Here are a few of their stories.</p>
           </div>
-          <div className="ilp-grid-2" style={{ marginTop: 44 }}>
+          <div className="ilp-grid-2" style={{ marginTop: 32 }}>
             {STORIES.map((st) => (
               <article className="ilm-card ilv-partner" key={st.t}>
                 <h3>{st.t}</h3>

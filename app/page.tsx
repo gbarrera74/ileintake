@@ -223,7 +223,7 @@ export default function Home() {
               <TestimonialCard key={`${t.name}-${t.year}`} t={t} />
             ))}
           </div>
-          <div style={{ marginTop: 44 }}>
+          <div style={{ marginTop: 32 }}>
             <Link href="/testimonials/" className="ile-btn ile-btn--ghost">See More Testimonials {I.arrow}</Link>
           </div>
         </div>
@@ -244,7 +244,7 @@ export default function Home() {
             <div className="ilm-gallery-item"><Image src="/images/ile-giants-causeway-group.jpg" alt="ILE students at the Giant's Causeway" width={800} height={600} sizes="(max-width: 900px) 100vw, 25vw" style={{ width: '100%', height: '100%', objectFit: 'cover' }} /></div>
             <div className="ilm-gallery-item"><Image src="/images/photo-2063.jpg" alt="Two ILE students smiling together" width={800} height={600} sizes="(max-width: 900px) 100vw, 25vw" style={{ width: '100%', height: '100%', objectFit: 'cover' }} /></div>
           </div>
-          <div className="ile-center" style={{ marginTop: 40 }}>
+          <div className="ile-center" style={{ marginTop: 28 }}>
             <a href={SITE.social.instagram} target="_blank" rel="noopener noreferrer" className="ile-btn ile-btn--ghost">Follow on Instagram</a>
           </div>
         </div>
@@ -271,7 +271,7 @@ export default function Home() {
               </Link>
             ))}
           </div>
-          <div className="ile-center" style={{ marginTop: 44 }}>
+          <div className="ile-center" style={{ marginTop: 32 }}>
             <Link href="/blog/" className="ile-btn ile-btn--ghost">View More {I.arrow}</Link>
           </div>
         </div>

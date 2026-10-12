@@ -36,7 +36,7 @@ export default function StudentsPage() {
           <span className="ile-eyebrow">What You&apos;ll Do</span>
           <h2 className="ile-h2">Three Ways to Dive In</h2>
           <p className="ile-lead">Every day blends learning, doing, and exploring — so the culture isn&apos;t something you read about, it&apos;s something you live.</p>
-          <div className="ilp-grid-3 ilm-tracks-grid" style={{ marginTop: 48 }}>
+          <div className="ilp-grid-3 ilm-tracks-grid" style={{ marginTop: 32 }}>
             {AREAS.map((a) => (
               <Link href={a.href} className="ilm-track" key={a.t}>
                 <div className="ilm-track-kicker">{a.kicker}</div>

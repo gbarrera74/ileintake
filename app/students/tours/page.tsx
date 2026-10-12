@@ -46,7 +46,7 @@ export default function ToursPage() {
         <div className="ile-container ile-center">
           <span className="ile-eyebrow">Marquee Moments</span>
           <h2 className="ile-h2">Trips You&apos;ll Never Forget</h2>
-          <div className="ilp-grid-4" style={{ marginTop: 44 }}>
+          <div className="ilp-grid-4" style={{ marginTop: 32 }}>
             {TOURS.filter((t) => t.featured).map((t) => (
               <div className="ilm-card ilt-card" key={t.name}>
                 <h3 style={{ fontSize: 19, marginBottom: 8 }}>{t.name}</h3>

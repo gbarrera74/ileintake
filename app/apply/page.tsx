@@ -55,7 +55,7 @@ export default function ApplyPage() {
               </div>
             ))}
           </div>
-          <div className="ile-center" style={{ marginTop: 44 }}>
+          <div className="ile-center" style={{ marginTop: 32 }}>
             <a href={FORM} className="ile-btn ile-btn--primary">Start Your Application</a>
           </div>
         </div>
