@@ -1680,11 +1680,9 @@ select.ilm-input { appearance: none; -webkit-appearance: none; cursor: pointer;
   .ilc-hero .ilp-hero-img { object-position: 50% min(0px, calc(460px - 42.7vw)); }
 }
 
-/* Parents hero: the group stands in the lower half of the photo. Grow the hero with width and pin
-   the photo so their raised hands start just below the text, with the lake and mountains behind it. */
+/* Parents hero: standard height, with the photo shifted so the group's faces sit near the bottom,
+   below the text. */
 .ilpa-hero .ilp-hero-img { object-position: 50% 75%; }
 @media (min-width: 1100px) {
-  .ilpa-hero { align-items: flex-start; min-height: max(56vh, calc(19vw + 440px)); }
-  .ilpa-hero .ilp-hero-inner { padding-top: calc(var(--ile-header-h) + 28px); }
-  .ilpa-hero .ilp-hero-img { object-position: 50% min(0px, calc(440px - 39.5vw)); }
+  .ilpa-hero .ilp-hero-img { object-position: 50% min(0px, calc(max(56vh, 510px) - 60px - 48vw)); }
 }
