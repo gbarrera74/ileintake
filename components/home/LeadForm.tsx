@@ -1,28 +1,17 @@
 'use client'
 
 import { useState } from 'react'
+import { useRouter } from 'next/navigation'
 import { logFormError } from '@/lib/forms/logger'
+import { LEAD_NAME_KEY } from '@/components/ThankYouGreeting'
 
 // Submits to /api/lead — appends to .lead-log.jsonl and optionally forwards
 // to HubSpot (the "Website - Request Information" form; see app/api/lead/route.ts).
+// Success goes to /thank-you/.
 export default function LeadForm() {
-  const [sent, setSent] = useState(false)
+  const router = useRouter()
   const [busy, setBusy] = useState(false)
   const [err, setErr] = useState<string | null>(null)
-
-  if (sent) {
-    return (
-      <div className="ilm-form">
-        <div className="ilm-form-success">
-          <span className="chk">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
-          </span>
-          <h3>Go raibh maith agat!</h3>
-          <p>Thank you — your request is on its way. A member of our team will be in touch within 1–2 business days.</p>
-        </div>
-      </div>
-    )
-  }
 
   return (
     <form className="ilm-form" onSubmit={async (e) => {
@@ -43,11 +32,11 @@ export default function LeadForm() {
       try {
         const res = await fetch('/api/lead/', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
         if (!res.ok) throw new Error(`HTTP ${res.status}`)
-        setSent(true)
+        try { sessionStorage.setItem(LEAD_NAME_KEY, payload.firstName.trim()) } catch { /* private mode */ }
+        router.push('/thank-you/')
       } catch (e) {
         logFormError('home-lead', e, undefined, payload)
         setErr("Sorry — we couldn't send that just now. Please email info@irishlifeexperience.com or try again.")
-      } finally {
         setBusy(false)
       }
     }}>

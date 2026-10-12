@@ -1858,3 +1858,92 @@ a.ilt-tile:focus-visible { outline: 3px solid var(--ile-gold); outline-offset: 3
 .ilb-hub a { color: var(--ile-green-700); font-weight: 700; }
 .ilb-md pre { background: var(--ile-white); border: 1px solid var(--ile-line); border-radius: var(--ile-radius-sm); padding: 16px 18px; white-space: pre-wrap; overflow-wrap: anywhere; }
 .ilb-md pre code { font-family: inherit; font-size: 15px; line-height: 1.7; }
+
+/* ─────────────────────────────────────────────
+   THANK YOU  (ilt-)
+───────────────────────────────────────────── */
+.ilt-hero { min-height: 72vh; }
+.ilt-hero .ilp-hero-inner { padding-top: calc(var(--ile-header-h) + 48px); padding-bottom: 72px; }
+.ilt-badge {
+  width: 84px; height: 84px; margin: 0 auto 14px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--ile-gold); color: var(--ile-green-900);
+  box-shadow: 0 0 0 10px rgba(243,200,32,0.18), 0 20px 44px -14px rgba(243,200,32,0.8);
+}
+.ilt-badge svg { width: 40px; height: 40px; }
+.ilt-script { color: var(--ile-gold-soft); font-size: clamp(30px, 4.4vw, 46px); display: block; margin-bottom: 4px; }
+
+.ilt-steps {
+  list-style: none; padding: 0; margin: 44px 0 0; counter-reset: none;
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; position: relative; text-align: left;
+}
+.ilt-steps::before {
+  content: ''; position: absolute; top: 46px; left: 16%; right: 16%; height: 2px; z-index: 0;
+  background: repeating-linear-gradient(90deg, var(--ile-green) 0 10px, transparent 10px 18px);
+}
+.ilt-step {
+  position: relative; z-index: 1; background: var(--ile-white); border: 1px solid var(--ile-line);
+  border-radius: var(--ile-radius); padding: 30px 26px 28px; box-shadow: var(--ile-shadow);
+  transition: transform 0.35s var(--ile-ease), box-shadow 0.35s var(--ile-ease);
+}
+.ilt-step:hover { transform: translateY(-6px); box-shadow: var(--ile-shadow-lg); }
+.ilt-step-num {
+  position: absolute; top: 18px; right: 22px; font-family: var(--font-head); font-weight: 800;
+  font-size: 44px; line-height: 1; color: var(--ile-cream-deep);
+}
+.ilt-step-ico {
+  width: 56px; height: 56px; border-radius: 16px; background: var(--ile-green); color: var(--ile-green-900);
+  display: flex; align-items: center; justify-content: center; margin-bottom: 18px;
+}
+.ilt-step-ico svg { width: 26px; height: 26px; }
+.ilt-step h3 { font-size: 20px; margin-bottom: 8px; }
+.ilt-step p { font-size: 15px; color: var(--ile-ink-muted); line-height: 1.6; }
+
+.ilt-talk { display: grid; grid-template-columns: auto 1fr; gap: 48px; align-items: center; max-width: 980px; margin: 0 auto; }
+.ilt-talk-photo { position: relative; width: 220px; height: 220px; }
+.ilt-talk-photo img {
+  width: 100%; height: 100%; object-fit: cover; border-radius: 50%;
+  border: 6px solid rgba(255,255,255,0.12); box-shadow: 0 0 0 2px var(--ile-gold), var(--ile-shadow-lg);
+}
+.ilt-talk-clover {
+  position: absolute; right: 6px; bottom: 10px; width: 52px; height: 52px; border-radius: 50%;
+  background: var(--ile-gold); color: var(--ile-green-900); display: flex; align-items: center; justify-content: center;
+  box-shadow: var(--ile-shadow);
+}
+.ilt-talk-body .ile-script { color: var(--ile-gold-soft); font-size: clamp(32px, 4vw, 44px); display: block; }
+.ilt-talk-body h2 { font-size: clamp(28px, 3.4vw, 40px); margin: 2px 0 14px; }
+.ilt-talk-body p { color: rgba(255,255,255,0.8); font-size: 17px; line-height: 1.7; max-width: 600px; }
+.ilt-talk-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+.ilt-talk-actions .ile-btn svg { width: 18px; height: 18px; }
+
+.ilt-explore-grid { grid-template-columns: repeat(3, 1fr); text-align: left; }
+
+.ilt-ready {
+  display: flex; align-items: center; justify-content: space-between; gap: 32px; flex-wrap: wrap;
+  background: var(--ile-cream); border: 1px solid var(--ile-line); border-radius: 26px; padding: 40px 44px;
+}
+.ilt-ready .ile-h2 { margin: 4px 0 8px; }
+.ilt-ready p { color: var(--ile-ink-muted); font-size: 16px; max-width: 520px; }
+.ilt-ready-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+.ilt-ready-actions .ile-btn svg { width: 18px; height: 18px; }
+
+@media (min-width: 900px) {
+  .ilt-hero.ilp-hero--text-left .ilt-badge { margin-left: 0; }
+  .ilt-hero.ilp-hero--split .ilp-hero-img { object-position: 50% 30%; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ilt-badge { animation: ilt-pop 0.7s var(--ile-ease) both; }
+  @keyframes ilt-pop { 0% { transform: scale(0.4); opacity: 0; } 60% { transform: scale(1.08); opacity: 1; } 100% { transform: scale(1); } }
+}
+
+@media (max-width: 900px) {
+  .ilt-steps, .ilt-explore-grid { grid-template-columns: 1fr; }
+  .ilt-steps::before { display: none; }
+  .ilt-talk { grid-template-columns: 1fr; text-align: center; gap: 28px; }
+  .ilt-talk-photo { margin: 0 auto; width: 180px; height: 180px; }
+  .ilt-talk-body p { margin: 0 auto; }
+  .ilt-talk-actions { justify-content: center; }
+  .ilt-ready { padding: 30px 22px; text-align: center; justify-content: center; }
+  .ilt-ready p { margin: 0 auto; }
+  .ilt-ready-actions { justify-content: center; }
+}
