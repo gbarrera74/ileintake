@@ -1,0 +1,145 @@
+{
+ "slug": "irish-life-experience-summer-2028",
+ "title": "Irish Life Experience Summer 2028: Dates, Price, and What's New",
+ "seoTitle": "Irish Life Experience Summer 2028: Dates, Price & Deadlines",
+ "description": "ILE 2028 runs [DATES]. [PRICE] early-bird before Jan 1, [PRICE] after. What's new, what's unchanged, and the four deadlines. Applications open now.",
+ "isoDate": "2027-09-10",
+ "lastmod": "2027-09-10",
+ "date": "September 10, 2027",
+ "author": "Taryn Harrison",
+ "excerpt": "ILE 2028 runs [DATES]. [PRICE] early-bird before Jan 1, [PRICE] after. What's new, what's unchanged, and the four deadlines. Applications open now.",
+ "cover": "/images/hero-headland.jpg",
+ "coverAlt": "The ILE group on a headland overlooking the sea",
+ "ogImage": "/images/blog/irish-life-experience-summer-2028.jpg",
+ "topics": [
+  "program-news"
+ ],
+ "places": [],
+ "year": 2027,
+ "readMinutes": 3,
+ "counties": [],
+ "draft": true,
+ "jsonLd": [
+  {
+   "@context": "https://schema.org",
+   "@type": "Article",
+   "headline": "Irish Life Experience Summer 2028: Dates, Price, and What's New",
+   "description": "ILE 2028 runs [DATES]. [PRICE] early-bird before Jan 1, [PRICE] after. What's new, what's unchanged, and the four deadlines. Applications open now.",
+   "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://irishlifeexperience.com/blog/irish-life-experience-summer-2028/"
+   },
+   "datePublished": "2027-09-10",
+   "dateModified": "2027-09-10",
+   "author": {
+    "@type": "Person",
+    "name": "Taryn Harrison",
+    "url": "https://irishlifeexperience.com/meet-the-team/"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "Irish Life Experience",
+    "url": "https://irishlifeexperience.com",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://irishlifeexperience.com/images/ile-logo.png"
+    }
+   },
+   "about": {
+    "@type": "EducationEvent",
+    "name": "Irish Life Experience Summer 2027",
+    "startDate": "2027-06-28",
+    "endDate": "2027-07-23",
+    "location": {
+     "@type": "Country",
+     "name": "Ireland"
+    },
+    "organizer": {
+     "@type": "Organization",
+     "name": "Irish Life Experience"
+    },
+    "typicalAgeRange": "14-18",
+    "offers": [
+     {
+      "@type": "Offer",
+      "price": "6050",
+      "priceCurrency": "USD",
+      "validThrough": "2027-01-01",
+      "url": "https://irishlifeexperience.com/apply/"
+     },
+     {
+      "@type": "Offer",
+      "price": "6550",
+      "priceCurrency": "USD",
+      "url": "https://irishlifeexperience.com/apply/"
+     }
+    ]
+   },
+   "keywords": "Irish Life Experience 2028, summer program Ireland 2028, high school summer abroad 2028"
+  },
+  {
+   "@context": "https://schema.org",
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "When is the Irish Life Experience 2028?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "[June XX – July XX, 2028], 25 days, departing from and returning to Boston Logan."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How much does the Irish Life Experience cost in 2028?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "[EARLY-BIRD PRICE] if the application and full payment are received before January 1, 2028; [STANDARD PRICE] after. Airfare from Boston, housing, meals, classes, and all tours are included."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "When should I apply?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Now. Places are limited to 30–60 students, the early-bird price ends January 1, and recommendation letters take teachers two to three weeks."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What is the deadline?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "April 1, 2028."
+     }
+    }
+   ]
+  }
+ ],
+ "blocks": [
+  {
+   "t": "html",
+   "html": "<p>The Irish Life Experience (ILE) Summer 2028 program runs [June XX – July XX, 2028] — 25 days across Waterford, Killarney, Galway, and Dublin for students ages 14–18 — and applications are open today. The price is [EARLY-BIRD PRICE] for families who apply and pay in full before January 1, 2028, and [STANDARD PRICE] after, including round-trip airfare from Boston, housing, meals, classes, and all 40+ tours. Here is what is new for 2028, what has not changed since 1998, and the four dates to put in the calendar.</p>\n<aside class=\"ile-factbox\" aria-label=\"Key facts\">\n  <ul>\n    <li>Dates: [June XX – July XX, 2028]</li>\n    <li>Ages: 14–18</li>\n    <li>Price: [EARLY-BIRD PRICE] before Jan 1 / [STANDARD PRICE] after</li>\n    <li>$600 deposit with application</li>\n    <li>$1,000 due March 1</li>\n    <li>balance June 1</li>\n    <li>final deadline April 1, 2028</li>\n    <li>30–60 students</li>\n    <li>7:1 supervision.</li>\n  </ul>\n</aside>\n\n<div class=\"ile-cta ile-cta--top\" data-cta=\"apply\">\n  <p>Apply for Summer 2028 — the $600 deposit holds a place while we review the application.</p>\n  <a class=\"ile-cta__button\" href=\"https://irishlifeexperience.com/apply/?utm_source=blog&utm_medium=cta&utm_campaign=irish-life-experience-summer-2028&utm_content=top#application\">Apply for Summer 2028 →</a>\n</div>"
+  },
+  {
+   "t": "html",
+   "html": "<h2>What&#39;s new for 2028</h2>\n<p>[Two to four items. Examples: a new tour or workshop added; a change to a residence; a new teacher or returning alumni counselors; a change in the Boston departure arrangements; anything the 2026 survey said to fix and how it was fixed. If nothing material changed, say so in one line — &quot;the itinerary that worked in 2027 is the itinerary for 2028&quot; — and move on.]</p>"
+  },
+  {
+   "t": "html",
+   "html": "<h2>What hasn&#39;t changed</h2>\n<ul>\n<li>Four bases, 12 counties, 40+ sites, one live match at Croke Park.</li>\n<li>Classes in Irish language, Irish history, Irish-American history, literature, dance, and drama, graded, taught by Irish teachers.</li>\n<li>7:1 student-to-staff ratio, staff on duty 24/7, every staff member CPR/First Aid certified.</li>\n<li>Round-trip airfare from Boston included, with counselors meeting connecting students at Logan.</li>\n<li>Competitive admission: application, transcript, one teacher and one counselor recommendation.</li>\n<li>Taryn Harrison running it, as she has since 1998.</li>\n</ul>"
+  },
+  {
+   "t": "html",
+   "html": "<h2>The four dates</h2>\n<table>\n<thead>\n<tr>\n<th>Date</th>\n<th>What happens</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>January 1, 2028</td>\n<td>Early-bird ends: apply and pay in full before this date to save $500</td>\n</tr>\n<tr>\n<td>March 1, 2028</td>\n<td>$1,000 second payment due from accepted students</td>\n</tr>\n<tr>\n<td>April 1, 2028</td>\n<td>Final application deadline; later applications only as space allows, at a higher fare</td>\n</tr>\n<tr>\n<td>June 1, 2028</td>\n<td>Balance due</td>\n</tr>\n</tbody></table>\n<p>Admission decisions take two to three weeks from a complete application. Families on the 2027 waitlist were contacted first; everyone else, today is the first day.</p>\n<div class=\"ile-cta ile-cta--mid\" data-cta=\"guide\">\n  <p>New to ILE? Download the 2028 Parent Guide — what's included, a sample day, safety protocols, and the application checklist.</p>\n  <a class=\"ile-cta__button\" href=\"https://irishlifeexperience.com/contact/?utm_source=blog&utm_medium=cta&utm_campaign=irish-life-experience-summer-2028&utm_content=mid\">Download the 2027 Parent Guide →</a>\n</div>"
+  },
+  {
+   "t": "html",
+   "html": "<h2>Who 2028 is for</h2>\n<p>Students finishing 8th grade through students graduating high school in June 2028. Most arrive alone; most come from the Northeast and Midwest, with students from across the U.S., Canada, and Europe every year. If your teen has Irish roots, an interest in history or language, or simply needs a summer that isn&#39;t a screen, this is the program. If they want surfing and climbing, or guaranteed college credit, read <a href=\"/blog/best-summer-programs-ireland-teens-compared/\">our honest comparison</a> first.</p>"
+  },
+  {
+   "t": "html",
+   "html": "<h2>Frequently asked questions</h2>\n<p><strong>When is the Irish Life Experience 2028?</strong>\n[June XX – July XX, 2028], 25 days, departing from and returning to Boston Logan.</p>\n<p><strong>How much does the Irish Life Experience cost in 2028?</strong>\n[EARLY-BIRD PRICE] if the application and full payment are received before January 1, 2028; [STANDARD PRICE] after. Airfare from Boston, housing, meals, classes, and all tours are included.</p>\n<p><strong>When should I apply?</strong>\nNow. Places are limited to 30–60 students, the early-bird price ends January 1, and recommendation letters take teachers two to three weeks.</p>\n<p><strong>What is the deadline?</strong>\nApril 1, 2028.</p>\n<div class=\"ile-cta ile-cta--end\" data-cta=\"apply\">\n  <p>Apply for Summer 2028 today, or call 855-IRISH-LIFE with any question. Céad míle fáilte.</p>\n  <a class=\"ile-cta__button\" href=\"https://irishlifeexperience.com/apply/?utm_source=blog&utm_medium=cta&utm_campaign=irish-life-experience-summer-2028&utm_content=end#application\">Apply for Summer 2028 →</a>\n</div>"
+  }
+ ]
+}

@@ -1,7 +1,9 @@
 import ArchivePage, { archiveMetadata } from '@/components/blog/ArchivePage'
 import { archivePageParams } from '@/lib/blog/archives'
 
-export const dynamicParams = false
+// Scheduled posts add pages (and new years) after the build.
+export const dynamicParams = true
+export const revalidate = 3600
 export const generateStaticParams = () => archivePageParams('topic', 'topic')
 
 type Props = { params: Promise<{ topic: string; n: string }> }

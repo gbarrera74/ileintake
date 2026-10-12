@@ -6,7 +6,7 @@
     "application-counselor": "/contact/",
     "transfer-of-participant-agreement": "/contact/",
     "covid-19-protocol": "/parents/faq/",
-    "irish-christmas-blessings": "/blog/topic/holidays/",
+    "irish-christmas-blessings": "/blog/topic/gifts-heritage/",
     "5413": "/blog/topic/summer-diaries/",
     "7264": "/blog/topic/summer-diaries/",
     "a-beautiful-day-in-cork": "/blog/topic/summer-diaries/",
@@ -66,7 +66,7 @@
     "giant-tale": "/blog/topic/summer-diaries/",
     "gift-gab": "/blog/topic/summer-diaries/",
     "gimme-moher": "/blog/topic/summer-diaries/",
-    "give-the-gift-of-a-lifetime-this-holiday-season": "/blog/topic/holidays/",
+    "give-the-gift-of-a-lifetime-this-holiday-season": "/blog/topic/gifts-heritage/",
     "go-raibh-maith-agaibh": "/blog/topic/program-news/",
     "green-lightening": "/blog/topic/summer-diaries/",
     "gummy-bananas-anyone": "/blog/topic/irish-culture/",
@@ -173,6 +173,8 @@
     "youre-invited-to-the-irish-life-experience-and-irish-way-reunion": "/blog/topic/program-news/"
   },
   "paths": {
+    "/blog/topic/holidays/": "/blog/topic/gifts-heritage/",
+    "/blog/topic/holidays/page/:n/": "/blog/topic/gifts-heritage/page/:n/",
     "/high-school/tours/": "/students/tours/",
     "/quotes/aubrie-h/": "/testimonials/",
     "/when-strangers-became-lifelong-friends/": "/blog/topic/alumni-stories/",

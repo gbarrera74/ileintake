@@ -439,7 +439,7 @@ TOPICS = {
     'meet-the-team': 'Meet the Team',
     'alumni-stories': 'Alumni Stories',
     'irish-culture': 'Irish Culture',
-    'holidays': 'Holidays & Gift Ideas',
+    'gifts-heritage': 'Gifts & Heritage',
     'study-abroad-tips': 'Study Abroad Tips',
     'program-news': 'Program News',
 }
@@ -456,7 +456,7 @@ def classify(slug: str, title: str, cats: list[str], text: str) -> tuple[list[st
             or 'guest bloggers' in cl or 'testimonials' in cl:
         topics.append('alumni-stories')
     if re.search(r'christmas|holiday|gift(?!-?(of-the-)?gab)|present|festive|limerick|noll|st-patrick|blessings|sleigh', t):
-        topics.append('holidays')
+        topics.append('gifts-heritage')
     if re.search(r'top-10|excuses|fundrais|study-abroad', t):
         topics.append('study-abroad-tips')
     if re.search(r'application|agreement|covid|meet-and-greet|memorial|donation|reunion|livestream|olympic-hopeful|past-testimonials', t) \

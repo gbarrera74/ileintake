@@ -10,7 +10,13 @@ import { breadcrumb, SITE } from '@/lib/seo/schemas'
 import { allPosts, getPost, neighbours, relatedPosts } from '@/lib/blog/posts'
 import { getCounty, getDestination, getTopic } from '@/lib/blog/taxonomy'
 
-export const dynamicParams = false
+// Scheduled posts aren't in the build's params; they render on demand once
+// their date arrives (getPost returns nothing before then → 404).
+export const dynamicParams = true
+export const revalidate = 3600
+
+// The pillar guide every other post points back to.
+const HUB_SLUG = 'summer-programs-ireland-high-school-students'
 
 export function generateStaticParams() {
   return allPosts().map((p) => ({ slug: p.slug }))
@@ -22,18 +28,25 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params
   const post = getPost(slug)
   if (!post) return { title: 'Not Found' }
+  const description = post.description ?? post.excerpt
+  const image = post.ogImage ?? post.cover
   return {
-    title: post.title,
-    description: post.excerpt,
+    // Imported posts carry a search-sized <title>; skip the site suffix for them.
+    title: post.seoTitle ? { absolute: post.seoTitle } : post.title,
+    description,
     alternates: { canonical: `/blog/${post.slug}/` },
+    twitter: { card: 'summary_large_image', title: post.seoTitle ?? post.title, description, images: [image] },
     openGraph: {
       type: 'article',
-      title: post.title,
-      description: post.excerpt,
+      url: `/blog/${post.slug}/`,
+      siteName: 'Irish Life Experience',
+      title: post.seoTitle ?? post.title,
+      description,
       publishedTime: post.isoDate,
+      ...(post.lastmod && { modifiedTime: post.lastmod }),
       authors: [post.author],
       tags: [...post.topics.map((t) => getTopic(t)?.label), ...post.counties.map((c) => getCounty(c)?.label), ...post.places.map((p) => getDestination(p)?.label)].filter(Boolean) as string[],
-      images: [{ url: post.cover }],
+      images: [post.ogImage ? { url: post.ogImage, width: 1200, height: 630, alt: post.coverAlt ?? post.title } : { url: post.cover }],
     },
   }
 }
@@ -52,6 +65,7 @@ export default async function BlogPostPage({ params }: Props) {
   const places = post.places.map(getDestination).filter((p) => p !== undefined)
   const { newer, older } = neighbours(post.slug)
   const related = relatedPosts(post, 3)
+  const hub = post.slug === HUB_SLUG ? undefined : getPost(HUB_SLUG)
   const words = post.blocks.reduce((n, b) => n + ('html' in b ? b.html.split(/\s+/).length : 0), 0)
 
   // BlogPosting JSON-LD for Google's article results.
@@ -72,7 +86,8 @@ export default async function BlogPostPage({ params }: Props) {
 
   return (
     <main>
-      <JsonLd data={articleSchema} />
+      {/* Imported posts ship their own Article + FAQPage schema. */}
+      {post.jsonLd ? post.jsonLd.map((d, i) => <JsonLd key={i} data={d} />) : <JsonLd data={articleSchema} />}
       <JsonLd data={breadcrumb([{ name: 'Blog', path: '/blog/' }, { name: post.title, path: `/blog/${post.slug}/` }])} />
 
       {/* Article hero */}
@@ -101,6 +116,12 @@ export default async function BlogPostPage({ params }: Props) {
           <article className="ilp-prose ilp-prose--center ilb-article">
             <PostBody blocks={post.blocks} />
           </article>
+
+          {hub && (
+            <p className="ilb-hub">
+              Planning a summer in Ireland for your teen? Start with <Link href={`/blog/${hub.slug}/`}>{hub.title}</Link>.
+            </p>
+          )}
 
           <div className="ilb-tags" aria-label="Filed under">
             {topics.map((t) => <Link key={t.slug} href={`/blog/topic/${t.slug}/`} className="ilb-chip">{t.label}</Link>)}

@@ -3,7 +3,9 @@ import { notFound } from 'next/navigation'
 import BlogListing from '@/components/blog/BlogListing'
 import { allPosts, paginate } from '@/lib/blog/posts'
 
-export const dynamicParams = false
+// Scheduled posts add pages (and new years) after the build.
+export const dynamicParams = true
+export const revalidate = 3600
 
 export function generateStaticParams() {
   const { pages } = paginate(allPosts(), 1)
@@ -23,7 +25,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function BlogPageN({ params }: Props) {
   const page = Number((await params).n)
-  if (!Number.isInteger(page) || page < 2) notFound()
+  if (!Number.isInteger(page) || page < 2 || page > paginate(allPosts(), 1).pages) notFound()
   return (
     <BlogListing
       posts={allPosts()}

@@ -18,6 +18,12 @@ export const TOPICS: Term[] = [
     image: '/images/ile-cliffs-of-moher-group.jpg',
   },
   {
+    slug: 'for-parents',
+    label: 'For Parents',
+    description: 'Straight answers for parents weighing a summer in Ireland — cost, safety, deadlines, college applications, and how ILE works.',
+    image: '/images/ile-logan-airport-group.jpg',
+  },
+  {
     slug: 'meet-the-team',
     label: 'Meet the Team',
     description: 'Introductions to the teachers, counselors, and staff who make each ILE summer happen.',
@@ -36,9 +42,9 @@ export const TOPICS: Term[] = [
     image: '/images/ile-riverdance-group.jpg',
   },
   {
-    slug: 'holidays',
-    label: 'Holidays & Gift Ideas',
-    description: 'Irish Christmas traditions, festive recipes, limericks, and gift ideas with an Irish flair.',
+    slug: 'gifts-heritage',
+    label: 'Gifts & Heritage',
+    description: 'Irish heritage trips, gift ideas with an Irish flair, Christmas traditions, festive recipes, and limericks.',
     image: '/images/ile-waterford-crystal.jpg',
   },
   {

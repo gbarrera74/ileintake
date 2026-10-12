@@ -1,5 +1,5 @@
 import type { MetadataRoute } from 'next'
-import { POSTS } from '@/lib/blog/posts'
+import { allPosts } from '@/lib/blog/posts'
 import { archiveKeys } from '@/lib/blog/archives'
 import { ambassadors } from '@/lib/content/pages'
 
@@ -29,6 +29,9 @@ const ROUTES = [
   '/terms-of-service/',
 ]
 
+// Picks up scheduled blog posts on their publish date.
+export const revalidate = 3600
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date()
   const staticEntries: MetadataRoute.Sitemap = ROUTES.map((path) => ({
@@ -37,9 +40,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     changeFrequency: (path === '/' ? 'weekly' : 'monthly') as 'weekly' | 'monthly',
     priority: path === '/' ? 1 : path === '/apply/' || path === '/programs/' ? 0.9 : 0.7,
   }))
-  const blogEntries: MetadataRoute.Sitemap = POSTS.map((p) => ({
+  const blogEntries: MetadataRoute.Sitemap = allPosts().map((p) => ({
     url: `${SITE_URL}/blog/${p.slug}/`,
-    lastModified: new Date(p.isoDate),
+    lastModified: new Date(p.lastmod ?? p.isoDate),
     changeFrequency: 'yearly' as const,
     priority: 0.6,
   }))

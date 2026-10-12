@@ -5,7 +5,7 @@ import ProgramDatesBanner from '@/components/ProgramDatesBanner'
 import LeadForm from '@/components/home/LeadForm'
 import SectionDivider from '@/components/SectionDivider'
 import { SITE } from '@/lib/seo/schemas'
-import { POSTS as ALL_POSTS } from '@/lib/blog/posts'
+import { allPosts } from '@/lib/blog/posts'
 import TestimonialCard from '@/components/TestimonialCard'
 import TrustBar from '@/components/TrustBar'
 import { STUDENTS as ALL_STUDENTS, PARENTS as ALL_PARENTS } from '@/lib/content/testimonials'
@@ -54,8 +54,8 @@ const TESTIMONIALS = FEATURED_NAMES
   .map((n) => [...ALL_STUDENTS, ...ALL_PARENTS].find((t) => t.name === n))
   .filter((t): t is NonNullable<typeof t> => Boolean(t))
 
-// Featured on homepage — first three from the shared blog data (single source of truth)
-const POSTS = ALL_POSTS.slice(0, 3)
+// Scheduled blog posts appear here on their publish date.
+export const revalidate = 3600
 
 const PARTNERS = [
   { src: '/images/partners/iaci.png', alt: 'Irish American Cultural Institute' },
@@ -69,6 +69,8 @@ const PARTNERS = [
 ]
 
 export default function Home() {
+  // Featured on homepage — newest three published posts.
+  const POSTS = allPosts().slice(0, 3)
   return (
     <main>
       {/* ── HERO ── */}

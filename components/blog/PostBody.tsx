@@ -41,6 +41,8 @@ export default function PostBody({ blocks }: { blocks: Block[] }) {
               />
             </div>
           )
+          // Our own Markdown, rendered at import time — see scripts/import-ile-posts.mjs.
+          case 'html': return <div key={i} className="ilb-md" dangerouslySetInnerHTML={html(b.html)} />
           case 'button': return (
             <p key={i} className="ilb-button-row"><Link href={b.href} className="ile-btn ile-btn--primary">{b.label}</Link></p>
           )
