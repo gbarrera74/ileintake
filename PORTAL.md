@@ -78,7 +78,7 @@ and land on **/staff/**:
 
 ## Test site (before going live)
 
-Run a private copy for staff to try everything with made-up families:
+Run a private copy for staff to try everything with made-up families. **Step-by-step server setup: [STAGING.md](STAGING.md).**
 
 - **Address:** e.g. `https://test.irishlifeexperience.com` (behind Cloudflare
   Access or simply unlisted; it is `noindex` and blocked in robots.txt).
