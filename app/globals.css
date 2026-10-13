@@ -304,7 +304,7 @@ p { margin: 0; }
 }
 .ileh-drop::before { content: ''; position: absolute; top: -12px; left: 0; right: 0; height: 12px; }
 .ileh-item:hover .ileh-drop,
-.ileh-item:focus-within .ileh-drop {
+.ileh-item:has(:focus-visible) .ileh-drop { /* keyboard users only — a mouse click must not keep it pinned open */
   opacity: 1; visibility: visible; pointer-events: auto;
   transform: translateX(-50%) translateY(0);
 }

@@ -68,6 +68,12 @@ export default function Header() {
   }
   const isChildActive = (href: string): boolean => pathname === href
 
+  // After navigating, drop focus from the clicked menu link so its dropdown closes.
+  useEffect(() => {
+    const el = document.activeElement
+    if (el instanceof HTMLElement && el.closest('.ileh-wrap')) el.blur()
+  }, [pathname])
+
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24)
     onScroll()
