@@ -21,7 +21,7 @@ export type Scope = 'family' | 'staff'
 
 const COOKIE: Record<Scope, string> = { family: 'ile_portal', staff: 'ile_staff' }
 const SESSION_HOURS: Record<Scope, number> = { family: 30 * 24, staff: 12 }
-const LOGIN_PATH: Record<Scope, string> = { family: '/portal/login/', staff: '/staff/login/' }
+const LOGIN_PATH: Record<Scope, string> = { family: '/login/', staff: '/login/?as=staff' }
 const LINK_MINUTES = 30
 
 function secret() {

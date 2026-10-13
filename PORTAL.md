@@ -1,11 +1,15 @@
 # Family dashboard (/portal) and staff management (/staff)
 
-Two separate areas, each with its own sign-in page and session:
+Everyone signs in at **/login/** (the site's **Login** button): enter an email, choose
+**Parent / Student** or **ILE Staff**, and a one-time link is emailed. The link opens
+the right area. Choosing Staff only sends a link to an email in `PORTAL_ADMINS`;
+everyone gets the same neutral message, so the page can't be used to find out
+who is staff or enrolled. The two areas keep separate sessions:
 
 | | Address | Who | Sign-in |
 |---|---|---|---|
-| **Family dashboard** | irishlifeexperience.com/portal/ (the site's **Login** button) | Parents, guardians and students on an enrollment | /portal/login/ |
-| **Staff management** | irishlifeexperience.com/staff/ (bookmark it — not linked from the site) | Emails in `PORTAL_ADMINS` | /staff/login/ |
+| **Family dashboard** | irishlifeexperience.com/portal/ | Parents, guardians and students on an enrollment | /login/ → "Parent / Student" |
+| **Staff management** | irishlifeexperience.com/staff/ | Emails in `PORTAL_ADMINS` | /login/ → "ILE Staff" |
 
 A family session can't open staff pages and a staff session can't open family
 pages. Staff see a family's dashboard read-only via **Family view** on each
@@ -34,7 +38,7 @@ student. Staff sessions last 12 hours; family sessions 30 days.
 
 ## Management dashboard
 
-Staff whose emails are in `PORTAL_ADMINS` sign in at **/staff/login/** (email → link)
+Staff whose emails are in `PORTAL_ADMINS` sign in at **/login/** choosing **ILE Staff**
 and land on **/staff/**:
 
 - **Students:** totals (collected, outstanding, past due, due in the next 30
@@ -108,7 +112,7 @@ download the CSVs, check the access log.
    - Add the environment variables below to the `ile` pm2 app and restart it.
    - Set up nightly backups of the data folder.
 2. **Merge the pull request** and run `deploy-ile`, then `node scripts/warm-images.mjs`.
-3. **Staff:** sign in at /staff/login/, open *Trip, forms & itinerary* and fill in
+3. **Staff:** sign in at /login/ (choose ILE Staff), open *Trip, forms & itinerary* and fill in
    the itinerary, flights and contacts (the blank forms are already there).
 4. **Add students** as they're accepted (or send the office a spreadsheet to import).
 5. **Test with one real family** (or a staff member's own email as a pretend

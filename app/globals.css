@@ -2255,3 +2255,11 @@ body:has(.ilpo) .ileh-wrap:not(.is-scrolled) .ileh-bar { background: var(--ile-g
 .ilad-test { border: 2px dashed #F3C820; background: #FFFDF3; }
 .ilad-clear { display: flex; gap: 8px; align-items: center; }
 .ilad-clear .ilm-input { width: 130px; padding: 7px 10px; }
+.ilpo-role { border: 0; margin: 8px 0 4px; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.ilpo-role legend { font-family: var(--font-head); font-weight: 700; font-size: 13px; color: var(--ile-ink); margin-bottom: 6px; padding: 0; }
+.ilpo-role-opt { display: flex; align-items: center; gap: 12px; border: 2px solid var(--ile-line); border-radius: var(--ile-radius-sm); padding: 12px 14px; cursor: pointer; background: #fff; transition: border-color 0.2s ease, background 0.2s ease; }
+.ilpo-role-opt:hover { border-color: var(--ile-green); }
+.ilpo-role-opt:has(input:checked) { border-color: var(--ile-green); background: #F6FBF1; }
+.ilpo-role-opt input { accent-color: var(--ile-green-700); width: 18px; height: 18px; flex-shrink: 0; }
+.ilpo-role-opt strong { display: block; font-family: var(--font-head); font-size: 15px; color: var(--ile-green-900); }
+.ilpo-role-opt em { display: block; font-style: normal; font-size: 13px; color: var(--ile-ink-muted); }

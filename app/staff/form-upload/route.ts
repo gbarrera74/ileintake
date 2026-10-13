@@ -10,7 +10,7 @@ export const dynamic = 'force-dynamic'
 // Staff add a blank form (PDF or image) that every family on the trip can download.
 export async function POST(req: NextRequest) {
   const email = await sessionEmail('staff')
-  if (!email) return NextResponse.redirect(portalUrl('/staff/login/', req.url), 303)
+  if (!email) return NextResponse.redirect(portalUrl('/login/?as=staff', req.url), 303)
   const fd = await req.formData()
   const back = (q: string) => NextResponse.redirect(portalUrl(`/staff/trip/?${q}#forms`, req.url), 303)
   const title = String(fd.get('title') ?? '').trim()

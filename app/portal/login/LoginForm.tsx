@@ -3,7 +3,10 @@
 import { useActionState } from 'react'
 import { requestLink, type LoginState } from '@/lib/portal/actions'
 
-export default function LoginForm({ scope }: { scope: 'family' | 'staff' }) {
+// The one sign-in form behind the site's Login button: email first, then
+// "Parent / Student" or "Staff", then the link is emailed. The link itself
+// decides where it lands (family dashboard or staff management).
+export default function LoginForm({ initial = 'family' }: { initial?: 'family' | 'staff' }) {
   const [state, action, pending] = useActionState<LoginState, FormData>(requestLink, { status: 'idle' })
 
   if (state.status === 'sent') {
@@ -17,9 +20,19 @@ export default function LoginForm({ scope }: { scope: 'family' | 'staff' }) {
 
   return (
     <form action={action} className="ilpo-login-form">
-      <input type="hidden" name="scope" value={scope} />
       <label htmlFor="ilpo-email">Email address</label>
       <input id="ilpo-email" name="email" type="email" className="ilm-input" required autoComplete="email" placeholder="you@example.com" />
+      <fieldset className="ilpo-role">
+        <legend>I am signing in as</legend>
+        <label className="ilpo-role-opt">
+          <input type="radio" name="scope" value="family" defaultChecked={initial !== 'staff'} required />
+          <span><strong>Parent / Student</strong><em>Trip details, payments, forms and documents</em></span>
+        </label>
+        <label className="ilpo-role-opt">
+          <input type="radio" name="scope" value="staff" defaultChecked={initial === 'staff'} />
+          <span><strong>ILE Staff</strong><em>Management dashboard</em></span>
+        </label>
+      </fieldset>
       <button type="submit" className="ile-btn ile-btn--primary" disabled={pending} aria-busy={pending}>
         {pending ? 'Sending…' : 'Email me a sign-in link'}
       </button>

@@ -15,7 +15,7 @@ const KINDS: UploadKind[] = ['form', 'passport', 'photo', 'insurance', 'other']
 // A plain route (not a server action) so phone photos over 1 MB are accepted.
 export async function POST(req: NextRequest) {
   const email = await sessionEmail('family')
-  if (!email) return NextResponse.redirect(portalUrl('/portal/login/', req.url), 303)
+  if (!email) return NextResponse.redirect(portalUrl('/login/', req.url), 303)
 
   const fd = await req.formData()
   const enrollmentId = String(fd.get('enrollmentId') ?? '')

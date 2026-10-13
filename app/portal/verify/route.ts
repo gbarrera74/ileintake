@@ -8,7 +8,7 @@ export const dynamic = 'force-dynamic'
 export async function GET(req: NextRequest) {
   const token = req.nextUrl.searchParams.get('t') ?? ''
   const email = token ? await consumeLoginToken('family', token) : null
-  if (!email) return NextResponse.redirect(portalUrl('/portal/login/?expired=1', req.url))
+  if (!email) return NextResponse.redirect(portalUrl('/login/?expired=1', req.url))
   await startSession('family', email)
   return NextResponse.redirect(portalUrl('/portal/', req.url))
 }

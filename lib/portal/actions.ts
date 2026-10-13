@@ -71,12 +71,12 @@ export async function requestLink(_prev: LoginState, fd: FormData): Promise<Logi
 
 export async function signOut() {
   await endSession('family')
-  redirect('/portal/login/')
+  redirect('/login/')
 }
 
 export async function staffSignOut() {
   await endSession('staff')
-  redirect('/staff/login/')
+  redirect('/login/?as=staff')
 }
 
 // ── Online payment ──
