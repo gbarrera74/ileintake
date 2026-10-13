@@ -30,6 +30,19 @@ ssh <your-username>@104.131.166.16 deploy-ile
 `pm2 restart ile`. It takes about 1–2 minutes. Each run is logged to syslog and
 `/var/log/deploy-ile.log`.
 
+## After deploying: warm the image cache
+
+Each deploy starts with an empty image cache, so the first visitor to each photo
+waits while the server resizes it. Right after `deploy-ile`, run:
+
+```bash
+node scripts/warm-images.mjs
+```
+
+It takes a few minutes and makes every photo on the main pages load instantly.
+(Permanent fix, for whoever manages the server: keep `.next/cache/images` between
+builds in `ile-atomic-build`.)
+
 ## Rules
 
 - **Always use `deploy-ile`.** Do not run `git pull`, `npm` or `pm2` by hand as root.

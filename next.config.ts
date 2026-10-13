@@ -21,8 +21,9 @@ const nextConfig: NextConfig = {
     remotePatterns: [
       { protocol: 'https', hostname: 'irishlifeexperience.com', pathname: '/wp-content/uploads/**' },
     ],
-    // Serve modern formats when the client accepts them.
-    formats: ['image/avif', 'image/webp'],
+    // WebP only: AVIF is ~5x slower to encode on the small production server
+    // (1–4 s per image on a cold cache vs ~0.3 s), for only slightly smaller files.
+    formats: ['image/webp'],
   },
   async headers() {
     return [
