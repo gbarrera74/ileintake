@@ -1446,6 +1446,53 @@ select.ilm-input { appearance: none; -webkit-appearance: none; cursor: pointer;
   .ilf-span-2, .ilf-span-3, .ilf-span-4, .ilf-span-6 { grid-column: 1 / -1; }
 }
 
+/* Application stepper: one step open at a time, the rest folded */
+.ilf-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.ilf-progress { margin: 0 0 20px; }
+.ilf-progress-meta { display: flex; justify-content: space-between; gap: 12px; font-size: 13px; color: var(--ile-ink-muted); margin-bottom: 8px; }
+.ilf-progress-meta strong { font-family: var(--font-head); color: var(--ile-green-900); }
+.ilf-progress-track { height: 8px; border-radius: 999px; background: var(--ile-cream-deep); overflow: hidden; }
+.ilf-progress-track span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--ile-green), var(--ile-green-600)); transition: width 0.5s var(--ile-ease); }
+.ilf-stepper .ilf-section.ilf-card {
+  border: 1px solid var(--ile-line); border-radius: var(--ile-radius); background: var(--ile-white);
+  padding: 0; margin: 0 0 12px; scroll-margin-top: calc(var(--ile-header-h) + 16px);
+  transition: box-shadow 0.3s ease, border-color 0.3s ease, opacity 0.3s ease;
+}
+.ilf-card.is-open { border-color: var(--ile-green); box-shadow: var(--ile-shadow); }
+.ilf-card.is-locked { opacity: 0.6; background: transparent; }
+.ilf-card-head { display: flex; align-items: center; gap: 14px; padding: 18px 22px; }
+.ilf-card .ilf-step { transition: background 0.3s ease, color 0.3s ease; }
+.ilf-card.is-locked .ilf-step { background: var(--ile-cream-deep); color: var(--ile-ink-muted); }
+.ilf-card .ilf-step svg { width: 16px; height: 16px; }
+.ilf-card-title { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+.ilf-card-name { font-family: var(--font-head); font-weight: 700; font-size: 19px; color: var(--ile-green-900); line-height: 1.25; }
+.ilf-card-meta { font-size: 13.5px; color: var(--ile-ink-muted); overflow: hidden; text-overflow: ellipsis; }
+.ilf-card.is-done .ilf-card-meta { white-space: nowrap; }
+.ilf-edit {
+  font-family: var(--font-head); font-weight: 700; font-size: 13px; color: var(--ile-green-700);
+  background: none; border: 1.5px solid var(--ile-line); border-radius: 999px; padding: 6px 16px; cursor: pointer; flex-shrink: 0;
+}
+.ilf-edit:hover { border-color: var(--ile-green); }
+.ilf-card-body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.35s var(--ile-ease); }
+.ilf-card.is-open .ilf-card-body { grid-template-rows: 1fr; }
+.ilf-card-inner { overflow: hidden; min-height: 0; padding: 0 22px; }
+.ilf-card.is-open .ilf-card-inner { padding-bottom: 22px; }
+.ilf-card .ilf-grid { border-top: 1px solid var(--ile-line); padding-top: 18px; }
+.ilf-actions { display: flex; align-items: center; justify-content: flex-end; gap: 12px; margin-top: 8px; }
+.ilf-actions .ile-btn { width: auto; margin-top: 0; }
+.ilf-back { font-family: var(--font-head); font-weight: 700; font-size: 14px; color: var(--ile-ink-muted); background: none; border: 0; padding: 10px 8px; cursor: pointer; margin-right: auto; }
+.ilf-back:hover { color: var(--ile-green-900); }
+.ilf-resume { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; background: #EEF6E7; border: 1px solid #CFE5BE; color: var(--ile-green-900); border-radius: var(--ile-radius-sm); padding: 12px 16px; margin: 0 0 18px; font-size: 14px; line-height: 1.5; }
+.ilf-resume button, .ilf-save-note button { font: inherit; font-weight: 700; color: var(--ile-green-700); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
+.ilf-save-note { margin-top: 6px; }
+@media (prefers-reduced-motion: reduce) { .ilf-card-body, .ilf-progress-track span { transition: none; } }
+@media (max-width: 720px) {
+  .ilf-card-head { padding: 16px; gap: 12px; }
+  .ilf-card-inner { padding: 0 16px; }
+  .ilf-card.is-open .ilf-card-inner { padding-bottom: 16px; }
+  .ilf-actions .ile-btn { flex: 1; }
+}
+
 /* Classes: syllabus topics */
 .ilc-topics { margin: 14px 0 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; line-height: 1.55; color: var(--ile-ink); }
 .ilc-topics li::marker { color: var(--ile-green); }
@@ -1928,6 +1975,22 @@ a.ilt-tile:focus-visible { outline: 3px solid var(--ile-gold); outline-offset: 3
 .ilt-ready p { color: var(--ile-ink-muted); font-size: 16px; max-width: 520px; }
 .ilt-ready-actions { display: flex; gap: 12px; flex-wrap: wrap; }
 .ilt-ready-actions .ile-btn svg { width: 18px; height: 18px; }
+
+.ilt-steps--4 { grid-template-columns: repeat(4, 1fr); }
+.ilt-steps--4::before { left: 12%; right: 12%; }
+.ilt-steps--4 .ilt-step { padding: 26px 22px 24px; }
+.ilt-steps--4 .ilt-step h3 { font-size: 18px; }
+
+.ilt-todo { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 48px; align-items: center; max-width: 1040px; margin: 0 auto; }
+.ilt-todo-intro p { color: var(--ile-ink-muted); font-size: 16px; line-height: 1.65; }
+.ilt-todo-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+.ilt-todo-list li { display: flex; gap: 14px; align-items: flex-start; background: var(--ile-cream); border: 1px solid var(--ile-line); border-radius: var(--ile-radius-sm); padding: 16px 18px; }
+.ilt-todo-list strong { display: block; font-family: var(--font-head); color: var(--ile-green-900); font-size: 16px; }
+.ilt-todo-list span { font-size: 14.5px; color: var(--ile-ink-muted); line-height: 1.55; }
+.ilt-todo-chk { width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--ile-green); color: var(--ile-green); display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
+.ilt-todo-chk svg { width: 14px; height: 14px; }
+@media (max-width: 1100px) and (min-width: 901px) { .ilt-steps--4 { grid-template-columns: repeat(2, 1fr); } .ilt-steps--4::before { display: none; } }
+@media (max-width: 900px) { .ilt-todo { grid-template-columns: 1fr; gap: 24px; } }
 
 @media (min-width: 900px) {
   .ilt-hero.ilp-hero--text-left .ilt-badge { margin-left: 0; }
