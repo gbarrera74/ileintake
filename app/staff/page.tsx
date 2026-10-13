@@ -1,18 +1,19 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { read, money, isoToday, daysUntil } from '@/lib/portal/store'
-import { requireAdmin } from '@/lib/portal/session'
-import { createEnrollment } from '@/lib/portal/actions'
+import { requireStaff } from '@/lib/portal/session'
+import { createEnrollment, loadSampleFamilies, clearAllStudents } from '@/lib/portal/actions'
+import { testMode } from '@/lib/portal/testmode'
 import { studentRow, applyFilter, FILTERS, type FilterKey } from '@/lib/portal/overview'
 import { parts } from '@/lib/program'
-import AdminNav from './AdminNav'
+import StaffNav from './StaffNav'
 
 export const metadata: Metadata = { title: 'Management' }
 
 const short = (iso: string) => { const p = parts(iso); return `${p.month.slice(0, 3)} ${p.day}` }
 
 export default async function AdminHome({ searchParams }: { searchParams: Promise<{ f?: string; q?: string }> }) {
-  const email = await requireAdmin()
+  const email = await requireStaff()
   const { f = 'all', q = '' } = await searchParams
   const filter = (FILTERS.some((x) => x.key === f) ? f : 'all') as FilterKey
   const data = await read()
@@ -32,7 +33,7 @@ export default async function AdminHome({ searchParams }: { searchParams: Promis
 
   return (
     <section className="ilpo-wrap">
-      <AdminNav active="students" email={email} />
+      <StaffNav active="students" email={email} />
 
       <header className="ilad-head">
         <div>
@@ -41,9 +42,9 @@ export default async function AdminHome({ searchParams }: { searchParams: Promis
         </div>
         <div className="ilad-head-actions">
           {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- file download; Link would prefetch it */}
-          <a href="/portal/admin/export/students/" className="ile-btn ile-btn--ghost ile-btn--sm">Download student list (CSV)</a>
+          <a href="/staff/export/students/" className="ile-btn ile-btn--ghost ile-btn--sm">Download student list (CSV)</a>
           {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- file download; Link would prefetch it */}
-          <a href="/portal/admin/export/roster/" className="ile-btn ile-btn--ghost ile-btn--sm">Download travel roster (CSV)</a>
+          <a href="/staff/export/roster/" className="ile-btn ile-btn--ghost ile-btn--sm">Download travel roster (CSV)</a>
         </div>
       </header>
 
@@ -57,10 +58,10 @@ export default async function AdminHome({ searchParams }: { searchParams: Promis
       </div>
 
       <div className="ilpo-card">
-        <form className="ilad-filters" action="/portal/admin/" method="get">
+        <form className="ilad-filters" action="/staff/" method="get">
           <div className="ilb-chips ilad-chips" role="group" aria-label="Filter students">
             {FILTERS.map((x) => (
-              <Link key={x.key} href={`/portal/admin/?f=${x.key}${q ? `&q=${encodeURIComponent(q)}` : ''}`} className={`ilb-chip${x.key === filter ? ' is-active' : ''}`}>
+              <Link key={x.key} href={`/staff/?f=${x.key}${q ? `&q=${encodeURIComponent(q)}` : ''}`} className={`ilb-chip${x.key === filter ? ' is-active' : ''}`}>
                 {x.label}<span className="ilb-chip-n">{count(x.key)}</span>
               </Link>
             ))}
@@ -83,8 +84,8 @@ export default async function AdminHome({ searchParams }: { searchParams: Promis
                       <div className="ilad-student">
                         <span className="ilad-initial" aria-hidden="true">{r.e.student.firstName.slice(0, 1)}{r.e.student.lastName.slice(0, 1)}</span>
                         <div>
-                          <Link href={`/portal/admin/${r.e.id}/`} className="ilad-name">{r.e.student.lastName}, {r.e.student.firstName}</Link>
-                          <span className="ilad-sub">{r.guardians.map((g) => g.name || g.email).join(', ') || 'No guardian email'}</span>
+                          <Link href={`/staff/students/${r.e.id}/`} className="ilad-name">{r.e.student.lastName}, {r.e.student.firstName}</Link>
+                          <span className="ilad-sub">{r.guardians.map((g) => testMode() ? `${g.name} · ${g.email}` : g.name || g.email).join(', ') || 'No guardian email'}</span>
                         </div>
                       </div>
                     </td>
@@ -106,7 +107,7 @@ export default async function AdminHome({ searchParams }: { searchParams: Promis
                       {r.medicalAlerts.map((a) => <em key={a} className="ilpo-chip ilpo-chip--overdue">{a}</em>)}
                       {r.passportShort && <em className="ilpo-chip ilpo-chip--overdue">Passport expiry</em>}
                     </td>
-                    <td className="ilpo-table-actions"><Link href={`/portal/admin/${r.e.id}/`}>Manage</Link><br /><Link href={`/portal/?s=${r.e.id}`}>Family view</Link></td>
+                    <td className="ilpo-table-actions"><Link href={`/staff/students/${r.e.id}/`}>Manage</Link><br /><Link href={`/staff/students/${r.e.id}/preview/`}>Family view</Link></td>
                   </tr>
                 ))}
               </tbody>
@@ -114,6 +115,20 @@ export default async function AdminHome({ searchParams }: { searchParams: Promis
           </div>
         ) : <p className="ilpo-muted">{rows.length ? 'No students match this filter.' : 'No students yet. Add the first one below.'}</p>}
       </div>
+
+      {testMode() && (
+        <div className="ilpo-card ilad-test">
+          <h2>Test site tools</h2>
+          <p className="ilpo-small" style={{ marginTop: 0 }}>Only on the test site. Sample families use made-up <code>.test</code> emails. To sign in as one, go to the family Login page and enter their parent email (shown in the list) — the sign-in button appears on screen.</p>
+          <div className="ilad-head-actions">
+            <form action={loadSampleFamilies}><button type="submit" className="ile-btn ile-btn--primary ile-btn--sm">Load 6 sample families</button></form>
+            <form action={clearAllStudents} className="ilad-clear">
+              <input name="confirm" className="ilm-input" placeholder="Type CLEAR" aria-label="Type CLEAR to remove every student" />
+              <button type="submit" className="ile-btn ile-btn--ghost ile-btn--sm">Remove all students</button>
+            </form>
+          </div>
+        </div>
+      )}
 
       <details className="ilpo-card ilad-add" open={rows.length === 0}>
         <summary><h2>Add a student</h2></summary>

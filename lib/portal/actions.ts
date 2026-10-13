@@ -4,8 +4,10 @@ import { headers } from 'next/headers'
 import { redirect } from 'next/navigation'
 import { revalidatePath } from 'next/cache'
 import { SITE_URL } from '@/lib/seo/site'
-import { update, read, newId, defaultSchedule, DEFAULT_CHECKLIST, balance, emailsFor, scheduleStatus } from './store'
-import { normEmail, knownEmail, createLoginToken, endSession, requireAdmin, requireEmail, isAdmin, canAccess } from './session'
+import { testMode } from './testmode'
+import { sampleEnrollments } from './sample'
+import { update, read, newId, defaultSchedule, DEFAULT_CHECKLIST, balance, scheduleStatus } from './store'
+import { normEmail, allowed, createLoginToken, endSession, requireStaff, requireFamily, isFamilyOf, type Scope } from './session'
 import { removeUpload, removeForm, removeAllUploads } from './files'
 import { sendLoginEmail } from './email'
 import { createCheckout, stripeEnabled } from './stripe'
@@ -33,9 +35,10 @@ function throttled(key: string) {
   return hits.length > 5
 }
 
-export type LoginState = { status: 'idle' | 'sent' | 'error'; message?: string }
+export type LoginState = { status: 'idle' | 'sent' | 'error'; message?: string; testLink?: string }
 
 export async function requestLink(_prev: LoginState, fd: FormData): Promise<LoginState> {
+  const scope: Scope = str(fd, 'scope') === 'staff' ? 'staff' : 'family'
   const email = normEmail(str(fd, 'email'))
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return { status: 'error', message: 'Please enter a valid email address.' }
 
@@ -44,13 +47,21 @@ export async function requestLink(_prev: LoginState, fd: FormData): Promise<Logi
     return { status: 'error', message: 'Too many requests. Please wait a few minutes and try again.' }
   }
 
-  // Same answer whether or not the email is on file, so the form can't be used to look families up.
-  const sent: LoginState = { status: 'sent', message: `If ${email} is on an ILE enrollment, a sign-in link is on its way. Check your inbox (and spam folder).` }
-  if (!(await knownEmail(email))) return sent
+  // Same answer whether or not the email is on file, so the form can't be used to look people up.
+  const sent: LoginState = {
+    status: 'sent',
+    message: scope === 'staff'
+      ? `If ${email} is a staff account, a sign-in link is on its way.`
+      : `If ${email} is on an ILE enrollment, a sign-in link is on its way. Check your inbox (and spam folder).`,
+  }
+  if (!(await allowed(scope, email))) return sent
+
+  const link = async () => `${await origin()}/${scope === 'staff' ? 'staff' : 'portal'}/verify/?t=${await createLoginToken(scope, email)}`
+  // Test site only: show the link on screen so testers don't need email set up.
+  if (testMode()) return { ...sent, message: 'Test site: no email is sent. Use the button below to sign in.', testLink: await link() }
 
   try {
-    const token = await createLoginToken(email)
-    await sendLoginEmail(email, `${await origin()}/portal/verify/?t=${token}`)
+    await sendLoginEmail(email, await link())
   } catch (e) {
     console.error('[portal] sign-in email failed', (e as Error).message)
     return { status: 'error', message: 'We couldn’t send the email just now. Please try again, or call 855-IRISH-LIFE.' }
@@ -59,18 +70,23 @@ export async function requestLink(_prev: LoginState, fd: FormData): Promise<Logi
 }
 
 export async function signOut() {
-  await endSession()
+  await endSession('family')
   redirect('/portal/login/')
+}
+
+export async function staffSignOut() {
+  await endSession('staff')
+  redirect('/staff/login/')
 }
 
 // ── Online payment ──
 
 export async function payOnline(fd: FormData) {
-  const email = await requireEmail()
+  const email = await requireFamily()
   if (!stripeEnabled()) redirect('/portal/')
   const data = await read()
   const e = data.enrollments.find((x) => x.id === str(fd, 'enrollmentId'))
-  if (!e || !(emailsFor(e).includes(email) || isAdmin(email))) redirect('/portal/')
+  if (!e || !isFamilyOf(email, e)) redirect('/portal/')
 
   const due = balance(e)
   const nextDue = scheduleStatus(e).find((s) => s.remaining > 0)?.remaining ?? due
@@ -97,7 +113,7 @@ function parseGuardians(fd: FormData) {
 }
 
 export async function createEnrollment(fd: FormData) {
-  await requireAdmin()
+  await requireStaff()
   const data = await read()
   const tripId = data.trips[0].id
   const price = cents(str(fd, 'price') || '6550')
@@ -116,11 +132,11 @@ export async function createEnrollment(fd: FormData) {
     })
     return id
   })
-  redirect(`/portal/admin/${id}/`)
+  redirect(`/staff/students/${id}/`)
 }
 
 export async function saveEnrollment(fd: FormData) {
-  await requireAdmin()
+  await requireStaff()
   const id = str(fd, 'id')
   await update((d) => {
     const e = d.enrollments.find((x) => x.id === id)
@@ -141,11 +157,12 @@ export async function saveEnrollment(fd: FormData) {
     })
   })
   revalidatePath('/portal', 'layout')
-  redirect(`/portal/admin/${id}/?saved=1`)
+  revalidatePath('/staff', 'layout')
+  redirect(`/staff/students/${id}/?saved=1`)
 }
 
 export async function addPayment(fd: FormData) {
-  await requireAdmin()
+  await requireStaff()
   const id = str(fd, 'id')
   const amount = cents(str(fd, 'amount'))
   if (amount > 0) {
@@ -160,11 +177,12 @@ export async function addPayment(fd: FormData) {
     })
   }
   revalidatePath('/portal', 'layout')
-  redirect(`/portal/admin/${id}/`)
+  revalidatePath('/staff', 'layout')
+  redirect(`/staff/students/${id}/`)
 }
 
 export async function deletePayment(fd: FormData) {
-  await requireAdmin()
+  await requireStaff()
   const id = str(fd, 'id')
   const pid = str(fd, 'paymentId')
   await update((d) => {
@@ -172,21 +190,22 @@ export async function deletePayment(fd: FormData) {
     if (e) e.payments = e.payments.filter((p) => p.id !== pid)
   })
   revalidatePath('/portal', 'layout')
-  redirect(`/portal/admin/${id}/`)
+  revalidatePath('/staff', 'layout')
+  redirect(`/staff/students/${id}/`)
 }
 
 export async function deleteEnrollment(fd: FormData) {
-  await requireAdmin()
+  await requireStaff()
   const id = str(fd, 'id')
-  if (str(fd, 'confirm') !== 'DELETE') redirect(`/portal/admin/${id}/`)
+  if (str(fd, 'confirm') !== 'DELETE') redirect(`/staff/students/${id}/`)
   await update((d) => { d.enrollments = d.enrollments.filter((x) => x.id !== id) })
   await removeAllUploads(id)
-  redirect('/portal/admin/')
+  redirect('/staff/')
 }
 
 /** Itinerary lines: "YYYY-MM-DD | Base | Title | Details". Contacts: "Name | Role | Phone | Email". Dates: "YYYY-MM-DD | Label". */
 export async function saveTrip(fd: FormData) {
-  await requireAdmin()
+  await requireStaff()
   const lines = (k: string) => str(fd, k).split('\n').map((l) => l.trim()).filter(Boolean)
   const cells = (l: string) => l.split('|').map((c) => c.trim())
   await update((d) => {
@@ -205,17 +224,17 @@ export async function saveTrip(fd: FormData) {
     t.importantDates = lines('importantDates').map(cells).map(([date, ...label]) => ({ date: isoDate(date ?? '') || t.departs, label: label.join(' | ') }))
   })
   revalidatePath('/portal', 'layout')
-  redirect('/portal/admin/trip/?saved=1')
+  redirect('/staff/trip/?saved=1')
 }
 
 // ── Documents & medical ──
 
 export async function saveMedical(fd: FormData) {
-  const email = await requireEmail()
+  const email = await requireFamily()
   const id = str(fd, 'id')
   const ok = await update((d) => {
     const e = d.enrollments.find((x) => x.id === id)
-    if (!e || !canAccess(email, e)) return false
+    if (!e || !isFamilyOf(email, e)) return false
     e.medical = {
       allergies: str(fd, 'allergies'),
       medications: str(fd, 'medications'),
@@ -241,27 +260,63 @@ export async function saveMedical(fd: FormData) {
   redirect(ok ? `/portal/medical/?s=${id}&saved=1` : '/portal/')
 }
 
-export async function deleteUpload(fd: FormData) {
-  const email = await requireEmail()
-  const id = str(fd, 'id')
-  const uploadId = str(fd, 'uploadId')
+async function removeUploadFor(id: string, uploadId: string, may: (e: Parameters<typeof isFamilyOf>[1]) => boolean) {
   const removed = await update((d) => {
     const e = d.enrollments.find((x) => x.id === id)
-    if (!e || !canAccess(email, e)) return false
+    if (!e || !may(e)) return false
     const before = e.uploads?.length ?? 0
     e.uploads = (e.uploads ?? []).filter((u) => u.id !== uploadId)
     return e.uploads.length < before
   })
   if (removed) await removeUpload(id, uploadId)
   revalidatePath('/portal', 'layout')
-  redirect(str(fd, 'back') === 'admin' ? `/portal/admin/${id}/` : `/portal/documents/?s=${id}`)
+  revalidatePath('/staff', 'layout')
+}
+
+export async function deleteUpload(fd: FormData) {
+  const email = await requireFamily()
+  const id = str(fd, 'id')
+  await removeUploadFor(id, str(fd, 'uploadId'), (e) => isFamilyOf(email, e))
+  redirect(`/portal/documents/?s=${id}`)
+}
+
+export async function staffDeleteUpload(fd: FormData) {
+  await requireStaff()
+  const id = str(fd, 'id')
+  await removeUploadFor(id, str(fd, 'uploadId'), () => true)
+  redirect(`/staff/students/${id}/`)
 }
 
 export async function deleteForm(fd: FormData) {
-  await requireAdmin()
+  await requireStaff()
   const formId = str(fd, 'formId')
-  await update((d) => { for (const t of d.trips) t.forms = t.forms.filter((f) => f.id !== formId) })
-  await removeForm(formId)
+  await update((d) => {
+    for (const t of d.trips) {
+      t.forms = t.forms.filter((f) => f.id !== formId)
+      if (formId.startsWith('builtin-')) t.hiddenForms = [...(t.hiddenForms ?? []), formId]
+    }
+  })
+  if (!formId.startsWith('builtin-')) await removeForm(formId)
   revalidatePath('/portal', 'layout')
-  redirect('/portal/admin/trip/#forms')
+  redirect('/staff/trip/#forms')
+}
+
+// ── Test site only ──
+
+export async function loadSampleFamilies() {
+  await requireStaff()
+  if (!testMode()) redirect('/staff/')
+  await update((d) => { d.enrollments.push(...sampleEnrollments(d.trips[0].id)) })
+  revalidatePath('/staff', 'layout')
+  redirect('/staff/?sample=1')
+}
+
+export async function clearAllStudents(fd: FormData) {
+  await requireStaff()
+  if (!testMode() || str(fd, 'confirm') !== 'CLEAR') redirect('/staff/')
+  const ids = (await read()).enrollments.map((e) => e.id)
+  await update((d) => { d.enrollments = [] })
+  for (const id of ids) await removeAllUploads(id)
+  revalidatePath('/staff', 'layout')
+  redirect('/staff/')
 }

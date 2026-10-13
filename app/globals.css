@@ -2249,3 +2249,9 @@ body:has(.ilpo) .ileh-wrap:not(.is-scrolled) .ileh-bar { background: var(--ile-g
 .ilad-bars strong { text-align: right; }
 @media (max-width: 900px) { .ilad-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ilad-search { max-width: none; width: 100%; } }
 @media (max-width: 520px) { .ilad-stats { grid-template-columns: 1fr; } }
+.ilpo-testbar { position: sticky; top: var(--ile-header-h); z-index: 50; background: #FDF6D8; border-bottom: 2px solid #F3C820; color: #5C4500; text-align: center; font-family: var(--font-head); font-weight: 700; font-size: 13px; letter-spacing: 0.5px; padding: 7px 16px; margin: -32px 0 24px; }
+.ilpo-login-card--staff { border-top: 4px solid var(--ile-green-900); }
+.ilpo-preview { border-style: dashed; }
+.ilad-test { border: 2px dashed #F3C820; background: #FFFDF3; }
+.ilad-clear { display: flex; gap: 8px; align-items: center; }
+.ilad-clear .ilm-input { width: 130px; padding: 7px 10px; }

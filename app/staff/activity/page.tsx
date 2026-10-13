@@ -1,16 +1,16 @@
 import type { Metadata } from 'next'
-import { requireAdmin } from '@/lib/portal/session'
+import { requireStaff } from '@/lib/portal/session'
 import { recentAudit } from '@/lib/portal/audit'
-import AdminNav from '../AdminNav'
+import StaffNav from '../StaffNav'
 
 export const metadata: Metadata = { title: 'Access log' }
 
 export default async function ActivityPage() {
-  const email = await requireAdmin()
+  const email = await requireStaff()
   const rows = await recentAudit(300)
   return (
     <section className="ilpo-wrap">
-      <AdminNav active="activity" email={email} />
+      <StaffNav active="activity" email={email} />
       <header className="ilad-head">
         <div><h1 className="ilpo-h1">Access log</h1><p className="ilpo-muted">Who opened student records and documents, uploaded files or downloaded data — the most recent 300 entries.</p></div>
       </header>

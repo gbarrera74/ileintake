@@ -1,13 +1,13 @@
 import type { Metadata } from 'next'
 import { read } from '@/lib/portal/store'
-import { requireAdmin } from '@/lib/portal/session'
+import { requireStaff } from '@/lib/portal/session'
 import { saveTrip, deleteForm } from '@/lib/portal/actions'
-import AdminNav from '../AdminNav'
+import StaffNav from '../StaffNav'
 
 export const metadata: Metadata = { title: 'Edit trip' }
 
 export default async function EditTrip({ searchParams }: { searchParams: Promise<{ saved?: string; formOk?: string; formErr?: string }> }) {
-  const email = await requireAdmin()
+  const email = await requireStaff()
   const { saved, formOk, formErr } = await searchParams
   const t = (await read()).trips[0]
   const itinerary = t.itinerary.map((d) => [d.date, d.base, d.title, d.details ?? ''].join(' | ')).join('\n')
@@ -16,7 +16,7 @@ export default async function EditTrip({ searchParams }: { searchParams: Promise
 
   return (
     <section className="ilpo-wrap">
-      <AdminNav active="trip" email={email} />
+      <StaffNav active="trip" email={email} />
       <h1 className="ilpo-h1">Trip details</h1>
       <p className="ilpo-muted">Everything here appears on every family&apos;s dashboard for this trip.</p>
       {saved && <div className="ilpo-success">Saved — every family dashboard is updated.</div>}
@@ -40,7 +40,7 @@ export default async function EditTrip({ searchParams }: { searchParams: Promise
             </tbody>
           </table>
         )}
-        <form action="/portal/admin/form-upload/" method="post" encType="multipart/form-data" className="ilpo-form">
+        <form action="/staff/form-upload/" method="post" encType="multipart/form-data" className="ilpo-form">
           <div className="ilpo-form-grid">
             <label>Form title<input name="title" className="ilm-input" required placeholder="e.g. Medical Consent & Release" /></label>
             <label>Blank form (PDF)<input name="file" type="file" required accept="application/pdf,image/jpeg,image/png" /></label>

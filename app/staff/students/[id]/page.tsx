@@ -2,17 +2,17 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { read, paidTotal, balance, money, scheduleStatus } from '@/lib/portal/store'
-import { requireAdmin } from '@/lib/portal/session'
+import { requireStaff } from '@/lib/portal/session'
 import { audit } from '@/lib/portal/audit'
-import AdminNav from '../AdminNav'
-import { saveEnrollment, addPayment, deletePayment, deleteEnrollment, deleteUpload } from '@/lib/portal/actions'
+import StaffNav from '../../StaffNav'
+import { saveEnrollment, addPayment, deletePayment, deleteEnrollment, staffDeleteUpload } from '@/lib/portal/actions'
 
 export const metadata: Metadata = { title: 'Manage student' }
 
 const dollars = (c: number) => (c / 100).toFixed(2)
 
 export default async function ManageEnrollment({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ saved?: string }> }) {
-  const staff = await requireAdmin()
+  const staff = await requireStaff()
   const { id } = await params
   const { saved } = await searchParams
   const data = await read()
@@ -30,10 +30,10 @@ export default async function ManageEnrollment({ params, searchParams }: { param
 
   return (
     <section className="ilpo-wrap">
-      <AdminNav active="students" email={staff} />
+      <StaffNav active="students" email={staff} />
       <div className="ilpo-top">
-        <span><Link href="/portal/admin/">← All students</Link></span>
-        <Link href={`/portal/?s=${e.id}`} className="ile-btn ile-btn--ghost ile-btn--sm">View as family</Link>
+        <span><Link href="/staff/">← All students</Link></span>
+        <Link href={`/staff/students/${e.id}/preview/`} className="ile-btn ile-btn--ghost ile-btn--sm">View as family</Link>
       </div>
       <h1 className="ilpo-h1">{e.student.firstName} {e.student.lastName}</h1>
       {saved && <div className="ilpo-success">Saved — the family dashboard is updated.</div>}
@@ -155,7 +155,7 @@ export default async function ManageEnrollment({ params, searchParams }: { param
                       <td><strong>{label(u)}</strong></td>
                       <td><a href={`/portal/file/${u.id}/`} target="_blank" rel="noopener noreferrer">{u.fileName}</a></td>
                       <td>{u.uploadedAt.slice(0, 10)}</td>
-                      <td><form action={deleteUpload}><input type="hidden" name="id" value={e.id} /><input type="hidden" name="uploadId" value={u.id} /><input type="hidden" name="back" value="admin" /><button type="submit" className="ilpo-linkbtn">Remove</button></form></td>
+                      <td><form action={staffDeleteUpload}><input type="hidden" name="id" value={e.id} /><input type="hidden" name="uploadId" value={u.id} /><button type="submit" className="ilpo-linkbtn">Remove</button></form></td>
                     </tr>
                   ))}
                 </tbody>

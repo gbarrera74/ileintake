@@ -7,8 +7,8 @@ export const dynamic = 'force-dynamic'
 // Opening the emailed link lands here: swap the one-time token for a session.
 export async function GET(req: NextRequest) {
   const token = req.nextUrl.searchParams.get('t') ?? ''
-  const email = token ? await consumeLoginToken(token) : null
+  const email = token ? await consumeLoginToken('family', token) : null
   if (!email) return NextResponse.redirect(portalUrl('/portal/login/?expired=1', req.url))
-  await startSession(email)
+  await startSession('family', email)
   return NextResponse.redirect(portalUrl('/portal/', req.url))
 }

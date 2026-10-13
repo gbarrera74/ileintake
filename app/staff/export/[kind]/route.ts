@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { sessionEmail, isAdmin } from '@/lib/portal/session'
+import { sessionEmail } from '@/lib/portal/session'
 import { read, isoToday } from '@/lib/portal/store'
 import { studentRow } from '@/lib/portal/overview'
 import { audit } from '@/lib/portal/audit'
@@ -18,8 +18,8 @@ const csv = (rows: (string | number | undefined)[][]) =>
 // Staff-only spreadsheet downloads: students (money + status), payments, and the
 // travel roster (emergency contacts and medical alerts for staff on the trip).
 export async function GET(_req: NextRequest, { params }: { params: Promise<{ kind: string }> }) {
-  const email = await sessionEmail()
-  if (!email || !isAdmin(email)) return new NextResponse('Not found', { status: 404 })
+  const email = await sessionEmail('staff')
+  if (!email) return new NextResponse('Not found', { status: 404 })
   const { kind } = await params
   const data = await read()
   const trip = data.trips[0]

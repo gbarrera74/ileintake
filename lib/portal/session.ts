@@ -5,16 +5,23 @@ import { redirect } from 'next/navigation'
 import { read, update, emailsFor } from './store'
 import type { Enrollment } from './types'
 
-// Passwordless sign-in: a family member enters their email, we email a
-// single-use link (valid 30 minutes), and opening it sets a signed session
-// cookie for 30 days. Only a hash of each link token is stored.
+// Passwordless sign-in for two completely separate areas:
+//   family — /portal/  for parents, guardians and students on an enrollment
+//   staff  — /staff/   for the emails listed in PORTAL_ADMINS
+// Each has its own sign-in page, its own one-time links and its own session
+// cookie, so a family session can never open a staff page and vice versa.
+// A link (valid 30 minutes, single use) is emailed; opening it sets a signed
+// HTTP-only cookie (30 days for families, 12 hours for staff).
 //
 // Server environment:
 //   PORTAL_SECRET   long random string used to sign session cookies (required in production)
-//   PORTAL_ADMINS   comma-separated staff emails who can open /portal/admin/
+//   PORTAL_ADMINS   comma-separated staff emails allowed into /staff/
 
-const COOKIE = 'ile_portal'
-const SESSION_DAYS = 30
+export type Scope = 'family' | 'staff'
+
+const COOKIE: Record<Scope, string> = { family: 'ile_portal', staff: 'ile_staff' }
+const SESSION_HOURS: Record<Scope, number> = { family: 30 * 24, staff: 12 }
+const LOGIN_PATH: Record<Scope, string> = { family: '/portal/login/', staff: '/staff/login/' }
 const LINK_MINUTES = 30
 
 function secret() {
@@ -34,77 +41,80 @@ export const adminEmails = () =>
 
 export const isAdmin = (email: string) => adminEmails().includes(email)
 
-/** True if this email belongs to a guardian or student on any enrollment, or to staff. */
-export async function knownEmail(email: string) {
-  if (isAdmin(email)) return true
+/** May this email sign in to this area? */
+export async function allowed(scope: Scope, email: string) {
+  if (scope === 'staff') return isAdmin(email)
   const data = await read()
   return data.enrollments.some((e) => emailsFor(e).includes(email))
 }
 
-/** Creates a one-time sign-in token for `email` and returns the raw token. */
-export async function createLoginToken(email: string) {
+/** Creates a one-time sign-in token and returns the raw token. */
+export async function createLoginToken(scope: Scope, email: string) {
   const raw = randomBytes(32).toString('base64url')
   const now = Date.now()
   await update((d) => {
-    d.tokens = d.tokens.filter((t) => t.exp > now) // drop expired
-    d.tokens.push({ hash: sha(raw), email, exp: now + LINK_MINUTES * 60_000 })
+    d.tokens = d.tokens.filter((t) => t.exp > now)
+    d.tokens.push({ hash: sha(raw), email, exp: now + LINK_MINUTES * 60_000, scope })
   })
   return raw
 }
 
-/** Consumes a token; returns its email if valid. Each token works once. */
-export async function consumeLoginToken(raw: string): Promise<string | null> {
+/** Consumes a token for this area; returns its email if valid. Each token works once. */
+export async function consumeLoginToken(scope: Scope, raw: string): Promise<string | null> {
   const h = sha(raw)
   const now = Date.now()
   return update((d) => {
     const t = d.tokens.find((x) => x.hash === h)
     d.tokens = d.tokens.filter((x) => x.hash !== h && x.exp > now)
-    return t && t.exp > now ? t.email : null
+    return t && t.exp > now && (t.scope ?? 'family') === scope ? t.email : null
   })
 }
 
-export async function startSession(email: string) {
-  const exp = Date.now() + SESSION_DAYS * 86_400_000
-  const body = Buffer.from(`${email}|${exp}`).toString('base64url')
-  ;(await cookies()).set(COOKIE, `${body}.${sign(body)}`, {
+export async function startSession(scope: Scope, email: string) {
+  const exp = Date.now() + SESSION_HOURS[scope] * 3_600_000
+  const body = Buffer.from(`${scope}|${email}|${exp}`).toString('base64url')
+  ;(await cookies()).set(COOKIE[scope], `${body}.${sign(body)}`, {
     httpOnly: true,
     secure: process.env.NODE_ENV === 'production',
     sameSite: 'lax',
     path: '/',
-    maxAge: SESSION_DAYS * 86_400,
+    maxAge: SESSION_HOURS[scope] * 3600,
   })
 }
 
-export async function endSession() {
-  ;(await cookies()).delete(COOKIE)
+export async function endSession(scope: Scope) {
+  ;(await cookies()).delete(COOKIE[scope])
 }
 
-/** The signed-in email, or null. */
-export async function sessionEmail(): Promise<string | null> {
-  const v = (await cookies()).get(COOKIE)?.value
+/** The signed-in email for this area, or null. */
+export async function sessionEmail(scope: Scope): Promise<string | null> {
+  const v = (await cookies()).get(COOKIE[scope])?.value
   if (!v) return null
   const [body, sig] = v.split('.')
   if (!body || !sig) return null
   const want = Buffer.from(sign(body))
   const got = Buffer.from(sig)
   if (want.length !== got.length || !timingSafeEqual(want, got)) return null
-  const [email, exp] = Buffer.from(body, 'base64url').toString().split('|')
-  if (!email || Number(exp) < Date.now()) return null
+  const [s, email, exp] = Buffer.from(body, 'base64url').toString().split('|')
+  if (s !== scope || !email || Number(exp) < Date.now()) return null
+  // Staff access ends the moment an email is removed from PORTAL_ADMINS.
+  if (scope === 'staff' && !isAdmin(email)) return null
   return email
 }
 
-/** For pages: the signed-in email, or a redirect to the sign-in page. */
-export async function requireEmail() {
-  const email = await sessionEmail()
-  if (!email) redirect('/portal/login/')
+/** For family pages: the signed-in family email, or a redirect to the family sign-in page. */
+export async function requireFamily() {
+  const email = await sessionEmail('family')
+  if (!email) redirect(LOGIN_PATH.family)
   return email
 }
 
-export async function requireAdmin() {
-  const email = await requireEmail()
-  if (!isAdmin(email)) redirect('/portal/')
+/** For staff pages: the signed-in staff email, or a redirect to the staff sign-in page. */
+export async function requireStaff() {
+  const email = await sessionEmail('staff')
+  if (!email) redirect(LOGIN_PATH.staff)
   return email
 }
 
-/** May this signed-in email see and edit this student's documents? */
-export const canAccess = (email: string, e: Enrollment) => isAdmin(email) || emailsFor(e).includes(email)
+/** Is this family email on this student's enrollment? */
+export const isFamilyOf = (email: string, e: Enrollment) => emailsFor(e).includes(email)

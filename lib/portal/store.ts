@@ -6,6 +6,8 @@ import { randomUUID } from 'crypto'
 import type { PortalData, Trip, Enrollment, ChecklistItem, Installment } from './types'
 import { PROGRAM } from '@/lib/program'
 import { encrypt, decrypt } from './crypto'
+import builtinForms from '@/content/portal-forms/forms.json'
+import type { FormTemplate } from './types'
 
 // A single JSON file holds the portal's data. ILE enrolls on the order of a
 // hundred students a year, so this is plenty — and it needs no database on the
@@ -88,15 +90,26 @@ function seedTrip(): Trip {
   }
 }
 
+type BuiltinForm = { id: string; title: string; description?: string; file: string; required?: boolean }
+const BUILTIN_FORMS: FormTemplate[] = (builtinForms as BuiltinForm[]).map((f) => ({
+  id: `builtin-${f.id}`, title: f.title, description: f.description, fileName: f.file, required: f.required ?? true,
+  mime: f.file.toLowerCase().endsWith('.pdf') ? 'application/pdf' : f.file.toLowerCase().endsWith('.png') ? 'image/png' : 'image/jpeg',
+  builtin: f.file,
+}))
+
 const empty = (): PortalData => ({ trips: [seedTrip()], enrollments: [], tokens: [] })
 
 async function readRaw(): Promise<PortalData> {
-  if (!existsSync(FILE)) return empty()
+  if (!existsSync(FILE)) { const d = empty(); d.trips[0].forms.push(...BUILTIN_FORMS); return d }
   const data = JSON.parse(decrypt(await readFile(FILE)).toString('utf8')) as PortalData
   if (!data.trips?.length) data.trips = [seedTrip()]
   data.enrollments ??= []
   data.tokens ??= []
-  for (const t of data.trips) t.forms ??= []
+  for (const t of data.trips) {
+    t.forms ??= []
+    // Forms shipped with the site (content/portal-forms) appear unless staff removed them.
+    for (const f of BUILTIN_FORMS) if (!t.forms.some((x) => x.id === f.id) && !t.hiddenForms?.includes(f.id)) t.forms.push(f)
+  }
   for (const e of data.enrollments) e.uploads ??= []
   return data
 }

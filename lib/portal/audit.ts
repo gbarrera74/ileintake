@@ -5,7 +5,7 @@ import { DIR } from './store'
 
 // Who looked at what: every document download, staff view of a student's
 // record and data export is appended here (no medical or document contents,
-// just who / what / when). Staff can review it at /portal/admin/activity/.
+// just who / what / when). Staff can review it at /staff/activity/.
 
 const LOG = join(DIR, 'access-log.jsonl')
 

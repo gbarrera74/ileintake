@@ -1,9 +1,15 @@
-# Family dashboard (/portal)
+# Family dashboard (/portal) and staff management (/staff)
 
-Enrolled families sign in at **/portal/** (the site's "Login" button) to see
-their student's trip: countdown to departure, payments and balance, a
-"before you go" checklist, flights, upcoming dates, itinerary, packing list and
-contacts. Staff manage everything at **/portal/admin/**.
+Two separate areas, each with its own sign-in page and session:
+
+| | Address | Who | Sign-in |
+|---|---|---|---|
+| **Family dashboard** | irishlifeexperience.com/portal/ (the site's **Login** button) | Parents, guardians and students on an enrollment | /portal/login/ |
+| **Staff management** | irishlifeexperience.com/staff/ (bookmark it — not linked from the site) | Emails in `PORTAL_ADMINS` | /staff/login/ |
+
+A family session can't open staff pages and a staff session can't open family
+pages. Staff see a family's dashboard read-only via **Family view** on each
+student. Staff sessions last 12 hours; family sessions 30 days.
 
 ## How it works
 
@@ -28,8 +34,8 @@ contacts. Staff manage everything at **/portal/admin/**.
 
 ## Management dashboard
 
-Staff whose emails are in `PORTAL_ADMINS` sign in the same way as families
-(Login → email → link) and land on **/portal/admin/**:
+Staff whose emails are in `PORTAL_ADMINS` sign in at **/staff/login/** (email → link)
+and land on **/staff/**:
 
 - **Students:** totals (collected, outstanding, past due, due in the next 30
   days, documents and medical forms received), filters (past due, balance
@@ -70,6 +76,31 @@ Staff whose emails are in `PORTAL_ADMINS` sign in the same way as families
 - **Who can reach the raw files:** anyone with root on the server. Keep root
   access to the people who need it (currently Edwin).
 
+## Test site (before going live)
+
+Run a private copy for staff to try everything with made-up families:
+
+- **Address:** e.g. `https://test.irishlifeexperience.com` (behind Cloudflare
+  Access or simply unlisted; it is `noindex` and blocked in robots.txt).
+- **How:** a second pm2 app on the same server running the `portal` branch, on
+  its own port (e.g. 3003), with an Apache vhost proxying to it.
+- **Its own settings and data:** `SITE_URL=https://test.irishlifeexperience.com`,
+  `PORTAL_TEST_MODE=1`, its own `PORTAL_DATA_DIR` (e.g. `/var/www/webroot/ile/portal-test-data`),
+  its own `PORTAL_SECRET` and `PORTAL_ENCRYPTION_KEY`, and `PORTAL_ADMINS` set to
+  the testers' emails. **Never point it at the real data folder.**
+- **Test mode** shows a yellow "TEST SITE" bar, shows sign-in links on screen
+  instead of emailing them (so no email setup is needed), and gives staff a
+  **Load 6 sample families** button (made-up `.test` emails). Test mode can't
+  switch on for irishlifeexperience.com itself, even if the variable is set.
+- **Memory:** the server has 1.7 GB shared by three apps; the test app adds
+  roughly 100–150 MB. Stop it (`pm2 stop ile-test`) when testing is done.
+
+**What to test:** sign in as staff → load sample families → open a student,
+record a check, tick checklist items, add a blank form. Then sign in on the
+family Login page as a sample parent (e.g. `demo.parent@family.test`) →
+upload a document, fill in medical info → back in staff, see it arrive,
+download the CSVs, check the access log.
+
 ## Going live — checklist
 
 1. **Edwin (server, ~30 minutes):**
@@ -77,8 +108,8 @@ Staff whose emails are in `PORTAL_ADMINS` sign in the same way as families
    - Add the environment variables below to the `ile` pm2 app and restart it.
    - Set up nightly backups of the data folder.
 2. **Merge the pull request** and run `deploy-ile`, then `node scripts/warm-images.mjs`.
-3. **Staff:** sign in with an admin email, open *Trip, forms & itinerary*, upload
-   the blank ILE forms and fill in the itinerary, flights and contacts.
+3. **Staff:** sign in at /staff/login/, open *Trip, forms & itinerary* and fill in
+   the itinerary, flights and contacts (the blank forms are already there).
 4. **Add students** as they're accepted (or send the office a spreadsheet to import).
 5. **Test with one real family** (or a staff member's own email as a pretend
    parent), then email all families: "Sign in at irishlifeexperience.com → Login."
@@ -92,7 +123,7 @@ Set these environment variables for the `ile` app, then deploy:
 | Variable | What it is |
 |---|---|
 | `PORTAL_SECRET` | A long random string that signs sign-in cookies. Generate with `openssl rand -base64 48`. **Required.** |
-| `PORTAL_ADMINS` | Comma-separated staff emails allowed into /portal/admin/, e.g. `taryn@irishlifeexperience.com,gerardo@…` |
+| `PORTAL_ADMINS` | Comma-separated staff emails allowed into /staff/, e.g. `taryn@irishlifeexperience.com,gerardo@…` |
 | `PORTAL_DATA_DIR` | A folder **outside** the app directory, writable only by the `ile` user (`chmod 700`), e.g. `/var/www/webroot/ile/portal-data`. Back it up — it holds payment records, medical details and passport copies of minors, so keep backups encrypted and access limited. |
 | `PORTAL_ENCRYPTION_KEY` | Encrypts the data and uploads. Generate once with `openssl rand -base64 32`. **Required. Save a copy in the office password manager — without it the data can't be read.** |
 | `SENDGRID_API_KEY` | Already used by the application form; sign-in emails use it too. |

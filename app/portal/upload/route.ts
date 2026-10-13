@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { portalUrl } from '@/lib/portal/url'
-import { sessionEmail, canAccess } from '@/lib/portal/session'
+import { sessionEmail, isFamilyOf } from '@/lib/portal/session'
 import { read, update, newId } from '@/lib/portal/store'
 import { checkFile, saveUpload } from '@/lib/portal/files'
 import type { UploadKind } from '@/lib/portal/types'
@@ -14,7 +14,7 @@ const KINDS: UploadKind[] = ['form', 'passport', 'photo', 'insurance', 'other']
 // Families upload completed forms, passport copies, insurance cards and a photo here.
 // A plain route (not a server action) so phone photos over 1 MB are accepted.
 export async function POST(req: NextRequest) {
-  const email = await sessionEmail()
+  const email = await sessionEmail('family')
   if (!email) return NextResponse.redirect(portalUrl('/portal/login/', req.url), 303)
 
   const fd = await req.formData()
@@ -30,7 +30,7 @@ export async function POST(req: NextRequest) {
 
   const data = await read()
   const e = data.enrollments.find((x) => x.id === enrollmentId)
-  if (!e || !canAccess(email, e) || !KINDS.includes(kind)) return back('Something went wrong. Please try again.')
+  if (!e || !isFamilyOf(email, e) || !KINDS.includes(kind)) return back('Something went wrong. Please try again.')
   const trip = data.trips.find((t) => t.id === e.tripId) ?? data.trips[0]
   if (kind === 'form' && !trip.forms.some((f) => f.id === formId)) return back('That form is no longer listed.')
 

@@ -23,6 +23,7 @@ export type Trip = {
   importantDates: { date: string; label: string }[]
   announcements: string // shown at the top of every dashboard on this trip (blank = none)
   forms: FormTemplate[] // blank ILE forms families download, fill in and upload back
+  hiddenForms?: string[] // ids of built-in forms staff have removed
 }
 
 /** A blank form staff upload once per trip (e.g. Medical Consent, Code of Conduct). */
@@ -33,6 +34,7 @@ export type FormTemplate = {
   fileName: string // original name, used for the download
   mime: string
   required: boolean
+  builtin?: string // file name in content/portal-forms/ for forms shipped with the site
 }
 
 export type UploadKind = 'form' | 'passport' | 'photo' | 'insurance' | 'other'
@@ -98,7 +100,7 @@ export type Enrollment = {
   createdAt: string
 }
 
-export type LoginToken = { hash: string; email: string; exp: number }
+export type LoginToken = { hash: string; email: string; exp: number; scope?: "family" | "staff" }
 
 export type PortalData = {
   trips: Trip[]

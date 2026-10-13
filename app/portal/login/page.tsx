@@ -7,7 +7,7 @@ import LoginForm from './LoginForm'
 export const metadata: Metadata = { title: 'Sign In' }
 
 export default async function LoginPage({ searchParams }: { searchParams: Promise<{ expired?: string }> }) {
-  if (await sessionEmail()) redirect('/portal/')
+  if (await sessionEmail('family')) redirect('/portal/')
   const { expired } = await searchParams
   return (
     <section className="ilpo-login">
@@ -18,7 +18,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
           Enter the email address you used on your application. We&apos;ll email you a secure link — no password needed.
         </p>
         {expired && <p className="ilpo-alert">That sign-in link has expired or was already used. Request a new one below.</p>}
-        <LoginForm />
+        <LoginForm scope="family" />
         <p className="ilpo-small">
           Parents, guardians and enrolled students can all sign in with their own email. Not enrolled yet?{' '}
           <Link href="/apply/">Start your application</Link>.

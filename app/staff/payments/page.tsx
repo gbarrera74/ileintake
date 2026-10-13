@@ -1,9 +1,9 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { read, money, isoToday, daysUntil, scheduleStatus } from '@/lib/portal/store'
-import { requireAdmin } from '@/lib/portal/session'
+import { requireStaff } from '@/lib/portal/session'
 import { parts } from '@/lib/program'
-import AdminNav from '../AdminNav'
+import StaffNav from '../StaffNav'
 
 export const metadata: Metadata = { title: 'Payments' }
 
@@ -11,7 +11,7 @@ const fmt = (iso: string) => { const p = parts(iso); return `${p.month.slice(0, 
 const METHOD: Record<string, string> = { check: 'Check', card: 'Card (online)', transfer: 'Bank transfer', other: 'Other' }
 
 export default async function PaymentsPage() {
-  const email = await requireAdmin()
+  const email = await requireStaff()
   const data = await read()
   const today = isoToday()
 
@@ -29,12 +29,12 @@ export default async function PaymentsPage() {
 
   return (
     <section className="ilpo-wrap">
-      <AdminNav active="payments" email={email} />
+      <StaffNav active="payments" email={email} />
       <header className="ilad-head">
         <div><h1 className="ilpo-h1">Payments</h1><p className="ilpo-muted">Every payment recorded, and every installment still to come.</p></div>
         <div className="ilad-head-actions">
           {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- file download; Link would prefetch it */}
-          <a href="/portal/admin/export/payments/" className="ile-btn ile-btn--ghost ile-btn--sm">Download payments (CSV)</a>
+          <a href="/staff/export/payments/" className="ile-btn ile-btn--ghost ile-btn--sm">Download payments (CSV)</a>
         </div>
       </header>
 
@@ -71,7 +71,7 @@ export default async function PaymentsPage() {
                   return (
                     <tr key={u.e.id + u.label}>
                       <td>{fmt(u.due)}<span className="ilad-sub">{d < 0 ? `${-d} days late` : d === 0 ? 'Today' : `in ${d} days`}</span></td>
-                      <td><Link href={`/portal/admin/${u.e.id}/`} className="ilad-name">{u.e.student.lastName}, {u.e.student.firstName}</Link></td>
+                      <td><Link href={`/staff/students/${u.e.id}/`} className="ilad-name">{u.e.student.lastName}, {u.e.student.firstName}</Link></td>
                       <td>{u.label}</td>
                       <td className="ilad-num">{money(u.remaining)}</td>
                       <td><em className={`ilpo-chip ilpo-chip--${u.state}`}>{u.state === 'overdue' ? 'Past due' : u.state === 'partial' ? 'Part paid' : 'Upcoming'}</em></td>
@@ -94,7 +94,7 @@ export default async function PaymentsPage() {
                 {ledger.map((p) => (
                   <tr key={p.id}>
                     <td>{fmt(p.date)}</td>
-                    <td><Link href={`/portal/admin/${p.e.id}/`} className="ilad-name">{p.e.student.lastName}, {p.e.student.firstName}</Link></td>
+                    <td><Link href={`/staff/students/${p.e.id}/`} className="ilad-name">{p.e.student.lastName}, {p.e.student.firstName}</Link></td>
                     <td>{METHOD[p.method] ?? p.method}</td>
                     <td>{p.note ?? ''}</td>
                     <td className="ilad-num">{money(p.amount)}</td>
