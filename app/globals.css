@@ -797,6 +797,7 @@ select.ilm-input { appearance: none; -webkit-appearance: none; cursor: pointer;
 .ilm-ri-close:hover { background: var(--ile-line); }
 .ilm-ri-close svg { width: 16px; height: 16px; }
 .ilm-ri-dialog h3 { padding-right: 40px; }
+.ilm-ri-logo { display: block; width: 168px; height: auto; margin: -14px 0 2px -12px; }
 .ilm-ri-consult {
   display: flex; align-items: center; gap: 12px; margin-top: 16px; padding: 14px 16px;
   border: 1.5px solid var(--ile-line); border-radius: 14px; color: var(--ile-ink);
@@ -811,6 +812,7 @@ select.ilm-input { appearance: none; -webkit-appearance: none; cursor: pointer;
 .ilm-ri-consult strong { font-family: var(--font-head); display: block; }
 @media (max-width: 560px) {
   .ilm-ri-dialog .ilm-form { padding: 28px 20px; }
+  .ilm-ri-logo { width: 140px; margin: -10px 0 0 -10px; }
   .ilm-ri-dialog .ilm-form-row { grid-template-columns: 1fr; gap: 0; }
 }
 

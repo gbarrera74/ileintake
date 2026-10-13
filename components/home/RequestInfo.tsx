@@ -1,6 +1,7 @@
 'use client'
 
 import { useRef, useState } from 'react'
+import Image from 'next/image'
 import { useRouter } from 'next/navigation'
 import { logFormError } from '@/lib/forms/logger'
 import { SITE } from '@/lib/seo/schemas'
@@ -54,6 +55,7 @@ export default function RequestInfo() {
               lastName:  String(fd.get('lastName') ?? ''),
               email:     String(fd.get('email') ?? ''),
               phone:     String(fd.get('phone') ?? ''),
+              message:   String(fd.get('message') ?? ''),
               company:   String(fd.get('company') ?? ''),
               source:    'hero-request-info',
             }
@@ -68,6 +70,7 @@ export default function RequestInfo() {
               setBusy(false)
             }
           }}>
+            <Image className="ilm-ri-logo" src="/images/ile-logo.png" alt="Irish Life Experience" width={1040} height={436} />
             <h3 id="ri-title">Request Information</h3>
             <p className="ilm-form-sub">Leave your details and we&apos;ll send you everything about the program.</p>
 
@@ -88,6 +91,10 @@ export default function RequestInfo() {
             <div className="ilm-field">
               <label htmlFor="ri-phone">Phone <span className="req">*</span></label>
               <input id="ri-phone" name="phone" type="tel" className="ilm-input" required autoComplete="tel" />
+            </div>
+            <div className="ilm-field">
+              <label htmlFor="ri-notes">Notes</label>
+              <textarea id="ri-notes" name="message" className="ilm-input" rows={3} maxLength={800} placeholder="Questions, your student's grade, or anything we should know" style={{ resize: 'vertical' }} />
             </div>
 
             {/* honeypot — bots fill hidden fields; humans never see it */}
