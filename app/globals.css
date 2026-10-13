@@ -2012,3 +2012,158 @@ a.ilt-tile:focus-visible { outline: 3px solid var(--ile-gold); outline-offset: 3
   .ilt-ready p { margin: 0 auto; }
   .ilt-ready-actions { justify-content: center; }
 }
+
+/* ═════════════════════════════════════════════
+   FAMILY DASHBOARD  (ilpo-)
+═════════════════════════════════════════════ */
+.ilpo { background: var(--ile-cream); min-height: 100vh; padding: calc(var(--ile-header-h) + 32px) 0 72px; }
+body:has(.ilpo) .ileh-wrap:not(.is-scrolled) .ileh-bar { background: var(--ile-green-900); }
+.ilpo-wrap { max-width: var(--ile-max); margin: 0 auto; padding: 0 28px; display: flex; flex-direction: column; gap: 22px; }
+.ilpo-h1 { font-size: clamp(26px, 3vw, 34px); color: var(--ile-green-900); }
+.ilpo-h3 { font-size: 15px; margin-top: 16px; color: var(--ile-green-900); }
+.ilpo-muted { color: var(--ile-ink-muted); }
+.ilpo-small { font-size: 13px; line-height: 1.6; color: var(--ile-ink-muted); margin-top: 12px; }
+.ilpo-small a, .ilpo-empty a, .ilpo-top a { color: var(--ile-green-700); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.ilpo-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+.ilpo-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; font-size: 14px; color: var(--ile-ink-muted); }
+.ilpo-top-actions { display: flex; gap: 8px; }
+.ilpo-switch { justify-content: flex-start; }
+
+.ilpo-card { background: #fff; border: 1px solid var(--ile-line); border-radius: var(--ile-radius); box-shadow: var(--ile-shadow); padding: 24px 26px; min-width: 0; }
+.ilpo-card h2 { font-size: 19px; color: var(--ile-green-900); margin-bottom: 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.ilpo-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; align-items: start; }
+.ilpo-empty h1 { color: var(--ile-green-900); margin-bottom: 8px; }
+
+.ilpo-announce { background: #FDF6D8; border: 1px solid #F3E3A0; border-radius: var(--ile-radius-sm); padding: 14px 18px; font-size: 15px; color: var(--ile-ink); }
+.ilpo-success { background: #EEF7E6; border: 1px solid #CFE6BC; border-radius: var(--ile-radius-sm); padding: 14px 18px; font-size: 15px; color: var(--ile-green-900); }
+.ilpo-alert { background: #FDECEC; border: 1px solid #F3C4C4; border-radius: var(--ile-radius-sm); padding: 12px 16px; font-size: 14px; color: #7A1F1F; margin-top: 14px; }
+
+.ilpo-hero {
+  border-radius: var(--ile-radius); padding: 30px 34px; color: #fff; display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap;
+  background: radial-gradient(600px 300px at 100% 0%, rgba(248,219,107,0.25), transparent 60%), linear-gradient(150deg, var(--ile-green-700), var(--ile-green-900));
+  box-shadow: var(--ile-shadow);
+}
+.ilpo-hero-kicker { font-family: var(--font-head); font-weight: 700; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--ile-gold-soft); }
+.ilpo-hero h1 { color: #fff; font-size: clamp(28px, 3.4vw, 40px); margin: 6px 0; }
+.ilpo-hero p { color: rgba(255,255,255,0.85); font-size: 15px; }
+.ilpo-count { text-align: center; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); border-radius: var(--ile-radius); padding: 16px 26px; min-width: 170px; }
+.ilpo-count strong { display: block; font-family: var(--font-head); font-size: 46px; line-height: 1; color: var(--ile-gold); }
+.ilpo-count span { display: block; margin-top: 6px; font-family: var(--font-head); font-weight: 700; font-size: 13px; letter-spacing: 0.5px; color: rgba(255,255,255,0.85); }
+
+.ilpo-pay-sum { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.ilpo-pay-sum div { background: var(--ile-cream); border-radius: var(--ile-radius-sm); padding: 12px 14px; }
+.ilpo-pay-sum span { display: block; font-size: 12px; color: var(--ile-ink-muted); }
+.ilpo-pay-sum strong { font-family: var(--font-head); font-size: 20px; color: var(--ile-green-900); }
+.ilpo-pay-sum strong.is-zero { color: var(--ile-green-700); }
+.ilpo-bar { height: 10px; border-radius: 999px; background: #E7EFE0; overflow: hidden; margin: 16px 0 6px; }
+.ilpo-bar span { display: block; height: 100%; background: linear-gradient(90deg, var(--ile-green), var(--ile-green-700)); border-radius: 999px; }
+.ilpo-sched { list-style: none; margin: 10px 0 0; padding: 0; }
+.ilpo-sched li { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--ile-line); }
+.ilpo-sched li:last-child { border-bottom: 0; }
+.ilpo-sched strong { display: block; font-size: 14.5px; color: var(--ile-ink); }
+.ilpo-sched span { font-size: 13px; color: var(--ile-ink-muted); }
+.ilpo-sched-right { display: flex; align-items: center; gap: 10px; text-align: right; }
+.ilpo-sched-right span { font-family: var(--font-head); font-weight: 700; font-size: 15px; color: var(--ile-ink); }
+.ilpo-chip { font-style: normal; font-family: var(--font-head); font-weight: 700; font-size: 11.5px; padding: 3px 10px; border-radius: 999px; white-space: nowrap; margin-left: 6px; }
+.ilpo-chip--paid { background: #EEF7E6; color: var(--ile-green-700); }
+.ilpo-chip--due { background: #F1F1EC; color: var(--ile-ink-muted); }
+.ilpo-chip--partial { background: #FDF6D8; color: #7A5B00; }
+.ilpo-chip--overdue { background: #FDECEC; color: #9B1C1C; }
+.ilpo-payform { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--ile-line); display: flex; flex-direction: column; gap: 12px; }
+.ilpo-payform fieldset { border: 0; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; }
+.ilpo-payform legend { font-family: var(--font-head); font-weight: 700; font-size: 14.5px; color: var(--ile-green-900); margin-bottom: 6px; }
+.ilpo-payform label { display: flex; align-items: center; gap: 8px; font-size: 14.5px; }
+.ilpo-payform .ile-btn { align-self: flex-start; }
+.ilpo-history { margin-top: 14px; }
+.ilpo-history summary { cursor: pointer; font-family: var(--font-head); font-weight: 700; font-size: 14px; color: var(--ile-green-700); }
+.ilpo-history ul { list-style: none; padding: 0; margin: 8px 0 0; }
+.ilpo-history li { display: grid; grid-template-columns: 120px 1fr auto; gap: 10px; font-size: 13.5px; padding: 7px 0; border-bottom: 1px solid var(--ile-line); }
+
+.ilpo-count-small { font-size: 13px; font-weight: 700; color: var(--ile-green-700); background: #EEF7E6; border-radius: 999px; padding: 3px 10px; }
+.ilpo-check { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 9px; }
+.ilpo-check li { display: flex; align-items: flex-start; gap: 10px; font-size: 14.5px; color: var(--ile-ink); position: relative; }
+.ilpo-check li em { font-style: normal; font-size: 12.5px; color: var(--ile-ink-muted); }
+.ilpo-tick { flex-shrink: 0; width: 22px; height: 22px; border-radius: 50%; border: 2px solid #CFD8C8; display: inline-flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; color: #fff; }
+.ilpo-check li.is-done .ilpo-tick { background: var(--ile-green); border-color: var(--ile-green); color: var(--ile-green-900); }
+.ilpo-check li.is-done > span:nth-child(2) { color: var(--ile-ink-muted); }
+
+.ilpo-dl { display: grid; gap: 4px 0; margin: 0; }
+.ilpo-dl dt { font-family: var(--font-head); font-weight: 700; font-size: 13px; color: var(--ile-green-700); margin-top: 8px; }
+.ilpo-dl dd { margin: 0; font-size: 14.5px; line-height: 1.6; color: var(--ile-ink); }
+.ilpo-note { font-size: 14.5px; line-height: 1.6; background: var(--ile-cream); border-radius: var(--ile-radius-sm); padding: 10px 14px; margin-top: 6px; }
+
+.ilpo-dates { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.ilpo-dates li { display: flex; align-items: center; gap: 14px; }
+.ilpo-dates time { flex-shrink: 0; width: 54px; text-align: center; background: var(--ile-cream); border-radius: var(--ile-radius-sm); padding: 6px 0; font-family: var(--font-head); font-size: 11.5px; font-weight: 700; text-transform: uppercase; color: var(--ile-green-700); }
+.ilpo-dates time b { display: block; font-size: 20px; color: var(--ile-green-900); }
+.ilpo-dates span { font-size: 14.5px; color: var(--ile-ink); }
+.ilpo-dates em { display: block; font-style: normal; font-size: 12.5px; color: var(--ile-ink-muted); }
+
+.ilpo-timeline { list-style: none; margin: 0; padding: 0; position: relative; }
+.ilpo-timeline::before { content: ''; position: absolute; left: 112px; top: 6px; bottom: 6px; width: 2px; background: #E2EADB; }
+.ilpo-timeline li { display: grid; grid-template-columns: 96px 1fr; gap: 34px; padding: 10px 0; position: relative; }
+.ilpo-timeline li::before { content: ''; position: absolute; left: 107px; top: 17px; width: 12px; height: 12px; border-radius: 50%; background: var(--ile-gold); border: 2px solid #fff; box-shadow: 0 0 0 2px #E2EADB; }
+.ilpo-timeline time { font-family: var(--font-head); font-weight: 700; font-size: 13.5px; color: var(--ile-green-700); text-align: right; padding-top: 2px; }
+.ilpo-base { display: inline-block; font-family: var(--font-head); font-weight: 700; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--ile-green-900); background: #F1F7EA; border: 1px solid #D5E8C2; border-radius: 999px; padding: 2px 10px; margin-bottom: 4px; }
+.ilpo-timeline strong { display: block; font-size: 16px; color: var(--ile-ink); }
+.ilpo-timeline p { font-size: 14.5px; line-height: 1.6; color: var(--ile-ink-muted); margin-top: 2px; }
+
+.ilpo-list { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; font-size: 14.5px; color: var(--ile-ink); }
+.ilpo-contacts { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+.ilpo-contacts li { display: flex; flex-direction: column; gap: 2px; font-size: 14.5px; }
+.ilpo-contacts span { color: var(--ile-ink-muted); font-size: 13.5px; }
+.ilpo-contacts a { color: var(--ile-green-700); font-weight: 600; }
+
+/* Sign-in */
+.ilpo-login { min-height: 60vh; display: flex; align-items: center; justify-content: center; padding: 0 20px; }
+.ilpo-login-card { width: 100%; max-width: 480px; background: #fff; border: 1px solid var(--ile-line); border-radius: var(--ile-radius); box-shadow: var(--ile-shadow); padding: 36px 34px; }
+.ilpo-login-card h1 { font-size: 28px; color: var(--ile-green-900); margin: 10px 0 8px; }
+.ilpo-login-form { display: flex; flex-direction: column; gap: 10px; margin-top: 20px; }
+.ilpo-login-form label { font-family: var(--font-head); font-weight: 700; font-size: 13px; color: var(--ile-ink); }
+.ilpo-login-card .ilpo-success { margin-top: 20px; }
+
+/* Admin */
+.ilpo-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.ilpo-stats div { background: #fff; border: 1px solid var(--ile-line); border-radius: var(--ile-radius-sm); padding: 16px 18px; }
+.ilpo-stats strong { display: block; font-family: var(--font-head); font-size: 24px; color: var(--ile-green-900); }
+.ilpo-stats span { font-size: 13px; color: var(--ile-ink-muted); }
+.ilpo-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.ilpo-table th { text-align: left; font-family: var(--font-head); font-size: 12px; letter-spacing: 1px; text-transform: uppercase; color: var(--ile-ink-muted); padding: 8px 10px; border-bottom: 2px solid var(--ile-line); }
+.ilpo-table td { padding: 11px 10px; border-bottom: 1px solid var(--ile-line); vertical-align: middle; }
+.ilpo-table--tight { margin-top: 12px; font-size: 13.5px; }
+.ilpo-table-actions a { color: var(--ile-green-700); font-weight: 700; }
+.ilpo-linkbtn { background: none; border: 0; color: #9B1C1C; font: inherit; font-size: 13px; cursor: pointer; text-decoration: underline; padding: 0; }
+.ilpo-form { display: flex; flex-direction: column; gap: 14px; }
+.ilpo-form h2 { margin: 6px 0 0; }
+.ilpo-form label { display: flex; flex-direction: column; gap: 5px; font-family: var(--font-head); font-weight: 700; font-size: 13px; color: var(--ile-ink); }
+.ilpo-form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 16px; }
+.ilpo-span2 { grid-column: 1 / -1; }
+.ilpo-sched-edit { display: flex; flex-direction: column; gap: 8px; }
+.ilpo-sched-edit div { display: grid; grid-template-columns: 2fr 1fr 1.2fr; gap: 8px; }
+.ilpo-checks { display: flex; flex-direction: column; gap: 8px; }
+.ilpo-checks label { flex-direction: row; align-items: center; gap: 10px; font-family: var(--font-body); font-weight: 400; font-size: 14.5px; }
+.ilpo-form .ile-btn { align-self: flex-start; }
+.ilpo-mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; line-height: 1.6; }
+.ilpo-form code { font-size: 12.5px; background: var(--ile-cream); padding: 1px 6px; border-radius: 4px; }
+.ilpo-danger { border-color: #F3C4C4; }
+
+@media (max-width: 900px) {
+  .ilpo-grid, .ilpo-form-grid { grid-template-columns: 1fr; }
+  .ilpo-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ilpo-table { display: block; overflow-x: auto; }
+}
+@media (max-width: 560px) {
+  .ilpo-wrap { padding: 0 16px; }
+  .ilpo-hero { padding: 24px 22px; }
+  .ilpo-count { width: 100%; }
+  .ilpo-pay-sum { grid-template-columns: 1fr; }
+  .ilpo-card { padding: 20px 18px; }
+  .ilpo-timeline::before { left: 6px; }
+  .ilpo-timeline li { grid-template-columns: 1fr; gap: 2px; padding-left: 26px; }
+  .ilpo-timeline li::before { left: 1px; }
+  .ilpo-timeline time { text-align: left; }
+  .ilpo-history li { grid-template-columns: 1fr auto; }
+  .ilpo-history li span:first-child { grid-column: 1 / -1; }
+  .ilpo-sched-edit div { grid-template-columns: 1fr; }
+}

@@ -61,3 +61,6 @@ REFERENCE-ILE-CONTENT.md
 
 # local Python env for scripts/import-legacy.py
 .venv
+
+# family dashboard data (dev); production uses PORTAL_DATA_DIR outside the app
+/.data/
