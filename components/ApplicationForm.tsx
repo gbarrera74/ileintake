@@ -1,47 +1,201 @@
 'use client'
 
-import { useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
+import { useRouter } from 'next/navigation'
 import { SECTIONS, FIELDS, type Field } from '@/lib/forms/application'
 import { logFormError } from '@/lib/forms/logger'
+import { APPLY_NAME_KEY } from '@/components/ThankYouGreeting'
 
 // POSTs to /api/apply, which emails the application to the team and sends the
 // contact details to HubSpot. Field definitions live in lib/forms/application.ts.
+//
+// Shown one step at a time: each step unfolds once the one before it is valid,
+// finished steps fold up into a one-line summary with an Edit link. Every step
+// stays mounted (folded steps are `inert`) so the whole form posts at the end.
+//
+// Progress auto-saves to localStorage on this device only (never the server),
+// so a family can close the tab and finish later. The draft expires after
+// DRAFT_DAYS, can be cleared from the form, and is deleted on submit.
+const DRAFT_KEY = 'ile-apply-draft-v1'
+const DRAFT_DAYS = 30
+
+type Draft = { savedAt: number; step: number; done: boolean[]; values: Record<string, string | string[]> }
+
+function readDraft(): Draft | null {
+  try {
+    const d = JSON.parse(localStorage.getItem(DRAFT_KEY) ?? 'null') as Draft | null
+    if (!d || Date.now() - d.savedAt > DRAFT_DAYS * 86_400_000 || d.done?.length !== SECTIONS.length) {
+      localStorage.removeItem(DRAFT_KEY)
+      return null
+    }
+    return d
+  } catch { return null }
+}
+function clearDraft() { try { localStorage.removeItem(DRAFT_KEY) } catch { /* storage blocked */ } }
+
 export default function ApplicationForm() {
-  const [sent, setSent] = useState<string | null>(null)
+  const router = useRouter()
+  const [step, setStep] = useState(0)
+  const [done, setDone] = useState<boolean[]>(() => SECTIONS.map(() => false))
+  const [summaries, setSummaries] = useState<string[]>(() => SECTIONS.map(() => ''))
   const [busy, setBusy] = useState(false)
   const [err, setErr] = useState<string | null>(null)
+  const [restoredAt, setRestoredAt] = useState<number | null>(null)
+  const [savedAt, setSavedAt] = useState<number | null>(null)
   const formRef = useRef<HTMLFormElement>(null)
+  const sectionRefs = useRef<(HTMLFieldSetElement | null)[]>([])
 
-  if (sent) {
-    return (
-      <div className="ilm-form ilf-form" role="status">
-        <div className="ilm-form-success">
-          <span className="chk">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
-          </span>
-          <h3>Go raibh maith agat, {sent}!</h3>
-          <p>Your application is in. Our team will be in touch within a few days about your recommendations, transcript, and the $600 deposit that reserves your spot.</p>
-        </div>
-      </div>
-    )
+  const saveTimer = useRef<ReturnType<typeof setTimeout>>(undefined)
+  const restored = useRef(false)
+
+  const saveDraft = useCallback(() => {
+    const form = formRef.current
+    if (!form || !restored.current) return
+    const fd = new FormData(form)
+    const values: Draft['values'] = {}
+    let any = false
+    for (const f of FIELDS) {
+      const v = f.type === 'checkbox' ? fd.getAll(f.name).map(String) : String(fd.get(f.name) ?? '')
+      if (v.length) { values[f.name] = v; any = true }
+    }
+    if (!any) return
+    const now = Date.now()
+    try {
+      localStorage.setItem(DRAFT_KEY, JSON.stringify({ savedAt: now, step, done, values } satisfies Draft))
+      setSavedAt(now)
+    } catch { /* private mode or storage full: the form still works, just without resume */ }
+  }, [step, done])
+
+  // Bring back a saved draft once, after the fields exist in the DOM.
+  useEffect(() => {
+    const d = readDraft()
+    const form = formRef.current
+    if (d && form) {
+      for (const [name, v] of Object.entries(d.values)) {
+        const els = form.querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>(`[name="${name}"]`)
+        els.forEach((el) => {
+          if (el instanceof HTMLInputElement && (el.type === 'radio' || el.type === 'checkbox')) {
+            el.checked = Array.isArray(v) ? v.includes(el.value) : v === el.value
+          } else {
+            el.value = Array.isArray(v) ? v.join(', ') : v
+          }
+        })
+      }
+      // Only trust "done" for steps that still pass validation.
+      const ok = d.done.map((x, i) => x && checkStep(i, false))
+      const at = Math.min(Math.max(0, d.step), SECTIONS.length - 1)
+      setDone(ok)
+      setSummaries(ok.map((x, i) => (x ? summarize(i) : '')))
+      setStep(at)
+      setRestoredAt(d.savedAt)
+      setSavedAt(d.savedAt)
+    }
+    restored.current = true
+  }, [])
+
+  // Save whenever the step changes; typing saves through onChange below.
+  useEffect(() => {
+    const t = setTimeout(saveDraft, 0)
+    return () => clearTimeout(t)
+  }, [saveDraft])
+
+  function onChange() {
+    clearTimeout(saveTimer.current)
+    saveTimer.current = setTimeout(saveDraft, 500)
+  }
+
+  function startOver() {
+    if (!window.confirm('Clear everything you’ve entered and start a new application?')) return
+    clearDraft()
+    formRef.current?.reset()
+    setDone(SECTIONS.map(() => false))
+    setSummaries(SECTIONS.map(() => ''))
+    setRestoredAt(null)
+    setSavedAt(null)
+    setErr(null)
+    setStep(0)
+    formRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  }
+
+  const last = SECTIONS.length - 1
+  const doneCount = done.filter(Boolean).length
+  const minutesLeft = SECTIONS.reduce((n, s, i) => (done[i] ? n : n + s.minutes), 0)
+
+  /** Field-level check for one step. Reports the first problem when `report` is set. */
+  function checkStep(i: number, report: boolean): boolean {
+    const el = sectionRefs.current[i]
+    if (!el) return false
+    for (const f of SECTIONS[i].fields) {
+      if (f.type === 'radio' && f.required && !el.querySelector(`input[name="${f.name}"]:checked`)) {
+        if (report) {
+          setErr(`Please answer “${f.label}”.`)
+          el.querySelector<HTMLInputElement>(`input[name="${f.name}"]`)?.focus()
+        }
+        return false
+      }
+      const input = el.querySelector<HTMLInputElement>(`[name="${f.name}"]:not([type=radio]):not([type=checkbox])`)
+      if (input && !input.checkValidity()) {
+        if (report) { setErr(null); input.reportValidity() }
+        return false
+      }
+    }
+    return true
+  }
+
+  function summarize(i: number): string {
+    const fd = new FormData(formRef.current!)
+    const v = (n: string) => String(fd.get(n) ?? '').trim()
+    switch (i) {
+      case 0: return [`${v('firstName')} ${v('lastName')}`, `Grade ${v('currentGrade')}`, v('school')].join(' · ')
+      case 1: return [v('email'), `${v('city')}, ${v('state')}`].join(' · ')
+      case 2: return [`${v('guardian1FirstName')} ${v('guardian1LastName')}`, v('guardian2FirstName') && `${v('guardian2FirstName')} ${v('guardian2LastName')}`].filter(Boolean).join(' & ')
+      default: {
+        const answered = SECTIONS[i].fields.filter((f) => f.type === 'textarea' && v(f.name)).length
+        return answered ? `${answered} ${answered === 1 ? 'answer' : 'answers'} saved` : 'Saved'
+      }
+    }
+  }
+
+  /** Fold the current step (if valid) and open step `to`. */
+  function goTo(to: number) {
+    const valid = checkStep(step, false)
+    setDone((d) => d.map((x, i) => (i === step ? valid : x)))
+    if (valid) setSummaries((s) => s.map((x, i) => (i === step ? summarize(step) : x)))
+    setErr(null)
+    setStep(to)
+    requestAnimationFrame(() => {
+      const el = sectionRefs.current[to]
+      if (!el) return
+      // Wait for the unfold so the scroll lands on the step header.
+      setTimeout(() => {
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+        el.querySelector<HTMLElement>('input:not([type=hidden]), select, textarea')?.focus({ preventScroll: true })
+      }, 320)
+    })
+  }
+
+  function next() {
+    if (!checkStep(step, true)) return
+    // Resume at the first unfinished step, so "Continue" after an Edit returns
+    // the family to where they left off.
+    const firstOpen = done.findIndex((d, i) => !d && i !== step)
+    goTo(firstOpen === -1 ? last : firstOpen)
   }
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault()
     if (busy) return
-    const f = e.currentTarget
-    // Radio groups and checkbox groups need their own "required" check.
-    const missingGroup = FIELDS.find((fd) => fd.required && (fd.type === 'radio') && !f.querySelector(`input[name="${fd.name}"]:checked`))
-    if (!f.checkValidity() || missingGroup) {
-      f.reportValidity()
-      if (missingGroup) {
-        setErr(`Please answer “${missingGroup.label}”.`)
-        f.querySelector<HTMLInputElement>(`input[name="${missingGroup.name}"]`)?.focus()
-      }
+    // Enter in a field on an earlier step means "Continue", not "Submit".
+    if (step !== last) { next(); return }
+    if (!checkStep(step, true)) return
+    const incomplete = SECTIONS.findIndex((_, i) => !checkStep(i, false))
+    if (incomplete !== -1) {
+      goTo(incomplete)
+      setTimeout(() => checkStep(incomplete, true), 360)
       return
     }
     setBusy(true); setErr(null)
-    const fd = new FormData(f)
+    const fd = new FormData(e.currentTarget)
     const payload: Record<string, string | string[]> = { company: String(fd.get('company') ?? '') }
     for (const field of FIELDS) {
       payload[field.name] = field.type === 'checkbox' ? fd.getAll(field.name).map(String) : String(fd.get(field.name) ?? '')
@@ -51,46 +205,111 @@ export default function ApplicationForm() {
       const data = (await res.json().catch(() => ({}))) as { error?: string; invalid?: string[] }
       if (!res.ok) {
         if (data.invalid?.length) {
-          const first = FIELDS.find((x) => x.name === data.invalid![0])
-          formRef.current?.querySelector<HTMLElement>(`[name="${data.invalid[0]}"]`)?.focus()
-          throw Object.assign(new Error(`invalid: ${data.invalid.join(',')}`), { userMessage: `Please check “${first?.label ?? data.invalid[0]}”.` })
+          const name = data.invalid[0]
+          const first = FIELDS.find((x) => x.name === name)
+          const at = SECTIONS.findIndex((s) => s.fields.some((f) => f.name === name))
+          if (at !== -1 && at !== step) goTo(at)
+          setTimeout(() => formRef.current?.querySelector<HTMLElement>(`[name="${name}"]`)?.focus(), 360)
+          throw Object.assign(new Error(`invalid: ${data.invalid.join(',')}`), { userMessage: `Please check “${first?.label ?? name}”.` })
         }
         throw Object.assign(new Error(`HTTP ${res.status}`), { userMessage: data.error })
       }
-      setSent(String(payload.firstName))
-      window.scrollTo({ top: (formRef.current?.getBoundingClientRect().top ?? 0) + window.scrollY - 120, behavior: 'smooth' })
+      clearTimeout(saveTimer.current)
+      clearDraft()
+      try { sessionStorage.setItem(APPLY_NAME_KEY, String(payload.firstName).trim()) } catch { /* private mode */ }
+      router.push('/apply/thank-you/')
     } catch (e) {
       // Report the failure without the applicant's details.
       logFormError('apply', e)
       setErr((e as { userMessage?: string }).userMessage ?? 'Sorry — we couldn’t submit your application just now. Please try again, or email info@irishlifeexperience.com.')
-    } finally {
       setBusy(false)
     }
   }
 
   return (
-    <form ref={formRef} className="ilm-form ilf-form" onSubmit={onSubmit}>
+    <form ref={formRef} className="ilm-form ilf-form ilf-stepper" onSubmit={onSubmit} onChange={onChange} noValidate>
       <h3>ILE Application</h3>
-      <p className="ilm-form-sub">Fields marked <span className="req">*</span> are required. It takes about 20 minutes — the essay questions are the longest part.</p>
+      <p className="ilm-form-sub">Six short steps, about 20 minutes in all. Fields marked <span className="req">*</span> are required.</p>
 
-      {SECTIONS.map((s, i) => (
-        <fieldset key={s.title} className="ilf-section">
-          <legend><span className="ilf-step">{i + 1}</span>{s.title}</legend>
-          {s.intro && <p className="ilf-intro">{s.intro}</p>}
-          <div className="ilf-grid">
-            {s.fields.map((f) => <FieldInput key={f.name} f={f} />)}
-          </div>
-        </fieldset>
-      ))}
+      {restoredAt && (
+        <div className="ilf-resume" role="status">
+          <span><strong>Welcome back!</strong> We saved your answers from {formatWhen(restoredAt)}. Pick up right where you left off.</span>
+          <button type="button" onClick={startOver}>Start over</button>
+        </div>
+      )}
+
+      <div className="ilf-progress" aria-live="polite">
+        <div className="ilf-progress-meta">
+          <span><strong>Step {step + 1}</strong> of {SECTIONS.length}</span>
+          <span>{minutesLeft > 0 ? `About ${minutesLeft} min left` : 'Ready to submit'}</span>
+        </div>
+        <div className="ilf-progress-track" role="progressbar" aria-label="Application progress" aria-valuemin={0} aria-valuemax={SECTIONS.length} aria-valuenow={doneCount}>
+          <span style={{ width: `${(doneCount / SECTIONS.length) * 100}%` }} />
+        </div>
+      </div>
+
+      {SECTIONS.map((s, i) => {
+        const open = i === step
+        const state = open ? 'is-open' : done[i] ? 'is-done' : 'is-locked'
+        return (
+          <fieldset key={s.title} ref={(el) => { sectionRefs.current[i] = el }} className={`ilf-section ilf-card ${state}`} aria-current={open ? 'step' : undefined}>
+            <legend className="ilf-sr">{`Step ${i + 1}: ${s.title}`}</legend>
+            <div className="ilf-card-head">
+              <span className="ilf-step" aria-hidden="true">
+                {done[i] && !open
+                  ? <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
+                  : i + 1}
+              </span>
+              <div className="ilf-card-title">
+                <span className="ilf-card-name" aria-hidden="true">{s.title}</span>
+                <span className="ilf-card-meta">
+                  {open ? s.intro ?? `About ${s.minutes} min` : done[i] ? summaries[i] : `About ${s.minutes} min`}
+                </span>
+              </div>
+              {done[i] && !open && (
+                <button type="button" className="ilf-edit" onClick={() => goTo(i)} aria-label={`Edit ${s.title}`}>Edit</button>
+              )}
+            </div>
+            <div className="ilf-card-body" inert={!open}>
+              <div className="ilf-card-inner">
+                <div className="ilf-grid">
+                  {s.fields.map((f) => <FieldInput key={f.name} f={f} />)}
+                </div>
+                <div className="ilf-actions">
+                  {i > 0 && <button type="button" className="ilf-back" onClick={() => goTo(i - 1)}>Back</button>}
+                  {i < last ? (
+                    <button type="button" className="ile-btn ile-btn--primary" onClick={next}>
+                      Continue to {SECTIONS[i + 1].title}
+                    </button>
+                  ) : (
+                    <button type="submit" className="ile-btn ile-btn--primary" disabled={busy} aria-busy={busy}>
+                      {busy ? 'Submitting…' : 'Submit My Application'}
+                    </button>
+                  )}
+                </div>
+                {open && err && <p className="ilm-form-error" role="alert">{err}</p>}
+              </div>
+            </div>
+          </fieldset>
+        )
+      })}
 
       <input type="text" name="company" tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ position: 'absolute', left: '-9999px', width: 1, height: 1, opacity: 0 }} />
-      <button type="submit" className="ile-btn ile-btn--primary" disabled={busy} aria-busy={busy}>
-        {busy ? 'Submitting…' : 'Submit My Application'}
-      </button>
-      {err && <p className="ilm-form-error" role="alert">{err}</p>}
+      <p className="ilm-form-note ilf-save-note">
+        {savedAt ? <>✓ Progress saved on this device. You can close this page and finish later.</> : <>Your progress saves automatically on this device, so you can finish later.</>}
+        {' '}On a shared computer? <button type="button" onClick={startOver}>Clear my answers</button>
+      </p>
       <p className="ilm-form-note">Your application goes straight to the ILE team. We respect your privacy — your information is never shared or sold.</p>
     </form>
   )
+}
+
+function formatWhen(t: number): string {
+  const d = new Date(t)
+  const today = new Date().toDateString() === d.toDateString()
+  return today
+    ? `earlier today at ${d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}`
+    : d.toLocaleDateString([], { weekday: 'long', month: 'long', day: 'numeric' })
 }
 
 function FieldInput({ f }: { f: Field }) {
