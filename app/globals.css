@@ -2263,3 +2263,8 @@ body:has(.ilpo) .ileh-wrap:not(.is-scrolled) .ileh-bar { background: var(--ile-g
 .ilpo-role-opt input { accent-color: var(--ile-green-700); width: 18px; height: 18px; flex-shrink: 0; }
 .ilpo-role-opt strong { display: block; font-family: var(--font-head); font-size: 15px; color: var(--ile-green-900); }
 .ilpo-role-opt em { display: block; font-style: normal; font-size: 13px; color: var(--ile-ink-muted); }
+.ilpo-login-card--door { position: relative; padding-bottom: 46px; }
+.ilpo-staffdoor { position: absolute; right: 14px; bottom: 12px; width: 32px; height: 32px; border-radius: 50%; border: 0; background: transparent; color: #CBD3C4; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: color 0.2s ease, background 0.2s ease; }
+.ilpo-staffdoor:hover, .ilpo-staffdoor:focus-visible { color: var(--ile-green-700); background: #F1F7EA; }
+.ilpo-staffnote { margin: 0; background: #F1F7EA; border: 1px solid #D5E8C2; border-radius: var(--ile-radius-sm); padding: 10px 14px; font-family: var(--font-head); font-weight: 700; font-size: 14px; color: var(--ile-green-900); }
+.ilpo-back { align-self: flex-start; color: var(--ile-green-700); }

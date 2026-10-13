@@ -1,6 +1,8 @@
 # Family dashboard (/portal) and staff management (/staff)
 
-Everyone signs in at **/login/** (the site's **Login** button): enter an email, choose
+Everyone signs in at **/login/** (the site's **Login** button). Families just enter an email.
+Staff click the small **clover** in the bottom-right corner of the sign-in card (or
+bookmark **/login/?as=staff**) to switch to staff sign-in. Either way you enter an email, choose
 **Parent / Student** or **ILE Staff**, and a one-time link is emailed. The link opens
 the right area. Choosing Staff only sends a link to an email in `PORTAL_ADMINS`;
 everyone gets the same neutral message, so the page can't be used to find out
