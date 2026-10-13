@@ -5,7 +5,8 @@ import { redirect } from 'next/navigation'
 import { revalidatePath } from 'next/cache'
 import { SITE_URL } from '@/lib/seo/site'
 import { update, read, newId, defaultSchedule, DEFAULT_CHECKLIST, balance, emailsFor, scheduleStatus } from './store'
-import { normEmail, knownEmail, createLoginToken, endSession, requireAdmin, requireEmail, isAdmin } from './session'
+import { normEmail, knownEmail, createLoginToken, endSession, requireAdmin, requireEmail, isAdmin, canAccess } from './session'
+import { removeUpload, removeForm, removeAllUploads } from './files'
 import { sendLoginEmail } from './email'
 import { createCheckout, stripeEnabled } from './stripe'
 import type { PaymentMethod } from './types'
@@ -179,6 +180,7 @@ export async function deleteEnrollment(fd: FormData) {
   const id = str(fd, 'id')
   if (str(fd, 'confirm') !== 'DELETE') redirect(`/portal/admin/${id}/`)
   await update((d) => { d.enrollments = d.enrollments.filter((x) => x.id !== id) })
+  await removeAllUploads(id)
   redirect('/portal/admin/')
 }
 
@@ -204,4 +206,62 @@ export async function saveTrip(fd: FormData) {
   })
   revalidatePath('/portal', 'layout')
   redirect('/portal/admin/trip/?saved=1')
+}
+
+// ── Documents & medical ──
+
+export async function saveMedical(fd: FormData) {
+  const email = await requireEmail()
+  const id = str(fd, 'id')
+  const ok = await update((d) => {
+    const e = d.enrollments.find((x) => x.id === id)
+    if (!e || !canAccess(email, e)) return false
+    e.medical = {
+      allergies: str(fd, 'allergies'),
+      medications: str(fd, 'medications'),
+      conditions: str(fd, 'conditions'),
+      dietary: str(fd, 'dietary'),
+      otherNotes: str(fd, 'otherNotes'),
+      doctorName: str(fd, 'doctorName'),
+      doctorPhone: str(fd, 'doctorPhone'),
+      insuranceProvider: str(fd, 'insuranceProvider'),
+      insurancePolicy: str(fd, 'insurancePolicy'),
+      emergency: [1, 2].map((n) => ({ name: str(fd, `e${n}Name`), relation: str(fd, `e${n}Relation`), phone: str(fd, `e${n}Phone`) })).filter((x) => x.name || x.phone),
+      passportName: str(fd, 'passportName'),
+      passportExpiry: isoDate(str(fd, 'passportExpiry')),
+      consentTreatment: fd.get('consentTreatment') === 'on',
+      updatedAt: new Date().toISOString(),
+      updatedBy: email,
+    }
+    const c = e.checklist.find((x) => x.key === 'medical')
+    if (c && !c.done && e.medical.consentTreatment && e.medical.emergency.length) { c.done = true; c.doneAt = new Date().toISOString().slice(0, 10) }
+    return true
+  })
+  revalidatePath('/portal', 'layout')
+  redirect(ok ? `/portal/medical/?s=${id}&saved=1` : '/portal/')
+}
+
+export async function deleteUpload(fd: FormData) {
+  const email = await requireEmail()
+  const id = str(fd, 'id')
+  const uploadId = str(fd, 'uploadId')
+  const removed = await update((d) => {
+    const e = d.enrollments.find((x) => x.id === id)
+    if (!e || !canAccess(email, e)) return false
+    const before = e.uploads?.length ?? 0
+    e.uploads = (e.uploads ?? []).filter((u) => u.id !== uploadId)
+    return e.uploads.length < before
+  })
+  if (removed) await removeUpload(id, uploadId)
+  revalidatePath('/portal', 'layout')
+  redirect(str(fd, 'back') === 'admin' ? `/portal/admin/${id}/` : `/portal/documents/?s=${id}`)
+}
+
+export async function deleteForm(fd: FormData) {
+  await requireAdmin()
+  const formId = str(fd, 'formId')
+  await update((d) => { for (const t of d.trips) t.forms = t.forms.filter((f) => f.id !== formId) })
+  await removeForm(formId)
+  revalidatePath('/portal', 'layout')
+  redirect('/portal/admin/trip/#forms')
 }

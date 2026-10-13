@@ -3,7 +3,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { read, paidTotal, balance, money, scheduleStatus } from '@/lib/portal/store'
 import { requireAdmin } from '@/lib/portal/session'
-import { saveEnrollment, addPayment, deletePayment, deleteEnrollment } from '@/lib/portal/actions'
+import { saveEnrollment, addPayment, deletePayment, deleteEnrollment, deleteUpload } from '@/lib/portal/actions'
 
 export const metadata: Metadata = { title: 'Manage student' }
 
@@ -13,8 +13,15 @@ export default async function ManageEnrollment({ params, searchParams }: { param
   await requireAdmin()
   const { id } = await params
   const { saved } = await searchParams
-  const e = (await read()).enrollments.find((x) => x.id === id)
+  const data = await read()
+  const e = data.enrollments.find((x) => x.id === id)
   if (!e) notFound()
+  const trip = data.trips.find((t) => t.id === e.tripId) ?? data.trips[0]
+  const uploads = e.uploads ?? []
+  const photo = uploads.filter((u) => u.kind === 'photo').at(-1)
+  const m = e.medical
+  const KIND: Record<string, string> = { passport: 'Passport', photo: 'Photo', insurance: 'Insurance', other: 'Other' }
+  const label = (u: (typeof uploads)[number]) => u.kind === 'form' ? trip.forms.find((f) => f.id === u.formId)?.title ?? 'Form (removed)' : KIND[u.kind]
   const g = [e.guardians[0] ?? { name: '', email: '' }, e.guardians[1] ?? { name: '', email: '' }]
   const sched = scheduleStatus(e)
 
@@ -108,6 +115,49 @@ export default async function ManageEnrollment({ params, searchParams }: { param
             </div>
             <button type="submit" className="ile-btn ile-btn--primary">Add payment</button>
           </form>
+
+          <div className="ilpo-card">
+            <h2>Medical &amp; emergency</h2>
+            {m ? (
+              <dl className="ilpo-dl">
+                <dt>Allergies</dt><dd>{m.allergies || '—'}</dd>
+                <dt>Medications</dt><dd className="ilpo-pre">{m.medications || '—'}</dd>
+                <dt>Conditions</dt><dd>{m.conditions || '—'}</dd>
+                <dt>Dietary</dt><dd>{m.dietary || '—'}</dd>
+                <dt>Doctor</dt><dd>{[m.doctorName, m.doctorPhone].filter(Boolean).join(' · ') || '—'}</dd>
+                <dt>Insurance</dt><dd>{[m.insuranceProvider, m.insurancePolicy].filter(Boolean).join(' · ') || '—'}</dd>
+                <dt>Emergency contacts</dt><dd>{m.emergency.map((c) => `${c.name}${c.relation ? ` (${c.relation})` : ''} ${c.phone}`).join(' · ') || '—'}</dd>
+                <dt>Passport</dt><dd>{m.passportName || '—'}{m.passportExpiry ? ` · expires ${m.passportExpiry}` : ''}</dd>
+                <dt>Treatment consent</dt><dd>{m.consentTreatment ? 'Given' : 'Not given'}</dd>
+                {m.otherNotes && <><dt>Other</dt><dd>{m.otherNotes}</dd></>}
+              </dl>
+            ) : <p className="ilpo-muted">The family hasn&apos;t filled this in yet.</p>}
+            {m && <p className="ilpo-small">Updated {m.updatedAt.slice(0, 10)} by {m.updatedBy}</p>}
+          </div>
+
+          <div className="ilpo-card">
+            <h2>Documents</h2>
+            {photo && (
+              <div className="ilpo-photo-row">
+                {/* eslint-disable-next-line @next/next/no-img-element -- private file; must not pass through the public image cache */}
+                <div className="ilpo-avatar ilpo-avatar--lg"><img src={`/portal/file/${photo.id}/`} alt={e.student.firstName} /></div>
+              </div>
+            )}
+            {uploads.length ? (
+              <table className="ilpo-table ilpo-table--tight">
+                <tbody>
+                  {[...uploads].reverse().map((u) => (
+                    <tr key={u.id}>
+                      <td><strong>{label(u)}</strong></td>
+                      <td><a href={`/portal/file/${u.id}/`} target="_blank" rel="noopener noreferrer">{u.fileName}</a></td>
+                      <td>{u.uploadedAt.slice(0, 10)}</td>
+                      <td><form action={deleteUpload}><input type="hidden" name="id" value={e.id} /><input type="hidden" name="uploadId" value={u.id} /><input type="hidden" name="back" value="admin" /><button type="submit" className="ilpo-linkbtn">Remove</button></form></td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            ) : <p className="ilpo-muted">No files uploaded yet.</p>}
+          </div>
 
           <form action={deleteEnrollment} className="ilpo-card ilpo-form ilpo-danger">
             <input type="hidden" name="id" value={e.id} />

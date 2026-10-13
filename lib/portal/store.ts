@@ -14,7 +14,7 @@ import { PROGRAM } from '@/lib/program'
 // PORTAL_DATA_DIR should point outside the app folder on the server so data
 // survives every deploy; it defaults to ./.data (gitignored) for development.
 
-const DIR = process.env.PORTAL_DATA_DIR || join(process.cwd(), '.data')
+export const DIR = process.env.PORTAL_DATA_DIR || join(process.cwd(), '.data')
 const FILE = join(DIR, 'portal.json')
 
 let queue: Promise<unknown> = Promise.resolve()
@@ -83,6 +83,7 @@ function seedTrip(): Trip {
       { date: PROGRAM.returns, label: 'Return to Boston Logan' },
     ],
     announcements: '',
+    forms: [],
   }
 }
 
@@ -94,6 +95,8 @@ async function readRaw(): Promise<PortalData> {
   if (!data.trips?.length) data.trips = [seedTrip()]
   data.enrollments ??= []
   data.tokens ??= []
+  for (const t of data.trips) t.forms ??= []
+  for (const e of data.enrollments) e.uploads ??= []
   return data
 }
 

@@ -22,6 +22,49 @@ export type Trip = {
   contacts: Contact[]
   importantDates: { date: string; label: string }[]
   announcements: string // shown at the top of every dashboard on this trip (blank = none)
+  forms: FormTemplate[] // blank ILE forms families download, fill in and upload back
+}
+
+/** A blank form staff upload once per trip (e.g. Medical Consent, Code of Conduct). */
+export type FormTemplate = {
+  id: string
+  title: string
+  description?: string
+  fileName: string // original name, used for the download
+  mime: string
+  required: boolean
+}
+
+export type UploadKind = 'form' | 'passport' | 'photo' | 'insurance' | 'other'
+
+/** A file a family uploaded. Stored privately under PORTAL_DATA_DIR/uploads/<enrollmentId>/<id>. */
+export type Upload = {
+  id: string
+  kind: UploadKind
+  formId?: string // for kind 'form': which FormTemplate this completes
+  fileName: string
+  mime: string
+  size: number
+  uploadedAt: string // ISO timestamp
+  uploadedBy: string // email
+}
+
+export type Medical = {
+  allergies: string
+  medications: string // name, dose and schedule, one per line
+  conditions: string
+  dietary: string
+  otherNotes: string
+  doctorName: string
+  doctorPhone: string
+  insuranceProvider: string
+  insurancePolicy: string
+  emergency: { name: string; relation: string; phone: string }[]
+  passportName: string // exactly as printed
+  passportExpiry: string // YYYY-MM-DD
+  consentTreatment: boolean
+  updatedAt: string
+  updatedBy: string
 }
 
 export type PaymentMethod = 'check' | 'card' | 'transfer' | 'other'
@@ -50,6 +93,8 @@ export type Enrollment = {
   checklist: ChecklistItem[]
   connectingFrom?: string // e.g. "Chicago (ORD) → Boston"; blank if flying from Logan
   roommateNotes?: string // anything personal to show the family (room, dietary note acknowledged…)
+  uploads?: Upload[]
+  medical?: Medical
   createdAt: string
 }
 

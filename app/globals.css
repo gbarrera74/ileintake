@@ -2167,3 +2167,34 @@ body:has(.ilpo) .ileh-wrap:not(.is-scrolled) .ileh-bar { background: var(--ile-g
   .ilpo-history li span:first-child { grid-column: 1 / -1; }
   .ilpo-sched-edit div { grid-template-columns: 1fr; }
 }
+
+/* Dashboard: photo, documents, medical */
+.ilpo-hero-id { display: flex; align-items: center; gap: 20px; min-width: 0; }
+.ilpo-avatar { flex-shrink: 0; width: 84px; height: 84px; border-radius: 50%; overflow: hidden; display: flex; align-items: center; justify-content: center;
+  background: rgba(255,255,255,0.14); border: 3px solid var(--ile-gold); color: #fff; font-family: var(--font-head); font-weight: 700; font-size: 32px; text-decoration: none; }
+.ilpo-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ilpo-avatar--lg { width: 96px; height: 96px; background: var(--ile-green-900); }
+.ilpo-photo-row { display: flex; align-items: center; gap: 16px; margin-bottom: 14px; }
+.ilpo-docs-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+.ilpo-forms { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+.ilpo-forms > li { border: 1px solid var(--ile-line); border-radius: var(--ile-radius-sm); padding: 16px 18px; background: var(--ile-cream); }
+.ilpo-forms > li.is-done { background: #F6FBF1; border-color: #CFE6BC; }
+.ilpo-forms-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+.ilpo-forms-head strong { font-size: 15.5px; color: var(--ile-green-900); }
+.ilpo-forms-head p { font-size: 13.5px; color: var(--ile-ink-muted); margin: 4px 0 0; }
+.ilpo-steps { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin-top: 12px; }
+.ilpo-upload { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-top: 10px; }
+.ilpo-steps .ilpo-upload { margin-top: 0; }
+.ilpo-upload input[type=file] { font-size: 13.5px; max-width: 100%; }
+.ilpo-files { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.ilpo-files li { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; font-size: 13.5px; }
+.ilpo-files a { color: var(--ile-green-700); font-weight: 600; word-break: break-all; }
+.ilpo-files span { color: var(--ile-ink-muted); }
+.ilpo-fieldset { border: 1px solid var(--ile-line); margin: 0; display: flex; flex-direction: column; gap: 14px; }
+.ilpo-fieldset legend { font-family: var(--font-head); font-weight: 700; font-size: 19px; color: var(--ile-green-900); padding: 0 6px; }
+.ilpo-form-grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.ilpo-form .ilpo-consent { flex-direction: row; align-items: flex-start; gap: 10px; font-family: var(--font-body); font-weight: 400; font-size: 14.5px; line-height: 1.55; }
+.ilpo-consent input { margin-top: 4px; }
+.ilpo-pre { white-space: pre-line; }
+@media (max-width: 900px) { .ilpo-form-grid--3 { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { .ilpo-hero-id { align-items: flex-start; } .ilpo-avatar { width: 64px; height: 64px; font-size: 24px; } }

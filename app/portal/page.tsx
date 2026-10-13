@@ -55,6 +55,17 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
   const doneCount = enrollment.checklist.filter((c) => c.done).length
   const upcomingDates = trip.importantDates.filter((d) => d.date >= today).slice(0, 5)
   const name = enrollment.student.firstName
+  const uploads = enrollment.uploads ?? []
+  const photo = uploads.filter((u) => u.kind === 'photo').at(-1)
+  const has = (kind: string, formId?: string) => uploads.some((u) => u.kind === kind && (!formId || u.formId === formId))
+  const docItems = [
+    ...trip.forms.filter((f) => f.required).map((f) => ({ label: f.title, done: has('form', f.id) })),
+    { label: 'Passport photo page', done: has('passport') },
+    { label: `Photo of ${name}`, done: has('photo') },
+    { label: 'Health insurance proof', done: has('insurance') },
+    { label: 'Medical & emergency information', done: Boolean(enrollment.medical?.consentTreatment) },
+  ]
+  const docsDone = docItems.filter((d) => d.done).length
 
   let countdown: React.ReactNode
   if (toGo > 1) countdown = <><strong>{toGo}</strong><span>days until departure</span></>
@@ -81,10 +92,16 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
       {justPaid && <div className="ilpo-success">Thank you — your payment went through and is shown below. A receipt is on its way from Stripe.</div>}
 
       <header className="ilpo-hero">
+        <div className="ilpo-hero-id">
+          <Link href={`/portal/documents/?s=${enrollment.id}`} className="ilpo-avatar" title={photo ? `${name}` : `Add a photo of ${name}`}>
+            {/* eslint-disable-next-line @next/next/no-img-element -- private file; must not pass through the public image cache */}
+            {photo ? <img src={`/portal/file/${photo.id}/`} alt={name} /> : <span aria-hidden="true">{name.slice(0, 1)}</span>}
+          </Link>
         <div>
           <span className="ilpo-hero-kicker">{trip.name}</span>
           <h1>{name}&apos;s Irish summer</h1>
           <p>{fmt(trip.departs)} – {fmt(trip.returns)} · Waterford · Dublin · Killarney · Galway</p>
+        </div>
         </div>
         <div className="ilpo-count">{countdown}</div>
       </header>
@@ -140,6 +157,23 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
             )}
           </article>
         )}
+
+        <article className="ilpo-card ilpo-docs">
+          <h2>Forms &amp; documents <span className="ilpo-count-small">{docsDone}/{docItems.length}</span></h2>
+          <ul className="ilpo-check">
+            {docItems.map((d) => (
+              <li key={d.label} className={d.done ? 'is-done' : ''}>
+                <span className="ilpo-tick" aria-hidden="true">{d.done ? '✓' : ''}</span>
+                <span>{d.label}</span>
+                <span className="ilpo-sr">{d.done ? 'done' : 'to do'}</span>
+              </li>
+            ))}
+          </ul>
+          <div className="ilpo-docs-actions">
+            <Link href={`/portal/documents/?s=${enrollment.id}`} className="ile-btn ile-btn--primary ile-btn--sm">Upload forms &amp; documents</Link>
+            <Link href={`/portal/medical/?s=${enrollment.id}`} className="ile-btn ile-btn--ghost ile-btn--sm">{enrollment.medical ? 'Update' : 'Add'} medical info</Link>
+          </div>
+        </article>
 
         <article className="ilpo-card">
           <h2>Before you go <span className="ilpo-count-small">{doneCount}/{enrollment.checklist.length}</span></h2>

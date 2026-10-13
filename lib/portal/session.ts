@@ -3,6 +3,7 @@ import { createHash, createHmac, randomBytes, timingSafeEqual } from 'crypto'
 import { cookies } from 'next/headers'
 import { redirect } from 'next/navigation'
 import { read, update, emailsFor } from './store'
+import type { Enrollment } from './types'
 
 // Passwordless sign-in: a family member enters their email, we email a
 // single-use link (valid 30 minutes), and opening it sets a signed session
@@ -104,3 +105,6 @@ export async function requireAdmin() {
   if (!isAdmin(email)) redirect('/portal/')
   return email
 }
+
+/** May this signed-in email see and edit this student's documents? */
+export const canAccess = (email: string, e: Enrollment) => isAdmin(email) || emailsFor(e).includes(email)

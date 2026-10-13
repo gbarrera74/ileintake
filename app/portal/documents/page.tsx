@@ -1,0 +1,128 @@
+import type { Metadata } from 'next'
+import Link from 'next/link'
+import { loadEnrollment } from '@/lib/portal/load'
+import { deleteUpload } from '@/lib/portal/actions'
+import { parts } from '@/lib/program'
+import type { Upload, UploadKind } from '@/lib/portal/types'
+
+export const metadata: Metadata = { title: 'Forms & Documents' }
+
+const when = (iso: string) => { const p = parts(iso.slice(0, 10)); return `${p.month.slice(0, 3)} ${p.day}, ${p.year}` }
+const ACCEPT = 'application/pdf,image/jpeg,image/png,image/heic,image/heif,image/webp,.heic'
+
+export default async function Documents({ searchParams }: { searchParams: Promise<{ s?: string; ok?: string; err?: string }> }) {
+  const { s, ok, err } = await searchParams
+  const { e, trip } = await loadEnrollment(s)
+  const uploads = e.uploads ?? []
+  const latest = (kind: UploadKind, formId?: string) => uploads.filter((u) => u.kind === kind && (!formId || u.formId === formId)).at(-1)
+  const all = (kind: UploadKind, formId?: string) => uploads.filter((u) => u.kind === kind && (!formId || u.formId === formId))
+  const photo = latest('photo')
+  const name = e.student.firstName
+  const requiredForms = trip.forms.filter((f) => f.required)
+  const doneForms = requiredForms.filter((f) => latest('form', f.id)).length
+
+  return (
+    <section className="ilpo-wrap">
+      <div className="ilpo-top"><span><Link href={`/portal/?s=${e.id}`}>← Back to {name}&apos;s dashboard</Link></span></div>
+      <h1 className="ilpo-h1">Forms &amp; documents</h1>
+      <p className="ilpo-muted">Everything ILE needs from you before {name} travels. Files are private: only {name}&apos;s family and the ILE office can see them. PDFs or photos, up to 10 MB each — a clear phone photo is fine.</p>
+      {ok && <div className="ilpo-success" role="status">{ok}</div>}
+      {err && <div className="ilpo-alert" role="alert">{err}</div>}
+
+      <article className="ilpo-card">
+        <h2>ILE forms {requiredForms.length > 0 && <span className="ilpo-count-small">{doneForms}/{requiredForms.length} required</span>}</h2>
+        {trip.forms.length ? (
+          <ol className="ilpo-forms">
+            {trip.forms.map((f) => {
+              const done = latest('form', f.id)
+              return (
+                <li key={f.id} className={done ? 'is-done' : ''}>
+                  <div className="ilpo-forms-head">
+                    <div>
+                      <strong>{f.title}</strong> {f.required ? <em className="ilpo-chip ilpo-chip--due">Required</em> : <em className="ilpo-chip ilpo-chip--due">Optional</em>}
+                      {f.description && <p>{f.description}</p>}
+                    </div>
+                    {done ? <em className="ilpo-chip ilpo-chip--paid">Received {when(done.uploadedAt)}</em> : <em className="ilpo-chip ilpo-chip--partial">Needed</em>}
+                  </div>
+                  <div className="ilpo-steps">
+                    <a href={`/portal/form/${f.id}/`} className="ile-btn ile-btn--ghost ile-btn--sm">1. Download blank form</a>
+                    <UploadForm enrollmentId={e.id} kind="form" formId={f.id} label={done ? '2. Upload a new version' : '2. Upload completed form'} />
+                  </div>
+                  <FileList files={all('form', f.id)} enrollmentId={e.id} />
+                </li>
+              )
+            })}
+          </ol>
+        ) : <p className="ilpo-muted">The ILE office will post the forms here after acceptance.</p>}
+      </article>
+
+      <div className="ilpo-grid">
+        <article className="ilpo-card">
+          <h2>Passport {latest('passport') ? <em className="ilpo-chip ilpo-chip--paid">Received</em> : <em className="ilpo-chip ilpo-chip--partial">Needed</em>}</h2>
+          <p className="ilpo-small" style={{ marginTop: 0 }}>Upload a clear photo of the photo page. The passport must be valid for at least six months after the return date. Add the name and expiry date on the <Link href={`/portal/medical/?s=${e.id}`}>medical &amp; travel page</Link>.</p>
+          <UploadForm enrollmentId={e.id} kind="passport" label="Upload passport photo page" />
+          <FileList files={all('passport')} enrollmentId={e.id} />
+        </article>
+
+        <article className="ilpo-card">
+          <h2>Photo of {name} {photo ? <em className="ilpo-chip ilpo-chip--paid">Received</em> : <em className="ilpo-chip ilpo-chip--partial">Needed</em>}</h2>
+          <div className="ilpo-photo-row">
+            <div className="ilpo-avatar ilpo-avatar--lg">
+              {/* eslint-disable-next-line @next/next/no-img-element -- private file; must not pass through the public image cache */}
+            {photo ? <img src={`/portal/file/${photo.id}/`} alt={`${name}`} /> : <span aria-hidden="true">{name.slice(0, 1)}</span>}
+            </div>
+            <p className="ilpo-small" style={{ marginTop: 0 }}>A recent, clear head-and-shoulders photo. Staff use it to recognise {name} at the airport and on day trips.</p>
+          </div>
+          <UploadForm enrollmentId={e.id} kind="photo" label={photo ? 'Replace photo' : 'Upload photo'} imagesOnly />
+        </article>
+
+        <article className="ilpo-card">
+          <h2>Health insurance card {latest('insurance') ? <em className="ilpo-chip ilpo-chip--paid">Received</em> : <em className="ilpo-chip ilpo-chip--partial">Needed</em>}</h2>
+          <p className="ilpo-small" style={{ marginTop: 0 }}>Proof of international health coverage — the front and back of the card, or the policy letter.</p>
+          <UploadForm enrollmentId={e.id} kind="insurance" label="Upload insurance proof" />
+          <FileList files={all('insurance')} enrollmentId={e.id} />
+        </article>
+
+        <article className="ilpo-card">
+          <h2>Anything else</h2>
+          <p className="ilpo-small" style={{ marginTop: 0 }}>Doctor&apos;s notes, prescriptions, or anything the office asked for.</p>
+          <UploadForm enrollmentId={e.id} kind="other" label="Upload a file" />
+          <FileList files={all('other')} enrollmentId={e.id} />
+        </article>
+      </div>
+    </section>
+  )
+}
+
+function UploadForm({ enrollmentId, kind, formId, label, imagesOnly }: { enrollmentId: string; kind: UploadKind; formId?: string; label: string; imagesOnly?: boolean }) {
+  const inputId = `up-${kind}-${formId ?? 'x'}`
+  return (
+    <form action="/portal/upload/" method="post" encType="multipart/form-data" className="ilpo-upload">
+      <input type="hidden" name="enrollmentId" value={enrollmentId} />
+      <input type="hidden" name="kind" value={kind} />
+      {formId && <input type="hidden" name="formId" value={formId} />}
+      <label htmlFor={inputId} className="ilpo-sr">{label}</label>
+      <input id={inputId} type="file" name="file" required accept={imagesOnly ? 'image/jpeg,image/png,image/heic,image/heif,image/webp,.heic' : ACCEPT} />
+      <button type="submit" className="ile-btn ile-btn--primary ile-btn--sm">{label}</button>
+    </form>
+  )
+}
+
+function FileList({ files, enrollmentId }: { files: Upload[]; enrollmentId: string }) {
+  if (!files.length) return null
+  return (
+    <ul className="ilpo-files">
+      {[...files].reverse().map((u) => (
+        <li key={u.id}>
+          <a href={`/portal/file/${u.id}/`} target="_blank" rel="noopener noreferrer">{u.fileName}</a>
+          <span>{when(u.uploadedAt)} · {Math.max(1, Math.round(u.size / 1024))} KB</span>
+          <form action={deleteUpload}>
+            <input type="hidden" name="id" value={enrollmentId} />
+            <input type="hidden" name="uploadId" value={u.id} />
+            <button type="submit" className="ilpo-linkbtn">Remove</button>
+          </form>
+        </li>
+      ))}
+    </ul>
+  )
+}

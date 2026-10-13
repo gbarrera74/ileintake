@@ -2,13 +2,13 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { read } from '@/lib/portal/store'
 import { requireAdmin } from '@/lib/portal/session'
-import { saveTrip } from '@/lib/portal/actions'
+import { saveTrip, deleteForm } from '@/lib/portal/actions'
 
 export const metadata: Metadata = { title: 'Edit trip' }
 
-export default async function EditTrip({ searchParams }: { searchParams: Promise<{ saved?: string }> }) {
+export default async function EditTrip({ searchParams }: { searchParams: Promise<{ saved?: string; formOk?: string; formErr?: string }> }) {
   await requireAdmin()
-  const { saved } = await searchParams
+  const { saved, formOk, formErr } = await searchParams
   const t = (await read()).trips[0]
   const itinerary = t.itinerary.map((d) => [d.date, d.base, d.title, d.details ?? ''].join(' | ')).join('\n')
   const contacts = t.contacts.map((c) => [c.name, c.role, c.phone ?? '', c.email ?? ''].join(' | ')).join('\n')
@@ -20,6 +20,36 @@ export default async function EditTrip({ searchParams }: { searchParams: Promise
       <h1 className="ilpo-h1">Trip details</h1>
       <p className="ilpo-muted">Everything here appears on every family&apos;s dashboard for this trip.</p>
       {saved && <div className="ilpo-success">Saved — every family dashboard is updated.</div>}
+
+      <section className="ilpo-card ilpo-form" id="forms">
+        <h2>Blank ILE forms</h2>
+        <p className="ilpo-small" style={{ marginTop: 0 }}>Families download these from their dashboard, fill them in and upload them back. When every <em>required</em> form is back, their &ldquo;Signed contracts&rdquo; checklist item ticks itself.</p>
+        {formOk && <div className="ilpo-success">Form added — families can download it now.</div>}
+        {formErr && <div className="ilpo-alert">{formErr}</div>}
+        {t.forms.length > 0 && (
+          <table className="ilpo-table ilpo-table--tight">
+            <tbody>
+              {t.forms.map((f) => (
+                <tr key={f.id}>
+                  <td><strong>{f.title}</strong>{f.description ? <><br /><span className="ilpo-small">{f.description}</span></> : null}</td>
+                  <td>{f.required ? 'Required' : 'Optional'}</td>
+                  <td><a href={`/portal/form/${f.id}/`}>{f.fileName}</a></td>
+                  <td><form action={deleteForm}><input type="hidden" name="formId" value={f.id} /><button type="submit" className="ilpo-linkbtn">Remove</button></form></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        )}
+        <form action="/portal/admin/form-upload/" method="post" encType="multipart/form-data" className="ilpo-form">
+          <div className="ilpo-form-grid">
+            <label>Form title<input name="title" className="ilm-input" required placeholder="e.g. Medical Consent & Release" /></label>
+            <label>Blank form (PDF)<input name="file" type="file" required accept="application/pdf,image/jpeg,image/png" /></label>
+            <label className="ilpo-span2">Short instructions (optional)<input name="description" className="ilm-input" placeholder="e.g. Signed by a parent and the student" /></label>
+          </div>
+          <label className="ilpo-consent"><input type="checkbox" name="required" defaultChecked /> <span>Required for every student</span></label>
+          <button type="submit" className="ile-btn ile-btn--primary">Add form</button>
+        </form>
+      </section>
 
       <form action={saveTrip} className="ilpo-card ilpo-form">
         <div className="ilpo-form-grid">
