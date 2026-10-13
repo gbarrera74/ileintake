@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { SECTIONS, FIELDS, validate, type Answers } from '@/lib/forms/application'
+import { SECTIONS, validate, type Answers } from '@/lib/forms/application'
+import { IS_PRODUCTION } from '@/lib/seo/site'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -12,8 +13,8 @@ export const dynamic = 'force-dynamic'
 //   SENDGRID_API_KEY               SendGrid key (already authenticates the domain)
 //   APPLY_TO                       extra comma-separated recipients, added to ALWAYS_TO
 //   INQUIRY_FROM                   sender, default website@irishlifeexperience.com
-//   HUBSPOT_PORTAL_ID              shared with /api/lead
-//   HUBSPOT_APPLICATION_FORM_GUID  a HubSpot form with the contact fields below
+//   HUBSPOT_PORTAL_ID              shared with /api/lead (default on the live site: 20930077)
+//   HUBSPOT_APPLICATION_FORM_GUID  overrides the application form GUID below
 
 const MAX_BODY_BYTES = 64 * 1024
 // Every application always goes to these addresses, whatever APPLY_TO says.
@@ -22,8 +23,13 @@ const RECIPIENTS = [...new Set([...ALWAYS_TO, ...(process.env.APPLY_TO ?? '').sp
 const FROM = process.env.INQUIRY_FROM ?? 'website@irishlifeexperience.com'
 const SG_KEY = process.env.SENDGRID_API_KEY
 const HS_TOKEN = process.env.HUBSPOT_PRIVATE_TOKEN
-const HS_PORTAL_ID = process.env.HUBSPOT_PORTAL_ID
-const HS_FORM_GUID = process.env.HUBSPOT_APPLICATION_FORM_GUID
+// The portal ID and form GUID are public (they appear in any HubSpot embed code),
+// so the live site uses them by default; dev servers and preview tunnels don't,
+// so test submissions never reach the CRM. Env vars override either way.
+const LIVE = process.env.NODE_ENV === 'production' && IS_PRODUCTION
+const HS_PORTAL_ID = process.env.HUBSPOT_PORTAL_ID || (LIVE ? '20930077' : undefined)
+// "Website - ILE Application (irishlifeexperience.com)" in HubSpot → Marketing → Forms
+const HS_FORM_GUID = process.env.HUBSPOT_APPLICATION_FORM_GUID || (LIVE ? '04852e6e-c316-4ff2-9b38-ff7dbe8c8c18' : undefined)
 
 /** Crude per-instance rate limit — enough to stop casual form spam. */
 const hits = new Map<string, { n: number; reset: number }>()
@@ -66,20 +72,52 @@ async function sendEmail(a: Answers): Promise<boolean> {
   return true
 }
 
-async function sendHubspot(a: Answers, req: NextRequest): Promise<boolean> {
-  if (!HS_PORTAL_ID || !HS_FORM_GUID) return false
-  const fields = FIELDS.filter((f) => f.hubspot && a[f.name]).map((f) => ({ name: f.hubspot!, value: a[f.name] }))
-  fields.push({ name: 'message', value: `ILE application: grade ${a.currentGrade}, ${a.school}. Guardian: ${a.guardian1FirstName} ${a.guardian1LastName} (${a.guardian1Email}, ${a.guardian1Phone}). Heard about ILE: ${a.heardAbout}.` })
+type HsField = { name: string; value: string }
+
+async function submitHubspot(fields: HsField[], hutk: string | undefined) {
   const res = await fetch(`https://api.hsforms.com/submissions/v3/integration/${HS_TOKEN ? 'secure/' : ''}submit/${HS_PORTAL_ID}/${HS_FORM_GUID}`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', ...(HS_TOKEN && { Authorization: `Bearer ${HS_TOKEN}` }) },
     body: JSON.stringify({
-      fields,
-      context: { pageUri: 'https://irishlifeexperience.com/apply/', pageName: 'ILE Application', ...(req.cookies.get('hubspotutk') && { hutk: req.cookies.get('hubspotutk')!.value }) },
+      fields: fields.filter((f) => f.value),
+      context: { pageUri: 'https://irishlifeexperience.com/apply/', pageName: 'ILE Application', ...(hutk && { hutk }) },
     }),
     signal: AbortSignal.timeout(10_000),
   })
-  if (!res.ok) throw new Error(`hubspot ${res.status} ${(await res.text()).slice(0, 300)}`)
+  if (!res.ok) throw new Error(`${res.status} ${(await res.text()).slice(0, 300)}`)
+}
+
+// The application is submitted to the HubSpot form twice: once as the student
+// and once as Guardian #1. HubSpot matches each submission to an existing
+// contact by email (or creates one), so a family that already requested info,
+// under either address, gets the application on the contact they already have.
+// Both submissions carry the full application in `message`.
+async function sendHubspot(a: Answers, req: NextRequest): Promise<boolean> {
+  if (!HS_PORTAL_ID || !HS_FORM_GUID) return false
+  const message = emailText(a)
+  const home: HsField[] = [
+    { name: 'address', value: a.address }, { name: 'city', value: a.city },
+    { name: 'state', value: a.state }, { name: 'zip', value: a.zip },
+  ]
+  const student: HsField[] = [
+    { name: 'email', value: a.email }, { name: 'firstname', value: a.firstName }, { name: 'lastname', value: a.lastName },
+    { name: 'phone', value: a.cellPhone }, { name: 'school', value: a.school }, ...home, { name: 'message', value: message },
+  ]
+  const guardian: HsField[] = [
+    { name: 'email', value: a.guardian1Email }, { name: 'firstname', value: a.guardian1FirstName }, { name: 'lastname', value: a.guardian1LastName },
+    { name: 'phone', value: a.guardian1Phone }, ...home, { name: 'message', value: message },
+  ]
+  // The browser cookie goes with the guardian's submission only: parents are the
+  // ones who usually requested info from this browser, and sending it with both
+  // would tie the visitor's history to whichever contact HubSpot saw last.
+  const hutk = req.cookies.get('hubspotutk')?.value
+  const sameEmail = a.guardian1Email.toLowerCase() === a.email.toLowerCase()
+  const results = await Promise.allSettled([
+    submitHubspot(student, sameEmail ? hutk : undefined),
+    ...(sameEmail ? [] : [submitHubspot(guardian, hutk)]),
+  ])
+  const failed = results.flatMap((r, i) => (r.status === 'rejected' ? [`${i === 0 ? 'student' : 'guardian'}: ${(r.reason as Error).message}`] : []))
+  if (failed.length) throw new Error(failed.join('; '))
   return true
 }
 
