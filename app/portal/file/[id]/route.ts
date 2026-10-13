@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { sessionEmail, canAccess } from '@/lib/portal/session'
 import { read } from '@/lib/portal/store'
 import { readUpload } from '@/lib/portal/files'
+import { audit } from '@/lib/portal/audit'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -17,6 +18,7 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ id: 
   if (!e || !u || !canAccess(email, e)) return new NextResponse('Not found', { status: 404 })
   const buf = await readUpload(e.id, u.id).catch(() => null)
   if (!buf) return new NextResponse('Not found', { status: 404 })
+  await audit(email, 'viewed document', `${e.student.firstName} ${e.student.lastName}`, `${u.kind}: ${u.fileName}`)
   const download = req.nextUrl.searchParams.has('download')
   return new NextResponse(new Uint8Array(buf), {
     headers: {

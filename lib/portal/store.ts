@@ -5,6 +5,7 @@ import { join } from 'path'
 import { randomUUID } from 'crypto'
 import type { PortalData, Trip, Enrollment, ChecklistItem, Installment } from './types'
 import { PROGRAM } from '@/lib/program'
+import { encrypt, decrypt } from './crypto'
 
 // A single JSON file holds the portal's data. ILE enrolls on the order of a
 // hundred students a year, so this is plenty — and it needs no database on the
@@ -91,7 +92,7 @@ const empty = (): PortalData => ({ trips: [seedTrip()], enrollments: [], tokens:
 
 async function readRaw(): Promise<PortalData> {
   if (!existsSync(FILE)) return empty()
-  const data = JSON.parse(await readFile(FILE, 'utf8')) as PortalData
+  const data = JSON.parse(decrypt(await readFile(FILE)).toString('utf8')) as PortalData
   if (!data.trips?.length) data.trips = [seedTrip()]
   data.enrollments ??= []
   data.tokens ??= []
@@ -104,7 +105,7 @@ async function writeRaw(data: PortalData) {
   await mkdir(DIR, { recursive: true })
   if (existsSync(FILE)) await copyFile(FILE, FILE + '.bak')
   const tmp = `${FILE}.${process.pid}.tmp`
-  await writeFile(tmp, JSON.stringify(data, null, 2))
+  await writeFile(tmp, encrypt(Buffer.from(JSON.stringify(data, null, 2))), { mode: 0o600 })
   await rename(tmp, FILE)
 }
 

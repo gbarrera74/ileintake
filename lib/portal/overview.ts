@@ -1,0 +1,74 @@
+import 'server-only'
+import type { Enrollment, Trip } from './types'
+import { paidTotal, balance, scheduleStatus, isoToday, daysUntil } from './store'
+
+// One row per student for the management dashboard and exports: money,
+// documents and medical status worked out in one place.
+
+export type StudentRow = ReturnType<typeof studentRow>
+
+export function studentRow(e: Enrollment, trip: Trip, today = isoToday()) {
+  const sched = scheduleStatus(e, today)
+  const next = sched.find((s) => s.remaining > 0)
+  const overdue = sched.filter((s) => s.state === 'overdue')
+  const uploads = e.uploads ?? []
+  const has = (kind: string, formId?: string) => uploads.some((u) => u.kind === kind && (!formId || u.formId === formId))
+  const docs = [
+    ...trip.forms.filter((f) => f.required).map((f) => ({ label: f.title, done: has('form', f.id) })),
+    { label: 'Passport', done: has('passport') },
+    { label: 'Photo', done: has('photo') },
+    { label: 'Insurance', done: has('insurance') },
+  ]
+  const m = e.medical
+  const flag = (v?: string) => Boolean(v && !/^\s*(none|n\/a|no)\.?\s*$/i.test(v))
+  const passportShort = Boolean(m?.passportExpiry && daysUntil(m.passportExpiry, trip.returns) < 183)
+  return {
+    e,
+    name: `${e.student.firstName} ${e.student.lastName}`,
+    sortName: `${e.student.lastName} ${e.student.firstName}`.toLowerCase(),
+    guardians: e.guardians,
+    price: e.price,
+    paid: paidTotal(e),
+    balance: balance(e),
+    next,
+    overdueAmount: overdue.reduce((s, x) => s + x.remaining, 0),
+    isOverdue: overdue.length > 0,
+    docs,
+    docsDone: docs.filter((d) => d.done).length,
+    docsMissing: docs.filter((d) => !d.done).map((d) => d.label),
+    medicalDone: Boolean(m?.consentTreatment && m.emergency.length),
+    medicalAlerts: [flag(m?.allergies) && 'Allergies', flag(m?.medications) && 'Medication', flag(m?.conditions) && 'Condition'].filter(Boolean) as string[],
+    passportShort,
+    checklistDone: e.checklist.filter((c) => c.done).length,
+    checklistTotal: e.checklist.length,
+    photoId: uploads.filter((u) => u.kind === 'photo').at(-1)?.id,
+  }
+}
+
+export const FILTERS = [
+  { key: 'all', label: 'All students' },
+  { key: 'overdue', label: 'Past due' },
+  { key: 'owing', label: 'Balance owing' },
+  { key: 'paid', label: 'Paid in full' },
+  { key: 'docs', label: 'Missing documents' },
+  { key: 'medical', label: 'Missing medical info' },
+  { key: 'alerts', label: 'Medical alerts' },
+] as const
+
+export type FilterKey = (typeof FILTERS)[number]['key']
+
+export function applyFilter(rows: StudentRow[], f: FilterKey, q = '') {
+  const needle = q.trim().toLowerCase()
+  return rows.filter((r) => {
+    if (needle && !(r.name.toLowerCase().includes(needle) || r.guardians.some((g) => `${g.name} ${g.email}`.toLowerCase().includes(needle)))) return false
+    switch (f) {
+      case 'overdue': return r.isOverdue
+      case 'owing': return r.balance > 0
+      case 'paid': return r.balance === 0
+      case 'docs': return r.docsMissing.length > 0
+      case 'medical': return !r.medicalDone
+      case 'alerts': return r.medicalAlerts.length > 0 || r.passportShort
+      default: return true
+    }
+  })
+}

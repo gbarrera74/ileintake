@@ -4,6 +4,7 @@ import { sessionEmail, canAccess } from '@/lib/portal/session'
 import { read, update, newId } from '@/lib/portal/store'
 import { checkFile, saveUpload } from '@/lib/portal/files'
 import type { UploadKind } from '@/lib/portal/types'
+import { audit } from '@/lib/portal/audit'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -56,5 +57,6 @@ export async function POST(req: NextRequest) {
       if (required.length && required.every((f) => en.uploads!.some((u) => u.kind === 'form' && u.formId === f.id))) tick('contracts')
     }
   })
+  await audit(email, 'uploaded document', `${e.student.firstName} ${e.student.lastName}`, `${kind}: ${checked.fileName}`)
   return back('Uploaded — thank you!', true)
 }

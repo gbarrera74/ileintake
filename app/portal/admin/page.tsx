@@ -1,72 +1,137 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { read, paidTotal, balance, scheduleStatus, money } from '@/lib/portal/store'
+import { read, money, isoToday, daysUntil } from '@/lib/portal/store'
 import { requireAdmin } from '@/lib/portal/session'
 import { createEnrollment } from '@/lib/portal/actions'
+import { studentRow, applyFilter, FILTERS, type FilterKey } from '@/lib/portal/overview'
+import { parts } from '@/lib/program'
+import AdminNav from './AdminNav'
 
-export const metadata: Metadata = { title: 'Admin' }
+export const metadata: Metadata = { title: 'Management' }
 
-export default async function AdminHome() {
-  await requireAdmin()
+const short = (iso: string) => { const p = parts(iso); return `${p.month.slice(0, 3)} ${p.day}` }
+
+export default async function AdminHome({ searchParams }: { searchParams: Promise<{ f?: string; q?: string }> }) {
+  const email = await requireAdmin()
+  const { f = 'all', q = '' } = await searchParams
+  const filter = (FILTERS.some((x) => x.key === f) ? f : 'all') as FilterKey
   const data = await read()
   const trip = data.trips[0]
-  const rows = [...data.enrollments].sort((a, b) => a.student.lastName.localeCompare(b.student.lastName))
-  const totals = rows.reduce((t, e) => ({ price: t.price + e.price, paid: t.paid + paidTotal(e), due: t.due + balance(e) }), { price: 0, paid: 0, due: 0 })
-  const overdue = rows.filter((e) => scheduleStatus(e).some((s) => s.state === 'overdue')).length
+  const today = isoToday()
+  const rows = data.enrollments.map((e) => studentRow(e, data.trips.find((t) => t.id === e.tripId) ?? trip, today)).sort((a, b) => a.sortName.localeCompare(b.sortName))
+  const shown = applyFilter(rows, filter, q)
+
+  const sum = (fn: (r: (typeof rows)[number]) => number) => rows.reduce((s, r) => s + fn(r), 0)
+  const totalPrice = sum((r) => r.price)
+  const collected = sum((r) => r.paid)
+  const outstanding = sum((r) => r.balance)
+  const pastDue = rows.filter((r) => r.isOverdue)
+  const dueSoon = sum((r) => (r.next && r.next.state !== 'overdue' && daysUntil(r.next.due, today) <= 30 ? r.next.remaining : 0))
+  const count = (k: FilterKey) => applyFilter(rows, k).length
+  const toGo = daysUntil(trip.departs, today)
 
   return (
     <section className="ilpo-wrap">
-      <div className="ilpo-top">
-        <span><Link href="/portal/">← Family view</Link></span>
-        <Link href="/portal/admin/trip/" className="ile-btn ile-btn--ghost ile-btn--sm">Edit trip, itinerary &amp; contacts</Link>
-      </div>
-      <h1 className="ilpo-h1">{trip.name} — students</h1>
+      <AdminNav active="students" email={email} />
 
-      <div className="ilpo-stats">
-        <div><strong>{rows.length}</strong><span>Students</span></div>
-        <div><strong>{money(totals.paid)}</strong><span>Collected</span></div>
-        <div><strong>{money(totals.due)}</strong><span>Outstanding</span></div>
-        <div><strong>{overdue}</strong><span>With a past-due payment</span></div>
+      <header className="ilad-head">
+        <div>
+          <h1 className="ilpo-h1">{trip.name}</h1>
+          <p className="ilpo-muted">{rows.length} students · {toGo > 0 ? `${toGo} days until departure` : toGo === 0 ? 'Departs today' : 'Trip underway or complete'}</p>
+        </div>
+        <div className="ilad-head-actions">
+          {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- file download; Link would prefetch it */}
+          <a href="/portal/admin/export/students/" className="ile-btn ile-btn--ghost ile-btn--sm">Download student list (CSV)</a>
+          {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- file download; Link would prefetch it */}
+          <a href="/portal/admin/export/roster/" className="ile-btn ile-btn--ghost ile-btn--sm">Download travel roster (CSV)</a>
+        </div>
+      </header>
+
+      <div className="ilad-stats">
+        <div><span>Collected</span><strong>{money(collected)}</strong><em>{totalPrice ? Math.round((collected / totalPrice) * 100) : 0}% of {money(totalPrice)}</em></div>
+        <div><span>Outstanding</span><strong>{money(outstanding)}</strong><em>{count('owing')} families with a balance</em></div>
+        <div className={pastDue.length ? 'is-bad' : ''}><span>Past due</span><strong>{money(sum((r) => r.overdueAmount))}</strong><em>{pastDue.length} {pastDue.length === 1 ? 'family' : 'families'}</em></div>
+        <div><span>Due in the next 30 days</span><strong>{money(dueSoon)}</strong><em>Upcoming installments</em></div>
+        <div><span>Documents complete</span><strong>{rows.length - count('docs')}/{rows.length}</strong><em>Forms, passport, photo, insurance</em></div>
+        <div><span>Medical info in</span><strong>{rows.length - count('medical')}/{rows.length}</strong><em>{count('alerts')} with alerts to review</em></div>
       </div>
 
       <div className="ilpo-card">
-        {rows.length ? (
-          <table className="ilpo-table">
-            <thead><tr><th>Student</th><th>Parent / guardian</th><th>Paid</th><th>Balance</th><th>Checklist</th><th /></tr></thead>
-            <tbody>
-              {rows.map((e) => {
-                const late = scheduleStatus(e).some((s) => s.state === 'overdue')
-                return (
-                  <tr key={e.id}>
-                    <td><strong>{e.student.lastName}, {e.student.firstName}</strong></td>
-                    <td>{e.guardians.map((g) => g.name || g.email).join(', ')}</td>
-                    <td>{money(paidTotal(e))}</td>
-                    <td>{money(balance(e))}{late && <em className="ilpo-chip ilpo-chip--overdue">Past due</em>}</td>
-                    <td>{e.checklist.filter((c) => c.done).length}/{e.checklist.length}</td>
-                    <td className="ilpo-table-actions"><Link href={`/portal/admin/${e.id}/`}>Manage</Link> · <Link href={`/portal/?s=${e.id}`}>View as family</Link></td>
+        <form className="ilad-filters" action="/portal/admin/" method="get">
+          <div className="ilb-chips ilad-chips" role="group" aria-label="Filter students">
+            {FILTERS.map((x) => (
+              <Link key={x.key} href={`/portal/admin/?f=${x.key}${q ? `&q=${encodeURIComponent(q)}` : ''}`} className={`ilb-chip${x.key === filter ? ' is-active' : ''}`}>
+                {x.label}<span className="ilb-chip-n">{count(x.key)}</span>
+              </Link>
+            ))}
+          </div>
+          <input type="hidden" name="f" value={filter} />
+          <label className="ilpo-sr" htmlFor="ilad-q">Search students or parents</label>
+          <input id="ilad-q" name="q" type="search" className="ilm-input ilad-search" placeholder="Search name or parent email" defaultValue={q} />
+        </form>
+
+        {shown.length ? (
+          <div className="ilad-table-wrap">
+            <table className="ilpo-table ilad-table">
+              <thead>
+                <tr><th>Student</th><th>Payments</th><th>Next payment</th><th>Documents</th><th>Medical</th><th><span className="ilpo-sr">Actions</span></th></tr>
+              </thead>
+              <tbody>
+                {shown.map((r) => (
+                  <tr key={r.e.id}>
+                    <td>
+                      <div className="ilad-student">
+                        <span className="ilad-initial" aria-hidden="true">{r.e.student.firstName.slice(0, 1)}{r.e.student.lastName.slice(0, 1)}</span>
+                        <div>
+                          <Link href={`/portal/admin/${r.e.id}/`} className="ilad-name">{r.e.student.lastName}, {r.e.student.firstName}</Link>
+                          <span className="ilad-sub">{r.guardians.map((g) => g.name || g.email).join(', ') || 'No guardian email'}</span>
+                        </div>
+                      </div>
+                    </td>
+                    <td>
+                      <div className="ilad-money"><strong>{money(r.paid)}</strong><span> of {money(r.price)}</span></div>
+                      <div className="ilad-mini" aria-hidden="true"><span style={{ width: `${r.price ? Math.min(100, (r.paid / r.price) * 100) : 0}%` }} /></div>
+                    </td>
+                    <td>
+                      {r.balance === 0 ? <em className="ilpo-chip ilpo-chip--paid">Paid in full</em>
+                        : r.next ? <><strong className="ilad-num">{money(r.next.remaining)}</strong> <span className="ilad-sub">due {short(r.next.due)}</span> <em className={`ilpo-chip ilpo-chip--${r.next.state}`}>{r.next.state === 'overdue' ? 'Past due' : r.next.state === 'partial' ? 'Part paid' : 'Upcoming'}</em></>
+                        : null}
+                    </td>
+                    <td>
+                      <strong className="ilad-num">{r.docsDone}/{r.docs.length}</strong>
+                      {r.docsMissing.length > 0 && <span className="ilad-sub">Missing: {r.docsMissing.join(', ')}</span>}
+                    </td>
+                    <td>
+                      {r.medicalDone ? <em className="ilpo-chip ilpo-chip--paid">Received</em> : <em className="ilpo-chip ilpo-chip--partial">Needed</em>}
+                      {r.medicalAlerts.map((a) => <em key={a} className="ilpo-chip ilpo-chip--overdue">{a}</em>)}
+                      {r.passportShort && <em className="ilpo-chip ilpo-chip--overdue">Passport expiry</em>}
+                    </td>
+                    <td className="ilpo-table-actions"><Link href={`/portal/admin/${r.e.id}/`}>Manage</Link><br /><Link href={`/portal/?s=${r.e.id}`}>Family view</Link></td>
                   </tr>
-                )
-              })}
-            </tbody>
-          </table>
-        ) : <p className="ilpo-muted">No students yet. Add the first one below.</p>}
+                ))}
+              </tbody>
+            </table>
+          </div>
+        ) : <p className="ilpo-muted">{rows.length ? 'No students match this filter.' : 'No students yet. Add the first one below.'}</p>}
       </div>
 
-      <form action={createEnrollment} className="ilpo-card ilpo-form">
-        <h2>Add a student</h2>
-        <div className="ilpo-form-grid">
-          <label>Student first name<input name="firstName" className="ilm-input" required /></label>
-          <label>Student last name<input name="lastName" className="ilm-input" required /></label>
-          <label>Student email (optional)<input name="studentEmail" type="email" className="ilm-input" /></label>
-          <label>Program price ($)<input name="price" className="ilm-input" defaultValue="6550" inputMode="decimal" /></label>
-          <label>Parent / guardian 1 name<input name="g1Name" className="ilm-input" /></label>
-          <label>Parent / guardian 1 email<input name="g1Email" type="email" className="ilm-input" required /></label>
-          <label>Parent / guardian 2 name<input name="g2Name" className="ilm-input" /></label>
-          <label>Parent / guardian 2 email<input name="g2Email" type="email" className="ilm-input" /></label>
-        </div>
-        <p className="ilpo-small">The payment schedule ($600 deposit, $1,000 by March 1, balance by June 1) and checklist are filled in automatically — you can adjust them on the next screen. Early-bird price is $6,050.</p>
-        <button type="submit" className="ile-btn ile-btn--primary">Add student</button>
-      </form>
+      <details className="ilpo-card ilad-add" open={rows.length === 0}>
+        <summary><h2>Add a student</h2></summary>
+        <form action={createEnrollment} className="ilpo-form">
+          <div className="ilpo-form-grid">
+            <label>Student first name<input name="firstName" className="ilm-input" required /></label>
+            <label>Student last name<input name="lastName" className="ilm-input" required /></label>
+            <label>Student email (optional)<input name="studentEmail" type="email" className="ilm-input" /></label>
+            <label>Program price ($)<input name="price" className="ilm-input" defaultValue="6550" inputMode="decimal" /></label>
+            <label>Parent / guardian 1 name<input name="g1Name" className="ilm-input" /></label>
+            <label>Parent / guardian 1 email<input name="g1Email" type="email" className="ilm-input" required /></label>
+            <label>Parent / guardian 2 name<input name="g2Name" className="ilm-input" /></label>
+            <label>Parent / guardian 2 email<input name="g2Email" type="email" className="ilm-input" /></label>
+          </div>
+          <p className="ilpo-small">The payment schedule ($600 deposit, $1,000 by March 1, balance by June 1) and checklist fill in automatically, and can be adjusted on the next screen. Early-bird price is $6,050.</p>
+          <button type="submit" className="ile-btn ile-btn--primary">Add student</button>
+        </form>
+      </details>
     </section>
   )
 }

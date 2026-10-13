@@ -2,6 +2,7 @@ import 'server-only'
 import { mkdir, readFile, writeFile, unlink, rm } from 'fs/promises'
 import { join } from 'path'
 import { DIR } from './store'
+import { encrypt, decrypt } from './crypto'
 
 // Private file storage for the family dashboard. Files live under
 // PORTAL_DATA_DIR (outside the public web folder) and are only ever served by
@@ -48,16 +49,16 @@ const formPath = (id: string) => join(DIR, 'forms', id.replace(/\W/g, ''))
 export async function saveUpload(enrollmentId: string, id: string, buf: Buffer) {
   const p = uploadPath(enrollmentId, id)
   await mkdir(join(p, '..'), { recursive: true })
-  await writeFile(p, buf, { mode: 0o600 })
+  await writeFile(p, encrypt(buf), { mode: 0o600 })
 }
-export const readUpload = (enrollmentId: string, id: string) => readFile(uploadPath(enrollmentId, id))
+export const readUpload = async (enrollmentId: string, id: string) => decrypt(await readFile(uploadPath(enrollmentId, id)))
 export const removeUpload = (enrollmentId: string, id: string) => unlink(uploadPath(enrollmentId, id)).catch(() => undefined)
 
 export async function saveForm(id: string, buf: Buffer) {
   await mkdir(join(DIR, 'forms'), { recursive: true })
-  await writeFile(formPath(id), buf, { mode: 0o600 })
+  await writeFile(formPath(id), encrypt(buf), { mode: 0o600 })
 }
-export const readForm = (id: string) => readFile(formPath(id))
+export const readForm = async (id: string) => decrypt(await readFile(formPath(id)))
 export const removeForm = (id: string) => unlink(formPath(id)).catch(() => undefined)
 
 /** Deletes every file a student uploaded (used when staff remove the student). */

@@ -3,6 +3,8 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { read, paidTotal, balance, money, scheduleStatus } from '@/lib/portal/store'
 import { requireAdmin } from '@/lib/portal/session'
+import { audit } from '@/lib/portal/audit'
+import AdminNav from '../AdminNav'
 import { saveEnrollment, addPayment, deletePayment, deleteEnrollment, deleteUpload } from '@/lib/portal/actions'
 
 export const metadata: Metadata = { title: 'Manage student' }
@@ -10,12 +12,13 @@ export const metadata: Metadata = { title: 'Manage student' }
 const dollars = (c: number) => (c / 100).toFixed(2)
 
 export default async function ManageEnrollment({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ saved?: string }> }) {
-  await requireAdmin()
+  const staff = await requireAdmin()
   const { id } = await params
   const { saved } = await searchParams
   const data = await read()
   const e = data.enrollments.find((x) => x.id === id)
   if (!e) notFound()
+  await audit(staff, 'opened student record', `${e.student.firstName} ${e.student.lastName}`)
   const trip = data.trips.find((t) => t.id === e.tripId) ?? data.trips[0]
   const uploads = e.uploads ?? []
   const photo = uploads.filter((u) => u.kind === 'photo').at(-1)
@@ -27,6 +30,7 @@ export default async function ManageEnrollment({ params, searchParams }: { param
 
   return (
     <section className="ilpo-wrap">
+      <AdminNav active="students" email={staff} />
       <div className="ilpo-top">
         <span><Link href="/portal/admin/">← All students</Link></span>
         <Link href={`/portal/?s=${e.id}`} className="ile-btn ile-btn--ghost ile-btn--sm">View as family</Link>
