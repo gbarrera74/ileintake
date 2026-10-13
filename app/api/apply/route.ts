@@ -17,7 +17,7 @@ export const dynamic = 'force-dynamic'
 
 const MAX_BODY_BYTES = 64 * 1024
 // Every application always goes to these addresses, whatever APPLY_TO says.
-const ALWAYS_TO = ['tharryson@irishlifeexperience.com', 'gbarrera@gobluetours.com']
+const ALWAYS_TO = ['tharrison@irishlifeexperience.com', 'gbarrera@gobluetours.com']
 const RECIPIENTS = [...new Set([...ALWAYS_TO, ...(process.env.APPLY_TO ?? '').split(',')].map((s) => s.trim().toLowerCase()).filter(Boolean))]
 const FROM = process.env.INQUIRY_FROM ?? 'website@irishlifeexperience.com'
 const SG_KEY = process.env.SENDGRID_API_KEY
