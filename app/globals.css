@@ -1738,12 +1738,20 @@ select.ilm-input { appearance: none; -webkit-appearance: none; cursor: pointer;
   .ilpf-hero .ilp-hero-img { width: max(100%, calc(73vw + 610px)) !important; max-width: none; right: auto !important; object-position: 0% 78%; }
 }
 
-/* Programs hero: standard height, with the photo shifted so the students' faces sit near the bottom,
-   below the text, with Kilkenny Castle behind it. */
+/* Programs hero: on wider screens the text sits on green at left and the photo fills the right,
+   zoomed out enough to show the whole castle and the students from the waist up. */
 .ilpg-hero .ilp-hero-img { object-position: 50% 30%; }
 @media (min-width: 900px) {
-  .ilpg-hero .ilp-hero-img { object-position: 50% min(0px, calc(max(56vh, 475px) - 100px - 33vw)); }
+  .ilpg-hero .ilp-hero-img { object-position: 50% 80%; }
+  /* Keep the standard hero height: a slightly smaller title in a wider text column. */
+  .ilpg-hero .ilp-hero-inner { padding-top: calc(var(--ile-header-h) + 8px); padding-bottom: 36px; }
+  .ilpg-hero .ilp-hero-inner > * { max-width: 600px; }
+  .ilpg-hero h1 { font-size: clamp(30px, 3vw, 44px); }
+  .ilpg-hero .ilp-hero-sub { font-size: 16px; line-height: 1.6; }
+  .ilpg-hero.ilp-hero--split .ilp-hero-img { left: 46% !important; width: 54% !important; }
+  .ilpg-hero.ilp-hero--split::after { background: linear-gradient(90deg, #0c2812 0%, rgba(12,40,18,0.97) 47%, rgba(12,40,18,0.5) 55%, rgba(12,40,18,0.08) 68%, rgba(12,40,18,0) 100%); }
 }
+
 
 /* ── Tours page: photo mosaic of the marquee days ── */
 .ilt-mosaic {
