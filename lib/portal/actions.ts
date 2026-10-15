@@ -6,13 +6,13 @@ import { revalidatePath } from 'next/cache'
 import { SITE_URL } from '@/lib/seo/site'
 import { testMode } from './testmode'
 import { sampleEnrollments } from './sample'
-import { update, read, newId, defaultSchedule, DEFAULT_CHECKLIST, balance, scheduleStatus, isActive, syncContracts, tick } from './store'
+import { update, read, newId, defaultSchedule, DEFAULT_CHECKLIST, isActive, syncContracts, tick } from './store'
 import { normEmail, allowed, createLoginToken, endSession, requireStaff, requireFamily, isFamilyOf, type Scope } from './session'
 import { removeUpload, removeForm, removeAllUploads, readFormFile } from './files'
 import { sendLoginEmail, sendEmail, type Attachment } from './email'
 import { buildWelcome, type WelcomeFor } from './welcome'
 import { audit } from './audit'
-import { createCheckout, stripeEnabled } from './stripe'
+import { stripeEnabled } from './stripe'
 import type { PaymentMethod, Profile, Donation } from './types'
 
 /** Public origin for links in emails and Stripe redirects. */
@@ -82,29 +82,6 @@ export async function staffSignOut() {
 }
 
 // ── Online payment ──
-
-export async function payOnline(fd: FormData) {
-  const email = await requireFamily()
-  if (!stripeEnabled()) redirect('/portal/')
-  const data = await read()
-  const e = data.enrollments.find((x) => x.id === str(fd, 'enrollmentId'))
-  if (!e || !isFamilyOf(email, e)) redirect('/portal/')
-
-  const due = balance(e)
-  const nextDue = scheduleStatus(e).find((s) => s.remaining > 0)?.remaining ?? due
-  const choice = str(fd, 'amount')
-  const amount = choice === 'balance' ? due : choice === 'next' ? nextDue : Math.min(due, cents(choice))
-  if (amount < 100) redirect(`/portal/?s=${e.id}`)
-
-  const url = await createCheckout({
-    enrollmentId: e.id,
-    studentName: `${e.student.firstName} ${e.student.lastName}`,
-    amountCents: amount,
-    email,
-    origin: await origin(),
-  })
-  redirect(url)
-}
 
 // ── Staff admin ──
 

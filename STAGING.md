@@ -57,8 +57,10 @@ module.exports = { apps: [{
 }] }
 ```
 
-Do **not** add the SendGrid, HubSpot or Stripe keys here. The test site doesn't need
-them, so it can't send real email or take real payments.
+Do **not** add the SendGrid or HubSpot keys, or any **live** Stripe key, here. To try
+card payments on the test site, add Stripe **test** keys only (`STRIPE_SECRET_KEY=sk_test_…`,
+`STRIPE_PUBLISHABLE_KEY=pk_test_…`); test cards like 4242 4242 4242 4242 never charge
+anyone. See STRIPE_INTEGRATION_TODO.md.
 
 ```bash
 sudo -u ile pm2 start /var/www/webroot/ile-test/ecosystem.config.cjs && sudo -u ile pm2 save

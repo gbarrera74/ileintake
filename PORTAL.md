@@ -175,7 +175,8 @@ Set these environment variables for the `ile` app, then deploy:
 | `PORTAL_DATA_DIR` | A folder **outside** the app directory, writable only by the `ile` user (`chmod 700`), e.g. `/var/www/webroot/ile/portal-data`. Back it up — it holds payment records, medical details and passport copies of minors, so keep backups encrypted and access limited. |
 | `PORTAL_ENCRYPTION_KEY` | Encrypts the data and uploads. Generate once with `openssl rand -base64 32`. **Required. Save a copy in the office password manager — without it the data can't be read.** |
 | `SENDGRID_API_KEY` | Already used by the application form; sign-in emails use it too. |
-| `STRIPE_SECRET_KEY` | Optional. `sk_live_…` to turn on "Pay online". Leave unset to hide it. |
+| `STRIPE_SECRET_KEY` | Optional. `sk_live_…` to turn on "Pay online" (with the key below). Leave unset to hide it. See STRIPE_INTEGRATION_TODO.md. |
+| `STRIPE_PUBLISHABLE_KEY` | With Stripe: the matching `pk_live_…`. It's public by design; the embedded card form needs it. |
 | `STRIPE_WEBHOOK_SECRET` | With Stripe: in the Stripe dashboard add a webhook to `https://irishlifeexperience.com/api/stripe/webhook/` for `checkout.session.completed`, and paste its `whsec_…` here. |
 
 ## Each year

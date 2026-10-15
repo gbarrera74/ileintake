@@ -1,7 +1,8 @@
 import Link from 'next/link'
 import { isGuardian, paidTotal, balance, scheduleStatus, daysUntil, isoToday, money } from '@/lib/portal/store'
-import { stripeEnabled } from '@/lib/portal/stripe'
-import { signOut, payOnline } from '@/lib/portal/actions'
+import { stripeEnabled, publishableKey } from '@/lib/portal/stripe'
+import PayOnline from './PayOnline'
+import { signOut } from '@/lib/portal/actions'
 import { parts } from '@/lib/program'
 import type { Enrollment, Trip } from '@/lib/portal/types'
 
@@ -109,17 +110,14 @@ export default function FamilyDashboard({ enrollment, trip, siblings = [], email
               ))}
             </ul>
             {due > 0 && stripeEnabled() && !preview && (
-              <form action={payOnline} className="ilpo-payform">
-                <input type="hidden" name="enrollmentId" value={enrollment.id} />
-                <fieldset>
-                  <legend>Pay online by card</legend>
-                  {nextDue && nextDue.remaining < due && (
-                    <label><input type="radio" name="amount" value="next" defaultChecked /> Next payment — {money(nextDue.remaining)}</label>
-                  )}
-                  <label><input type="radio" name="amount" value="balance" defaultChecked={!nextDue || nextDue.remaining >= due} /> Full balance — {money(due)}</label>
-                </fieldset>
-                <button type="submit" className="ile-btn ile-btn--primary">Pay securely with Stripe</button>
-              </form>
+              <PayOnline
+                enrollmentId={enrollment.id}
+                publishableKey={publishableKey()}
+                options={[
+                  ...(nextDue && nextDue.remaining < due ? [{ value: 'next' as const, label: `Next payment — ${money(nextDue.remaining)}` }] : []),
+                  { value: 'balance' as const, label: `Full balance — ${money(due)}` },
+                ]}
+              />
             )}
             {due > 0 && (
               <p className="ilpo-small">Prefer to pay by check? Make it payable to the Irish Life Experience and {trip.mailingAddress ? <>mail it to {trip.mailingAddress.split('\n').join(', ')}.</> : 'call 855-IRISH-LIFE or email info@irishlifeexperience.com for the mailing address.'} Checks appear here once received.</p>

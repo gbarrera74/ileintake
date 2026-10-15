@@ -2,21 +2,28 @@ import 'server-only'
 import { createHmac, timingSafeEqual } from 'crypto'
 import { update, newId } from './store'
 
-// Online card payments through Stripe Checkout, called over its REST API (no SDK).
+// Online card payments through Stripe Checkout's embedded form (configured in
+// Checkout Studio), called over its REST API (no SDK). The form itself renders
+// on the family dashboard; see app/portal/PayOnline.tsx.
 //
 // Server environment:
-//   STRIPE_SECRET_KEY      sk_live_… (or sk_test_… while testing)
-//   STRIPE_WEBHOOK_SECRET  whsec_… for the endpoint /api/stripe/webhook/
+//   STRIPE_SECRET_KEY       sk_live_… (or sk_test_… while testing)
+//   STRIPE_PUBLISHABLE_KEY  pk_live_… (or pk_test_…), handed to the browser for the form
+//   STRIPE_WEBHOOK_SECRET   whsec_… for the endpoint /api/stripe/webhook/
 //
-// Without STRIPE_SECRET_KEY the dashboard simply hides "Pay online".
+// Without both keys the dashboard simply hides "Pay online".
 
 const KEY = process.env.STRIPE_SECRET_KEY
-export const stripeEnabled = () => Boolean(KEY)
+export const publishableKey = () => process.env.STRIPE_PUBLISHABLE_KEY ?? ''
+export const stripeEnabled = () => Boolean(KEY && publishableKey())
+
+// Required for the embedded checkout form (ui_mode "form").
+const API_VERSION = '2026-03-25.dahlia; custom_checkout_payment_form_preview=v1'
 
 async function stripe(path: string, init: { method?: string; form?: Record<string, string> } = {}) {
   const res = await fetch(`https://api.stripe.com/v1/${path}`, {
     method: init.method ?? (init.form ? 'POST' : 'GET'),
-    headers: { Authorization: `Bearer ${KEY}`, 'Content-Type': 'application/x-www-form-urlencoded' },
+    headers: { Authorization: `Bearer ${KEY}`, 'Content-Type': 'application/x-www-form-urlencoded', 'Stripe-Version': API_VERSION },
     body: init.form ? new URLSearchParams(init.form) : undefined,
     signal: AbortSignal.timeout(15_000),
   })
@@ -34,6 +41,18 @@ export async function createCheckout(opts: {
 }): Promise<string> {
   const s = await stripe('checkout/sessions', {
     form: {
+      // Checkout Studio settings
+      ui_mode: 'form',
+      billing_address_collection: 'auto',
+      'phone_number_collection[enabled]': 'false',
+      'automatic_tax[enabled]': 'false',
+      submit_type: 'auto',
+      'name_collection[individual][enabled]': 'true',
+      'name_collection[individual][optional]': 'true',
+      'name_collection[business][enabled]': 'true',
+      'name_collection[business][optional]': 'true',
+      integration_identifier: 'custom_embedded_web_0001',
+      // One-time payment of the amount the family chose, linked to the student
       mode: 'payment',
       customer_email: opts.email,
       'line_items[0][quantity]': '1',
@@ -42,11 +61,11 @@ export async function createCheckout(opts: {
       'line_items[0][price_data][product_data][name]': `Irish Life Experience — payment for ${opts.studentName}`,
       'metadata[enrollmentId]': opts.enrollmentId,
       'payment_intent_data[metadata][enrollmentId]': opts.enrollmentId,
-      success_url: `${opts.origin}/portal/?s=${opts.enrollmentId}&paid={CHECKOUT_SESSION_ID}`,
-      cancel_url: `${opts.origin}/portal/?s=${opts.enrollmentId}`,
+      // The embedded form sends the family back here after paying; the page records the payment.
+      return_url: `${opts.origin}/portal/?s=${opts.enrollmentId}&paid={CHECKOUT_SESSION_ID}`,
     },
   })
-  return s.url as string
+  return s.client_secret as string
 }
 
 /** Records a completed Checkout Session as a payment. Safe to call more than once. */

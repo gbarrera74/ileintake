@@ -1,0 +1,37 @@
+import { NextRequest, NextResponse } from 'next/server'
+import { SITE_URL } from '@/lib/seo/site'
+import { sessionEmail, isFamilyOf } from '@/lib/portal/session'
+import { read, balance, scheduleStatus } from '@/lib/portal/store'
+import { createCheckout, stripeEnabled } from '@/lib/portal/stripe'
+
+export const runtime = 'nodejs'
+export const dynamic = 'force-dynamic'
+
+// Creates a Checkout Session for the embedded payment form and returns its client secret.
+// Only a signed-in family member can pay, only towards their own student, and never more than is owed.
+export async function POST(req: NextRequest) {
+  const email = await sessionEmail('family')
+  if (!email || !stripeEnabled()) return NextResponse.json({ error: 'Not available' }, { status: 403 })
+  const { enrollmentId, amount: choice } = (await req.json().catch(() => ({}))) as { enrollmentId?: string; amount?: string }
+  const e = (await read()).enrollments.find((x) => x.id === enrollmentId)
+  if (!e || !isFamilyOf(email, e)) return NextResponse.json({ error: 'Not found' }, { status: 404 })
+
+  const due = balance(e)
+  const nextDue = scheduleStatus(e).find((s) => s.remaining > 0)?.remaining ?? due
+  const amount = choice === 'next' ? nextDue : due
+  if (amount < 100) return NextResponse.json({ error: 'Nothing to pay' }, { status: 400 })
+
+  try {
+    const client_secret = await createCheckout({
+      enrollmentId: e.id,
+      studentName: `${e.student.firstName} ${e.student.lastName}`,
+      amountCents: amount,
+      email,
+      origin: process.env.NODE_ENV === 'production' ? SITE_URL : req.nextUrl.origin,
+    })
+    return NextResponse.json({ client_secret })
+  } catch (err) {
+    console.error('[portal] checkout session failed', (err as Error).message)
+    return NextResponse.json({ error: 'Payment is unavailable right now' }, { status: 502 })
+  }
+}
