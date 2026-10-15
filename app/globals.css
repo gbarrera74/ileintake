@@ -852,7 +852,6 @@ select.ilm-input { appearance: none; -webkit-appearance: none; cursor: pointer;
     linear-gradient(160deg, var(--ile-green-900) 0%, var(--ile-forest) 100%);
 }
 .ilp-hero-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; }
-.ilp-hero-ext { display: none; }
 .ilp-hero--photo::after {
   content: ''; position: absolute; inset: 0; z-index: 1;
   background: linear-gradient(180deg, rgba(12,40,18,0.78) 0%, rgba(12,40,18,0.62) 60%, rgba(12,40,18,0.80) 100%);
@@ -1739,33 +1738,12 @@ select.ilm-input { appearance: none; -webkit-appearance: none; cursor: pointer;
   .ilpf-hero .ilp-hero-img { width: max(100%, calc(73vw + 610px)) !important; max-width: none; right: auto !important; object-position: 0% 78%; }
 }
 
-/* Programs hero: on wider screens the text sits on green at left and the photo fills the right,
-   zoomed out enough to show the whole castle and the students from the waist up. */
+/* Programs hero: standard height, with the photo shifted so the students' faces sit near the bottom,
+   below the text, with Kilkenny Castle behind it. */
 .ilpg-hero .ilp-hero-img { object-position: 50% 30%; }
 @media (min-width: 900px) {
-  .ilpg-hero .ilp-hero-img { object-position: 50% 80%; }
-  /* Keep the standard hero height: a slightly smaller title in a wider text column. */
-  .ilpg-hero .ilp-hero-inner { padding-top: calc(var(--ile-header-h) + 8px); padding-bottom: 36px; }
-  .ilpg-hero .ilp-hero-inner > * { max-width: 600px; }
-  .ilpg-hero h1 { font-size: clamp(30px, 3vw, 44px); }
-  .ilpg-hero .ilp-hero-sub { font-size: 16px; line-height: 1.6; }
-  .ilpg-hero.ilp-hero--split .ilp-hero-img { left: 46% !important; width: 54% !important; -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 14%); mask-image: linear-gradient(90deg, transparent 0%, #000 14%); }
-  /* The left panel is the photo itself carrying on: a mirrored copy of the photo, stretched out from
-     its left edge, so the sky, trees and lawn line up across the join. A blur that fades out to the
-     right then melts the join away, so it reads as one picture, under a light neutral shade. */
-  .ilpg-hero .ilp-hero-ext {
-    display: block; left: 46% !important; width: 54% !important; object-position: 50% 80%; z-index: 0;
-    transform-origin: 0 50%; transform: scaleX(-10); filter: blur(10px) saturate(1.9) brightness(1.03);
-  }
-  .ilpg-hero.ilp-hero--split::before {
-    content: ''; position: absolute; top: 0; bottom: 0; left: 0; width: 66%; z-index: 1; pointer-events: none;
-    -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
-    -webkit-mask-image: linear-gradient(90deg, #000 74%, transparent 100%); mask-image: linear-gradient(90deg, #000 74%, transparent 100%);
-  }
-  .ilpg-hero.ilp-hero--split::after { background: linear-gradient(90deg, rgba(14,24,16,0.34) 0%, rgba(14,24,16,0.26) 40%, rgba(16,20,18,0.1) 52%, rgba(16,20,18,0) 62%); }
-  .ilpg-hero h1, .ilpg-hero .ilp-hero-sub, .ilpg-hero .ile-eyebrow, .ilpg-hero .ilp-breadcrumb { text-shadow: 0 1px 3px rgba(10,30,12,0.55), 0 2px 18px rgba(10,30,12,0.5); }
+  .ilpg-hero .ilp-hero-img { object-position: 50% min(0px, calc(max(56vh, 475px) - 100px - 33vw)); }
 }
-
 
 /* ── Tours page: photo mosaic of the marquee days ── */
 .ilt-mosaic {

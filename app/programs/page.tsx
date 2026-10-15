@@ -62,8 +62,6 @@ export default function ProgramsPage() {
         subtitle="The Irish Life Experience is an all-inclusive summer study-abroad program that immerses North American high schoolers in the culture, history, and warmth of Ireland."
         image="/images/programs-hero-kilkenny-castle.jpg"
         lightOverlay
-        split
-        extend
         className="ilpg-hero"
         breadcrumb={[{ label: 'The Program' }]}
       />

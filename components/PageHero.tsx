@@ -15,7 +15,6 @@ export default function PageHero({
   textLow = false,
   textLeft = false,
   split = false,
-  extend = false,
   className,
 }: {
   eyebrow?: string
@@ -33,16 +32,11 @@ export default function PageHero({
   textLeft?: boolean
   /** On wider screens, put the text on solid green at left and the photo on the right half, blended in. Good for smaller or centred photos. */
   split?: boolean
-  /** With split: fill the left panel with the photo itself, mirrored and softened, so the two halves read as one picture. */
-  extend?: boolean
   /** Extra class for page-specific hero tweaks. */
   className?: string
 }) {
   return (
     <section className={`ilp-hero${image ? ' ilp-hero--photo' : ''}${photoTop ? ' ilp-hero--photo-top' : ''}${lightOverlay ? ' ilp-hero--light' : ''}${textLow ? ' ilp-hero--text-low' : ''}${textLeft || split ? ' ilp-hero--text-left' : ''}${split ? ' ilp-hero--split' : ''}${className ? ` ${className}` : ''}`}>
-      {image && extend && (
-        <Image className="ilp-hero-ext" src={image} alt="" aria-hidden="true" fill sizes="100vw" style={{ objectFit: 'cover' }} />
-      )}
       {image && (
         <Image
           className="ilp-hero-img"
