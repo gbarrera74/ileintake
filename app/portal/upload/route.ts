@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { portalUrl } from '@/lib/portal/url'
 import { sessionEmail, isFamilyOf } from '@/lib/portal/session'
-import { read, update, newId } from '@/lib/portal/store'
+import { read, update, newId, syncContracts } from '@/lib/portal/store'
 import { checkFile, saveUpload } from '@/lib/portal/files'
 import type { UploadKind } from '@/lib/portal/types'
 import { audit } from '@/lib/portal/audit'
@@ -32,7 +32,7 @@ export async function POST(req: NextRequest) {
   const e = data.enrollments.find((x) => x.id === enrollmentId)
   if (!e || !isFamilyOf(email, e) || !KINDS.includes(kind)) return back('Something went wrong. Please try again.')
   const trip = data.trips.find((t) => t.id === e.tripId) ?? data.trips[0]
-  if (kind === 'form' && !trip.forms.some((f) => f.id === formId)) return back('That form is no longer listed.')
+  if (kind === 'form' && !trip.forms.some((f) => f.id === formId && f.returnBy !== 'mail')) return back('That form is no longer listed.')
 
   const checked = await checkFile(fd.get('file') as File | null, kind === 'photo')
   if (typeof checked === 'string') return back(checked)
@@ -51,11 +51,7 @@ export async function POST(req: NextRequest) {
     }
     if (kind === 'passport') tick('passport')
     if (kind === 'insurance') tick('insurance')
-    if (kind === 'form') {
-      const t = d.trips.find((x) => x.id === en.tripId) ?? d.trips[0]
-      const required = t.forms.filter((f) => f.required)
-      if (required.length && required.every((f) => en.uploads!.some((u) => u.kind === 'form' && u.formId === f.id))) tick('contracts')
-    }
+    if (kind === 'form') syncContracts(en, d.trips.find((x) => x.id === en.tripId) ?? d.trips[0])
   })
   await audit(email, 'uploaded document', `${e.student.firstName} ${e.student.lastName}`, `${kind}: ${checked.fileName}`)
   return back('Uploaded — thank you!', true)

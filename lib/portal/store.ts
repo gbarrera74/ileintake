@@ -90,9 +90,9 @@ function seedTrip(): Trip {
   }
 }
 
-type BuiltinForm = { id: string; title: string; description?: string; file: string; required?: boolean }
+type BuiltinForm = { id: string; title: string; description?: string; file: string; required?: boolean; returnBy?: 'upload' | 'mail'; notarize?: boolean }
 const BUILTIN_FORMS: FormTemplate[] = (builtinForms as BuiltinForm[]).map((f) => ({
-  id: `builtin-${f.id}`, title: f.title, description: f.description, fileName: f.file, required: f.required ?? true,
+  id: `builtin-${f.id}`, title: f.title, description: f.description, fileName: f.file, required: f.required ?? true, returnBy: f.returnBy, notarize: f.notarize,
   mime: f.file.toLowerCase().endsWith('.pdf') ? 'application/pdf' : f.file.toLowerCase().endsWith('.png') ? 'image/png' : 'image/jpeg',
   builtin: f.file,
 }))
@@ -171,3 +171,18 @@ export const emailsFor = (e: Enrollment) =>
   [...e.guardians.map((g) => g.email), e.student.email].filter(Boolean).map((x) => x!.toLowerCase())
 
 export const isGuardian = (e: Enrollment, email: string) => e.guardians.some((g) => g.email.toLowerCase() === email)
+
+/** Accepted students can use the dashboard; withdrawn ones keep their records but lose access. */
+export const isActive = (e: Enrollment) => e.status !== 'withdrawn'
+
+/** Has the family returned this form? Mail-in forms count once the office has the original. */
+export const formDone = (e: Enrollment, f: FormTemplate) =>
+  f.returnBy === 'mail' ? Boolean(e.originals?.[f.id]) : (e.uploads ?? []).some((u) => u.kind === 'form' && u.formId === f.id)
+
+/** Ticks "Signed contracts" once every required form is back (uploaded, or original received by mail). */
+export function syncContracts(e: Enrollment, trip: Trip) {
+  const required = trip.forms.filter((f) => f.required)
+  const c = e.checklist.find((x) => x.key === 'contracts')
+  if (c && !c.done && required.length && required.every((f) => formDone(e, f))) { c.done = true; c.doneAt = new Date().toISOString().slice(0, 10) }
+}
+

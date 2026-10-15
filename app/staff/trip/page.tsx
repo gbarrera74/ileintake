@@ -23,7 +23,7 @@ export default async function EditTrip({ searchParams }: { searchParams: Promise
 
       <section className="ilpo-card ilpo-form" id="forms">
         <h2>Blank ILE forms</h2>
-        <p className="ilpo-small" style={{ marginTop: 0 }}>Families download these from their dashboard, fill them in and upload them back. When every <em>required</em> form is back, their &ldquo;Signed contracts&rdquo; checklist item ticks itself.</p>
+        <p className="ilpo-small" style={{ marginTop: 0 }}>Families download these from their dashboard (and get them attached to their welcome email). Most are filled in and uploaded back; forms we need the <em>original</em> of, like the notarized parent release, are mailed to the office instead and you tick them off when they arrive. When every <em>required</em> form is back, the family&apos;s &ldquo;Signed contracts&rdquo; checklist item ticks itself.</p>
         {formOk && <div className="ilpo-success">Form added — families can download it now.</div>}
         {formErr && <div className="ilpo-alert">{formErr}</div>}
         {t.forms.length > 0 && (
@@ -32,7 +32,7 @@ export default async function EditTrip({ searchParams }: { searchParams: Promise
               {t.forms.map((f) => (
                 <tr key={f.id}>
                   <td><strong>{f.title}</strong>{f.description ? <><br /><span className="ilpo-small">{f.description}</span></> : null}</td>
-                  <td>{f.required ? 'Required' : 'Optional'}</td>
+                  <td>{f.required ? 'Required' : 'Optional'}<br /><span className="ilpo-small">{f.returnBy === 'mail' ? `Mail original${f.notarize ? ', notarized' : ''}` : 'Upload'}</span></td>
                   <td><a href={`/portal/form/${f.id}/`}>{f.fileName}</a></td>
                   <td><form action={deleteForm}><input type="hidden" name="formId" value={f.id} /><button type="submit" className="ilpo-linkbtn">Remove</button></form></td>
                 </tr>
@@ -44,7 +44,14 @@ export default async function EditTrip({ searchParams }: { searchParams: Promise
           <div className="ilpo-form-grid">
             <label>Form title<input name="title" className="ilm-input" required placeholder="e.g. Medical Consent & Release" /></label>
             <label>Blank form (PDF)<input name="file" type="file" required accept="application/pdf,image/jpeg,image/png" /></label>
-            <label className="ilpo-span2">Short instructions (optional)<input name="description" className="ilm-input" placeholder="e.g. Signed by a parent and the student" /></label>
+            <label className="ilpo-span2">Short instructions (optional)<input name="description" className="ilm-input" placeholder="e.g. To be completed and signed by your child's doctor" /></label>
+            <label className="ilpo-span2">How families return it
+              <select name="returnBy" className="ilm-input" defaultValue="upload">
+                <option value="upload">Fill in and upload to the dashboard</option>
+                <option value="mail-notarized">Sign in front of a notary and mail us the original</option>
+                <option value="mail">Sign and mail us the original (no notary)</option>
+              </select>
+            </label>
           </div>
           <label className="ilpo-consent"><input type="checkbox" name="required" defaultChecked /> <span>Required for every student</span></label>
           <button type="submit" className="ile-btn ile-btn--primary">Add form</button>
@@ -56,6 +63,7 @@ export default async function EditTrip({ searchParams }: { searchParams: Promise
           <label className="ilpo-span2">Trip name<input name="name" className="ilm-input" defaultValue={t.name} /></label>
           <label>Departs<input name="departs" type="date" className="ilm-input" defaultValue={t.departs} /></label>
           <label>Returns<input name="returns" type="date" className="ilm-input" defaultValue={t.returns} /></label>
+          <label className="ilpo-span2">Office mailing address (for checks and original forms; shown on dashboards and in the welcome email)<textarea name="mailingAddress" className="ilm-input" rows={3} defaultValue={t.mailingAddress ?? ''} placeholder={'Irish Life Experience\nStreet address\nCity, State ZIP'} /></label>
           <label className="ilpo-span2">Announcement banner (shown at the top of every dashboard; leave blank for none)<textarea name="announcements" className="ilm-input" rows={2} defaultValue={t.announcements} /></label>
           <label className="ilpo-span2">Outbound flight<textarea name="outboundFlight" className="ilm-input" rows={2} defaultValue={t.outboundFlight} /></label>
           <label className="ilpo-span2">Return flight<textarea name="returnFlight" className="ilm-input" rows={2} defaultValue={t.returnFlight} /></label>

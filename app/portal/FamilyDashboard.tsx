@@ -121,7 +121,7 @@ export default function FamilyDashboard({ enrollment, trip, siblings = [], email
               </form>
             )}
             {due > 0 && (
-              <p className="ilpo-small">Prefer to pay by check? Make it payable to the Irish Life Experience and call 855-IRISH-LIFE or email info@irishlifeexperience.com for the mailing address. Checks appear here once received.</p>
+              <p className="ilpo-small">Prefer to pay by check? Make it payable to the Irish Life Experience and {trip.mailingAddress ? <>mail it to {trip.mailingAddress.split('\n').join(', ')}.</> : 'call 855-IRISH-LIFE or email info@irishlifeexperience.com for the mailing address.'} Checks appear here once received.</p>
             )}
             {enrollment.payments.length > 0 && (
               <details className="ilpo-history">

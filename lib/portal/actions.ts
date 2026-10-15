@@ -6,10 +6,12 @@ import { revalidatePath } from 'next/cache'
 import { SITE_URL } from '@/lib/seo/site'
 import { testMode } from './testmode'
 import { sampleEnrollments } from './sample'
-import { update, read, newId, defaultSchedule, DEFAULT_CHECKLIST, balance, scheduleStatus } from './store'
+import { update, read, newId, defaultSchedule, DEFAULT_CHECKLIST, balance, scheduleStatus, isActive, syncContracts } from './store'
 import { normEmail, allowed, createLoginToken, endSession, requireStaff, requireFamily, isFamilyOf, type Scope } from './session'
-import { removeUpload, removeForm, removeAllUploads } from './files'
-import { sendLoginEmail } from './email'
+import { removeUpload, removeForm, removeAllUploads, readFormFile } from './files'
+import { sendLoginEmail, sendEmail, type Attachment } from './email'
+import { buildWelcome, type WelcomeFor } from './welcome'
+import { audit } from './audit'
 import { createCheckout, stripeEnabled } from './stripe'
 import type { PaymentMethod } from './types'
 
@@ -113,7 +115,7 @@ function parseGuardians(fd: FormData) {
 }
 
 export async function createEnrollment(fd: FormData) {
-  await requireStaff()
+  const staff = await requireStaff()
   const data = await read()
   const tripId = data.trips[0].id
   const price = cents(str(fd, 'price') || '6550')
@@ -128,11 +130,110 @@ export async function createEnrollment(fd: FormData) {
       schedule: defaultSchedule(price),
       payments: [],
       checklist: DEFAULT_CHECKLIST.map((c) => ({ ...c, done: c.key === 'application' })),
+      status: 'accepted',
       createdAt: new Date().toISOString(),
     })
     return id
   })
-  redirect(`/staff/students/${id}/`)
+  const welcome = fd.get('sendWelcome') === 'on' ? `?welcome=${await deliverWelcome(id, staff)}` : ''
+  redirect(`/staff/students/${id}/${welcome}`)
+}
+
+// ── Acceptance & welcome email ──
+
+const WELCOME_LINK_MINUTES = 7 * 24 * 60
+const MAX_ATTACH = 15 * 1024 * 1024
+
+/** Emails each guardian (and the student, without payment details) their welcome pack with their own sign-in link. */
+async function deliverWelcome(id: string, staff: string): Promise<'sent' | 'test' | 'error' | 'none'> {
+  const data = await read()
+  const e = data.enrollments.find((x) => x.id === id)
+  if (!e || !isActive(e)) return 'none'
+  const trip = data.trips.find((t) => t.id === e.tripId) ?? data.trips[0]
+  const to: WelcomeFor[] = [
+    ...e.guardians.filter((g) => g.email).map((g) => ({ name: g.name, email: g.email, isStudent: false })),
+    ...(e.student.email ? [{ name: e.student.firstName, email: e.student.email, isStudent: true }] : []),
+  ]
+  if (!to.length) return 'none'
+
+  const attachments: Attachment[] = []
+  let total = 0
+  for (const f of trip.forms) {
+    try {
+      const content = await readFormFile(f)
+      if (total + content.length > MAX_ATTACH) continue // too big to attach; it's on the dashboard
+      attachments.push({ filename: f.fileName, type: f.mime, content })
+      total += content.length
+    } catch { /* missing file: families can still download it from the dashboard */ }
+  }
+  const attached = trip.forms.filter((f) => attachments.some((a) => a.filename === f.fileName)).map((f) => f.title)
+
+  let result: 'sent' | 'test' | 'error' = testMode() ? 'test' : 'sent'
+  if (!testMode()) {
+    const base = await origin()
+    for (const r of to) {
+      const link = `${base}/portal/verify/?t=${await createLoginToken('family', r.email, WELCOME_LINK_MINUTES)}`
+      const msg = buildWelcome(e, trip, r, link, { stripe: stripeEnabled(), attached })
+      try {
+        await sendEmail({ to: r.email, ...msg, attachments: r.isStudent ? undefined : attachments })
+      } catch (err) {
+        console.error('[portal] welcome email failed', (err as Error).message)
+        result = 'error'
+      }
+    }
+  }
+  if (result !== 'error') {
+    await update((d) => { const x = d.enrollments.find((y) => y.id === id); if (x) x.welcomeSentAt = new Date().toISOString() })
+  }
+  await audit(staff, result === 'error' ? 'welcome email failed' : 'sent welcome email', `${e.student.firstName} ${e.student.lastName}`, to.map((r) => r.email).join(', '))
+  return result
+}
+
+export async function sendWelcomeEmail(fd: FormData) {
+  const staff = await requireStaff()
+  const id = str(fd, 'id')
+  const result = await deliverWelcome(id, staff)
+  revalidatePath('/staff', 'layout')
+  redirect(`/staff/students/${id}/?welcome=${result}`)
+}
+
+/** Accepted ↔ withdrawn. Withdrawn families can't sign in; nothing is deleted. */
+export async function setStatus(fd: FormData) {
+  const staff = await requireStaff()
+  const id = str(fd, 'id')
+  const status = str(fd, 'status') === 'withdrawn' ? 'withdrawn' : 'accepted'
+  const name = await update((d) => {
+    const e = d.enrollments.find((x) => x.id === id)
+    if (!e) return ''
+    e.status = status
+    e.statusChangedAt = new Date().toISOString()
+    return `${e.student.firstName} ${e.student.lastName}`
+  })
+  if (name) await audit(staff, status === 'withdrawn' ? 'marked withdrawn' : 'restored to accepted', name)
+  revalidatePath('/portal', 'layout')
+  revalidatePath('/staff', 'layout')
+  redirect(`/staff/students/${id}/?status=${status}`)
+}
+
+/** Mail-in forms: staff tick off the signed original when it arrives at the office. */
+export async function setOriginalReceived(fd: FormData) {
+  const staff = await requireStaff()
+  const id = str(fd, 'id')
+  const formId = str(fd, 'formId')
+  const received = str(fd, 'received') === '1'
+  const name = await update((d) => {
+    const e = d.enrollments.find((x) => x.id === id)
+    if (!e) return ''
+    e.originals ??= {}
+    if (received) e.originals[formId] = isoDate(str(fd, 'date')) || new Date().toISOString().slice(0, 10)
+    else delete e.originals[formId]
+    syncContracts(e, d.trips.find((t) => t.id === e.tripId) ?? d.trips[0])
+    return `${e.student.firstName} ${e.student.lastName}`
+  })
+  if (name) await audit(staff, received ? 'marked original received' : 'unmarked original', name, formId)
+  revalidatePath('/portal', 'layout')
+  revalidatePath('/staff', 'layout')
+  redirect(`/staff/students/${id}/#documents`)
 }
 
 export async function saveEnrollment(fd: FormData) {
@@ -216,6 +317,7 @@ export async function saveTrip(fd: FormData) {
     t.outboundFlight = str(fd, 'outboundFlight')
     t.returnFlight = str(fd, 'returnFlight')
     t.announcements = str(fd, 'announcements')
+    t.mailingAddress = str(fd, 'mailingAddress') || undefined
     t.itinerary = lines('itinerary').map(cells).map(([date, base, title, ...rest]) => ({
       date: isoDate(date ?? '') || t.departs, base: base ?? '', title: title ?? '', details: rest.join(' | ') || undefined,
     }))

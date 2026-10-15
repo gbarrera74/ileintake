@@ -24,6 +24,7 @@ export type Trip = {
   announcements: string // shown at the top of every dashboard on this trip (blank = none)
   forms: FormTemplate[] // blank ILE forms families download, fill in and upload back
   hiddenForms?: string[] // ids of built-in forms staff have removed
+  mailingAddress?: string // where families mail checks and original (notarized) forms
 }
 
 /** A blank form staff upload once per trip (e.g. Medical Consent, Code of Conduct). */
@@ -34,6 +35,10 @@ export type FormTemplate = {
   fileName: string // original name, used for the download
   mime: string
   required: boolean
+  /** How families return it: upload a scan (default) or mail the signed original to the ILE office. */
+  returnBy?: 'upload' | 'mail'
+  /** Mail-in forms only: must be signed in front of a notary. */
+  notarize?: boolean
   builtin?: string // file name in content/portal-forms/ for forms shipped with the site
 }
 
@@ -97,6 +102,13 @@ export type Enrollment = {
   roommateNotes?: string // anything personal to show the family (room, dietary note acknowledged…)
   uploads?: Upload[]
   medical?: Medical
+  /** Accepted students (the default) can use the dashboard. Withdrawn ones can't sign in, but their records are kept. */
+  status?: 'accepted' | 'withdrawn'
+  statusChangedAt?: string
+  /** When the acceptance & welcome email last went out. */
+  welcomeSentAt?: string
+  /** Mail-in forms: formId → date the office received the signed original. */
+  originals?: Record<string, string>
   createdAt: string
 }
 

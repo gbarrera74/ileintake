@@ -48,6 +48,26 @@ and land on **/staff/**:
   alerts), search, and one row per student with payments, next installment,
   missing documents and medical alerts (allergies, medication, conditions,
   passport expiring too soon).
+- **Accepted only:** a family can sign in only once staff add the student
+  (*Add an accepted student*). Applicants who haven't been accepted aren't in
+  the system, so no link is ever sent to them. Each student has a status:
+  **Accepted** or **Withdrawn**. *Mark as withdrawn* ends the family's access
+  straight away (open sessions included) but keeps their payments, forms and
+  files; *Restore to accepted* turns it back on. Withdrawn students sit under
+  their own filter and don't count in the totals or the travel roster.
+- **Welcome email:** ticking *Email the family their acceptance & welcome
+  pack* when adding a student (or *Send welcome email* on their page) emails
+  each parent their own sign-in button (works once within 7 days), every form
+  with instructions, the blank forms as attachments, where to mail originals,
+  the payment schedule and how to pay, and key dates. A student email gets a
+  shorter version without payments. *Preview welcome email* shows exactly what
+  goes out. The test site never sends it.
+- **Forms returned by mail:** when adding a blank form, choose how families
+  return it: upload, or mail the original (optionally notarized), e.g. the
+  parent release. Mail-in forms show the office mailing address on the
+  family's dashboard; staff tick *Mark received* under *Originals by mail*
+  when the paper arrives. Set the address once under *Trip → Office mailing
+  address*; it's also used for checks.
 - **Payments:** every payment received, totals by method and by month, and
   every installment still to come with how many days until (or past) due.
 - **Trip, forms & itinerary:** blank forms, dates, flights, itinerary, packing
@@ -113,9 +133,11 @@ download the CSVs, check the access log.
    - Add the environment variables below to the `ile` pm2 app and restart it.
    - Set up nightly backups of the data folder.
 2. **Merge the pull request** and run `deploy-ile`, then `node scripts/warm-images.mjs`.
-3. **Staff:** sign in at /login/?as=staff, open *Trip, forms & itinerary* and fill in
-   the itinerary, flights and contacts (the blank forms are already there).
-4. **Add students** as they're accepted (or send the office a spreadsheet to import).
+3. **Staff:** sign in at /login/?as=staff, open *Trip, forms & itinerary*, fill in
+   the itinerary, flights, contacts and **office mailing address**, and upload the
+   blank forms (parent release: *mail the original, notarized*; medical form:
+   *upload*).
+4. **Add students** as they're accepted, with *welcome email* ticked.
 5. **Test with one real family** (or a staff member's own email as a pretend
    parent), then email all families: "Sign in at irishlifeexperience.com → Login."
 6. **Update the privacy policy** to cover the medical, passport and photo

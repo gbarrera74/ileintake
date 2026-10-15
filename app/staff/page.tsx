@@ -21,12 +21,13 @@ export default async function AdminHome({ searchParams }: { searchParams: Promis
   const today = isoToday()
   const rows = data.enrollments.map((e) => studentRow(e, data.trips.find((t) => t.id === e.tripId) ?? trip, today)).sort((a, b) => a.sortName.localeCompare(b.sortName))
   const shown = applyFilter(rows, filter, q)
+  const active = rows.filter((r) => r.active)
 
-  const sum = (fn: (r: (typeof rows)[number]) => number) => rows.reduce((s, r) => s + fn(r), 0)
+  const sum = (fn: (r: (typeof rows)[number]) => number) => active.reduce((s, r) => s + fn(r), 0)
   const totalPrice = sum((r) => r.price)
   const collected = sum((r) => r.paid)
   const outstanding = sum((r) => r.balance)
-  const pastDue = rows.filter((r) => r.isOverdue)
+  const pastDue = active.filter((r) => r.isOverdue)
   const dueSoon = sum((r) => (r.next && r.next.state !== 'overdue' && daysUntil(r.next.due, today) <= 30 ? r.next.remaining : 0))
   const count = (k: FilterKey) => applyFilter(rows, k).length
   const toGo = daysUntil(trip.departs, today)
@@ -38,7 +39,7 @@ export default async function AdminHome({ searchParams }: { searchParams: Promis
       <header className="ilad-head">
         <div>
           <h1 className="ilpo-h1">{trip.name}</h1>
-          <p className="ilpo-muted">{rows.length} students · {toGo > 0 ? `${toGo} days until departure` : toGo === 0 ? 'Departs today' : 'Trip underway or complete'}</p>
+          <p className="ilpo-muted">{active.length} students{rows.length > active.length ? ` (+${rows.length - active.length} withdrawn)` : ''} · {toGo > 0 ? `${toGo} days until departure` : toGo === 0 ? 'Departs today' : 'Trip underway or complete'}</p>
         </div>
         <div className="ilad-head-actions">
           {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- file download; Link would prefetch it */}
@@ -53,8 +54,8 @@ export default async function AdminHome({ searchParams }: { searchParams: Promis
         <div><span>Outstanding</span><strong>{money(outstanding)}</strong><em>{count('owing')} families with a balance</em></div>
         <div className={pastDue.length ? 'is-bad' : ''}><span>Past due</span><strong>{money(sum((r) => r.overdueAmount))}</strong><em>{pastDue.length} {pastDue.length === 1 ? 'family' : 'families'}</em></div>
         <div><span>Due in the next 30 days</span><strong>{money(dueSoon)}</strong><em>Upcoming installments</em></div>
-        <div><span>Documents complete</span><strong>{rows.length - count('docs')}/{rows.length}</strong><em>Forms, passport, photo, insurance</em></div>
-        <div><span>Medical info in</span><strong>{rows.length - count('medical')}/{rows.length}</strong><em>{count('alerts')} with alerts to review</em></div>
+        <div><span>Documents complete</span><strong>{active.length - count('docs')}/{active.length}</strong><em>Forms, passport, photo, insurance</em></div>
+        <div><span>Medical info in</span><strong>{active.length - count('medical')}/{active.length}</strong><em>{count('alerts')} with alerts to review</em></div>
       </div>
 
       <div className="ilpo-card">
@@ -85,6 +86,8 @@ export default async function AdminHome({ searchParams }: { searchParams: Promis
                         <span className="ilad-initial" aria-hidden="true">{r.e.student.firstName.slice(0, 1)}{r.e.student.lastName.slice(0, 1)}</span>
                         <div>
                           <Link href={`/staff/students/${r.e.id}/`} className="ilad-name">{r.e.student.lastName}, {r.e.student.firstName}</Link>
+                          {!r.active && <em className="ilpo-chip ilpo-chip--overdue">Withdrawn</em>}
+                          {r.active && !r.e.welcomeSentAt && <em className="ilpo-chip ilpo-chip--due">Welcome email not sent</em>}
                           <span className="ilad-sub">{r.guardians.map((g) => testMode() ? `${g.name} · ${g.email}` : g.name || g.email).join(', ') || 'No guardian email'}</span>
                         </div>
                       </div>
@@ -131,7 +134,7 @@ export default async function AdminHome({ searchParams }: { searchParams: Promis
       )}
 
       <details className="ilpo-card ilad-add" open={rows.length === 0}>
-        <summary><h2>Add a student</h2></summary>
+        <summary><h2>Add an accepted student</h2></summary>
         <form action={createEnrollment} className="ilpo-form">
           <div className="ilpo-form-grid">
             <label>Student first name<input name="firstName" className="ilm-input" required /></label>
@@ -143,6 +146,7 @@ export default async function AdminHome({ searchParams }: { searchParams: Promis
             <label>Parent / guardian 2 name<input name="g2Name" className="ilm-input" /></label>
             <label>Parent / guardian 2 email<input name="g2Email" type="email" className="ilm-input" /></label>
           </div>
+          <label className="ilpo-consent"><input type="checkbox" name="sendWelcome" defaultChecked /> <span>Email the family their acceptance &amp; welcome pack now (sign-in link, forms, payment schedule)</span></label>
           <p className="ilpo-small">The payment schedule ($600 deposit, $1,000 by March 1, balance by June 1) and checklist fill in automatically, and can be adjusted on the next screen. Early-bird price is $6,050.</p>
           <button type="submit" className="ile-btn ile-btn--primary">Add student</button>
         </form>

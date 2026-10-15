@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { loadEnrollment } from '@/lib/portal/load'
 import { deleteUpload } from '@/lib/portal/actions'
 import { parts } from '@/lib/program'
+import { formDone } from '@/lib/portal/store'
 import type { Upload, UploadKind } from '@/lib/portal/types'
 
 export const metadata: Metadata = { title: 'Forms & Documents' }
@@ -19,7 +20,7 @@ export default async function Documents({ searchParams }: { searchParams: Promis
   const photo = latest('photo')
   const name = e.student.firstName
   const requiredForms = trip.forms.filter((f) => f.required)
-  const doneForms = requiredForms.filter((f) => latest('form', f.id)).length
+  const doneForms = requiredForms.filter((f) => formDone(e, f)).length
 
   return (
     <section className="ilpo-wrap">
@@ -34,6 +35,30 @@ export default async function Documents({ searchParams }: { searchParams: Promis
         {trip.forms.length ? (
           <ol className="ilpo-forms">
             {trip.forms.map((f) => {
+              if (f.returnBy === 'mail') {
+                const got = e.originals?.[f.id]
+                return (
+                  <li key={f.id} className={got ? 'is-done' : ''}>
+                    <div className="ilpo-forms-head">
+                      <div>
+                        <strong>{f.title}</strong> <em className="ilpo-chip ilpo-chip--due">{f.required ? 'Required' : 'Optional'}</em> <em className="ilpo-chip ilpo-chip--due">Original by mail</em>
+                        {f.description && <p>{f.description}</p>}
+                      </div>
+                      {got ? <em className="ilpo-chip ilpo-chip--paid">Original received {when(got)}</em> : <em className="ilpo-chip ilpo-chip--partial">Waiting for the original</em>}
+                    </div>
+                    <div className="ilpo-steps">
+                      <a href={`/portal/form/${f.id}/`} className="ile-btn ile-btn--ghost ile-btn--sm">1. Download blank form</a>
+                      <span className="ilpo-step-note">2. {f.notarize ? 'Sign it in front of a notary public' : 'Sign it'}</span>
+                      <span className="ilpo-step-note">3. Mail the original to the ILE office</span>
+                    </div>
+                    <div className="ilpo-mailto">
+                      <strong>Mail the original to:</strong>
+                      {trip.mailingAddress ? <address>{trip.mailingAddress}</address> : <p>Call 855-IRISH-LIFE or email info@irishlifeexperience.com for our mailing address.</p>}
+                      <p className="ilpo-small">We need the original paper copy, not a scan or photo. It will show as received here once it arrives.</p>
+                    </div>
+                  </li>
+                )
+              }
               const done = latest('form', f.id)
               return (
                 <li key={f.id} className={done ? 'is-done' : ''}>

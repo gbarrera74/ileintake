@@ -25,6 +25,7 @@ export async function POST(req: NextRequest) {
       description: String(fd.get('description') ?? '').trim() || undefined,
       fileName: checked.fileName, mime: checked.mime,
       required: fd.get('required') === 'on',
+      ...(String(fd.get('returnBy')).startsWith('mail') ? { returnBy: 'mail' as const, notarize: fd.get('returnBy') === 'mail-notarized' } : {}),
     })
   })
   return back('formOk=1')

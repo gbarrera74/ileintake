@@ -1,6 +1,6 @@
 import 'server-only'
 import type { Enrollment, Trip } from './types'
-import { paidTotal, balance, scheduleStatus, isoToday, daysUntil } from './store'
+import { paidTotal, balance, scheduleStatus, isoToday, daysUntil, formDone, isActive } from './store'
 
 // One row per student for the management dashboard and exports: money,
 // documents and medical status worked out in one place.
@@ -14,7 +14,7 @@ export function studentRow(e: Enrollment, trip: Trip, today = isoToday()) {
   const uploads = e.uploads ?? []
   const has = (kind: string, formId?: string) => uploads.some((u) => u.kind === kind && (!formId || u.formId === formId))
   const docs = [
-    ...trip.forms.filter((f) => f.required).map((f) => ({ label: f.title, done: has('form', f.id) })),
+    ...trip.forms.filter((f) => f.required).map((f) => ({ label: f.title, done: formDone(e, f) })),
     { label: 'Passport', done: has('passport') },
     { label: 'Photo', done: has('photo') },
     { label: 'Insurance', done: has('insurance') },
@@ -24,6 +24,7 @@ export function studentRow(e: Enrollment, trip: Trip, today = isoToday()) {
   const passportShort = Boolean(m?.passportExpiry && daysUntil(m.passportExpiry, trip.returns) < 183)
   return {
     e,
+    active: isActive(e),
     name: `${e.student.firstName} ${e.student.lastName}`,
     sortName: `${e.student.lastName} ${e.student.firstName}`.toLowerCase(),
     guardians: e.guardians,
@@ -53,6 +54,7 @@ export const FILTERS = [
   { key: 'docs', label: 'Missing documents' },
   { key: 'medical', label: 'Missing medical info' },
   { key: 'alerts', label: 'Medical alerts' },
+  { key: 'withdrawn', label: 'Withdrawn' },
 ] as const
 
 export type FilterKey = (typeof FILTERS)[number]['key']
@@ -60,6 +62,8 @@ export type FilterKey = (typeof FILTERS)[number]['key']
 export function applyFilter(rows: StudentRow[], f: FilterKey, q = '') {
   const needle = q.trim().toLowerCase()
   return rows.filter((r) => {
+    // Withdrawn students only show under their own filter, so they never skew the money or document counts.
+    if ((f === 'withdrawn') !== !r.active) return false
     if (needle && !(r.name.toLowerCase().includes(needle) || r.guardians.some((g) => `${g.name} ${g.email}`.toLowerCase().includes(needle)))) return false
     switch (f) {
       case 'overdue': return r.isOverdue

@@ -5,16 +5,17 @@ import { read, paidTotal, balance, money, scheduleStatus } from '@/lib/portal/st
 import { requireStaff } from '@/lib/portal/session'
 import { audit } from '@/lib/portal/audit'
 import StaffNav from '../../StaffNav'
-import { saveEnrollment, addPayment, deletePayment, deleteEnrollment, staffDeleteUpload } from '@/lib/portal/actions'
+import { saveEnrollment, addPayment, deletePayment, deleteEnrollment, staffDeleteUpload, sendWelcomeEmail, setStatus, setOriginalReceived } from '@/lib/portal/actions'
+import { testMode } from '@/lib/portal/testmode'
 
 export const metadata: Metadata = { title: 'Manage student' }
 
 const dollars = (c: number) => (c / 100).toFixed(2)
 
-export default async function ManageEnrollment({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ saved?: string }> }) {
+export default async function ManageEnrollment({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ saved?: string; welcome?: string; status?: string }> }) {
   const staff = await requireStaff()
   const { id } = await params
-  const { saved } = await searchParams
+  const { saved, welcome, status } = await searchParams
   const data = await read()
   const e = data.enrollments.find((x) => x.id === id)
   if (!e) notFound()
@@ -27,6 +28,16 @@ export default async function ManageEnrollment({ params, searchParams }: { param
   const label = (u: (typeof uploads)[number]) => u.kind === 'form' ? trip.forms.find((f) => f.id === u.formId)?.title ?? 'Form (removed)' : KIND[u.kind]
   const g = [e.guardians[0] ?? { name: '', email: '' }, e.guardians[1] ?? { name: '', email: '' }]
   const sched = scheduleStatus(e)
+  const withdrawn = e.status === 'withdrawn'
+  const mailForms = trip.forms.filter((f) => f.returnBy === 'mail')
+  const recipients = [...e.guardians.map((x) => x.email), e.student.email].filter(Boolean)
+  const when = (iso: string) => new Date(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
+  const WELCOME: Record<string, string> = {
+    sent: `Welcome email sent to ${recipients.join(', ')}.`,
+    test: 'Test site: no email was sent. Use "Preview welcome email" to see exactly what the family would get.',
+    error: 'The welcome email could not be sent. Please try again in a moment.',
+    none: 'No welcome email sent: add a parent email first (and make sure the student is accepted).',
+  }
 
   return (
     <section className="ilpo-wrap">
@@ -37,6 +48,38 @@ export default async function ManageEnrollment({ params, searchParams }: { param
       </div>
       <h1 className="ilpo-h1">{e.student.firstName} {e.student.lastName}</h1>
       {saved && <div className="ilpo-success">Saved — the family dashboard is updated.</div>}
+      {welcome && WELCOME[welcome] && <div className={welcome === 'error' || welcome === 'none' ? 'ilpo-alert' : 'ilpo-success'} role="status">{WELCOME[welcome]}</div>}
+      {status && <div className="ilpo-success" role="status">{status === 'withdrawn' ? 'Marked as withdrawn. The family can no longer sign in; their records are kept.' : 'Restored to accepted. The family can sign in again.'}</div>}
+
+      <div className={`ilpo-card ilpo-status${withdrawn ? ' is-withdrawn' : ''}`}>
+        <div className="ilpo-status-main">
+          <div>
+            <h2 style={{ margin: 0 }}>Status: {withdrawn ? <em className="ilpo-chip ilpo-chip--overdue">Withdrawn</em> : <em className="ilpo-chip ilpo-chip--paid">Accepted</em>}</h2>
+            <p className="ilpo-small" style={{ margin: '6px 0 0' }}>
+              {withdrawn
+                ? `Withdrawn${e.statusChangedAt ? ` ${when(e.statusChangedAt)}` : ''}. The family can't sign in; records, payments and files are kept.`
+                : 'The family can sign in to their dashboard.'}
+              {!withdrawn && (e.welcomeSentAt ? ` Welcome email sent ${when(e.welcomeSentAt)}.` : ' Welcome email not sent yet.')}
+            </p>
+          </div>
+          <div className="ilpo-status-actions">
+            {!withdrawn && (
+              <form action={sendWelcomeEmail}>
+                <input type="hidden" name="id" value={e.id} />
+                <button type="submit" className="ile-btn ile-btn--primary ile-btn--sm">{e.welcomeSentAt ? 'Resend welcome email' : 'Send welcome email'}</button>
+              </form>
+            )}
+            <Link href={`/staff/students/${e.id}/welcome/`} className="ile-btn ile-btn--ghost ile-btn--sm">Preview welcome email</Link>
+            <form action={setStatus}>
+              <input type="hidden" name="id" value={e.id} />
+              <input type="hidden" name="status" value={withdrawn ? 'accepted' : 'withdrawn'} />
+              <button type="submit" className="ile-btn ile-btn--ghost ile-btn--sm">{withdrawn ? 'Restore to accepted' : 'Mark as withdrawn'}</button>
+            </form>
+          </div>
+        </div>
+        {!withdrawn && !trip.mailingAddress && mailForms.length > 0 && <p className="ilpo-small ilpo-warn">Add the office mailing address on the <Link href="/staff/trip/">Trip page</Link> before sending, so the email can tell families where to mail the original forms.</p>}
+        {testMode() && <p className="ilpo-small" style={{ marginBottom: 0 }}>Test site: emails aren&apos;t sent.</p>}
+      </div>
 
       <div className="ilpo-grid ilpo-grid--2">
         <form action={saveEnrollment} className="ilpo-card ilpo-form">
@@ -138,6 +181,31 @@ export default async function ManageEnrollment({ params, searchParams }: { param
             ) : <p className="ilpo-muted">The family hasn&apos;t filled this in yet.</p>}
             {m && <p className="ilpo-small">Updated {m.updatedAt.slice(0, 10)} by {m.updatedBy}</p>}
           </div>
+
+          {mailForms.length > 0 && (
+            <div className="ilpo-card" id="documents">
+              <h2>Originals by mail</h2>
+              <p className="ilpo-small" style={{ marginTop: 0 }}>Tick each one when the signed original arrives. The family&apos;s dashboard shows it as received.</p>
+              <ul className="ilpo-originals">
+                {mailForms.map((f) => {
+                  const got = e.originals?.[f.id]
+                  return (
+                    <li key={f.id}>
+                      <div><strong>{f.title}</strong>{f.notarize && <span className="ilpo-small"> · notarized</span>}<br />
+                        {got ? <em className="ilpo-chip ilpo-chip--paid">Received {got}</em> : <em className="ilpo-chip ilpo-chip--partial">Waiting</em>}</div>
+                      <form action={setOriginalReceived}>
+                        <input type="hidden" name="id" value={e.id} />
+                        <input type="hidden" name="formId" value={f.id} />
+                        <input type="hidden" name="received" value={got ? '0' : '1'} />
+                        {!got && <input type="date" name="date" className="ilm-input" aria-label="Date received" defaultValue={new Date().toISOString().slice(0, 10)} />}
+                        <button type="submit" className={got ? 'ilpo-linkbtn' : 'ile-btn ile-btn--primary ile-btn--sm'}>{got ? 'Undo' : 'Mark received'}</button>
+                      </form>
+                    </li>
+                  )
+                })}
+              </ul>
+            </div>
+          )}
 
           <div className="ilpo-card">
             <h2>Documents</h2>

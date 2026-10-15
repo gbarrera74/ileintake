@@ -2,7 +2,7 @@ import 'server-only'
 import { createHash, createHmac, randomBytes, timingSafeEqual } from 'crypto'
 import { cookies } from 'next/headers'
 import { redirect } from 'next/navigation'
-import { read, update, emailsFor } from './store'
+import { read, update, emailsFor, isActive } from './store'
 import type { Enrollment } from './types'
 
 // Passwordless sign-in for two completely separate areas:
@@ -45,16 +45,16 @@ export const isAdmin = (email: string) => adminEmails().includes(email)
 export async function allowed(scope: Scope, email: string) {
   if (scope === 'staff') return isAdmin(email)
   const data = await read()
-  return data.enrollments.some((e) => emailsFor(e).includes(email))
+  return data.enrollments.some((e) => isFamilyOf(email, e))
 }
 
 /** Creates a one-time sign-in token and returns the raw token. */
-export async function createLoginToken(scope: Scope, email: string) {
+export async function createLoginToken(scope: Scope, email: string, minutes = LINK_MINUTES) {
   const raw = randomBytes(32).toString('base64url')
   const now = Date.now()
   await update((d) => {
     d.tokens = d.tokens.filter((t) => t.exp > now)
-    d.tokens.push({ hash: sha(raw), email, exp: now + LINK_MINUTES * 60_000, scope })
+    d.tokens.push({ hash: sha(raw), email, exp: now + minutes * 60_000, scope })
   })
   return raw
 }
@@ -116,5 +116,5 @@ export async function requireStaff() {
   return email
 }
 
-/** Is this family email on this student's enrollment? */
-export const isFamilyOf = (email: string, e: Enrollment) => emailsFor(e).includes(email)
+/** Is this family email on this (accepted) student's enrollment? Withdrawing a student ends their family's access straight away. */
+export const isFamilyOf = (email: string, e: Enrollment) => isActive(e) && emailsFor(e).includes(email)
