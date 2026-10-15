@@ -60,8 +60,8 @@ export async function GET(_req: NextRequest, { params }: { params: Promise<{ kin
     table = [['Date', 'First Name', 'Last Name', 'Who/Program', 'Address', 'E-Mail', 'Phone', 'Amount', 'Applied to student', 'Note'],
       ...(data.donations ?? []).map((d) => [d.date, d.firstName, d.lastName, d.organization, d.address, d.email, d.phone, usd(d.amount), nameOf(d.enrollmentId), d.note])]
   } else if (kind === 'payments') {
-    table = [['Date', 'Last name', 'First name', 'Method', 'Note', 'Amount'],
-      ...data.enrollments.flatMap((e) => e.payments.map((p) => [p.date, e.student.lastName, e.student.firstName, p.method, p.note, usd(p.amount)])).sort((a, b) => String(a[0]).localeCompare(String(b[0])))]
+    table = [['Date', 'Last name', 'First name', 'Method', 'Note', 'Amount', 'Card fee'],
+      ...data.enrollments.flatMap((e) => e.payments.map((p) => [p.date, e.student.lastName, e.student.firstName, p.method, p.note, usd(p.amount), p.fee ? usd(p.fee) : ''])).sort((a, b) => String(a[0]).localeCompare(String(b[0])))]
   } else if (kind === 'roster') {
     table = [['Last name', 'First name', 'Passport name', 'Passport expires', 'Allergies', 'Medications', 'Conditions', 'Dietary', 'Emergency contact 1', 'Phone 1', 'Emergency contact 2', 'Phone 2', 'Doctor', 'Doctor phone', 'Insurance', 'Policy', 'Treatment consent', 'Connecting flight'],
       ...rows.filter((r) => r.active).map((r) => { const m = r.e.medical; return [r.e.student.lastName, r.e.student.firstName, m?.passportName, m?.passportExpiry, m?.allergies, m?.medications?.replace(/\n/g, '; '), m?.conditions, m?.dietary,

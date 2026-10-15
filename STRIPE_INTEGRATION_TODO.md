@@ -15,7 +15,7 @@ was replaced by the form, which now opens right on the dashboard.
 | Field | Current Value | Notes |
 |-------|--------------|-------|
 | mode | `payment` | Correct: program payments are one-time charges, not subscriptions. |
-| line_items | `price_data` built per payment (USD, the amount the family chose, named "Irish Life Experience — payment for &lt;student&gt;") | No Stripe Price ID is needed: families pay their next installment or full balance, which differs per student. |
+| line_items | Two `price_data` lines built per payment: the amount the family chose ("Irish Life Experience — payment for &lt;student&gt;") and a **3% card processing fee** line | No Stripe Price ID is needed: families pay their next installment or full balance, which differs per student. |
 
 ## Configured Parameters
 
@@ -50,6 +50,18 @@ doesn't accept). The return page records the payment.
 **SDK version note:** the site calls Stripe's REST API directly and has no Stripe SDK
 installed, so the SDK-version rule for `ui_mode` doesn't apply; `form` is used. If a Node
 SDK is ever added, it must be version 21.0.0 or later for `form`.
+
+## Card processing fee (3%)
+
+Card payments add a 3% fee as its own line on the Stripe form and receipt
+(`CARD_FEE_RATE` in [lib/portal/stripe.ts](lib/portal/stripe.ts)). Families see it before
+paying ("Next payment $1,000 + $30 card fee = $1,030"). Only the payment itself is credited
+to the student's balance; the fee is stored with the payment, shown on Staff → Payments and
+in the payments download. Checks have no fee.
+
+Before switching it on with live keys, confirm with Stripe or an accountant:
+card-network rules don't allow surcharging **debit** cards, some US states restrict credit-card
+surcharges, and Visa/Mastercard expect merchants to register before surcharging.
 
 ## Setup
 
@@ -87,7 +99,7 @@ Use a matching pair: both test keys, or both live keys.
    embedded form on the page. Card details go straight to Stripe.
 4. After paying, Stripe sends the parent back to the dashboard (`return_url`), which
    checks the session with Stripe and records the payment (method "card", note "Paid
-   online"). The webhook ([app/api/stripe/webhook/route.ts](app/api/stripe/webhook/route.ts))
+   online", with the card fee noted). The webhook ([app/api/stripe/webhook/route.ts](app/api/stripe/webhook/route.ts))
    records it too, in case the parent closes the page first. Each session is only ever
    recorded once.
 5. The balance, schedule and staff Payments page update straight away.

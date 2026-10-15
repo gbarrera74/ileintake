@@ -17,6 +17,10 @@ const KEY = process.env.STRIPE_SECRET_KEY
 export const publishableKey = () => process.env.STRIPE_PUBLISHABLE_KEY ?? ''
 export const stripeEnabled = () => Boolean(KEY && publishableKey())
 
+/** Card payments carry a 3% processing fee on top; only the payment itself counts toward the balance. */
+export const CARD_FEE_RATE = 0.03
+export const cardFee = (cents: number) => Math.round(cents * CARD_FEE_RATE)
+
 // Required for the embedded checkout form (ui_mode "form").
 const API_VERSION = '2026-03-25.dahlia; custom_checkout_payment_form_preview=v1'
 
@@ -59,7 +63,13 @@ export async function createCheckout(opts: {
       'line_items[0][price_data][currency]': 'usd',
       'line_items[0][price_data][unit_amount]': String(opts.amountCents),
       'line_items[0][price_data][product_data][name]': `Irish Life Experience — payment for ${opts.studentName}`,
+      'line_items[1][quantity]': '1',
+      'line_items[1][price_data][currency]': 'usd',
+      'line_items[1][price_data][unit_amount]': String(cardFee(opts.amountCents)),
+      'line_items[1][price_data][product_data][name]': `Card processing fee (${CARD_FEE_RATE * 100}%)`,
       'metadata[enrollmentId]': opts.enrollmentId,
+      'metadata[baseAmount]': String(opts.amountCents),
+      'metadata[fee]': String(cardFee(opts.amountCents)),
       'payment_intent_data[metadata][enrollmentId]': opts.enrollmentId,
       // The embedded form sends the family back here after paying; the page records the payment.
       return_url: `${opts.origin}/portal/?s=${opts.enrollmentId}&paid={CHECKOUT_SESSION_ID}`,
@@ -74,15 +84,20 @@ export async function recordCheckoutSession(sessionId: string): Promise<boolean>
   if (s.payment_status !== 'paid') return false
   const enrollmentId = s.metadata?.enrollmentId as string | undefined
   if (!enrollmentId) return false
+  // Only the payment counts toward the balance; the card fee is kept alongside it.
+  const total = s.amount_total as number
+  const base = Number(s.metadata?.baseAmount) || total
+  const fee = Math.max(0, total - base)
   return update((d) => {
     const e = d.enrollments.find((x) => x.id === enrollmentId)
     if (!e || e.payments.some((p) => p.stripeSessionId === s.id)) return false
     e.payments.push({
       id: newId(),
       date: new Date((s.created as number) * 1000).toISOString().slice(0, 10),
-      amount: s.amount_total as number,
+      amount: base,
       method: 'card',
-      note: 'Paid online',
+      note: fee ? `Paid online (+ ${(fee / 100).toLocaleString('en-US', { style: 'currency', currency: 'USD' })} card fee)` : 'Paid online',
+      fee: fee || undefined,
       stripeSessionId: s.id,
     })
     return true

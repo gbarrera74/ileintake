@@ -86,6 +86,7 @@ export type Payment = {
   note?: string
   stripeSessionId?: string // set for online payments; keeps the webhook idempotent
   donationId?: string // set when a donation or scholarship is applied to this student
+  fee?: number // cents: card processing fee paid on top (not counted toward the balance)
 }
 
 export type Installment = { label: string; amount: number /* cents */; due: string /* YYYY-MM-DD */ }

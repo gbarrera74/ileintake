@@ -112,6 +112,7 @@ export default function PayOnline({ enrollmentId, publishableKey, options }: {
           </label>
         ))}
       </fieldset>
+      <p className="ilpo-small" style={{ margin: '0 0 10px' }}>A 3% card processing fee is added to card payments. Only the payment itself counts toward your balance. Paying by check has no fee.</p>
       <button type="button" className="ile-btn ile-btn--primary" onClick={open} disabled={stage === 'loading'} aria-busy={stage === 'loading'}>
         {stage === 'loading' ? 'Opening secure payment…' : 'Pay securely with Stripe'}
       </button>

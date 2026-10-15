@@ -20,6 +20,7 @@ export default async function PaymentsPage() {
     .sort((a, b) => b.date.localeCompare(a.date))
   const byMethod = ledger.reduce<Record<string, number>>((m, p) => ({ ...m, [p.method]: (m[p.method] ?? 0) + p.amount }), {})
   const byMonth = ledger.reduce<Record<string, number>>((m, p) => ({ ...m, [p.date.slice(0, 7)]: (m[p.date.slice(0, 7)] ?? 0) + p.amount }), {})
+  const fees = ledger.reduce((a, p) => a + (p.fee ?? 0), 0)
   const months = Object.keys(byMonth).sort().slice(-12)
   const maxMonth = Math.max(1, ...months.map((k) => byMonth[k]))
 
@@ -45,6 +46,7 @@ export default async function PaymentsPage() {
             {Object.entries(byMethod).sort((a, b) => b[1] - a[1]).map(([k, v]) => <li key={k}><span>{METHOD[k] ?? k}</span><strong>{money(v)}</strong></li>)}
             {!ledger.length && <li><span className="ilpo-muted">No payments yet.</span></li>}
           </ul>
+          {fees > 0 && <p className="ilpo-small">Plus {money(fees)} in 3% card fees (not counted toward balances).</p>}
         </article>
         <article className="ilpo-card">
           <h2>By month</h2>

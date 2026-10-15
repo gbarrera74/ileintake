@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import { isGuardian, paidTotal, balance, scheduleStatus, daysUntil, isoToday, money } from '@/lib/portal/store'
-import { stripeEnabled, publishableKey } from '@/lib/portal/stripe'
+import { stripeEnabled, publishableKey, cardFee } from '@/lib/portal/stripe'
 import PayOnline from './PayOnline'
 import { signOut } from '@/lib/portal/actions'
 import { parts } from '@/lib/program'
@@ -114,13 +114,13 @@ export default function FamilyDashboard({ enrollment, trip, siblings = [], email
                 enrollmentId={enrollment.id}
                 publishableKey={publishableKey()}
                 options={[
-                  ...(nextDue && nextDue.remaining < due ? [{ value: 'next' as const, label: `Next payment — ${money(nextDue.remaining)}` }] : []),
-                  { value: 'balance' as const, label: `Full balance — ${money(due)}` },
+                  ...(nextDue && nextDue.remaining < due ? [{ value: 'next' as const, label: `Next payment — ${money(nextDue.remaining)} + ${money(cardFee(nextDue.remaining))} card fee = ${money(nextDue.remaining + cardFee(nextDue.remaining))}` }] : []),
+                  { value: 'balance' as const, label: `Full balance — ${money(due)} + ${money(cardFee(due))} card fee = ${money(due + cardFee(due))}` },
                 ]}
               />
             )}
             {due > 0 && (
-              <p className="ilpo-small">Prefer to pay by check? Make it payable to the Irish Life Experience and {trip.mailingAddress ? <>mail it to {trip.mailingAddress.split('\n').join(', ')}.</> : 'call 855-IRISH-LIFE or email info@irishlifeexperience.com for the mailing address.'} Checks appear here once received.</p>
+              <p className="ilpo-small">Card payments include a 3% processing fee; checks have no fee. Prefer to pay by check? Make it payable to the Irish Life Experience and {trip.mailingAddress ? <>mail it to {trip.mailingAddress.split('\n').join(', ')}.</> : 'call 855-IRISH-LIFE or email info@irishlifeexperience.com for the mailing address.'} Checks appear here once received.</p>
             )}
             {enrollment.payments.length > 0 && (
               <details className="ilpo-history">
