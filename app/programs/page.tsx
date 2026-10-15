@@ -63,6 +63,7 @@ export default function ProgramsPage() {
         image="/images/programs-hero-kilkenny-castle.jpg"
         lightOverlay
         split
+        extend
         className="ilpg-hero"
         breadcrumb={[{ label: 'The Program' }]}
       />
