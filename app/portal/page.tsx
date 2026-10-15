@@ -10,10 +10,12 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
   const email = await requireFamily()
   const { s, paid } = await searchParams
 
-  let justPaid = false
+  let justPaid: false | 'recorded' | 'processing' = false
   if (paid && stripeEnabled()) {
-    try { await recordCheckoutSession(paid) } catch { /* the webhook will still record it */ }
-    justPaid = true
+    try {
+      const r = await recordCheckoutSession(paid)
+      justPaid = r === 'none' ? false : r
+    } catch { justPaid = 'recorded' /* the webhook will still record it */ }
   }
 
   const data = await read()

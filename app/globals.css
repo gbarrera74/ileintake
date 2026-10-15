@@ -2074,6 +2074,8 @@ body:has(.ilpo) .ileh-wrap:not(.is-scrolled) .ileh-bar { background: var(--ile-g
 .ilpo-payform fieldset { border: 0; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; }
 .ilpo-payform legend { font-family: var(--font-head); font-weight: 700; font-size: 14.5px; color: var(--ile-green-900); margin-bottom: 6px; }
 .ilpo-payform label { display: flex; align-items: center; gap: 8px; font-size: 14.5px; }
+.ilpo-payform label { flex-wrap: wrap; }
+.ilpo-payform label > .ilpo-small { flex-basis: 100%; margin: -2px 0 0 !important; padding-left: 24px; }
 .ilpo-payform .ile-btn { align-self: flex-start; }
 .ilpo-history { margin-top: 14px; }
 .ilpo-history summary { cursor: pointer; font-family: var(--font-head); font-weight: 700; font-size: 14px; color: var(--ile-green-700); }

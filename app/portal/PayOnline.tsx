@@ -42,15 +42,20 @@ function loadStripeJs(): Promise<StripeFactory> {
   })
 }
 
+const usd = (c: number) => (c / 100).toLocaleString('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: c % 100 ? 2 : 0 })
+const fee = (c: number) => Math.round(c * 0.03) // keep in step with CARD_FEE_RATE in lib/portal/stripe.ts
+
 export default function PayOnline({ enrollmentId, publishableKey, options }: {
   enrollmentId: string
   publishableKey: string
-  options: { value: 'next' | 'balance'; label: string }[]
+  options: { value: 'next' | 'balance'; label: string; amount: number }[]
 }) {
   const [amount, setAmount] = useState(options[0].value)
+  const [method, setMethod] = useState<'card' | 'other'>('card')
   const [stage, setStage] = useState<'choose' | 'loading' | 'form'>('choose')
   const [error, setError] = useState('')
   const started = useRef(false)
+  const chosen = options.find((o) => o.value === amount) ?? options[0]
 
   async function open() {
     if (started.current) return
@@ -63,7 +68,7 @@ export default function PayOnline({ enrollmentId, publishableKey, options }: {
       const clientSecret = fetch('/portal/pay/session/', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ enrollmentId, amount }),
+        body: JSON.stringify({ enrollmentId, amount, method }),
       }).then(async (r) => {
         const json = await r.json()
         if (!r.ok || !json.client_secret) throw new Error(json.error || 'Payment is unavailable right now')
@@ -98,14 +103,25 @@ export default function PayOnline({ enrollmentId, publishableKey, options }: {
       <div id="checkout-form" hidden={stage !== 'form'} />
       {stage !== 'form' && <>
       <fieldset>
-        <legend>Pay online by card</legend>
+        <legend>Pay online</legend>
         {options.map((o) => (
           <label key={o.value}>
-            <input type="radio" name="amount" value={o.value} checked={amount === o.value} onChange={() => setAmount(o.value)} /> {o.label}
+            <input type="radio" name="amount" value={o.value} checked={amount === o.value} onChange={() => setAmount(o.value)} /> {o.label}: {usd(o.amount)}
           </label>
         ))}
       </fieldset>
-      <p className="ilpo-small" style={{ margin: '0 0 10px' }}>A 3% card processing fee is added to card payments. Only the payment itself counts toward your balance. Paying by check has no fee.</p>
+      <fieldset>
+        <legend>How would you like to pay?</legend>
+        <label>
+          <input type="radio" name="method" value="card" checked={method === 'card'} onChange={() => setMethod('card')} /> Credit or debit card, Apple Pay or Google Pay
+          <span className="ilpo-small">Adds a 3% card processing fee: {usd(chosen.amount)} + {usd(fee(chosen.amount))} = {usd(chosen.amount + fee(chosen.amount))}</span>
+        </label>
+        <label>
+          <input type="radio" name="method" value="other" checked={method === 'other'} onChange={() => setMethod('other')} /> Bank account (ACH), Klarna or Affirm
+          <span className="ilpo-small">No fee: {usd(chosen.amount)}. Bank transfers take a few business days to clear.</span>
+        </label>
+      </fieldset>
+      <p className="ilpo-small" style={{ margin: '0 0 10px' }}>Only the payment itself counts toward your balance. Paying by check has no fee.</p>
       <button type="button" className="ile-btn ile-btn--primary" onClick={open} disabled={stage === 'loading'} aria-busy={stage === 'loading'}>
         {stage === 'loading' ? 'Opening secure payment…' : 'Pay securely with Stripe'}
       </button>

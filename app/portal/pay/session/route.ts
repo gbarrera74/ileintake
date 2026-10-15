@@ -12,7 +12,7 @@ export const dynamic = 'force-dynamic'
 export async function POST(req: NextRequest) {
   const email = await sessionEmail('family')
   if (!email || !stripeEnabled()) return NextResponse.json({ error: 'Not available' }, { status: 403 })
-  const { enrollmentId, amount: choice } = (await req.json().catch(() => ({}))) as { enrollmentId?: string; amount?: string }
+  const { enrollmentId, amount: choice, method } = (await req.json().catch(() => ({}))) as { enrollmentId?: string; amount?: string; method?: string }
   const e = (await read()).enrollments.find((x) => x.id === enrollmentId)
   if (!e || !isFamilyOf(email, e)) return NextResponse.json({ error: 'Not found' }, { status: 404 })
 
@@ -28,6 +28,7 @@ export async function POST(req: NextRequest) {
       amountCents: amount,
       email,
       origin: process.env.NODE_ENV === 'production' ? SITE_URL : req.nextUrl.origin,
+      method: method === 'other' ? 'other' : 'card',
     })
     return NextResponse.json({ client_secret })
   } catch (err) {

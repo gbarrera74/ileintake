@@ -180,7 +180,7 @@ Set these environment variables for the `ile` app, then deploy:
 | `SENDGRID_API_KEY` | Already used by the application form; sign-in emails use it too. |
 | `STRIPE_SECRET_KEY` | Optional. `sk_live_…` to turn on "Pay online" (with the key below). Leave unset to hide it. See STRIPE_INTEGRATION_TODO.md. |
 | `STRIPE_PUBLISHABLE_KEY` | With Stripe: the matching `pk_live_…`. It's public by design; the embedded card form needs it. |
-| `STRIPE_WEBHOOK_SECRET` | With Stripe: in the Stripe dashboard add a webhook to `https://irishlifeexperience.com/api/stripe/webhook/` for `checkout.session.completed`, and paste its `whsec_…` here. |
+| `STRIPE_WEBHOOK_SECRET` | With Stripe: in the Stripe dashboard add a webhook to `https://irishlifeexperience.com/api/stripe/webhook/` for `checkout.session.completed` and `checkout.session.async_payment_succeeded` (bank payments), and paste its `whsec_…` here. |
 | `PORTAL_CRON_SECRET` | For payment reminders. Generate with `openssl rand -hex 32`. |
 
 **Payment reminders (daily task).** Add one line to the `ile` user's crontab

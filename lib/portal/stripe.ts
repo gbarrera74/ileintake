@@ -17,7 +17,9 @@ const KEY = process.env.STRIPE_SECRET_KEY
 export const publishableKey = () => process.env.STRIPE_PUBLISHABLE_KEY ?? ''
 export const stripeEnabled = () => Boolean(KEY && publishableKey())
 
-/** Card payments carry a 3% processing fee on top; only the payment itself counts toward the balance. */
+/** Card payments (credit/debit, Apple Pay, Google Pay) carry a 3% processing fee on top; bank account (ACH),
+ *  Klarna and Affirm don't. Only the payment itself counts toward the balance. */
+export type PayMethod = 'card' | 'other'
 export const CARD_FEE_RATE = 0.03
 export const cardFee = (cents: number) => Math.round(cents * CARD_FEE_RATE)
 
@@ -42,7 +44,21 @@ export async function createCheckout(opts: {
   amountCents: number
   email: string
   origin: string
+  method: PayMethod
 }): Promise<string> {
+  const fee = opts.method === 'card' ? cardFee(opts.amountCents) : 0
+  // The family picks before the form opens: the card form offers only cards (with the fee); the
+  // no-fee form offers only bank account (ACH), Klarna and Affirm, so a card can't skip the fee.
+  // Each of these must be turned on in Stripe → Settings → Payment methods.
+  const methods: Record<string, string> = opts.method === 'card'
+    ? { 'payment_method_types[0]': 'card' }
+    : { 'payment_method_types[0]': 'us_bank_account', 'payment_method_types[1]': 'klarna', 'payment_method_types[2]': 'affirm' }
+  const feeLine: Record<string, string> = fee ? {
+    'line_items[1][quantity]': '1',
+    'line_items[1][price_data][currency]': 'usd',
+    'line_items[1][price_data][unit_amount]': String(fee),
+    'line_items[1][price_data][product_data][name]': `Card processing fee (${CARD_FEE_RATE * 100}%)`,
+  } : {}
   const s = await stripe('checkout/sessions', {
     form: {
       // Checkout Studio settings
@@ -63,13 +79,11 @@ export async function createCheckout(opts: {
       'line_items[0][price_data][currency]': 'usd',
       'line_items[0][price_data][unit_amount]': String(opts.amountCents),
       'line_items[0][price_data][product_data][name]': `Irish Life Experience — payment for ${opts.studentName}`,
-      'line_items[1][quantity]': '1',
-      'line_items[1][price_data][currency]': 'usd',
-      'line_items[1][price_data][unit_amount]': String(cardFee(opts.amountCents)),
-      'line_items[1][price_data][product_data][name]': `Card processing fee (${CARD_FEE_RATE * 100}%)`,
+      ...feeLine,
+      ...methods,
       'metadata[enrollmentId]': opts.enrollmentId,
       'metadata[baseAmount]': String(opts.amountCents),
-      'metadata[fee]': String(cardFee(opts.amountCents)),
+      'metadata[fee]': String(fee),
       'payment_intent_data[metadata][enrollmentId]': opts.enrollmentId,
       // The embedded form sends the family back here after paying; the page records the payment.
       return_url: `${opts.origin}/portal/?s=${opts.enrollmentId}&paid={CHECKOUT_SESSION_ID}`,
@@ -78,30 +92,40 @@ export async function createCheckout(opts: {
   return s.client_secret as string
 }
 
-/** Records a completed Checkout Session as a payment. Safe to call more than once. */
-export async function recordCheckoutSession(sessionId: string): Promise<boolean> {
-  const s = await stripe(`checkout/sessions/${encodeURIComponent(sessionId)}`)
-  if (s.payment_status !== 'paid') return false
+const METHOD_NOTE: Record<string, string> = { us_bank_account: 'bank account', klarna: 'Klarna', affirm: 'Affirm', card: 'card' }
+
+/**
+ * Records a completed Checkout Session as a payment. Safe to call more than once.
+ * Bank (ACH) payments take a few business days: until Stripe reports them paid this
+ * returns 'processing', and the webhook records them when they clear.
+ */
+export async function recordCheckoutSession(sessionId: string): Promise<'recorded' | 'processing' | 'none'> {
+  const s = await stripe(`checkout/sessions/${encodeURIComponent(sessionId)}?expand[]=payment_intent.payment_method`)
   const enrollmentId = s.metadata?.enrollmentId as string | undefined
-  if (!enrollmentId) return false
+  if (!enrollmentId) return 'none'
+  if (s.payment_status !== 'paid') return s.status === 'complete' ? 'processing' : 'none'
   // Only the payment counts toward the balance; the card fee is kept alongside it.
   const total = s.amount_total as number
   const base = Number(s.metadata?.baseAmount) || total
   const fee = Math.max(0, total - base)
-  return update((d) => {
+  const type = (s.payment_intent?.payment_method?.type as string | undefined) ?? 'card'
+  const via = METHOD_NOTE[type] ?? type.replace(/_/g, ' ')
+  const usd = (c: number) => (c / 100).toLocaleString('en-US', { style: 'currency', currency: 'USD' })
+  await update((d) => {
     const e = d.enrollments.find((x) => x.id === enrollmentId)
     if (!e || e.payments.some((p) => p.stripeSessionId === s.id)) return false
     e.payments.push({
       id: newId(),
       date: new Date((s.created as number) * 1000).toISOString().slice(0, 10),
       amount: base,
-      method: 'card',
-      note: fee ? `Paid online (+ ${(fee / 100).toLocaleString('en-US', { style: 'currency', currency: 'USD' })} card fee)` : 'Paid online',
+      method: type === 'card' ? 'card' : type === 'us_bank_account' ? 'transfer' : 'other',
+      note: `Paid online (${via})${fee ? ` + ${usd(fee)} card fee` : ''}`,
       fee: fee || undefined,
       stripeSessionId: s.id,
     })
     return true
   })
+  return 'recorded'
 }
 
 /** Verifies a Stripe-Signature header (v1 scheme, 5-minute tolerance). */

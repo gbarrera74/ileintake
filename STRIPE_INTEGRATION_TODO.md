@@ -51,17 +51,29 @@ doesn't accept). The return page records the payment.
 installed, so the SDK-version rule for `ui_mode` doesn't apply; `form` is used. If a Node
 SDK is ever added, it must be version 21.0.0 or later for `form`.
 
-## Card processing fee (3%)
+## Card processing fee (3%), cards only
 
-Card payments add a 3% fee as its own line on the Stripe form and receipt
-(`CARD_FEE_RATE` in [lib/portal/stripe.ts](lib/portal/stripe.ts)). Families see it before
-paying ("Next payment $1,000 + $30 card fee = $1,030"). Only the payment itself is credited
-to the student's balance; the fee is stored with the payment, shown on Staff → Payments and
-in the payments download. Checks have no fee.
+Before the form opens, the parent chooses how to pay:
 
-Before switching it on with live keys, confirm with Stripe or an accountant:
-card-network rules don't allow surcharging **debit** cards, some US states restrict credit-card
-surcharges, and Visa/Mastercard expect merchants to register before surcharging.
+- **Credit or debit card, Apple Pay or Google Pay:** the form offers only cards
+  (`payment_method_types: card`) and adds "Card processing fee (3%)" as its own line
+  (`CARD_FEE_RATE` in [lib/portal/stripe.ts](lib/portal/stripe.ts)).
+- **Bank account (ACH), Klarna or Affirm:** the form offers only `us_bank_account`, `klarna`
+  and `affirm`, with **no fee**. Cards can't be used on this form, so the fee can't be skipped.
+  All three must stay turned on in Stripe → Settings → Payment methods (in live mode too).
+
+Families see both totals before choosing. Only the payment itself is credited to the balance;
+any fee is stored with the payment and shown on Staff → Payments and in the payments download.
+Bank (ACH) payments take a few business days: the family sees "your bank payment is on its
+way", and the payment appears once Stripe reports it cleared (via the webhook, so
+`checkout.session.async_payment_succeeded` must be selected on the webhook too).
+
+**Debit cards:** Stripe's form can't tell a credit card from a debit card before the payment,
+so the 3% fee applies to debit cards paid on the card form as well. Card-network rules don't
+allow surcharging debit cards. To charge credit cards only, Stripe's *automatic surcharge*
+(currently a private preview, needing a surcharge-provider app such as Yeeld or InterPayments)
+can replace the fee line later. Confirm the approach with Stripe or an accountant, and register
+surcharging with Visa/Mastercard if required, before using live keys.
 
 ## Setup
 
@@ -73,7 +85,7 @@ Add to the `ile` pm2 app's environment (see PORTAL.md → Server setup):
 |----------|-------|------------------|
 | `STRIPE_SECRET_KEY` | `sk_live_…` (`sk_test_…` while testing) | Stripe Dashboard → Developers → API keys |
 | `STRIPE_PUBLISHABLE_KEY` | `pk_live_…` (`pk_test_…` while testing) | Same page. It's public by design: the server hands it to the browser for the form. |
-| `STRIPE_WEBHOOK_SECRET` | `whsec_…` | Stripe Dashboard → Developers → Webhooks → add endpoint `https://irishlifeexperience.com/api/stripe/webhook/` for the event `checkout.session.completed`, then reveal its signing secret |
+| `STRIPE_WEBHOOK_SECRET` | `whsec_…` | Stripe Dashboard → Developers → Webhooks → add endpoint `https://irishlifeexperience.com/api/stripe/webhook/` for the events `checkout.session.completed` and `checkout.session.async_payment_succeeded`, then reveal its signing secret |
 
 "Pay online" stays hidden until **both** API keys are set. No new packages to install.
 

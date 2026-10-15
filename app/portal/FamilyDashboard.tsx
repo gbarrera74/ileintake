@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import { isGuardian, paidTotal, balance, scheduleStatus, daysUntil, isoToday, money } from '@/lib/portal/store'
-import { stripeEnabled, publishableKey, cardFee } from '@/lib/portal/stripe'
+import { stripeEnabled, publishableKey } from '@/lib/portal/stripe'
 import PayOnline from './PayOnline'
 import { signOut } from '@/lib/portal/actions'
 import { parts } from '@/lib/program'
@@ -19,7 +19,7 @@ export default function FamilyDashboard({ enrollment, trip, siblings = [], email
   siblings?: Enrollment[]
   email?: string
   preview?: boolean
-  justPaid?: boolean
+  justPaid?: false | 'recorded' | 'processing'
 }) {
   const today = isoToday()
   const toGo = daysUntil(trip.departs, today)
@@ -69,7 +69,8 @@ export default function FamilyDashboard({ enrollment, trip, siblings = [], email
       )}
 
       {trip.announcements && <div className="ilpo-announce" role="note"><strong>Update from the ILE team:</strong> {trip.announcements}</div>}
-      {justPaid && <div className="ilpo-success">Thank you — your payment went through and is shown below. A receipt is on its way from Stripe.</div>}
+      {justPaid === 'recorded' && <div className="ilpo-success">Thank you — your payment went through and is shown below. A receipt is on its way from Stripe.</div>}
+      {justPaid === 'processing' && <div className="ilpo-success">Thank you — your bank payment is on its way. Bank transfers take a few business days to clear; it will show here as soon as it does.</div>}
 
       <header className="ilpo-hero">
         <div className="ilpo-hero-id">
@@ -114,13 +115,13 @@ export default function FamilyDashboard({ enrollment, trip, siblings = [], email
                 enrollmentId={enrollment.id}
                 publishableKey={publishableKey()}
                 options={[
-                  ...(nextDue && nextDue.remaining < due ? [{ value: 'next' as const, label: `Next payment — ${money(nextDue.remaining)} + ${money(cardFee(nextDue.remaining))} card fee = ${money(nextDue.remaining + cardFee(nextDue.remaining))}` }] : []),
-                  { value: 'balance' as const, label: `Full balance — ${money(due)} + ${money(cardFee(due))} card fee = ${money(due + cardFee(due))}` },
+                  ...(nextDue && nextDue.remaining < due ? [{ value: 'next' as const, label: 'Next payment', amount: nextDue.remaining }] : []),
+                  { value: 'balance' as const, label: 'Full balance', amount: due },
                 ]}
               />
             )}
             {due > 0 && (
-              <p className="ilpo-small">Card payments include a 3% processing fee; checks have no fee. Prefer to pay by check? Make it payable to the Irish Life Experience and {trip.mailingAddress ? <>mail it to {trip.mailingAddress.split('\n').join(', ')}.</> : 'call 855-IRISH-LIFE or email info@irishlifeexperience.com for the mailing address.'} Checks appear here once received.</p>
+              <p className="ilpo-small">Credit and debit card payments include a 3% processing fee; bank account (ACH), Klarna, Affirm and checks have no fee. Prefer to pay by check? Make it payable to the Irish Life Experience and {trip.mailingAddress ? <>mail it to {trip.mailingAddress.split('\n').join(', ')}.</> : 'call 855-IRISH-LIFE or email info@irishlifeexperience.com for the mailing address.'} Checks appear here once received.</p>
             )}
             {enrollment.payments.length > 0 && (
               <details className="ilpo-history">
