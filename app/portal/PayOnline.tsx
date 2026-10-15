@@ -71,11 +71,9 @@ export default function PayOnline({ enrollmentId, publishableKey, options }: {
       })
       const checkout = stripe.initCheckoutFormSdk({ clientSecret, appearance })
       await clientSecret
-      setStage('form')
-      // Let React render the container before mounting into it.
-      await new Promise((r) => requestAnimationFrame(r))
       const form = checkout.createForm({ layout: 'expanded' })
       form.mount('#checkout-form')
+      setStage('form')
       const loadActionsResult = await checkout.loadActions()
       if (loadActionsResult.type === 'success') {
         form.on('confirm', async (event) => {
@@ -93,17 +91,12 @@ export default function PayOnline({ enrollmentId, publishableKey, options }: {
     }
   }
 
-  if (stage === 'form') {
-    return (
-      <div className="ilpo-payform">
-        <p className="ilpo-small" style={{ marginTop: 0 }}>Secure card payment by Stripe. Card details go straight to Stripe and are never stored by ILE.</p>
-        <div id="checkout-form" />
-      </div>
-    )
-  }
-
+  // The form's container is always in the page (hidden until the form is ready), so Stripe can mount into it.
   return (
     <div className="ilpo-payform">
+      {stage === 'form' && <p className="ilpo-small" style={{ marginTop: 0 }}>Secure card payment by Stripe. Card details go straight to Stripe and are never stored by ILE.</p>}
+      <div id="checkout-form" hidden={stage !== 'form'} />
+      {stage !== 'form' && <>
       <fieldset>
         <legend>Pay online by card</legend>
         {options.map((o) => (
@@ -117,6 +110,7 @@ export default function PayOnline({ enrollmentId, publishableKey, options }: {
         {stage === 'loading' ? 'Opening secure payment…' : 'Pay securely with Stripe'}
       </button>
       {error && <p className="ilm-form-error" role="alert">{error}</p>}
+      </>}
     </div>
   )
 }
