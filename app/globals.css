@@ -2033,6 +2033,7 @@ body:has(.ilpo) .ileh-wrap:not(.is-scrolled) .ileh-bar { background: var(--ile-g
 .ilpo-card { background: #fff; border: 1px solid var(--ile-line); border-radius: var(--ile-radius); box-shadow: var(--ile-shadow); padding: 24px 26px; min-width: 0; }
 .ilpo-card h2 { font-size: 19px; color: var(--ile-green-900); margin-bottom: 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .ilpo-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; align-items: start; }
+.ilpo-col { display: flex; flex-direction: column; gap: 22px; min-width: 0; }
 .ilpo-empty h1 { color: var(--ile-green-900); margin-bottom: 8px; }
 
 .ilpo-announce { background: #FDF6D8; border: 1px solid #F3E3A0; border-radius: var(--ile-radius-sm); padding: 14px 18px; font-size: 15px; color: var(--ile-ink); }
@@ -2040,16 +2041,16 @@ body:has(.ilpo) .ileh-wrap:not(.is-scrolled) .ileh-bar { background: var(--ile-g
 .ilpo-alert { background: #FDECEC; border: 1px solid #F3C4C4; border-radius: var(--ile-radius-sm); padding: 12px 16px; font-size: 14px; color: #7A1F1F; margin-top: 14px; }
 
 .ilpo-hero {
-  border-radius: var(--ile-radius); padding: 30px 34px; color: #fff; display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap;
+  border-radius: var(--ile-radius); padding: 18px 26px; color: #fff; display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap;
   background: radial-gradient(600px 300px at 100% 0%, rgba(248,219,107,0.25), transparent 60%), linear-gradient(150deg, var(--ile-green-700), var(--ile-green-900));
   box-shadow: var(--ile-shadow);
 }
 .ilpo-hero-kicker { font-family: var(--font-head); font-weight: 700; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--ile-gold-soft); }
-.ilpo-hero h1 { color: #fff; font-size: clamp(28px, 3.4vw, 40px); margin: 6px 0; }
-.ilpo-hero p { color: rgba(255,255,255,0.85); font-size: 15px; }
-.ilpo-count { text-align: center; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); border-radius: var(--ile-radius); padding: 16px 26px; min-width: 170px; }
-.ilpo-count strong { display: block; font-family: var(--font-head); font-size: 46px; line-height: 1; color: var(--ile-gold); }
-.ilpo-count span { display: block; margin-top: 6px; font-family: var(--font-head); font-weight: 700; font-size: 13px; letter-spacing: 0.5px; color: rgba(255,255,255,0.85); }
+.ilpo-hero h1 { color: #fff; font-size: clamp(22px, 2.4vw, 30px); margin: 2px 0; }
+.ilpo-hero p { color: rgba(255,255,255,0.85); font-size: 14px; margin: 0; }
+.ilpo-count { text-align: center; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); border-radius: var(--ile-radius); padding: 8px 18px; min-width: 130px; }
+.ilpo-count strong { display: block; font-family: var(--font-head); font-size: 32px; line-height: 1; color: var(--ile-gold); }
+.ilpo-count span { display: block; margin-top: 3px; font-family: var(--font-head); font-weight: 700; font-size: 12px; letter-spacing: 0.5px; color: rgba(255,255,255,0.85); }
 
 .ilpo-pay-sum { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
 .ilpo-pay-sum div { background: var(--ile-cream); border-radius: var(--ile-radius-sm); padding: 12px 14px; }
@@ -2168,13 +2169,21 @@ body:has(.ilpo) .ileh-wrap:not(.is-scrolled) .ileh-bar { background: var(--ile-g
 
 @media (max-width: 900px) {
   .ilpo-grid, .ilpo-form-grid { grid-template-columns: 1fr; }
+  .ilpo-cols { display: flex; flex-direction: column; }
+  .ilpo-cols > .ilpo-col { display: contents; }
+  .ilpo-cols .ilpo-card { order: 3; }
+  .ilpo-cols .ilpo-pay { order: 1; }
+  .ilpo-cols .ilpo-paycard { order: 2; }
   .ilpo-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ilpo-table { display: block; overflow-x: auto; }
 }
 @media (max-width: 560px) {
   .ilpo-wrap { padding: 0 16px; }
-  .ilpo-hero { padding: 24px 22px; }
-  .ilpo-count { width: 100%; }
+  .ilpo-hero { padding: 14px 16px; gap: 10px; }
+  .ilpo-hero p { font-size: 12.5px; }
+  .ilpo-count { min-width: 0; padding: 6px 14px; display: flex; align-items: baseline; gap: 8px; }
+  .ilpo-count strong { font-size: 24px; }
+  .ilpo-count span { margin-top: 0; }
   .ilpo-pay-sum { grid-template-columns: 1fr; }
   .ilpo-card { padding: 20px 18px; }
   .ilpo-timeline::before { left: 6px; }
@@ -2187,9 +2196,9 @@ body:has(.ilpo) .ileh-wrap:not(.is-scrolled) .ileh-bar { background: var(--ile-g
 }
 
 /* Dashboard: photo, documents, medical */
-.ilpo-hero-id { display: flex; align-items: center; gap: 20px; min-width: 0; }
-.ilpo-avatar { flex-shrink: 0; width: 84px; height: 84px; border-radius: 50%; overflow: hidden; display: flex; align-items: center; justify-content: center;
-  background: rgba(255,255,255,0.14); border: 3px solid var(--ile-gold); color: #fff; font-family: var(--font-head); font-weight: 700; font-size: 32px; text-decoration: none; }
+.ilpo-hero-id { display: flex; align-items: center; gap: 16px; min-width: 0; }
+.ilpo-avatar { flex-shrink: 0; width: 60px; height: 60px; border-radius: 50%; overflow: hidden; display: flex; align-items: center; justify-content: center;
+  background: rgba(255,255,255,0.14); border: 3px solid var(--ile-gold); color: #fff; font-family: var(--font-head); font-weight: 700; font-size: 24px; text-decoration: none; }
 .ilpo-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .ilpo-avatar--lg { width: 96px; height: 96px; background: var(--ile-green-900); }
 .ilpo-photo-row { display: flex; align-items: center; gap: 16px; margin-bottom: 14px; }
@@ -2232,7 +2241,7 @@ body:has(.ilpo) .ileh-wrap:not(.is-scrolled) .ileh-bar { background: var(--ile-g
 .ilpo-consent input { margin-top: 4px; }
 .ilpo-pre { white-space: pre-line; }
 @media (max-width: 900px) { .ilpo-form-grid--3 { grid-template-columns: 1fr; } }
-@media (max-width: 560px) { .ilpo-hero-id { align-items: flex-start; } .ilpo-avatar { width: 64px; height: 64px; font-size: 24px; } }
+@media (max-width: 560px) { .ilpo-hero-id { align-items: flex-start; } .ilpo-avatar { width: 46px; height: 46px; font-size: 19px; } }
 
 /* ═════════════════════════════════════════════
    MANAGEMENT DASHBOARD  (ilad-)

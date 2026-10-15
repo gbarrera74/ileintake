@@ -87,110 +87,110 @@ export default function FamilyDashboard({ enrollment, trip, siblings = [], email
         <div className="ilpo-count">{countdown}</div>
       </header>
 
-      <div className="ilpo-grid">
-        {showMoney && (
-          <article className="ilpo-card ilpo-pay">
-            <h2>Trip charges</h2>
-            <div className="ilpo-pay-sum">
-              <div><span>Program price</span><strong>{money(enrollment.price)}</strong></div>
-              <div><span>Paid so far</span><strong>{money(paidCents)}</strong></div>
-              <div><span>Balance</span><strong className={due ? '' : 'is-zero'}>{money(due)}</strong></div>
-            </div>
-            <div className="ilpo-bar" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} aria-label="Paid">
-              <span style={{ width: `${pct}%` }} />
-            </div>
-            <ul className="ilpo-sched">
-              {sched.map((x) => (
-                <li key={x.label}>
-                  <div><strong>{x.label}</strong><span>Due {fmt(x.due)}</span></div>
-                  <div className="ilpo-sched-right">
-                    <span>{money(x.amount)}</span>
-                    <em className={`ilpo-chip ilpo-chip--${x.state}`}>{STATE_LABEL[x.state]}</em>
-                  </div>
+      {/* Two independent columns, so a tall card on one side never leaves a gap on the other. */}
+      <div className="ilpo-grid ilpo-cols">
+        <div className="ilpo-col">
+          {showMoney && (
+            <article className="ilpo-card ilpo-pay">
+              <h2>Trip charges</h2>
+              <div className="ilpo-pay-sum">
+                <div><span>Program price</span><strong>{money(enrollment.price)}</strong></div>
+                <div><span>Paid so far</span><strong>{money(paidCents)}</strong></div>
+                <div><span>Balance</span><strong className={due ? '' : 'is-zero'}>{money(due)}</strong></div>
+              </div>
+              <div className="ilpo-bar" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} aria-label="Paid">
+                <span style={{ width: `${pct}%` }} />
+              </div>
+              <ul className="ilpo-sched">
+                {sched.map((x) => (
+                  <li key={x.label}>
+                    <div><strong>{x.label}</strong><span>Due {fmt(x.due)}</span></div>
+                    <div className="ilpo-sched-right">
+                      <span>{money(x.amount)}</span>
+                      <em className={`ilpo-chip ilpo-chip--${x.state}`}>{STATE_LABEL[x.state]}</em>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+              {enrollment.payments.length > 0 && (
+                <details className="ilpo-history">
+                  <summary>Payment history ({enrollment.payments.length})</summary>
+                  <ul>
+                    {[...enrollment.payments].sort((a, b) => b.date.localeCompare(a.date)).map((p) => (
+                      <li key={p.id}><span>{fmt(p.date)}</span><span>{p.method === 'card' ? 'Card' : p.method === 'check' ? 'Check' : p.method === 'transfer' ? 'Bank transfer' : p.method === 'scholarship' ? 'Scholarship' : 'Payment'}{p.note ? ` · ${p.note}` : ''}</span><strong>{money(p.amount)}</strong></li>
+                    ))}
+                  </ul>
+                </details>
+              )}
+              {due === 0 && <p className="ilpo-success" style={{ marginTop: 14 }}>Paid in full. Thank you!</p>}
+            </article>
+          )}
+          <article className="ilpo-card ilpo-docs">
+            <h2>Forms &amp; documents <span className="ilpo-count-small">{docsDone}/{docItems.length}</span></h2>
+            <ul className="ilpo-check">
+              {docItems.map((d) => (
+                <li key={d.label} className={d.done ? 'is-done' : ''}>
+                  <span className="ilpo-tick" aria-hidden="true">{d.done ? '✓' : ''}</span>
+                  <span>{d.label}</span>
+                  <span className="ilpo-sr">{d.done ? 'done' : 'to do'}</span>
                 </li>
               ))}
             </ul>
-            {enrollment.payments.length > 0 && (
-              <details className="ilpo-history">
-                <summary>Payment history ({enrollment.payments.length})</summary>
-                <ul>
-                  {[...enrollment.payments].sort((a, b) => b.date.localeCompare(a.date)).map((p) => (
-                    <li key={p.id}><span>{fmt(p.date)}</span><span>{p.method === 'card' ? 'Card' : p.method === 'check' ? 'Check' : p.method === 'transfer' ? 'Bank transfer' : p.method === 'scholarship' ? 'Scholarship' : 'Payment'}{p.note ? ` · ${p.note}` : ''}</span><strong>{money(p.amount)}</strong></li>
-                  ))}
-                </ul>
-              </details>
-            )}
-            {due === 0 && <p className="ilpo-success" style={{ marginTop: 14 }}>Paid in full. Thank you!</p>}
+            {!preview && <div className="ilpo-docs-actions">
+              <Link href={`/portal/documents/?s=${enrollment.id}`} className="ile-btn ile-btn--primary ile-btn--sm">Upload forms &amp; documents</Link>
+              <Link href={`/portal/medical/?s=${enrollment.id}`} className="ile-btn ile-btn--ghost ile-btn--sm">{enrollment.medical ? 'Update' : 'Add'} medical info</Link>
+            </div>}
           </article>
-        )}
-
-        {showMoney && due > 0 && !preview && (
-          <article className="ilpo-card ilpo-paycard" id="make-a-payment">
-            <h2>Make a payment</h2>
-            <PayOnline
-              enrollmentId={enrollment.id}
-              publishableKey={publishableKey()}
-              online={stripeEnabled()}
-              mailingAddress={trip.mailingAddress}
-              options={[
-                ...(nextDue && nextDue.remaining < due ? [{ value: 'next' as const, label: `Next payment (${nextDue.label}, due ${fmt(nextDue.due)})`, amount: nextDue.remaining }] : []),
-                { value: 'balance' as const, label: 'Pay the full balance', amount: due },
-              ]}
-            />
+          <article className="ilpo-card">
+            <h2>Flights</h2>
+            <dl className="ilpo-dl">
+              <dt>Outbound · {fmtShort(trip.departs)}</dt><dd>{trip.outboundFlight}</dd>
+              <dt>Return · {fmtShort(trip.returns)}</dt><dd>{trip.returnFlight}</dd>
+              {enrollment.connectingFrom && <><dt>{name}&apos;s connection</dt><dd>{enrollment.connectingFrom}. ILE counselors meet connecting students after security at Logan.</dd></>}
+            </dl>
+            {enrollment.roommateNotes && <><h3 className="ilpo-h3">Notes for {name}</h3><p className="ilpo-note">{enrollment.roommateNotes}</p></>}
           </article>
-        )}
-
-        <article className="ilpo-card ilpo-docs">
-          <h2>Forms &amp; documents <span className="ilpo-count-small">{docsDone}/{docItems.length}</span></h2>
-          <ul className="ilpo-check">
-            {docItems.map((d) => (
-              <li key={d.label} className={d.done ? 'is-done' : ''}>
-                <span className="ilpo-tick" aria-hidden="true">{d.done ? '✓' : ''}</span>
-                <span>{d.label}</span>
-                <span className="ilpo-sr">{d.done ? 'done' : 'to do'}</span>
-              </li>
-            ))}
-          </ul>
-          {!preview && <div className="ilpo-docs-actions">
-            <Link href={`/portal/documents/?s=${enrollment.id}`} className="ile-btn ile-btn--primary ile-btn--sm">Upload forms &amp; documents</Link>
-            <Link href={`/portal/medical/?s=${enrollment.id}`} className="ile-btn ile-btn--ghost ile-btn--sm">{enrollment.medical ? 'Update' : 'Add'} medical info</Link>
-          </div>}
-        </article>
-
-        <article className="ilpo-card">
-          <h2>Before you go <span className="ilpo-count-small">{doneCount}/{checklist.length}</span></h2>
-          <ul className="ilpo-check">
-            {checklist.map((c) => (
-              <li key={c.key} className={c.done ? 'is-done' : ''}>
-                <span className="ilpo-tick" aria-hidden="true">{c.done ? '✓' : ''}</span>
-                <span>{c.label}{c.done && c.doneAt ? <em> · received {fmtShort(c.doneAt)}</em> : null}</span>
-                <span className="ilpo-sr">{c.done ? 'done' : 'to do'}</span>
-              </li>
-            ))}
-          </ul>
-          <p className="ilpo-small">Questions about a form? Email info@irishlifeexperience.com.</p>
-        </article>
-
-        <article className="ilpo-card">
-          <h2>Flights</h2>
-          <dl className="ilpo-dl">
-            <dt>Outbound · {fmtShort(trip.departs)}</dt><dd>{trip.outboundFlight}</dd>
-            <dt>Return · {fmtShort(trip.returns)}</dt><dd>{trip.returnFlight}</dd>
-            {enrollment.connectingFrom && <><dt>{name}&apos;s connection</dt><dd>{enrollment.connectingFrom}. ILE counselors meet connecting students after security at Logan.</dd></>}
-          </dl>
-          {enrollment.roommateNotes && <><h3 className="ilpo-h3">Notes for {name}</h3><p className="ilpo-note">{enrollment.roommateNotes}</p></>}
-        </article>
-
-        <article className="ilpo-card">
-          <h2>Coming up</h2>
-          {upcomingDates.length ? (
-            <ul className="ilpo-dates">
-              {upcomingDates.map((d) => (
-                <li key={d.date + d.label}><time dateTime={d.date}><b>{parts(d.date).day}</b>{parts(d.date).month.slice(0, 3)}</time><span>{d.label}<em>{daysUntil(d.date, today) === 0 ? 'Today' : `in ${daysUntil(d.date, today)} days`}</em></span></li>
+        </div>
+        <div className="ilpo-col">
+          {showMoney && due > 0 && !preview && (
+            <article className="ilpo-card ilpo-paycard" id="make-a-payment">
+              <h2>Make a payment</h2>
+              <PayOnline
+                enrollmentId={enrollment.id}
+                publishableKey={publishableKey()}
+                online={stripeEnabled()}
+                mailingAddress={trip.mailingAddress}
+                options={[
+                  ...(nextDue && nextDue.remaining < due ? [{ value: 'next' as const, label: `Next payment (${nextDue.label}, due ${fmt(nextDue.due)})`, amount: nextDue.remaining }] : []),
+                  { value: 'balance' as const, label: 'Pay the full balance', amount: due },
+                ]}
+              />
+            </article>
+          )}
+          <article className="ilpo-card">
+            <h2>Before you go <span className="ilpo-count-small">{doneCount}/{checklist.length}</span></h2>
+            <ul className="ilpo-check">
+              {checklist.map((c) => (
+                <li key={c.key} className={c.done ? 'is-done' : ''}>
+                  <span className="ilpo-tick" aria-hidden="true">{c.done ? '✓' : ''}</span>
+                  <span>{c.label}{c.done && c.doneAt ? <em> · received {fmtShort(c.doneAt)}</em> : null}</span>
+                  <span className="ilpo-sr">{c.done ? 'done' : 'to do'}</span>
+                </li>
               ))}
             </ul>
-          ) : <p className="ilpo-muted">No upcoming dates.</p>}
-        </article>
+            <p className="ilpo-small">Questions about a form? Email info@irishlifeexperience.com.</p>
+          </article>
+          <article className="ilpo-card">
+            <h2>Coming up</h2>
+            {upcomingDates.length ? (
+              <ul className="ilpo-dates">
+                {upcomingDates.map((d) => (
+                  <li key={d.date + d.label}><time dateTime={d.date}><b>{parts(d.date).day}</b>{parts(d.date).month.slice(0, 3)}</time><span>{d.label}<em>{daysUntil(d.date, today) === 0 ? 'Today' : `in ${daysUntil(d.date, today)} days`}</em></span></li>
+                ))}
+              </ul>
+            ) : <p className="ilpo-muted">No upcoming dates.</p>}
+          </article>
+        </div>
       </div>
 
       <article className="ilpo-card ilpo-itin">
