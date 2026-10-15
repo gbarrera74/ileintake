@@ -2276,6 +2276,17 @@ body:has(.ilpo) .ileh-wrap:not(.is-scrolled) .ileh-bar { background: var(--ile-g
 .ilpo-accept label { display: flex; gap: 6px; align-items: center; margin: 0; }
 .ilpo-reminders { border: 1px solid var(--ile-line); border-radius: var(--ile-radius-sm); padding: 12px 14px; display: flex; flex-direction: column; gap: 10px; }
 .ilpo-reminders legend { font-family: var(--font-head); font-weight: 700; color: var(--ile-green-900); padding: 0 6px; }
+.ilpo-decision-row { display: grid; grid-template-columns: 2fr 1fr; gap: 14px; }
+@media (max-width: 760px) { .ilpo-decision-row { grid-template-columns: 1fr; } }
+.ilpo-decision-box { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; padding: 14px 16px; border-radius: var(--ile-radius-sm); border: 1px solid var(--ile-line); margin: 0; }
+.ilpo-decision-box.is-yes { background: #F6FBF1; border-color: #CFE6BC; }
+.ilpo-decision-box label { display: flex; gap: 8px; align-items: flex-start; margin: 0; }
+.ilpo-appsec .ilpo-dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 22px; }
+.ilpo-appsec .ilpo-dl > div { min-width: 0; }
+.ilpo-appsec .ilpo-dl > .is-long { grid-column: 1 / -1; }
+.ilpo-appsec dt { font-size: 12.5px; font-weight: 700; color: var(--ile-ink-muted); }
+.ilpo-appsec dd { margin: 2px 0 0; font-size: 14.5px; }
+@media (max-width: 640px) { .ilpo-appsec .ilpo-dl { grid-template-columns: 1fr; } }
 .ilpo-radios { border: 0; padding: 0; margin: 0 0 14px; display: flex; flex-direction: column; gap: 8px; }
 .ilpo-radios label { display: flex; gap: 10px; align-items: flex-start; font-size: 14.5px; }
 .ilpo-bullets { margin: 4px 0 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; }

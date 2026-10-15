@@ -2,6 +2,7 @@ import Link from 'next/link'
 import { staffSignOut } from '@/lib/portal/actions'
 
 const LINKS = [
+  { href: '/staff/applications/', label: 'Applications', key: 'applications' },
   { href: '/staff/', label: 'Students', key: 'students' },
   { href: '/staff/payments/', label: 'Payments', key: 'payments' },
   { href: '/staff/donations/', label: 'Donations', key: 'donations' },

@@ -48,6 +48,14 @@ and land on **/staff/**:
   alerts), search, and one row per student with payments, next installment,
   missing documents and medical alerts (allergies, medication, conditions,
   passport expiring too soon).
+- **Applications tab (website intake):** every application submitted at /apply is saved
+  to the dashboard as an applicant (encrypted like everything else) and the usual
+  "New ILE application" email to the team now links straight to it. Staff read the
+  full application and click **Approve** or **Not accepted**. Approving turns on the
+  family's dashboard, fills their profile from the application (name, birthdate, age,
+  gender, grade, school, address, phones, both parents, T-shirt size, bike, diet) and
+  sends the congratulations email with their sign-in link and next steps. *Not
+  accepted* can optionally send a kind "not this year" email. Either can be undone.
 - **Applicants, accepted, withdrawn:** every student has a status. **Applicants**
   are tracked (profile, paperwork checklist, payments) but can't sign in.
   *Accept* turns on the family's access and (ticked by default) sends the

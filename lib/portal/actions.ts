@@ -474,6 +474,75 @@ export async function deleteForm(fd: FormData) {
   redirect('/staff/trip/#forms')
 }
 
+// ── Website applications ──
+
+export async function approveApplication(fd: FormData) {
+  const staff = await requireStaff()
+  const id = str(fd, 'id')
+  const name = await update((d) => {
+    const e = d.enrollments.find((x) => x.id === id)
+    if (!e) return ''
+    e.status = 'accepted'
+    e.statusChangedAt = new Date().toISOString()
+    e.review = { decision: 'approved', at: new Date().toISOString(), by: staff }
+    return `${e.student.firstName} ${e.student.lastName}`
+  })
+  if (name) await audit(staff, 'approved application', name)
+  const welcome = name && fd.get('sendWelcome') === 'on' ? await deliverWelcome(id, staff) : 'skipped'
+  revalidatePath('/staff', 'layout')
+  revalidatePath('/portal', 'layout')
+  redirect(`/staff/applications/${id}/?approved=1&welcome=${welcome}`)
+}
+
+export async function declineApplication(fd: FormData) {
+  const staff = await requireStaff()
+  const id = str(fd, 'id')
+  const data = await read()
+  const e = data.enrollments.find((x) => x.id === id)
+  if (!e) redirect('/staff/applications/')
+  await update((d) => {
+    const x = d.enrollments.find((y) => y.id === id)
+    if (!x) return
+    x.status = 'declined'
+    x.statusChangedAt = new Date().toISOString()
+    x.review = { decision: 'declined', at: new Date().toISOString(), by: staff }
+  })
+  await audit(staff, 'did not accept application', `${e.student.firstName} ${e.student.lastName}`)
+  let emailed = 'no'
+  if (fd.get('sendEmail') === 'on' && !testMode()) {
+    const to = [...e.guardians.map((g) => g.email), e.student.email].filter(Boolean) as string[]
+    const text = [
+      `Dear ${e.guardians[0]?.name.split(' ')[0] || e.student.firstName},`, '',
+      `Thank you for ${e.student.firstName}'s application to the Irish Life Experience and for the time you put into it. We received many strong applications this year and, after careful review, we aren't able to offer ${e.student.firstName} a place in this year's program.`, '',
+      "We'd be glad to hear from you again in a future year. If you have any questions, just reply to this email or call 855-IRISH-LIFE.", '',
+      'With warm wishes,', 'The ILE Team',
+    ].join('\n')
+    for (const addr of to) {
+      try { await sendEmail({ to: addr, subject: `Your Irish Life Experience application for ${e.student.firstName}`, text }); emailed = 'yes' }
+      catch (err) { console.error('[portal] decline email failed', (err as Error).message); emailed = 'error' }
+    }
+  } else if (fd.get('sendEmail') === 'on') emailed = 'test'
+  revalidatePath('/staff', 'layout')
+  redirect(`/staff/applications/${id}/?declined=1&emailed=${emailed}`)
+}
+
+/** Undo a decision: back to a pending applicant (access off again if they'd been approved). */
+export async function reopenApplication(fd: FormData) {
+  const staff = await requireStaff()
+  const id = str(fd, 'id')
+  const name = await update((d) => {
+    const e = d.enrollments.find((x) => x.id === id)
+    if (!e) return ''
+    e.status = 'applicant'
+    e.review = undefined
+    return `${e.student.firstName} ${e.student.lastName}`
+  })
+  if (name) await audit(staff, 'reopened application', name)
+  revalidatePath('/staff', 'layout')
+  revalidatePath('/portal', 'layout')
+  redirect(`/staff/applications/${id}/`)
+}
+
 // ── Payment reminders ──
 
 export async function setRemindersPaused(fd: FormData) {

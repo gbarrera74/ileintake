@@ -7,7 +7,7 @@ import StaffNav from '../StaffNav'
 
 export const metadata: Metadata = { title: 'Import spreadsheet' }
 
-const STATUS: Record<string, string> = { applicant: 'Applicant', accepted: 'Accepted', withdrawn: 'Withdrawn' }
+const STATUS: Record<string, string> = { applicant: 'Applicant', accepted: 'Accepted', withdrawn: 'Withdrawn', declined: 'Not accepted' }
 
 export default async function ImportPage({ searchParams }: { searchParams: Promise<{ err?: string; done?: string; dons?: string }> }) {
   const email = await requireStaff()

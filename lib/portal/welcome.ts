@@ -45,6 +45,16 @@ function steps(e: Enrollment, trip: Trip): Step[] {
   ]
 }
 
+function dashboardList(student: boolean) {
+  return [
+    'Count down to departure and see the day-by-day itinerary',
+    'Upload forms, passport, photo and insurance card',
+    'Add medical, dietary and emergency-contact details',
+    ...(student ? [] : ['See the payment schedule and pay online (card, Klarna, Affirm or bank account) or by check']),
+    'Check the packing list, flights and who to contact',
+  ]
+}
+
 export function buildWelcome(e: Enrollment, trip: Trip, to: WelcomeFor, link: string, opts: { stripe: boolean; attached: string[] }) {
   const name = e.student.firstName
   const year = trip.departs.slice(0, 4)
@@ -69,6 +79,7 @@ export function buildWelcome(e: Enrollment, trip: Trip, to: WelcomeFor, link: st
   const text = [
     hello, '', intro, '',
     `OPEN ${to.isStudent ? 'YOUR' : `${name.toUpperCase()}'S`} DASHBOARD`, link, signInNote, '',
+    (to.isStudent ? 'ON YOUR DASHBOARD' : `ON ${name.toUpperCase()}'S DASHBOARD`), ...dashboardList(to.isStudent).map((x) => `- ${x}`), '',
     ...(list.length ? ['WHAT WE NEED FROM YOU', ...list.flatMap((s, i) => [`${i + 1}. ${s.title}`, `   ${s.body}`, ...(s.mailTo ? [`   Mail to: ${s.mailTo.replace(/\n/g, ', ')}`] : [])]), ''] : []),
     ...(!to.isStudent && opts.attached.length ? [`Attached: ${opts.attached.join(', ')}. The blank forms are also on your dashboard.`, ''] : []),
     ...(!to.isStudent ? ['PAYMENT SCHEDULE', `Program price: ${money(e.price)}`, ...e.schedule.map((s) => `- ${s.label}: ${money(s.amount)}, due ${longDate(s.due)}`), payHow, ''] : []),
@@ -106,6 +117,7 @@ export function buildWelcome(e: Enrollment, trip: Trip, to: WelcomeFor, link: st
     ${p(esc(intro))}
     <div style="margin:22px 0 8px;"><a href="${esc(link)}" style="display:inline-block;background:${GOLD};color:${GREEN};font-weight:700;font-size:16px;text-decoration:none;padding:14px 26px;border-radius:999px;">Open ${to.isStudent ? 'your' : `${esc(name)}’s`} dashboard</a></div>
     ${p(esc(signInNote), `font-size:13px;color:${MUTED};`)}
+    ${h2(to.isStudent ? 'On your dashboard' : `On ${name}’s dashboard`)}<ul style="margin:0 0 4px;padding-left:18px;font-size:14px;line-height:1.7;color:${INK};">${dashboardList(to.isStudent).map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
     ${list.length ? `${h2('What we need from you')}<table role="presentation" width="100%" cellpadding="0" cellspacing="0">${stepsHtml}</table>` : ''}
     ${!to.isStudent && opts.attached.length ? p(`<strong>Attached:</strong> ${esc(opts.attached.join(', '))}. The blank forms are also on your dashboard.`, 'font-size:14px;') : ''}
     ${!to.isStudent ? `${h2('Payment schedule')}

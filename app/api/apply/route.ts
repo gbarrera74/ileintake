@@ -1,13 +1,15 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { SECTIONS, validate, type Answers } from '@/lib/forms/application'
-import { IS_PRODUCTION } from '@/lib/seo/site'
+import { IS_PRODUCTION, SITE_URL } from '@/lib/seo/site'
+import { saveApplication } from '@/lib/portal/intake'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
 
-// Applications hold minors' personal details, so nothing is written to disk
-// (unlike /api/lead). Each one is emailed to the team through SendGrid, as the
-// old site did, and the student's contact details go to HubSpot.
+// Each application is saved to the staff dashboard (Applications tab) as an
+// applicant, in the portal's encrypted data store, where staff approve it or not.
+// It's also emailed to the team through SendGrid with a link to review it, and the
+// student's contact details go to HubSpot. Nothing is written anywhere else.
 //
 // Server environment:
 //   SENDGRID_API_KEY               SendGrid key (already authenticates the domain)
@@ -41,8 +43,9 @@ function rateLimited(ip: string) {
   return rec.n > 5
 }
 
-function emailText(a: Answers): string {
+function emailText(a: Answers, reviewUrl?: string): string {
   const out: string[] = [`ILE application — ${a.firstName} ${a.lastName}`, `Submitted ${new Date().toISOString()}`]
+  if (reviewUrl) out.push('', `Review it and approve (or not) in the staff dashboard: ${reviewUrl}`)
   for (const s of SECTIONS) {
     out.push('', `== ${s.title.toUpperCase()} ==`)
     for (const f of s.fields) {
@@ -54,7 +57,7 @@ function emailText(a: Answers): string {
   return out.join('\n')
 }
 
-async function sendEmail(a: Answers): Promise<boolean> {
+async function sendEmail(a: Answers, reviewUrl?: string): Promise<boolean> {
   if (!SG_KEY || !RECIPIENTS.length) return false
   const res = await fetch('https://api.sendgrid.com/v3/mail/send', {
     method: 'POST',
@@ -64,7 +67,7 @@ async function sendEmail(a: Answers): Promise<boolean> {
       from: { email: FROM, name: 'ILE Website' },
       reply_to: { email: a.email, name: `${a.firstName} ${a.lastName}` },
       subject: `New ILE application — ${a.firstName} ${a.lastName} (grade ${a.currentGrade})`,
-      content: [{ type: 'text/plain', value: emailText(a) }],
+      content: [{ type: 'text/plain', value: emailText(a, reviewUrl) }],
     }),
     signal: AbortSignal.timeout(10_000),
   })
@@ -137,16 +140,29 @@ export async function POST(req: NextRequest) {
   const v = validate(body)
   if (!v.ok) return NextResponse.json({ error: 'invalid-fields', invalid: v.invalid }, { status: 400 })
 
-  const [mail, hs] = await Promise.allSettled([sendEmail(v.answers), sendHubspot(v.answers, req)])
+  // Save to the staff dashboard first, so the email can link straight to it.
+  let reviewUrl: string | undefined
+  let saved = false
+  try {
+    const id = await saveApplication(v.answers)
+    const origin = process.env.NODE_ENV === 'production' ? SITE_URL : req.nextUrl.origin
+    reviewUrl = `${origin}/staff/applications/${id}/`
+    saved = true
+  } catch (e) {
+    console.error('[apply] dashboard save failed', (e as Error).message)
+  }
+
+  const [mail, hs] = await Promise.allSettled([sendEmail(v.answers, reviewUrl), sendHubspot(v.answers, req)])
   // Log outcomes only — never the applicant's details.
   console.error('[apply]', JSON.stringify({
     ts: new Date().toISOString(),
+    dashboard: saved ? 'saved' : 'failed',
     email: mail.status === 'fulfilled' ? (mail.value ? 'sent' : 'not-configured') : `failed: ${(mail.reason as Error).message}`,
     hubspot: hs.status === 'fulfilled' ? (hs.value ? 'sent' : 'not-configured') : `failed: ${(hs.reason as Error).message}`,
   }))
 
-  // The email is the team's copy of the application; without it, ask the family to resend.
-  if (mail.status === 'fulfilled' && mail.value) return NextResponse.json({ ok: true })
+  // The dashboard record and the email are each a full copy; if neither worked, ask the family to resend.
+  if (saved || (mail.status === 'fulfilled' && mail.value)) return NextResponse.json({ ok: true })
   return NextResponse.json(
     { error: 'We couldn’t submit your application just now. Please try again, or email info@irishlifeexperience.com.' },
     { status: mail.status === 'fulfilled' ? 503 : 502 },

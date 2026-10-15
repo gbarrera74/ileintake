@@ -165,8 +165,12 @@ export type Enrollment = {
   uploads?: Upload[]
   medical?: Medical
   /** Applicants are tracked but can't sign in; accepted students (the default) can; withdrawn ones can't, but their records are kept. */
-  status?: 'applicant' | 'accepted' | 'withdrawn'
+  status?: 'applicant' | 'accepted' | 'withdrawn' | 'declined'
   profile?: Profile
+  /** The full application as submitted on the website (answers keyed by form field name). */
+  application?: { submittedAt: string; answers: Record<string, string> }
+  /** Staff decision on a website application. */
+  review?: { decision: 'approved' | 'declined'; at: string; by: string }
   staffNotes?: string // internal; never shown to the family
   statusChangedAt?: string
   /** When the acceptance & welcome email last went out. */
