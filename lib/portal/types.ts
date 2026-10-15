@@ -188,11 +188,35 @@ export type Enrollment = {
 
 export type LoginToken = { hash: string; email: string; exp: number; scope?: "family" | "staff" }
 
+export type CampaignTrigger =
+  | { type: 'date'; date: string } // YYYY-MM-DD
+  | { type: 'beforeDeparture'; days: number }
+  | { type: 'afterReturn'; days: number }
+  | { type: 'afterAcceptance'; days: number }
+
+export type CampaignAudience = 'all' | 'missing_docs' | 'missing_forms' | 'missing_medical' | 'missing_passport' | 'balance_owing' | 'paid_in_full'
+
+/** A scheduled email to accepted families (e.g. "Passport check, 120 days before departure, to families without a passport on file"). */
+export type Campaign = {
+  id: string
+  name: string
+  enabled: boolean
+  trigger: CampaignTrigger
+  audience: CampaignAudience
+  includeStudents: boolean
+  subject: string
+  body: string // plain text with {{merge fields}}
+  sent: Record<string, string> // enrollmentId → ISO time
+  createdAt: string
+  updatedAt: string
+}
+
 export type PortalData = {
   trips: Trip[]
   enrollments: Enrollment[]
   tokens: LoginToken[]
   donations?: Donation[]
+  campaigns?: Campaign[]
   /** A spreadsheet upload waiting for staff to confirm. */
   pendingImport?: PendingImport
 }

@@ -13,8 +13,9 @@ import { sendLoginEmail, sendEmail, type Attachment } from './email'
 import { buildWelcome, type WelcomeFor } from './welcome'
 import { audit } from './audit'
 import { runReminders, sendReminderNow } from './reminders'
+import { starterCampaigns, sendCampaignNow, sendCampaignTest, runCampaigns } from './campaigns'
 import { stripeEnabled } from './stripe'
-import type { PaymentMethod, Profile, Donation } from './types'
+import type { PaymentMethod, Profile, Donation, Campaign, CampaignAudience, CampaignTrigger } from './types'
 
 /** Public origin for links in emails and Stripe redirects. */
 async function origin() {
@@ -472,6 +473,86 @@ export async function deleteForm(fd: FormData) {
   if (!formId.startsWith('builtin-')) await removeForm(formId)
   revalidatePath('/portal', 'layout')
   redirect('/staff/trip/#forms')
+}
+
+// ── Scheduled emails ──
+
+const AUDIENCE_VALUES: CampaignAudience[] = ['all', 'missing_docs', 'missing_forms', 'missing_medical', 'missing_passport', 'balance_owing', 'paid_in_full']
+
+export async function saveCampaign(fd: FormData) {
+  const staff = await requireStaff()
+  const id = str(fd, 'id')
+  const kind = str(fd, 'triggerType')
+  const days = Math.max(0, Math.min(400, Math.round(Number(str(fd, 'days')) || 0)))
+  const trigger: CampaignTrigger = kind === 'date' ? { type: 'date', date: isoDate(str(fd, 'date')) || isoToday() }
+    : kind === 'afterReturn' ? { type: 'afterReturn', days }
+    : kind === 'afterAcceptance' ? { type: 'afterAcceptance', days }
+    : { type: 'beforeDeparture', days }
+  const audience = (AUDIENCE_VALUES as string[]).includes(str(fd, 'audience')) ? (str(fd, 'audience') as CampaignAudience) : 'all'
+  const now = new Date().toISOString()
+  const fields = {
+    name: str(fd, 'name') || 'Untitled email', enabled: fd.get('enabled') === 'on', trigger, audience,
+    includeStudents: fd.get('includeStudents') === 'on', subject: str(fd, 'subject') || 'A note from the ILE team', body: String(fd.get('body') ?? '').trim(), updatedAt: now,
+  }
+  const saved = await update((d) => {
+    d.campaigns ??= []
+    const c = d.campaigns.find((x) => x.id === id)
+    if (c) { Object.assign(c, fields); return c.id }
+    const n: Campaign = { id: newId(), ...fields, sent: {}, createdAt: now }
+    d.campaigns.push(n)
+    return n.id
+  })
+  await audit(staff, id ? 'edited scheduled email' : 'created scheduled email', undefined, fields.name)
+  revalidatePath('/staff', 'layout')
+  redirect(`/staff/emails/${saved}/?saved=1`)
+}
+
+export async function toggleCampaign(fd: FormData) {
+  const staff = await requireStaff()
+  const id = str(fd, 'id')
+  const name = await update((d) => { const c = d.campaigns?.find((x) => x.id === id); if (!c) return ''; c.enabled = !c.enabled; return `${c.name}: ${c.enabled ? 'on' : 'off'}` })
+  if (name) await audit(staff, 'switched scheduled email', undefined, name)
+  revalidatePath('/staff', 'layout')
+  redirect(str(fd, 'back') || '/staff/emails/')
+}
+
+export async function deleteCampaign(fd: FormData) {
+  const staff = await requireStaff()
+  const id = str(fd, 'id')
+  await update((d) => { d.campaigns = (d.campaigns ?? []).filter((x) => x.id !== id) })
+  await audit(staff, 'deleted scheduled email')
+  revalidatePath('/staff', 'layout')
+  redirect('/staff/emails/')
+}
+
+export async function addStarterCampaigns() {
+  const staff = await requireStaff()
+  await update((d) => { d.campaigns ??= []; d.campaigns.push(...starterCampaigns()) })
+  await audit(staff, 'added starter scheduled emails')
+  revalidatePath('/staff', 'layout')
+  redirect('/staff/emails/?starters=1')
+}
+
+export async function campaignSendNow(fd: FormData) {
+  const staff = await requireStaff()
+  const id = str(fd, 'id')
+  const r = await sendCampaignNow(id, await origin(), staff)
+  revalidatePath('/staff', 'layout')
+  redirect(`/staff/emails/${id}/?sentNow=${r.sent}&failed=${r.failed}`)
+}
+
+export async function campaignSendTest(fd: FormData) {
+  const staff = await requireStaff()
+  const id = str(fd, 'id')
+  const r = await sendCampaignTest(id, staff, await origin())
+  redirect(`/staff/emails/${id}/?test=${r}`)
+}
+
+export async function runScheduledNow() {
+  const staff = await requireStaff()
+  const r = await runCampaigns(await origin(), staff)
+  revalidatePath('/staff', 'layout')
+  redirect(`/staff/emails/?ran=${r.sent}&failed=${r.failed}`)
 }
 
 // ── Website applications ──

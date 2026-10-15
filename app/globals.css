@@ -2287,6 +2287,12 @@ body:has(.ilpo) .ileh-wrap:not(.is-scrolled) .ileh-bar { background: var(--ile-g
 .ilpo-appsec dt { font-size: 12.5px; font-weight: 700; color: var(--ile-ink-muted); }
 .ilpo-appsec dd { margin: 2px 0 0; font-size: 14.5px; }
 @media (max-width: 640px) { .ilpo-appsec .ilpo-dl { grid-template-columns: 1fr; } }
+.ilpo-toggle { display: inline-flex; align-items: center; gap: 8px; border: 0; background: none; cursor: pointer; font: 700 13px var(--font-head); color: var(--ile-ink-muted); padding: 0; }
+.ilpo-toggle span { width: 36px; height: 20px; border-radius: 999px; background: #d6dbd3; position: relative; transition: background .15s; }
+.ilpo-toggle span::after { content: ''; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%; background: #fff; transition: left .15s; box-shadow: 0 1px 2px rgba(0,0,0,.2); }
+.ilpo-toggle.is-on { color: var(--ile-green-700); }
+.ilpo-toggle.is-on span { background: var(--ile-green); }
+.ilpo-toggle.is-on span::after { left: 18px; }
 .ilpo-radios { border: 0; padding: 0; margin: 0 0 14px; display: flex; flex-direction: column; gap: 8px; }
 .ilpo-radios label { display: flex; gap: 10px; align-items: flex-start; font-size: 14.5px; }
 .ilpo-bullets { margin: 4px 0 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; }
