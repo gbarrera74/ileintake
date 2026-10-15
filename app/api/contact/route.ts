@@ -1,34 +1,48 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { appendFile } from 'fs/promises'
 import { join } from 'path'
+import { IS_PRODUCTION } from '@/lib/seo/site'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
 
 // Contact-page messages are emailed to the team through SendGrid (the same
 // account /api/apply uses), with reply-to set to the sender so the team can
-// just hit Reply. Each message is also appended to a log file as a backup.
+// just hit Reply, and the sender is added to HubSpot as a contact. Each
+// message is also appended to a log file as a backup.
 //
 // Server environment:
-//   SENDGRID_API_KEY  SendGrid key (shared with /api/apply)
-//   CONTACT_TO        comma-separated recipients (default: info@irishlifeexperience.com)
-//   INQUIRY_FROM      sender, default website@irishlifeexperience.com
+//   SENDGRID_API_KEY           SendGrid key (shared with /api/apply)
+//   CONTACT_TO                 comma-separated recipients (default: info@irishlifeexperience.com)
+//   INQUIRY_FROM               sender, default website@irishlifeexperience.com
+//   HUBSPOT_PORTAL_ID          shared with /api/lead (default on the live site: 20930077)
+//   HUBSPOT_CONTACT_FORM_GUID  overrides the HubSpot form GUID below
 
 const LOG_PATH = join(process.cwd(), '.contact-log.jsonl')
 const MAX_BODY_BYTES = 8192
 const RECIPIENTS = (process.env.CONTACT_TO || 'info@irishlifeexperience.com').split(',').map((s) => s.trim()).filter(Boolean)
 const FROM = process.env.INQUIRY_FROM ?? 'website@irishlifeexperience.com'
 const SG_KEY = process.env.SENDGRID_API_KEY
+const HS_TOKEN = process.env.HUBSPOT_PRIVATE_TOKEN
+// The portal ID and form GUID are public (they appear in any HubSpot embed code),
+// so the live site uses them by default. Dev servers and preview tunnels don't,
+// so test submissions never land in the CRM; env vars override either way.
+const LIVE = process.env.NODE_ENV === 'production' && IS_PRODUCTION
+const HS_PORTAL_ID = process.env.HUBSPOT_PORTAL_ID || (LIVE ? '20930077' : undefined)
+// Same form as /api/lead: "Website - Request Information (irishlifeexperience.com)"
+// in HubSpot → Marketing → Forms. Submissions show the page name "contact-form".
+const HS_FORM_GUID = process.env.HUBSPOT_CONTACT_FORM_GUID || (LIVE ? '65d5f642-a3d1-4ba1-b585-ed56b1004de5' : undefined)
 
 type Payload = {
   firstName?: string
   lastName?: string
   email?: string
+  phone?: string
   message?: string
   company?: string // honeypot
 }
 
-type Lead = { email: string; firstName: string; lastName: string; message: string }
+type Lead = { email: string; firstName: string; lastName: string; phone: string; message: string }
 
 const str = (v: unknown, max = 400): string | undefined => {
   if (typeof v !== 'string') return undefined
@@ -63,6 +77,7 @@ async function sendEmail(lead: Lead): Promise<boolean> {
           '',
           `Name:  ${lead.firstName} ${lead.lastName}`,
           `Email: ${lead.email}`,
+          `Phone: ${lead.phone}`,
           '',
           lead.message,
           '',
@@ -73,6 +88,25 @@ async function sendEmail(lead: Lead): Promise<boolean> {
     signal: AbortSignal.timeout(10_000),
   })
   if (!res.ok) throw new Error(`sendgrid ${res.status} ${(await res.text()).slice(0, 300)}`)
+  return true
+}
+
+async function sendHubspot(lead: Lead, req: NextRequest): Promise<boolean> {
+  if (!HS_PORTAL_ID || !HS_FORM_GUID) return false
+  const fields = Object.entries({
+    email: lead.email, firstname: lead.firstName, lastname: lead.lastName, phone: lead.phone, message: lead.message,
+  }).map(([name, value]) => ({ name, value }))
+  const hutk = req.cookies.get('hubspotutk')?.value
+  const res = await fetch(`https://api.hsforms.com/submissions/v3/integration/${HS_TOKEN ? 'secure/' : ''}submit/${HS_PORTAL_ID}/${HS_FORM_GUID}`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...(HS_TOKEN && { Authorization: `Bearer ${HS_TOKEN}` }) },
+    body: JSON.stringify({
+      fields,
+      context: { pageUri: req.headers.get('referer') ?? 'https://irishlifeexperience.com/contact/', pageName: 'contact-form', ...(hutk && { hutk }) },
+    }),
+    signal: AbortSignal.timeout(7000),
+  })
+  if (!res.ok) throw new Error(`hubspot ${res.status} ${(await res.text()).slice(0, 300)}`)
   return true
 }
 
@@ -92,25 +126,26 @@ export async function POST(req: NextRequest) {
   const email = str(body.email, 200)
   const firstName = str(body.firstName, 100)
   const lastName = str(body.lastName, 100)
+  const phone = str(body.phone, 60)
   const message = str(body.message, 2000)
-  if (!email || !firstName || !lastName || !message) {
+  if (!email || !firstName || !lastName || !phone || !message) {
     return NextResponse.json({ error: 'missing-required-fields' }, { status: 400 })
   }
-  const lead = { email, firstName, lastName, message }
+  const lead = { email, firstName, lastName, phone, message }
 
   // Backup copy, whatever happens to the email.
   const record = { ts: new Date().toISOString(), source: 'contact-form', ip, ua: req.headers.get('user-agent') ?? undefined, lead }
   try { await appendFile(LOG_PATH, JSON.stringify(record) + '\n') } catch { /* ignore */ }
 
-  let outcome: string
-  try {
-    outcome = (await sendEmail(lead)) ? 'sent' : 'not-configured'
-  } catch (e) {
-    outcome = `failed: ${(e as Error).message}`
-  }
-  console.error('[contact]', JSON.stringify({ ts: record.ts, email: outcome }))
+  const [mail, hs] = await Promise.allSettled([sendEmail(lead), sendHubspot(lead, req)])
+  const outcome = (r: PromiseSettledResult<boolean>) =>
+    r.status === 'fulfilled' ? (r.value ? 'sent' : 'not-configured') : `failed: ${(r.reason as Error).message}`
+  const result = { email: outcome(mail), hubspot: outcome(hs) }
+  console.error('[contact]', JSON.stringify({ ts: record.ts, ...result }))
 
-  // If the team can't get the message, tell the visitor so they can email us directly.
-  if (outcome === 'sent') return NextResponse.json({ ok: true })
-  return NextResponse.json({ error: 'email-unavailable' }, { status: outcome === 'not-configured' ? 503 : 502 })
+  // If the message reached the team by either route, it's delivered. Otherwise
+  // tell the visitor so they can email us directly.
+  if (result.email === 'sent' || result.hubspot === 'sent') return NextResponse.json({ ok: true })
+  const notConfigured = result.email === 'not-configured' && result.hubspot === 'not-configured'
+  return NextResponse.json({ error: 'delivery-unavailable' }, { status: notConfigured ? 503 : 502 })
 }
