@@ -1,11 +1,11 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { read, paidTotal, balance, money, scheduleStatus, statusOf, ageAt } from '@/lib/portal/store'
+import { read, paidTotal, balance, money, scheduleStatus, statusOf, ageAt, checksOnTheWay } from '@/lib/portal/store'
 import { requireStaff } from '@/lib/portal/session'
 import { audit } from '@/lib/portal/audit'
 import StaffNav from '../../StaffNav'
-import { saveEnrollment, addPayment, deletePayment, deleteEnrollment, staffDeleteUpload, sendWelcomeEmail, setStatus, setOriginalReceived, setRemindersPaused, remindNow } from '@/lib/portal/actions'
+import { saveEnrollment, addPayment, deletePayment, deleteEnrollment, staffDeleteUpload, sendWelcomeEmail, setStatus, setOriginalReceived, setRemindersPaused, remindNow, receiveCheck, dismissCheck } from '@/lib/portal/actions'
 import { testMode } from '@/lib/portal/testmode'
 
 export const metadata: Metadata = { title: 'Manage student' }
@@ -206,6 +206,27 @@ export default async function ManageEnrollment({ params, searchParams }: { param
               </table>
             )}
           </div>
+
+          {checksOnTheWay(e).length > 0 && (
+            <div className="ilpo-card ilpo-checks-card" id="checks">
+              <h2>Checks on the way</h2>
+              <p className="ilpo-small" style={{ marginTop: 0 }}>The family says these are in the mail. When one arrives, record it here and it&apos;s added to their payments.</p>
+              {checksOnTheWay(e).map((c) => (
+                <div key={c.id} className="ilpo-check-row">
+                  <div><strong>{money(c.amount)}</strong> mailed {c.mailedOn}{c.checkNumber ? ` · check #${c.checkNumber}` : ''}<span className="ilad-sub">Reported by {c.reportedBy} on {c.reportedAt.slice(0, 10)}{c.note ? ` · “${c.note}”` : ''}</span></div>
+                  <form action={receiveCheck} className="ilpo-check-receive">
+                    <input type="hidden" name="id" value={e.id} /><input type="hidden" name="noticeId" value={c.id} />
+                    <label className="ilpo-sr" htmlFor={`amt-${c.id}`}>Amount received</label>
+                    <input id={`amt-${c.id}`} name="amount" className="ilm-input" defaultValue={(c.amount / 100).toFixed(2)} inputMode="decimal" />
+                    <label className="ilpo-sr" htmlFor={`date-${c.id}`}>Date received</label>
+                    <input id={`date-${c.id}`} name="date" type="date" className="ilm-input" defaultValue={new Date().toISOString().slice(0, 10)} />
+                    <button type="submit" className="ile-btn ile-btn--primary ile-btn--sm">Record as received</button>
+                  </form>
+                  <form action={dismissCheck}><input type="hidden" name="id" value={e.id} /><input type="hidden" name="noticeId" value={c.id} /><button type="submit" className="ilpo-linkbtn">Remove</button></form>
+                </div>
+              ))}
+            </div>
+          )}
 
           {st === 'accepted' && balance(e) > 0 && (
             <div className="ilpo-card" id="reminders">

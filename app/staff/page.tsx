@@ -91,6 +91,7 @@ export default async function AdminHome({ searchParams }: { searchParams: Promis
                           {r.status === 'withdrawn' && <em className="ilpo-chip ilpo-chip--overdue">Withdrawn</em>}
                           {r.status === 'applicant' && <em className="ilpo-chip ilpo-chip--due">Applicant</em>}
                           {r.active && !r.e.welcomeSentAt && <em className="ilpo-chip ilpo-chip--due">Welcome email not sent</em>}
+                          {(r.e.checkNotices ?? []).some((c) => !c.receivedAt) && <em className="ilpo-chip ilpo-chip--partial">Check on the way</em>}
                           {(r.e.profile?.program || r.e.profile?.grade || r.age) && <span className="ilad-sub">{[r.e.profile?.program, r.e.profile?.grade && `Grade ${r.e.profile.grade}`, r.age && `Age ${r.age}`].filter(Boolean).join(' · ')}</span>}
                           <span className="ilad-sub">{r.guardians.map((g) => testMode() ? `${g.name} · ${g.email}` : g.name || g.email).join(', ') || 'No guardian email'}</span>
                         </div>

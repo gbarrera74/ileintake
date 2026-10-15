@@ -92,6 +92,11 @@ and land on **/staff/**:
 - **Payment reminders:** parents get an email 10, 7 and 3 days before each
   installment is due (timing editable), skipped once it's paid; partial payments ask
   for what's left. Never sent to students, applicants or withdrawn families.
+- **Checks in the mail:** a parent who chooses *Check by mail* can click *I've mailed my
+  check* and enter the amount, date mailed and (optionally) check number. The office gets an
+  email, the student shows "Check on the way" in the list and on *Payments*, reminders pause
+  for up to three weeks, and staff click *Record as received* when it arrives (it becomes a
+  check payment).
 - **Payments:** every payment received, totals by method and by month, and
   every installment still to come with how many days until (or past) due.
 - **Trip, forms & itinerary:** blank forms, dates, flights, itinerary, packing

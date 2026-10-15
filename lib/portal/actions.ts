@@ -6,7 +6,7 @@ import { revalidatePath } from 'next/cache'
 import { SITE_URL } from '@/lib/seo/site'
 import { testMode } from './testmode'
 import { sampleEnrollments } from './sample'
-import { update, read, newId, defaultSchedule, DEFAULT_CHECKLIST, isActive, syncContracts, tick } from './store'
+import { update, read, newId, defaultSchedule, DEFAULT_CHECKLIST, isActive, syncContracts, tick, balance, money, isoToday } from './store'
 import { normEmail, allowed, createLoginToken, endSession, requireStaff, requireFamily, isFamilyOf, type Scope } from './session'
 import { removeUpload, removeForm, removeAllUploads, readFormFile } from './files'
 import { sendLoginEmail, sendEmail, type Attachment } from './email'
@@ -83,6 +83,82 @@ export async function staffSignOut() {
 }
 
 // ── Online payment ──
+
+// ── Checks in the mail ──
+
+export type CheckNoticeState = { status: 'idle' | 'done' | 'error'; message?: string }
+
+/** A parent tells the office they've mailed a check (amount and date), so staff know to expect it. */
+export async function reportCheckMailed(_prev: CheckNoticeState, fd: FormData): Promise<CheckNoticeState> {
+  const email = await requireFamily()
+  const id = str(fd, 'id')
+  const data = await read()
+  const e = data.enrollments.find((x) => x.id === id)
+  if (!e || !isFamilyOf(email, e) || !e.guardians.some((g) => g.email.toLowerCase() === email)) return { status: 'error', message: 'Something went wrong. Please call 855-IRISH-LIFE.' }
+  const amount = cents(str(fd, 'amount'))
+  const mailedOn = isoDate(str(fd, 'mailedOn'))
+  const today = isoToday()
+  if (amount < 100) return { status: 'error', message: 'Please enter the amount of the check.' }
+  if (amount > balance(e) + 100) return { status: 'error', message: `That's more than the balance of ${money(balance(e))}. Please check the amount.` }
+  if (!mailedOn || mailedOn > today || mailedOn < String(Number(today.slice(0, 4)) - 1) + today.slice(4)) return { status: 'error', message: 'Please enter the date you mailed it.' }
+  const notice = { id: newId(), amount, mailedOn, checkNumber: str(fd, 'checkNumber').slice(0, 30) || undefined, note: str(fd, 'note').slice(0, 300) || undefined, reportedAt: new Date().toISOString(), reportedBy: email }
+  await update((d) => { const x = d.enrollments.find((y) => y.id === id); if (x) (x.checkNotices ??= []).push(notice) })
+  const who = `${e.student.firstName} ${e.student.lastName}`
+  await audit(email, 'reported a check in the mail', who, `${money(amount)} mailed ${mailedOn}${notice.checkNumber ? `, check #${notice.checkNumber}` : ''}`)
+  if (!testMode()) {
+    const to = (process.env.CONTACT_TO || 'info@irishlifeexperience.com').split(',')[0].trim()
+    try {
+      await sendEmail({ to, subject: `Check on the way: ${money(amount)} for ${who}`, text: [
+        `${email} says they mailed a check for ${who}.`, '', `Amount: ${money(amount)}`, `Mailed on: ${mailedOn}`,
+        ...(notice.checkNumber ? [`Check number: ${notice.checkNumber}`] : []), ...(notice.note ? [`Note: ${notice.note}`] : []), '',
+        `Record it when it arrives: ${await origin()}/staff/students/${id}/#checks`,
+      ].join('\n') })
+    } catch (err) { console.error('[portal] check notice email failed', (err as Error).message) }
+  }
+  revalidatePath('/portal', 'layout')
+  revalidatePath('/staff', 'layout')
+  return { status: 'done', message: `We'll watch for your check for ${money(amount)} and mark it paid when it arrives. Reminders for this payment are paused while it's on its way.` }
+}
+
+/** Staff: the check arrived. Records it as a payment and closes the notice. */
+export async function receiveCheck(fd: FormData) {
+  const staff = await requireStaff()
+  const id = str(fd, 'id')
+  const noticeId = str(fd, 'noticeId')
+  const name = await update((d) => {
+    const e = d.enrollments.find((x) => x.id === id)
+    const n = e?.checkNotices?.find((c) => c.id === noticeId)
+    if (!e || !n || n.receivedAt) return ''
+    const amount = cents(str(fd, 'amount')) || n.amount
+    const date = isoDate(str(fd, 'date')) || isoToday()
+    const pid = newId()
+    e.payments.push({ id: pid, date, amount, method: 'check', note: n.checkNumber ? `Check #${n.checkNumber}` : 'Check (mailed by family)' })
+    n.receivedAt = date
+    n.paymentId = pid
+    return `${e.student.firstName} ${e.student.lastName}`
+  })
+  if (name) await audit(staff, 'recorded mailed check', name)
+  revalidatePath('/portal', 'layout')
+  revalidatePath('/staff', 'layout')
+  redirect(`/staff/students/${id}/#checks`)
+}
+
+/** Staff: remove a check notice that won't arrive (e.g. the family paid another way). */
+export async function dismissCheck(fd: FormData) {
+  const staff = await requireStaff()
+  const id = str(fd, 'id')
+  const noticeId = str(fd, 'noticeId')
+  const name = await update((d) => {
+    const e = d.enrollments.find((x) => x.id === id)
+    if (!e?.checkNotices) return ''
+    e.checkNotices = e.checkNotices.filter((c) => c.id !== noticeId)
+    return `${e.student.firstName} ${e.student.lastName}`
+  })
+  if (name) await audit(staff, 'removed check notice', name)
+  revalidatePath('/portal', 'layout')
+  revalidatePath('/staff', 'layout')
+  redirect(`/staff/students/${id}/#checks`)
+}
 
 // ── Staff admin ──
 

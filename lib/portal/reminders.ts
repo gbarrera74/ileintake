@@ -1,6 +1,6 @@
 import 'server-only'
 import { parts } from '@/lib/program'
-import { read, update, scheduleStatus, daysUntil, isoToday, isActive, money } from './store'
+import { read, update, scheduleStatus, daysUntil, isoToday, isActive, money, checksOnTheWay } from './store'
 import { createLoginToken } from './session'
 import { sendEmail } from './email'
 import { stripeEnabled, cardFee } from './stripe'
@@ -34,6 +34,8 @@ export function dueReminders(enrollments: Enrollment[], trip: Trip, today = isoT
   const out: DueReminder[] = []
   for (const e of enrollments) {
     if (!isActive(e) || e.remindersPaused || !e.guardians.some((g) => g.email)) continue
+    // A check is in the mail: don't nag while it's on its way (for up to three weeks).
+    if (checksOnTheWay(e).some((c) => daysUntil(c.mailedOn, today) >= -21)) continue
     for (const s of scheduleStatus(e, today)) {
       if (s.remaining <= 0) continue
       const left = daysUntil(s.due, today)

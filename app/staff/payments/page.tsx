@@ -40,6 +40,20 @@ export default async function PaymentsPage() {
         </div>
       </header>
 
+      {data.enrollments.some((e) => (e.checkNotices ?? []).some((c) => !c.receivedAt)) && (
+        <article className="ilpo-card" style={{ marginBottom: 22 }}>
+          <h2>Checks on the way</h2>
+          <table className="ilpo-table ilpo-table--tight">
+            <thead><tr><th>Mailed</th><th>Student</th><th>Amount</th><th>Check #</th><th></th></tr></thead>
+            <tbody>
+              {data.enrollments.flatMap((e) => (e.checkNotices ?? []).filter((c) => !c.receivedAt).map((c) => ({ e, c }))).sort((a, b) => a.c.mailedOn.localeCompare(b.c.mailedOn)).map(({ e, c }) => (
+                <tr key={c.id}><td>{c.mailedOn}</td><td>{e.student.firstName} {e.student.lastName}</td><td>{money(c.amount)}</td><td>{c.checkNumber ?? '—'}</td><td><Link href={`/staff/students/${e.id}/#checks`}>Record when it arrives</Link></td></tr>
+              ))}
+            </tbody>
+          </table>
+        </article>
+      )}
+
       <div className="ilpo-grid">
         <article className="ilpo-card">
           <h2>By method</h2>

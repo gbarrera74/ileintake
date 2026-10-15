@@ -231,3 +231,7 @@ export function ageAt(birthdate: string | undefined, onDate: string) {
   const [y, m, d] = onDate.split('-').map(Number)
   return y - by - (m < bm || (m === bm && d < bd) ? 1 : 0)
 }
+
+/** Checks the family has reported mailing that the office hasn't recorded yet. */
+export const checksOnTheWay = (e: Enrollment) => (e.checkNotices ?? []).filter((c) => !c.receivedAt)
+

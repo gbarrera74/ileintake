@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { isGuardian, paidTotal, balance, scheduleStatus, daysUntil, isoToday, money } from '@/lib/portal/store'
+import { isGuardian, paidTotal, balance, scheduleStatus, daysUntil, isoToday, money, checksOnTheWay } from '@/lib/portal/store'
 import { stripeEnabled, publishableKey } from '@/lib/portal/stripe'
 import PayOnline from './PayOnline'
 import { signOut } from '@/lib/portal/actions'
@@ -121,6 +121,11 @@ export default function FamilyDashboard({ enrollment, trip, siblings = [], email
                     ))}
                   </ul>
                 </details>
+              )}
+              {checksOnTheWay(enrollment).length > 0 && (
+                <div className="ilpo-checks-way">
+                  {checksOnTheWay(enrollment).map((c) => <span key={c.id}>✉️ Check for <strong>{money(c.amount)}</strong> mailed {fmt(c.mailedOn)}{c.checkNumber ? ` (#${c.checkNumber})` : ''}: on its way. We&apos;ll mark it paid when it arrives.</span>)}
+                </div>
               )}
               {due === 0 && <p className="ilpo-success" style={{ marginTop: 14 }}>Paid in full. Thank you!</p>}
             </article>

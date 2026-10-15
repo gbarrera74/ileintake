@@ -1,6 +1,7 @@
 'use client'
 
-import { useRef, useState } from 'react'
+import { useActionState, useRef, useState } from 'react'
+import { reportCheckMailed, type CheckNoticeState } from '@/lib/portal/actions'
 
 // "Make a payment" on the family dashboard. Step 1: how much. Step 2: how to pay
 // (credit/debit card with a 3% fee; Klarna, Affirm or U.S. bank account with no fee;
@@ -70,6 +71,7 @@ export default function PayOnline({ enrollmentId, publishableKey, online, option
   const [stage, setStage] = useState<'choose' | 'loading' | 'form'>('choose')
   const [error, setError] = useState('')
   const started = useRef(false)
+  const dialog = useRef<HTMLDialogElement>(null)
   const chosen = options.find((o) => o.value === amount) ?? options[0]
   const m = METHODS.find((x) => x.value === method)!
   const total = chosen.amount + (m.fee ? cardFee(chosen.amount) : 0)
@@ -165,10 +167,48 @@ export default function PayOnline({ enrollmentId, publishableKey, online, option
             <strong>Mail a check for {usd(chosen.amount)}</strong>, payable to the <strong>Irish Life Experience</strong>, to:
             {mailingAddress ? <address>{mailingAddress}</address> : <p>Call 855-IRISH-LIFE or email info@irishlifeexperience.com for our mailing address.</p>}
             <p className="ilpo-small">Please write the student&apos;s name on the memo line. It shows here once the office records it.</p>
+            <button type="button" className="ile-btn ile-btn--primary ile-btn--sm" onClick={() => dialog.current?.showModal()}>I&apos;ve mailed my check</button>
           </div>
         )}
         {error && <p className="ilm-form-error" role="alert">{error}</p>}
       </>}
+
+      <dialog ref={dialog} className="ilpo-dialog" aria-labelledby="check-mailed-title">
+        <CheckMailedForm enrollmentId={enrollmentId} amount={chosen.amount} onClose={() => dialog.current?.close()} />
+      </dialog>
     </div>
+  )
+}
+
+function CheckMailedForm({ enrollmentId, amount, onClose }: { enrollmentId: string; amount: number; onClose: () => void }) {
+  const [state, action, pending] = useActionState<CheckNoticeState, FormData>(reportCheckMailed, { status: 'idle' })
+  const today = new Date()
+  const iso = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`
+  if (state.status === 'done') {
+    return (
+      <div className="ilpo-dialog-body">
+        <h2 id="check-mailed-title">Thank you!</h2>
+        <p>{state.message}</p>
+        <button type="button" className="ile-btn ile-btn--primary" onClick={() => { onClose(); window.location.reload() }}>Done</button>
+      </div>
+    )
+  }
+  return (
+    <form action={action} className="ilpo-dialog-body ilpo-form">
+      <h2 id="check-mailed-title">Let us know your check is on the way</h2>
+      <p className="ilpo-small" style={{ marginTop: 0 }}>So the office knows when to expect it. We&apos;ll mark it paid as soon as it arrives.</p>
+      <input type="hidden" name="id" value={enrollmentId} />
+      <div className="ilpo-form-grid">
+        <label>Amount of the check ($)<input name="amount" className="ilm-input" inputMode="decimal" required defaultValue={(amount / 100).toFixed(2)} /></label>
+        <label>Date you mailed it<input name="mailedOn" type="date" className="ilm-input" required defaultValue={iso} max={iso} /></label>
+        <label>Check number (optional)<input name="checkNumber" className="ilm-input" maxLength={30} /></label>
+        <label>Note (optional)<input name="note" className="ilm-input" maxLength={300} placeholder="e.g. Covers the second payment" /></label>
+      </div>
+      {state.status === 'error' && <p className="ilm-form-error" role="alert">{state.message}</p>}
+      <div className="ilad-head-actions">
+        <button type="submit" className="ile-btn ile-btn--primary" disabled={pending} aria-busy={pending}>{pending ? 'Sending…' : 'Send to the ILE office'}</button>
+        <button type="button" className="ile-btn ile-btn--ghost" onClick={onClose}>Cancel</button>
+      </div>
+    </form>
   )
 }

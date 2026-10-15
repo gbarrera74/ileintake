@@ -2071,6 +2071,15 @@ body:has(.ilpo) .ileh-wrap:not(.is-scrolled) .ileh-bar { background: var(--ile-g
 .ilpo-chip--due { background: #F1F1EC; color: var(--ile-ink-muted); }
 .ilpo-chip--partial { background: #FDF6D8; color: #7A5B00; }
 .ilpo-chip--overdue { background: #FDECEC; color: #9B1C1C; }
+/* "I've mailed my check" pop-up */
+.ilpo-dialog { border: 0; border-radius: var(--ile-radius); padding: 0; width: min(560px, calc(100vw - 32px)); box-shadow: 0 30px 80px -20px rgba(12,40,18,0.45); }
+.ilpo-dialog::backdrop { background: rgba(12,40,18,0.45); }
+.ilpo-dialog-body { padding: 24px 26px; display: flex; flex-direction: column; gap: 12px; }
+.ilpo-dialog-body h2 { margin: 0; font-size: 21px; }
+.ilpo-check-row { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; justify-content: space-between; padding: 10px 0; border-top: 1px solid var(--ile-line); }
+.ilpo-check-receive { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 0; }
+.ilpo-check-receive .ilm-input { width: auto; max-width: 130px; padding: 6px 10px; }
+.ilpo-checks-way { margin: 12px 0 0; padding: 12px 14px; border-radius: var(--ile-radius-sm); background: #FFFBEA; border: 1px solid #F3E3A0; font-size: 14px; display: flex; flex-direction: column; gap: 6px; }
 /* Make a payment: step 1 amount, step 2 method, as large tappable choices */
 .ilpo-paynow { display: flex; flex-direction: column; gap: 18px; }
 .ilpo-paystep { border: 0; padding: 0; margin: 0; }

@@ -91,6 +91,19 @@ export type Payment = {
   fee?: number // cents: card processing fee paid on top (not counted toward the balance)
 }
 
+/** A family telling the office they've mailed a check, so staff know to expect it. */
+export type CheckNotice = {
+  id: string
+  amount: number // cents
+  mailedOn: string // YYYY-MM-DD
+  checkNumber?: string
+  note?: string
+  reportedAt: string // ISO time
+  reportedBy: string // email
+  receivedAt?: string // YYYY-MM-DD, once staff record it
+  paymentId?: string
+}
+
 export type Installment = { label: string; amount: number /* cents */; due: string /* YYYY-MM-DD */ }
 
 export type ChecklistItem = { key: string; label: string; done: boolean; doneAt?: string; note?: string; staffOnly?: boolean }
@@ -158,6 +171,8 @@ export type Enrollment = {
   statusChangedAt?: string
   /** When the acceptance & welcome email last went out. */
   welcomeSentAt?: string
+  /** Checks the family says are in the mail. */
+  checkNotices?: CheckNotice[]
   /** Payment reminders: no automatic reminders for this family (e.g. a special arrangement). */
   remindersPaused?: boolean
   /** Payment reminders sent: "<due>|<installment>|<days before>" → ISO time sent. */
