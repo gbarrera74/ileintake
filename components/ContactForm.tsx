@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import { logFormError } from '@/lib/forms/logger'
 
-// POSTs to /api/contact — logs to .contact-log.jsonl.
+// POSTs to /api/contact, which emails the team and sends the contact to HubSpot.
 export default function ContactForm() {
   const [sent, setSent] = useState(false)
   const [busy, setBusy] = useState(false)
@@ -34,6 +34,7 @@ export default function ContactForm() {
         firstName: String(fd.get('firstName') ?? ''),
         lastName:  String(fd.get('lastName') ?? ''),
         email:     String(fd.get('email') ?? ''),
+        phone:     String(fd.get('phone') ?? ''),
         message:   String(fd.get('message') ?? ''),
         company:   String(fd.get('company') ?? ''),
       }
@@ -63,6 +64,10 @@ export default function ContactForm() {
       <div className="ilm-field">
         <label htmlFor="cf-email">Email <span className="req">*</span></label>
         <input id="cf-email" name="email" type="email" className="ilm-input" required autoComplete="email" />
+      </div>
+      <div className="ilm-field">
+        <label htmlFor="cf-phone">Phone <span className="req">*</span></label>
+        <input id="cf-phone" name="phone" type="tel" className="ilm-input" required autoComplete="tel" />
       </div>
       <div className="ilm-field">
         <label htmlFor="cf-msg">Your Message <span className="req">*</span></label>
