@@ -53,16 +53,22 @@ SDK is ever added, it must be version 21.0.0 or later for `form`.
 
 ## Card processing fee (3%), cards only
 
-Before the form opens, the parent chooses how to pay:
+The dashboard's **Make a payment** section asks two things: how much (next payment or full
+balance), then how to pay. Each option shows its total, and the Stripe form then offers **only**
+that method (`payment_method_types` with one entry), so a card can't skip the fee:
 
-- **Credit or debit card, Apple Pay or Google Pay:** the form offers only cards
-  (`payment_method_types: card`) and adds "Card processing fee (3%)" as its own line
-  (`CARD_FEE_RATE` in [lib/portal/stripe.ts](lib/portal/stripe.ts)).
-- **Bank account (ACH), Klarna or Affirm:** the form offers only `us_bank_account`, `klarna`
-  and `affirm`, with **no fee**. Cards can't be used on this form, so the fee can't be skipped.
-  All three must stay turned on in Stripe → Settings → Payment methods (in live mode too).
+| Option | Stripe method | Fee |
+|--------|---------------|-----|
+| Credit or debit card (incl. Apple Pay / Google Pay) | `card` | 3% added as "Card processing fee (3%)" (`CARD_FEE_RATE` in [lib/portal/stripe.ts](lib/portal/stripe.ts)) |
+| Klarna | `klarna` | none |
+| Affirm | `affirm` | none |
+| U.S. bank account (ACH) | `us_bank_account` | none |
+| Check by mail | (no Stripe) | none; shows the mailing address |
 
-Families see both totals before choosing. Only the payment itself is credited to the balance;
+Klarna, Affirm and U.S. bank account must stay turned on in Stripe → Settings → Payment
+methods, in live mode too.
+
+Families see every total before choosing. Only the payment itself is credited to the balance;
 any fee is stored with the payment and shown on Staff → Payments and in the payments download.
 Bank (ACH) payments take a few business days: the family sees "your bank payment is on its
 way", and the payment appears once Stripe reports it cleared (via the webhook, so

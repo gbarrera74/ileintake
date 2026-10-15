@@ -90,7 +90,7 @@ export default function FamilyDashboard({ enrollment, trip, siblings = [], email
       <div className="ilpo-grid">
         {showMoney && (
           <article className="ilpo-card ilpo-pay">
-            <h2>Payments</h2>
+            <h2>Trip charges</h2>
             <div className="ilpo-pay-sum">
               <div><span>Program price</span><strong>{money(enrollment.price)}</strong></div>
               <div><span>Paid so far</span><strong>{money(paidCents)}</strong></div>
@@ -110,19 +110,6 @@ export default function FamilyDashboard({ enrollment, trip, siblings = [], email
                 </li>
               ))}
             </ul>
-            {due > 0 && stripeEnabled() && !preview && (
-              <PayOnline
-                enrollmentId={enrollment.id}
-                publishableKey={publishableKey()}
-                options={[
-                  ...(nextDue && nextDue.remaining < due ? [{ value: 'next' as const, label: 'Next payment', amount: nextDue.remaining }] : []),
-                  { value: 'balance' as const, label: 'Full balance', amount: due },
-                ]}
-              />
-            )}
-            {due > 0 && (
-              <p className="ilpo-small">Credit and debit card payments include a 3% processing fee; bank account (ACH), Klarna, Affirm and checks have no fee. Prefer to pay by check? Make it payable to the Irish Life Experience and {trip.mailingAddress ? <>mail it to {trip.mailingAddress.split('\n').join(', ')}.</> : 'call 855-IRISH-LIFE or email info@irishlifeexperience.com for the mailing address.'} Checks appear here once received.</p>
-            )}
             {enrollment.payments.length > 0 && (
               <details className="ilpo-history">
                 <summary>Payment history ({enrollment.payments.length})</summary>
@@ -133,6 +120,23 @@ export default function FamilyDashboard({ enrollment, trip, siblings = [], email
                 </ul>
               </details>
             )}
+            {due === 0 && <p className="ilpo-success" style={{ marginTop: 14 }}>Paid in full. Thank you!</p>}
+          </article>
+        )}
+
+        {showMoney && due > 0 && !preview && (
+          <article className="ilpo-card ilpo-paycard" id="make-a-payment">
+            <h2>Make a payment</h2>
+            <PayOnline
+              enrollmentId={enrollment.id}
+              publishableKey={publishableKey()}
+              online={stripeEnabled()}
+              mailingAddress={trip.mailingAddress}
+              options={[
+                ...(nextDue && nextDue.remaining < due ? [{ value: 'next' as const, label: `Next payment (${nextDue.label}, due ${fmt(nextDue.due)})`, amount: nextDue.remaining }] : []),
+                { value: 'balance' as const, label: 'Pay the full balance', amount: due },
+              ]}
+            />
           </article>
         )}
 

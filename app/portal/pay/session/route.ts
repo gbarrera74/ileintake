@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { SITE_URL } from '@/lib/seo/site'
 import { sessionEmail, isFamilyOf } from '@/lib/portal/session'
 import { read, balance, scheduleStatus } from '@/lib/portal/store'
-import { createCheckout, stripeEnabled } from '@/lib/portal/stripe'
+import { createCheckout, stripeEnabled, PAY_METHODS, type PayMethod } from '@/lib/portal/stripe'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -28,7 +28,7 @@ export async function POST(req: NextRequest) {
       amountCents: amount,
       email,
       origin: process.env.NODE_ENV === 'production' ? SITE_URL : req.nextUrl.origin,
-      method: method === 'other' ? 'other' : 'card',
+      method: PAY_METHODS.includes(method as PayMethod) ? (method as PayMethod) : 'card',
     })
     return NextResponse.json({ client_secret })
   } catch (err) {

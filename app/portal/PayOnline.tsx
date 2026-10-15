@@ -2,9 +2,11 @@
 
 import { useRef, useState } from 'react'
 
-// Stripe's embedded checkout form (configured in Checkout Studio). The family picks
-// an amount, the server creates a Checkout Session, and the card form opens right
-// here on the dashboard. Stripe.js must load from js.stripe.com (PCI), never bundled.
+// "Make a payment" on the family dashboard. Step 1: how much. Step 2: how to pay
+// (credit/debit card with a 3% fee; Klarna, Affirm or U.S. bank account with no fee;
+// or a check by mail). Online methods open Stripe's embedded checkout form
+// (configured in Checkout Studio) right here, offering only the method chosen.
+// Stripe.js must load from js.stripe.com (PCI), never bundled.
 
 type StripeFactory = (key: string, opts: { betas: string[] }) => {
   initCheckoutFormSdk: (o: { clientSecret: Promise<string>; appearance: object }) => {
@@ -43,22 +45,37 @@ function loadStripeJs(): Promise<StripeFactory> {
 }
 
 const usd = (c: number) => (c / 100).toLocaleString('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: c % 100 ? 2 : 0 })
-const fee = (c: number) => Math.round(c * 0.03) // keep in step with CARD_FEE_RATE in lib/portal/stripe.ts
+const cardFee = (c: number) => Math.round(c * 0.03) // keep in step with CARD_FEE_RATE in lib/portal/stripe.ts
 
-export default function PayOnline({ enrollmentId, publishableKey, options }: {
+type Method = 'card' | 'klarna' | 'affirm' | 'us_bank_account' | 'check'
+
+const METHODS: { value: Method; title: string; note: string; fee: boolean; online: boolean }[] = [
+  { value: 'card', title: 'Credit or debit card', note: 'Visa, Mastercard, Amex, Discover, Apple Pay or Google Pay. Adds a 3% card processing fee.', fee: true, online: true },
+  { value: 'klarna', title: 'Klarna', note: 'Pay now or over time with Klarna. No fee from ILE.', fee: false, online: true },
+  { value: 'affirm', title: 'Affirm', note: 'Monthly payments with Affirm. No fee from ILE.', fee: false, online: true },
+  { value: 'us_bank_account', title: 'U.S. bank account (ACH)', note: 'Pay straight from your checking or savings account. No fee. Takes a few business days to clear.', fee: false, online: true },
+  { value: 'check', title: 'Check by mail', note: 'No fee. Made payable to the Irish Life Experience.', fee: false, online: false },
+]
+
+export default function PayOnline({ enrollmentId, publishableKey, online, options, mailingAddress }: {
   enrollmentId: string
   publishableKey: string
+  online: boolean // Stripe is set up
   options: { value: 'next' | 'balance'; label: string; amount: number }[]
+  mailingAddress?: string
 }) {
+  const methods = online ? METHODS : METHODS.filter((x) => !x.online)
   const [amount, setAmount] = useState(options[0].value)
-  const [method, setMethod] = useState<'card' | 'other'>('card')
+  const [method, setMethod] = useState<Method>(methods[0].value)
   const [stage, setStage] = useState<'choose' | 'loading' | 'form'>('choose')
   const [error, setError] = useState('')
   const started = useRef(false)
   const chosen = options.find((o) => o.value === amount) ?? options[0]
+  const m = METHODS.find((x) => x.value === method)!
+  const total = chosen.amount + (m.fee ? cardFee(chosen.amount) : 0)
 
   async function open() {
-    if (started.current) return
+    if (started.current || !m.online) return
     started.current = true
     setStage('loading')
     setError('')
@@ -96,36 +113,61 @@ export default function PayOnline({ enrollmentId, publishableKey, options }: {
     }
   }
 
-  // The form's container is always in the page (hidden until the form is ready), so Stripe can mount into it.
   return (
-    <div className="ilpo-payform">
-      {stage === 'form' && <p className="ilpo-small" style={{ marginTop: 0 }}>Secure card payment by Stripe. Card details go straight to Stripe and are never stored by ILE.</p>}
+    <div className="ilpo-paynow">
+      {stage === 'form' && (
+        <div className="ilpo-paynow-summary">
+          <span>Paying {usd(chosen.amount)} by {m.title.toLowerCase()}{m.fee ? ` + ${usd(cardFee(chosen.amount))} card fee` : ''}</span>
+          <strong>Total {usd(total)}</strong>
+        </div>
+      )}
+      {/* Always in the page (hidden until ready) so Stripe can mount into it. */}
       <div id="checkout-form" hidden={stage !== 'form'} />
+      {stage === 'form' && <p className="ilpo-small">Secure payment by Stripe. Payment details go straight to Stripe and are never stored by ILE. <button type="button" className="ilpo-linkbtn" onClick={() => window.location.reload()}>Choose a different way to pay</button></p>}
+
       {stage !== 'form' && <>
-      <fieldset>
-        <legend>Pay online</legend>
-        {options.map((o) => (
-          <label key={o.value}>
-            <input type="radio" name="amount" value={o.value} checked={amount === o.value} onChange={() => setAmount(o.value)} /> {o.label}: {usd(o.amount)}
-          </label>
-        ))}
-      </fieldset>
-      <fieldset>
-        <legend>How would you like to pay?</legend>
-        <label>
-          <input type="radio" name="method" value="card" checked={method === 'card'} onChange={() => setMethod('card')} /> Credit or debit card, Apple Pay or Google Pay
-          <span className="ilpo-small">Adds a 3% card processing fee: {usd(chosen.amount)} + {usd(fee(chosen.amount))} = {usd(chosen.amount + fee(chosen.amount))}</span>
-        </label>
-        <label>
-          <input type="radio" name="method" value="other" checked={method === 'other'} onChange={() => setMethod('other')} /> Bank account (ACH), Klarna or Affirm
-          <span className="ilpo-small">No fee: {usd(chosen.amount)}. Bank transfers take a few business days to clear.</span>
-        </label>
-      </fieldset>
-      <p className="ilpo-small" style={{ margin: '0 0 10px' }}>Only the payment itself counts toward your balance. Paying by check has no fee.</p>
-      <button type="button" className="ile-btn ile-btn--primary" onClick={open} disabled={stage === 'loading'} aria-busy={stage === 'loading'}>
-        {stage === 'loading' ? 'Opening secure payment…' : 'Pay securely with Stripe'}
-      </button>
-      {error && <p className="ilm-form-error" role="alert">{error}</p>}
+        <fieldset className="ilpo-paystep">
+          <legend><span className="ilpo-stepnum">1</span> How much would you like to pay?</legend>
+          <div className="ilpo-choices">
+            {options.map((o) => (
+              <label key={o.value} className={`ilpo-choice${amount === o.value ? ' is-on' : ''}`}>
+                <input type="radio" name="amount" value={o.value} checked={amount === o.value} onChange={() => setAmount(o.value)} />
+                <span className="ilpo-choice-title">{o.label}</span>
+                <strong className="ilpo-choice-amt">{usd(o.amount)}</strong>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+
+        <fieldset className="ilpo-paystep">
+          <legend><span className="ilpo-stepnum">2</span> How would you like to pay?</legend>
+          <div className="ilpo-choices">
+            {methods.map((x) => (
+              <label key={x.value} className={`ilpo-choice${method === x.value ? ' is-on' : ''}`}>
+                <input type="radio" name="method" value={x.value} checked={method === x.value} onChange={() => setMethod(x.value)} />
+                <span className="ilpo-choice-title">{x.title}</span>
+                <strong className="ilpo-choice-amt">{usd(chosen.amount + (x.fee ? cardFee(chosen.amount) : 0))}</strong>
+                <span className="ilpo-choice-note">{x.note}{x.fee ? ` (${usd(chosen.amount)} + ${usd(cardFee(chosen.amount))})` : ''}</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+
+        {m.online ? (
+          <>
+            <button type="button" className="ile-btn ile-btn--primary" onClick={open} disabled={stage === 'loading'} aria-busy={stage === 'loading'}>
+              {stage === 'loading' ? 'Opening secure payment…' : `Continue to payment: ${usd(total)}`}
+            </button>
+            <p className="ilpo-small" style={{ margin: 0 }}>Only the payment itself ({usd(chosen.amount)}) counts toward your balance.</p>
+          </>
+        ) : (
+          <div className="ilpo-mailto">
+            <strong>Mail a check for {usd(chosen.amount)}</strong>, payable to the <strong>Irish Life Experience</strong>, to:
+            {mailingAddress ? <address>{mailingAddress}</address> : <p>Call 855-IRISH-LIFE or email info@irishlifeexperience.com for our mailing address.</p>}
+            <p className="ilpo-small">Please write the student&apos;s name on the memo line. It shows here once the office records it.</p>
+          </div>
+        )}
+        {error && <p className="ilm-form-error" role="alert">{error}</p>}
       </>}
     </div>
   )

@@ -19,7 +19,8 @@ export const stripeEnabled = () => Boolean(KEY && publishableKey())
 
 /** Card payments (credit/debit, Apple Pay, Google Pay) carry a 3% processing fee on top; bank account (ACH),
  *  Klarna and Affirm don't. Only the payment itself counts toward the balance. */
-export type PayMethod = 'card' | 'other'
+export type PayMethod = 'card' | 'klarna' | 'affirm' | 'us_bank_account'
+export const PAY_METHODS: PayMethod[] = ['card', 'klarna', 'affirm', 'us_bank_account']
 export const CARD_FEE_RATE = 0.03
 export const cardFee = (cents: number) => Math.round(cents * CARD_FEE_RATE)
 
@@ -47,12 +48,9 @@ export async function createCheckout(opts: {
   method: PayMethod
 }): Promise<string> {
   const fee = opts.method === 'card' ? cardFee(opts.amountCents) : 0
-  // The family picks before the form opens: the card form offers only cards (with the fee); the
-  // no-fee form offers only bank account (ACH), Klarna and Affirm, so a card can't skip the fee.
-  // Each of these must be turned on in Stripe → Settings → Payment methods.
-  const methods: Record<string, string> = opts.method === 'card'
-    ? { 'payment_method_types[0]': 'card' }
-    : { 'payment_method_types[0]': 'us_bank_account', 'payment_method_types[1]': 'klarna', 'payment_method_types[2]': 'affirm' }
+  // The family picks how to pay before the form opens, and the form offers only that method, so a
+  // card can never skip the fee. Each method must be turned on in Stripe → Settings → Payment methods.
+  const methods: Record<string, string> = { 'payment_method_types[0]': opts.method }
   const feeLine: Record<string, string> = fee ? {
     'line_items[1][quantity]': '1',
     'line_items[1][price_data][currency]': 'usd',

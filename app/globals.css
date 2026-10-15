@@ -2070,6 +2070,22 @@ body:has(.ilpo) .ileh-wrap:not(.is-scrolled) .ileh-bar { background: var(--ile-g
 .ilpo-chip--due { background: #F1F1EC; color: var(--ile-ink-muted); }
 .ilpo-chip--partial { background: #FDF6D8; color: #7A5B00; }
 .ilpo-chip--overdue { background: #FDECEC; color: #9B1C1C; }
+/* Make a payment: step 1 amount, step 2 method, as large tappable choices */
+.ilpo-paynow { display: flex; flex-direction: column; gap: 18px; }
+.ilpo-paystep { border: 0; padding: 0; margin: 0; }
+.ilpo-paystep legend { display: flex; align-items: center; gap: 10px; font-family: var(--font-head); font-weight: 700; font-size: 16px; color: var(--ile-green-900); margin-bottom: 10px; padding: 0; }
+.ilpo-stepnum { width: 26px; height: 26px; border-radius: 50%; background: var(--ile-green); color: #fff; display: inline-grid; place-items: center; font-size: 13px; flex-shrink: 0; }
+.ilpo-choices { display: flex; flex-direction: column; gap: 8px; }
+.ilpo-choice { display: grid; grid-template-columns: auto 1fr auto; column-gap: 12px; row-gap: 2px; align-items: center; padding: 12px 14px; border: 1.5px solid var(--ile-line); border-radius: var(--ile-radius-sm); background: #fff; cursor: pointer; transition: border-color .15s, background .15s; }
+.ilpo-choice:hover { border-color: #b9d6a2; }
+.ilpo-choice.is-on { border-color: var(--ile-green); background: #F6FBF1; box-shadow: 0 0 0 1px var(--ile-green) inset; }
+.ilpo-choice input { margin: 0; accent-color: var(--ile-green-700, #477C2A); width: 18px; height: 18px; }
+.ilpo-choice-title { font-weight: 600; font-size: 15px; color: var(--ile-ink, #1f2a22); }
+.ilpo-choice-amt { font-family: var(--font-head); font-size: 16px; color: var(--ile-green-900); font-variant-numeric: tabular-nums; }
+.ilpo-choice-note { grid-column: 2 / -1; font-size: 13px; color: var(--ile-ink-muted); line-height: 1.45; }
+.ilpo-paynow > .ile-btn { align-self: flex-start; }
+.ilpo-paynow-summary { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: baseline; padding: 12px 14px; border-radius: var(--ile-radius-sm); background: #F6FBF1; border: 1px solid #CFE6BC; font-size: 14.5px; }
+.ilpo-paynow-summary strong { font-family: var(--font-head); font-size: 18px; color: var(--ile-green-900); }
 .ilpo-payform { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--ile-line); display: flex; flex-direction: column; gap: 12px; }
 .ilpo-payform fieldset { border: 0; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; }
 .ilpo-payform legend { font-family: var(--font-head); font-weight: 700; font-size: 14.5px; color: var(--ile-green-900); margin-bottom: 6px; }
