@@ -76,8 +76,8 @@ export default async function EditTrip({ searchParams }: { searchParams: Promise
           <fieldset className="ilpo-span2 ilpo-reminders" id="reminders">
             <legend>Payment reminder emails</legend>
             <label className="ilpo-consent"><input type="checkbox" name="remindersEnabled" defaultChecked={reminderSettings(t).enabled} /> <span>Email parents before each payment is due (skipped if it&apos;s already paid)</span></label>
-            <label>Days before the due date (comma-separated)<input name="reminderDays" className="ilm-input" defaultValue={reminderSettings(t).daysBefore.join(', ')} placeholder="7, 1" /></label>
-            <p className="ilpo-small" style={{ margin: 0 }}>&ldquo;7, 1&rdquo; = one a week before and one the day before. <Link href="/staff/reminders/">See upcoming and sent reminders</Link>.</p>
+            <label>Days before the due date (comma-separated)<input name="reminderDays" className="ilm-input" defaultValue={reminderSettings(t).daysBefore.join(', ')} placeholder="10, 7, 3" /></label>
+            <p className="ilpo-small" style={{ margin: 0 }}>&ldquo;10, 7, 3&rdquo; = one 10 days before, one a week before and one 3 days before. <Link href="/staff/reminders/">See upcoming and sent reminders</Link>.</p>
           </fieldset>
           <label className="ilpo-span2">Office mailing address (for checks and original forms; shown on dashboards and in the welcome email)<textarea name="mailingAddress" className="ilm-input" rows={3} defaultValue={t.mailingAddress ?? ''} placeholder={'Irish Life Experience\nStreet address\nCity, State ZIP'} /></label>
           <label className="ilpo-span2">Announcement banner (shown at the top of every dashboard; leave blank for none)<textarea name="announcements" className="ilm-input" rows={2} defaultValue={t.announcements} /></label>

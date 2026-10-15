@@ -89,7 +89,7 @@ and land on **/staff/**:
   family's dashboard; staff tick *Mark received* under *Originals by mail*
   when the paper arrives. Set the address once under *Trip → Office mailing
   address*; it's also used for checks.
-- **Payment reminders:** parents get an email a week before and the day before each
+- **Payment reminders:** parents get an email 10, 7 and 3 days before each
   installment is due (timing editable), skipped once it's paid; partial payments ask
   for what's left. Never sent to students, applicants or withdrawn families.
 - **Payments:** every payment received, totals by method and by month, and
@@ -190,8 +190,8 @@ Set these environment variables for the `ile` app, then deploy:
 0 13 * * * curl -fsS -X POST -H "Authorization: Bearer <PORTAL_CRON_SECRET>" http://127.0.0.1:3002/api/portal/cron/reminders/ >/dev/null
 ```
 
-Use the same value as `PORTAL_CRON_SECRET`. Staff set the timing (default: a week before
-and the day before each due date) under *Trip → Payment reminder emails*, see upcoming and
+Use the same value as `PORTAL_CRON_SECRET`. Staff set the timing (default: 10, 7 and 3 days
+before each due date) under *Trip → Payment reminder emails*, see upcoming and
 sent reminders on *Payments → Payment reminders*, and can pause one family or send a
 reminder now from the student's page.
 

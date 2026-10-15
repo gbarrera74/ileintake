@@ -312,7 +312,7 @@ export async function saveTrip(fd: FormData) {
     t.announcements = str(fd, 'announcements')
     t.mailingAddress = str(fd, 'mailingAddress') || undefined
     const days = str(fd, 'reminderDays').split(/[,\s]+/).map(Number).filter((n) => Number.isInteger(n) && n >= 0 && n <= 60)
-    t.reminders = { enabled: fd.get('remindersEnabled') === 'on', daysBefore: days.length ? [...new Set(days)].sort((a, b) => b - a) : [7, 1] }
+    t.reminders = { enabled: fd.get('remindersEnabled') === 'on', daysBefore: days.length ? [...new Set(days)].sort((a, b) => b - a) : [10, 7, 3] }
     t.itinerary = lines('itinerary').map(cells).map(([date, base, title, ...rest]) => ({
       date: isoDate(date ?? '') || t.departs, base: base ?? '', title: title ?? '', details: rest.join(' | ') || undefined,
     }))

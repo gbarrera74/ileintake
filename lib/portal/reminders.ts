@@ -10,11 +10,11 @@ import type { Enrollment, Trip } from './types'
 
 // Payment reminder emails. Once a day (see /api/portal/cron/reminders/) every
 // accepted student's unpaid installments are checked; a parent gets one email a
-// set number of days before each due date (by default a week before and the day
+// set number of days before each due date (by default 10, 7 and 3 days
 // before). Paid installments are skipped, partial payments ask only for what's
 // left, and each reminder goes out once. Students and applicants never get them.
 
-export const DEFAULT_REMINDERS = { enabled: true, daysBefore: [7, 1] }
+export const DEFAULT_REMINDERS = { enabled: true, daysBefore: [10, 7, 3] }
 export const reminderSettings = (t: Trip) => t.reminders ?? DEFAULT_REMINDERS
 
 const LINK_MINUTES = 7 * 24 * 60
