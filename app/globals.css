@@ -1753,10 +1753,10 @@ select.ilm-input { appearance: none; -webkit-appearance: none; cursor: pointer;
      softened so it reads as the scene carrying on behind the text, under a light, neutral see-through shade (no colour tint). */
   .ilpg-hero.ilp-hero--split::before {
     content: ''; position: absolute; top: -30px; bottom: -30px; left: -30px; width: calc(46% + 60px); z-index: 0;
-    background: url('/_next/image/?url=%2Fimages%2Fprograms-hero-kilkenny-castle.jpg&w=1200&q=75') 0% 68% / 700% auto no-repeat;
-    transform: scaleX(-1); filter: blur(22px) saturate(0.85);
+    background: url('/_next/image/?url=%2Fimages%2Fprograms-hero-kilkenny-castle.jpg&w=1200&q=75') 0% 50% / 700% auto no-repeat;
+    transform: scaleX(-1); filter: blur(12px) saturate(0.9);
   }
-  .ilpg-hero.ilp-hero--split::after { background: linear-gradient(90deg, rgba(16,20,18,0.42) 0%, rgba(16,20,18,0.32) 40%, rgba(16,20,18,0.12) 52%, rgba(16,20,18,0) 62%); }
+  .ilpg-hero.ilp-hero--split::after { background: linear-gradient(90deg, rgba(16,20,18,0.38) 0%, rgba(16,20,18,0.28) 40%, rgba(16,20,18,0.1) 52%, rgba(16,20,18,0) 62%); }
   .ilpg-hero h1, .ilpg-hero .ilp-hero-sub, .ilpg-hero .ile-eyebrow, .ilpg-hero .ilp-breadcrumb { text-shadow: 0 1px 3px rgba(10,30,12,0.55), 0 2px 18px rgba(10,30,12,0.5); }
 }
 
