@@ -89,6 +89,9 @@ and land on **/staff/**:
   family's dashboard; staff tick *Mark received* under *Originals by mail*
   when the paper arrives. Set the address once under *Trip → Office mailing
   address*; it's also used for checks.
+- **Payment reminders:** parents get an email a week before and the day before each
+  installment is due (timing editable), skipped once it's paid; partial payments ask
+  for what's left. Never sent to students, applicants or withdrawn families.
 - **Payments:** every payment received, totals by method and by month, and
   every installment still to come with how many days until (or past) due.
 - **Trip, forms & itinerary:** blank forms, dates, flights, itinerary, packing
@@ -178,6 +181,19 @@ Set these environment variables for the `ile` app, then deploy:
 | `STRIPE_SECRET_KEY` | Optional. `sk_live_…` to turn on "Pay online" (with the key below). Leave unset to hide it. See STRIPE_INTEGRATION_TODO.md. |
 | `STRIPE_PUBLISHABLE_KEY` | With Stripe: the matching `pk_live_…`. It's public by design; the embedded card form needs it. |
 | `STRIPE_WEBHOOK_SECRET` | With Stripe: in the Stripe dashboard add a webhook to `https://irishlifeexperience.com/api/stripe/webhook/` for `checkout.session.completed`, and paste its `whsec_…` here. |
+| `PORTAL_CRON_SECRET` | For payment reminders. Generate with `openssl rand -hex 32`. |
+
+**Payment reminders (daily task).** Add one line to the `ile` user's crontab
+(`sudo -u ile crontab -e`) so reminders go out each morning (13:00 UTC = 9 a.m. Eastern):
+
+```
+0 13 * * * curl -fsS -X POST -H "Authorization: Bearer <PORTAL_CRON_SECRET>" http://127.0.0.1:3002/api/portal/cron/reminders/ >/dev/null
+```
+
+Use the same value as `PORTAL_CRON_SECRET`. Staff set the timing (default: a week before
+and the day before each due date) under *Trip → Payment reminder emails*, see upcoming and
+sent reminders on *Payments → Payment reminders*, and can pause one family or send a
+reminder now from the student's page.
 
 ## Each year
 

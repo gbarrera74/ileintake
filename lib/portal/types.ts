@@ -25,6 +25,8 @@ export type Trip = {
   forms: FormTemplate[] // blank ILE forms families download, fill in and upload back
   hiddenForms?: string[] // ids of built-in forms staff have removed
   mailingAddress?: string // where families mail checks and original (notarized) forms
+  /** Automatic payment reminder emails to parents. */
+  reminders?: { enabled: boolean; daysBefore: number[] }
 }
 
 /** A blank form staff upload once per trip (e.g. Medical Consent, Code of Conduct). */
@@ -156,6 +158,10 @@ export type Enrollment = {
   statusChangedAt?: string
   /** When the acceptance & welcome email last went out. */
   welcomeSentAt?: string
+  /** Payment reminders: no automatic reminders for this family (e.g. a special arrangement). */
+  remindersPaused?: boolean
+  /** Payment reminders sent: "<due>|<installment>|<days before>" → ISO time sent. */
+  remindersSent?: Record<string, string>
   /** Mail-in forms: formId → date the office received the signed original. */
   originals?: Record<string, string>
   createdAt: string

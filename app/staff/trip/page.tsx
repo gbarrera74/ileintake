@@ -1,9 +1,11 @@
 import type { Metadata } from 'next'
+import Link from 'next/link'
 import { read, DEFAULT_CHECKLIST, FORM_CHECKLIST_KEYS } from '@/lib/portal/store'
 
 const CHECK_LABEL: Record<string, string> = Object.fromEntries(DEFAULT_CHECKLIST.map((c) => [c.key, c.label]))
 import { requireStaff } from '@/lib/portal/session'
 import { saveTrip, deleteForm } from '@/lib/portal/actions'
+import { reminderSettings } from '@/lib/portal/reminders'
 import StaffNav from '../StaffNav'
 
 export const metadata: Metadata = { title: 'Edit trip' }
@@ -71,6 +73,12 @@ export default async function EditTrip({ searchParams }: { searchParams: Promise
           <label className="ilpo-span2">Trip name<input name="name" className="ilm-input" defaultValue={t.name} /></label>
           <label>Departs<input name="departs" type="date" className="ilm-input" defaultValue={t.departs} /></label>
           <label>Returns<input name="returns" type="date" className="ilm-input" defaultValue={t.returns} /></label>
+          <fieldset className="ilpo-span2 ilpo-reminders" id="reminders">
+            <legend>Payment reminder emails</legend>
+            <label className="ilpo-consent"><input type="checkbox" name="remindersEnabled" defaultChecked={reminderSettings(t).enabled} /> <span>Email parents before each payment is due (skipped if it&apos;s already paid)</span></label>
+            <label>Days before the due date (comma-separated)<input name="reminderDays" className="ilm-input" defaultValue={reminderSettings(t).daysBefore.join(', ')} placeholder="7, 1" /></label>
+            <p className="ilpo-small" style={{ margin: 0 }}>&ldquo;7, 1&rdquo; = one a week before and one the day before. <Link href="/staff/reminders/">See upcoming and sent reminders</Link>.</p>
+          </fieldset>
           <label className="ilpo-span2">Office mailing address (for checks and original forms; shown on dashboards and in the welcome email)<textarea name="mailingAddress" className="ilm-input" rows={3} defaultValue={t.mailingAddress ?? ''} placeholder={'Irish Life Experience\nStreet address\nCity, State ZIP'} /></label>
           <label className="ilpo-span2">Announcement banner (shown at the top of every dashboard; leave blank for none)<textarea name="announcements" className="ilm-input" rows={2} defaultValue={t.announcements} /></label>
           <label className="ilpo-span2">Outbound flight<textarea name="outboundFlight" className="ilm-input" rows={2} defaultValue={t.outboundFlight} /></label>

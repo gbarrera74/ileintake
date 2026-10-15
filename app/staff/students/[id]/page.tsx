@@ -5,17 +5,17 @@ import { read, paidTotal, balance, money, scheduleStatus, statusOf, ageAt } from
 import { requireStaff } from '@/lib/portal/session'
 import { audit } from '@/lib/portal/audit'
 import StaffNav from '../../StaffNav'
-import { saveEnrollment, addPayment, deletePayment, deleteEnrollment, staffDeleteUpload, sendWelcomeEmail, setStatus, setOriginalReceived } from '@/lib/portal/actions'
+import { saveEnrollment, addPayment, deletePayment, deleteEnrollment, staffDeleteUpload, sendWelcomeEmail, setStatus, setOriginalReceived, setRemindersPaused, remindNow } from '@/lib/portal/actions'
 import { testMode } from '@/lib/portal/testmode'
 
 export const metadata: Metadata = { title: 'Manage student' }
 
 const dollars = (c: number) => (c / 100).toFixed(2)
 
-export default async function ManageEnrollment({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ saved?: string; welcome?: string; status?: string }> }) {
+export default async function ManageEnrollment({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ saved?: string; welcome?: string; status?: string; reminder?: string }> }) {
   const staff = await requireStaff()
   const { id } = await params
-  const { saved, welcome, status } = await searchParams
+  const { saved, welcome, status, reminder } = await searchParams
   const data = await read()
   const e = data.enrollments.find((x) => x.id === id)
   if (!e) notFound()
@@ -206,6 +206,21 @@ export default async function ManageEnrollment({ params, searchParams }: { param
               </table>
             )}
           </div>
+
+          {st === 'accepted' && balance(e) > 0 && (
+            <div className="ilpo-card" id="reminders">
+              <h2>Payment reminders</h2>
+              {reminder && <div className={reminder === 'error' ? 'ilpo-alert' : 'ilpo-success'} role="status">{reminder === 'sent' ? 'Reminder sent.' : reminder === 'test' ? 'Test site: reminder recorded, not emailed.' : reminder === 'error' ? 'The reminder could not be sent. Please try again.' : 'Nothing to remind about.'}</div>}
+              <p className="ilpo-small" style={{ marginTop: 0 }}>
+                {e.remindersPaused ? 'Automatic reminders are paused for this family.' : 'Parents get automatic reminders before each payment is due.'}
+                {Object.keys(e.remindersSent ?? {}).length > 0 && <> Last sent {Object.values(e.remindersSent!).sort().at(-1)!.slice(0, 10)}.</>}
+              </p>
+              <div className="ilad-head-actions">
+                <form action={remindNow}><input type="hidden" name="id" value={e.id} /><button type="submit" className="ile-btn ile-btn--ghost ile-btn--sm">Send a reminder now</button></form>
+                <form action={setRemindersPaused}><input type="hidden" name="id" value={e.id} /><input type="hidden" name="paused" value={e.remindersPaused ? '0' : '1'} /><button type="submit" className="ilpo-linkbtn">{e.remindersPaused ? 'Resume automatic reminders' : 'Pause automatic reminders'}</button></form>
+              </div>
+            </div>
+          )}
 
           <form action={addPayment} className="ilpo-card ilpo-form">
             <input type="hidden" name="id" value={e.id} />

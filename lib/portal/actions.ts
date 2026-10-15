@@ -12,6 +12,7 @@ import { removeUpload, removeForm, removeAllUploads, readFormFile } from './file
 import { sendLoginEmail, sendEmail, type Attachment } from './email'
 import { buildWelcome, type WelcomeFor } from './welcome'
 import { audit } from './audit'
+import { runReminders, sendReminderNow } from './reminders'
 import { stripeEnabled } from './stripe'
 import type { PaymentMethod, Profile, Donation } from './types'
 
@@ -310,6 +311,8 @@ export async function saveTrip(fd: FormData) {
     t.returnFlight = str(fd, 'returnFlight')
     t.announcements = str(fd, 'announcements')
     t.mailingAddress = str(fd, 'mailingAddress') || undefined
+    const days = str(fd, 'reminderDays').split(/[,\s]+/).map(Number).filter((n) => Number.isInteger(n) && n >= 0 && n <= 60)
+    t.reminders = { enabled: fd.get('remindersEnabled') === 'on', daysBefore: days.length ? [...new Set(days)].sort((a, b) => b - a) : [7, 1] }
     t.itinerary = lines('itinerary').map(cells).map(([date, base, title, ...rest]) => ({
       date: isoDate(date ?? '') || t.departs, base: base ?? '', title: title ?? '', details: rest.join(' | ') || undefined,
     }))
@@ -393,6 +396,35 @@ export async function deleteForm(fd: FormData) {
   if (!formId.startsWith('builtin-')) await removeForm(formId)
   revalidatePath('/portal', 'layout')
   redirect('/staff/trip/#forms')
+}
+
+// ── Payment reminders ──
+
+export async function setRemindersPaused(fd: FormData) {
+  const staff = await requireStaff()
+  const id = str(fd, 'id')
+  const paused = str(fd, 'paused') === '1'
+  const name = await update((d) => { const e = d.enrollments.find((x) => x.id === id); if (!e) return ''; e.remindersPaused = paused || undefined; return `${e.student.firstName} ${e.student.lastName}` })
+  if (name) await audit(staff, paused ? 'paused payment reminders' : 'resumed payment reminders', name)
+  revalidatePath('/staff', 'layout')
+  redirect(`/staff/students/${id}/#reminders`)
+}
+
+export async function remindNow(fd: FormData) {
+  const staff = await requireStaff()
+  const id = str(fd, 'id')
+  const data = await read()
+  const e = data.enrollments.find((x) => x.id === id)
+  const result = e ? await sendReminderNow(e, data.trips.find((t) => t.id === e.tripId) ?? data.trips[0], await origin(), staff) : 'none'
+  revalidatePath('/staff', 'layout')
+  redirect(`/staff/students/${id}/?reminder=${result}#reminders`)
+}
+
+export async function runRemindersNow() {
+  const staff = await requireStaff()
+  const r = await runReminders(await origin(), staff)
+  revalidatePath('/staff', 'layout')
+  redirect(`/staff/reminders/?ran=${r.sent}&failed=${r.failed}${r.disabled ? '&off=1' : ''}`)
 }
 
 // ── Donations & scholarships ──

@@ -36,6 +36,7 @@ export default async function PaymentsPage() {
         <div className="ilad-head-actions">
           {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- file download; Link would prefetch it */}
           <a href="/staff/export/payments/" className="ile-btn ile-btn--ghost ile-btn--sm">Download payments (CSV)</a>
+          <Link href="/staff/reminders/" className="ile-btn ile-btn--ghost ile-btn--sm">Payment reminders</Link>
         </div>
       </header>
 
