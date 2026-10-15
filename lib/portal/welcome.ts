@@ -68,7 +68,7 @@ export function buildWelcome(e: Enrollment, trip: Trip, to: WelcomeFor, link: st
   const list = to.isStudent ? [] : steps(e, trip)
   const address = trip.mailingAddress?.trim()
   const payHow = [
-    opts.stripe ? 'Pay online by card from your dashboard (Payments → Pay online; a 3% card processing fee applies), or' : 'Pay',
+    opts.stripe ? 'Pay online from your dashboard (Make a payment): by credit or debit card (3% card processing fee), or with Klarna, Affirm or your U.S. bank account (no fee). Or pay' : 'Pay',
     `by check made payable to "Irish Life Experience"${address ? `, mailed to ${address.split('\n').map((l) => l.trim()).filter(Boolean).join(', ')}.` : '. Call 855-IRISH-LIFE or email info@irishlifeexperience.com for our mailing address.'}`,
     'Payments show on your dashboard as soon as we receive them.',
   ].join(' ')

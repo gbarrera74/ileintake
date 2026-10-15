@@ -56,7 +56,7 @@ export function buildReminder(r: { e: Enrollment; label: string; due: string; re
   const hello = `Dear ${to.name.trim().split(/\s+/)[0] || 'ILE family'},`
   const intro = `A friendly reminder that ${name}'s ${r.label.toLowerCase()} of ${money(r.remaining)} for ${trip.name} is due ${when}${r.days > 1 ? '' : ` (${longDate(r.due)})`}.`
   const address = trip.mailingAddress?.trim()
-  const card = stripeEnabled() ? `Pay by card from your dashboard: ${money(r.remaining)} plus a 3% card processing fee of ${money(cardFee(r.remaining))}.` : ''
+  const card = stripeEnabled() ? `Pay from your dashboard with Klarna, Affirm or your U.S. bank account (no fee), or by credit or debit card (${money(r.remaining)} plus a 3% card processing fee of ${money(cardFee(r.remaining))}).` : ''
   const check = `Or mail a check payable to "Irish Life Experience"${address ? ` to ${address.split('\n').map((l) => l.trim()).filter(Boolean).join(', ')}` : ' (call 855-IRISH-LIFE for our mailing address)'}; checks have no fee.`
   const done = "Already sent it? Thank you, and please ignore this email; checks can take a few days to reach us."
   const text = [hello, '', intro, '', card, check, '', `Open ${name}'s dashboard: ${link}`, '(The link signs you in and works once within 7 days. After that, sign in at irishlifeexperience.com/login.)', '', done, '', 'Questions? Reply to this email or call 855-IRISH-LIFE.', '', '— The ILE Team'].filter((l, i, a) => l || a[i - 1]).join('\n')
