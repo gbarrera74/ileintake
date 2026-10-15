@@ -1738,19 +1738,9 @@ select.ilm-input { appearance: none; -webkit-appearance: none; cursor: pointer;
   .ilpf-hero .ilp-hero-img { width: max(100%, calc(73vw + 610px)) !important; max-width: none; right: auto !important; object-position: 0% 78%; }
 }
 
-/* Programs hero: Muckross House. Text sits high over the sky and house, and the photo is shifted so
-   the students walking across the lawn sit near the bottom, clear of the wording, under a light shade
-   that keeps the green lawn bright. Standard height. */
-.ilpg-hero .ilp-hero-img { object-position: 50% 82%; }
-.ilpg-hero::after { background: linear-gradient(180deg, rgba(8,20,10,0.66) 0%, rgba(8,20,10,0.52) 45%, rgba(8,20,10,0.16) 75%, rgba(8,20,10,0.05) 100%); }
-.ilpg-hero .ilp-hero-sub { text-shadow: 0 1px 3px rgba(0,0,0,0.6), 0 2px 18px rgba(0,0,0,0.55); }
-@media (min-width: 900px) {
-  .ilpg-hero { align-items: flex-start; }
-  .ilpg-hero .ilp-hero-inner { padding-top: calc(var(--ile-header-h) + 4px); max-width: 1180px; }
-  .ilpg-hero h1 { font-size: clamp(32px, 3vw, 46px); max-width: none; }
-  .ilpg-hero .ilp-hero-sub { max-width: 880px; margin-left: auto; margin-right: auto; }
-  .ilpg-hero .ilp-hero-img { object-position: 50% min(0px, calc(max(56vh, 475px) - 6px - 72vw)); }
-}
+/* Programs hero: Kilkenny Castle and the sky only. The photo is made taller than the hero and pinned to
+   its top, so only the top 40% shows (the castle) and the students lower in the photo stay out of frame. */
+.ilpg-hero .ilp-hero-img { height: 250% !important; bottom: auto !important; object-position: 50% 0%; }
 
 /* ── Tours page: photo mosaic of the marquee days ── */
 .ilt-mosaic {

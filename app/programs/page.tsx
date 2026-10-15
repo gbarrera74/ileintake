@@ -60,7 +60,7 @@ export default function ProgramsPage() {
         eyebrow="The Program"
         title={<>25 Days. Four Irish Homes. <em>One Unforgettable Summer.</em></>}
         subtitle="The Irish Life Experience is an all-inclusive summer study-abroad program that immerses North American high schoolers in the culture, history, and warmth of Ireland."
-        image="/images/programs-hero-muckross.jpg"
+        image="/images/programs-hero-kilkenny-castle.jpg"
         lightOverlay
         className="ilpg-hero"
         breadcrumb={[{ label: 'The Program' }]}
