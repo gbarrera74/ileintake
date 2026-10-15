@@ -6,14 +6,14 @@ import { revalidatePath } from 'next/cache'
 import { SITE_URL } from '@/lib/seo/site'
 import { testMode } from './testmode'
 import { sampleEnrollments } from './sample'
-import { update, read, newId, defaultSchedule, DEFAULT_CHECKLIST, balance, scheduleStatus, isActive, syncContracts } from './store'
+import { update, read, newId, defaultSchedule, DEFAULT_CHECKLIST, balance, scheduleStatus, isActive, syncContracts, tick } from './store'
 import { normEmail, allowed, createLoginToken, endSession, requireStaff, requireFamily, isFamilyOf, type Scope } from './session'
 import { removeUpload, removeForm, removeAllUploads, readFormFile } from './files'
 import { sendLoginEmail, sendEmail, type Attachment } from './email'
 import { buildWelcome, type WelcomeFor } from './welcome'
 import { audit } from './audit'
 import { createCheckout, stripeEnabled } from './stripe'
-import type { PaymentMethod } from './types'
+import type { PaymentMethod, Profile, Donation } from './types'
 
 /** Public origin for links in emails and Stripe redirects. */
 async function origin() {
@@ -110,8 +110,18 @@ export async function payOnline(fd: FormData) {
 
 function parseGuardians(fd: FormData) {
   return [1, 2]
-    .map((n) => ({ name: str(fd, `g${n}Name`), email: normEmail(str(fd, `g${n}Email`)) }))
-    .filter((g) => g.email)
+    .map((n) => ({ name: str(fd, `g${n}Name`), email: normEmail(str(fd, `g${n}Email`)), phone: str(fd, `g${n}Phone`) || undefined, relation: str(fd, `g${n}Relation`) || undefined }))
+    .filter((g) => g.email || g.name)
+}
+
+const PROFILE_KEYS: (keyof Profile)[] = ['program', 'irish', 'middleName', 'sex', 'grade', 'shirt', 'school', 'street', 'city', 'state', 'zip', 'homePhone', 'studentPhone', 'livesWith', 'canBike', 'inboundConnecting', 'outboundConnecting', 'extension', 'funFact']
+
+function parseProfile(fd: FormData): Profile {
+  const p: Profile = {}
+  for (const k of PROFILE_KEYS) { const v = str(fd, `p_${k}`); if (v) p[k] = v }
+  const b = isoDate(str(fd, 'p_birthdate'))
+  if (b) p.birthdate = b
+  return p
 }
 
 export async function createEnrollment(fd: FormData) {
@@ -126,16 +136,17 @@ export async function createEnrollment(fd: FormData) {
       tripId,
       student: { firstName: str(fd, 'firstName'), lastName: str(fd, 'lastName'), email: normEmail(str(fd, 'studentEmail')) || undefined },
       guardians: parseGuardians(fd),
+      profile: parseProfile(fd),
       price,
       schedule: defaultSchedule(price),
       payments: [],
-      checklist: DEFAULT_CHECKLIST.map((c) => ({ ...c, done: c.key === 'application' })),
-      status: 'accepted',
+      checklist: DEFAULT_CHECKLIST.map((c) => ({ ...c, done: c.key === 'application', doneAt: c.key === 'application' ? new Date().toISOString().slice(0, 10) : undefined })),
+      status: str(fd, 'status') === 'accepted' ? 'accepted' : 'applicant',
       createdAt: new Date().toISOString(),
     })
     return id
   })
-  const welcome = fd.get('sendWelcome') === 'on' ? `?welcome=${await deliverWelcome(id, staff)}` : ''
+  const welcome = str(fd, 'status') === 'accepted' && fd.get('sendWelcome') === 'on' ? `?welcome=${await deliverWelcome(id, staff)}` : ''
   redirect(`/staff/students/${id}/${welcome}`)
 }
 
@@ -183,7 +194,7 @@ async function deliverWelcome(id: string, staff: string): Promise<'sent' | 'test
     }
   }
   if (result !== 'error') {
-    await update((d) => { const x = d.enrollments.find((y) => y.id === id); if (x) x.welcomeSentAt = new Date().toISOString() })
+    await update((d) => { const x = d.enrollments.find((y) => y.id === id); if (x) { x.welcomeSentAt = new Date().toISOString(); tick(x, 'acceptance') } })
   }
   await audit(staff, result === 'error' ? 'welcome email failed' : 'sent welcome email', `${e.student.firstName} ${e.student.lastName}`, to.map((r) => r.email).join(', '))
   return result
@@ -202,6 +213,7 @@ export async function setStatus(fd: FormData) {
   const staff = await requireStaff()
   const id = str(fd, 'id')
   const status = str(fd, 'status') === 'withdrawn' ? 'withdrawn' : 'accepted'
+  const wasApplicant = (await read()).enrollments.find((x) => x.id === id)?.status === 'applicant'
   const name = await update((d) => {
     const e = d.enrollments.find((x) => x.id === id)
     if (!e) return ''
@@ -209,10 +221,11 @@ export async function setStatus(fd: FormData) {
     e.statusChangedAt = new Date().toISOString()
     return `${e.student.firstName} ${e.student.lastName}`
   })
-  if (name) await audit(staff, status === 'withdrawn' ? 'marked withdrawn' : 'restored to accepted', name)
+  if (name) await audit(staff, status === 'withdrawn' ? 'marked withdrawn' : wasApplicant ? 'accepted applicant' : 'restored to accepted', name)
+  const welcome = status === 'accepted' && fd.get('sendWelcome') === 'on' ? `&welcome=${await deliverWelcome(id, staff)}` : ''
   revalidatePath('/portal', 'layout')
   revalidatePath('/staff', 'layout')
-  redirect(`/staff/students/${id}/?status=${status}`)
+  redirect(`/staff/students/${id}/?status=${wasApplicant && status === 'accepted' ? 'accepted-new' : status}${welcome}`)
 }
 
 /** Mail-in forms: staff tick off the signed original when it arrives at the office. */
@@ -244,6 +257,8 @@ export async function saveEnrollment(fd: FormData) {
     if (!e) return
     e.student = { firstName: str(fd, 'firstName'), lastName: str(fd, 'lastName'), email: normEmail(str(fd, 'studentEmail')) || undefined }
     e.guardians = parseGuardians(fd)
+    e.profile = parseProfile(fd)
+    e.staffNotes = str(fd, 'staffNotes') || undefined
     e.price = cents(str(fd, 'price'))
     e.connectingFrom = str(fd, 'connectingFrom') || undefined
     e.roommateNotes = str(fd, 'roommateNotes') || undefined
@@ -401,6 +416,94 @@ export async function deleteForm(fd: FormData) {
   if (!formId.startsWith('builtin-')) await removeForm(formId)
   revalidatePath('/portal', 'layout')
   redirect('/staff/trip/#forms')
+}
+
+// ── Donations & scholarships ──
+
+/** Adds or edits a donation. Applying it to a student records a matching scholarship payment on their account. */
+export async function saveDonation(fd: FormData) {
+  const staff = await requireStaff()
+  const id = str(fd, 'id') || newId()
+  const amount = cents(str(fd, 'amount'))
+  const enrollmentId = str(fd, 'enrollmentId') || undefined
+  await update((d) => {
+    d.donations ??= []
+    const old = d.donations.find((x) => x.id === id)
+    // Undo the previous scholarship payment, then record the current one.
+    if (old?.paymentId) {
+      const e = d.enrollments.find((x) => x.id === old.enrollmentId)
+      if (e) e.payments = e.payments.filter((p) => p.id !== old.paymentId)
+    }
+    const don: Donation = {
+      id,
+      date: isoDate(str(fd, 'date')) || old?.date || new Date().toISOString().slice(0, 10),
+      firstName: str(fd, 'firstName') || undefined,
+      lastName: str(fd, 'lastName') || undefined,
+      organization: str(fd, 'organization') || undefined,
+      address: str(fd, 'address') || undefined,
+      email: normEmail(str(fd, 'email')) || undefined,
+      phone: str(fd, 'phone') || undefined,
+      amount,
+      note: str(fd, 'note') || undefined,
+      enrollmentId,
+    }
+    const e = enrollmentId ? d.enrollments.find((x) => x.id === enrollmentId) : undefined
+    if (e && amount > 0) {
+      don.paymentId = newId()
+      const from = don.organization || [don.firstName, don.lastName].filter(Boolean).join(' ') || 'donor'
+      e.payments.push({ id: don.paymentId, date: don.date!, amount, method: 'scholarship', note: `Scholarship from ${from}`, donationId: id })
+    } else don.enrollmentId = undefined
+    if (old) Object.assign(old, don, { paymentId: don.paymentId })
+    else d.donations.push(don)
+  })
+  await audit(staff, str(fd, 'id') ? 'edited donation' : 'added donation', undefined, `${(amount / 100).toFixed(2)}`)
+  revalidatePath('/staff', 'layout')
+  revalidatePath('/portal', 'layout')
+  redirect('/staff/donations/?saved=1')
+}
+
+export async function deleteDonation(fd: FormData) {
+  const staff = await requireStaff()
+  const id = str(fd, 'id')
+  await update((d) => {
+    const old = d.donations?.find((x) => x.id === id)
+    if (!old) return
+    if (old.paymentId) {
+      const e = d.enrollments.find((x) => x.id === old.enrollmentId)
+      if (e) e.payments = e.payments.filter((p) => p.id !== old.paymentId)
+    }
+    d.donations = d.donations!.filter((x) => x.id !== id)
+  })
+  await audit(staff, 'removed donation')
+  revalidatePath('/staff', 'layout')
+  revalidatePath('/portal', 'layout')
+  redirect('/staff/donations/')
+}
+
+// ── Spreadsheet import (upload is in app/staff/import/upload/route.ts) ──
+
+export async function confirmImport(fd: FormData) {
+  const staff = await requireStaff()
+  const id = str(fd, 'id')
+  const counts = await update((d) => {
+    const p = d.pendingImport
+    if (!p || p.id !== id) return null
+    const tripId = d.trips[0].id
+    for (const e of p.enrollments) d.enrollments.push({ ...e, tripId })
+    d.donations ??= []
+    d.donations.push(...p.donations)
+    d.pendingImport = undefined
+    return { students: p.enrollments.length, donations: p.donations.length, file: p.fileName }
+  })
+  if (counts) await audit(staff, 'imported spreadsheet', undefined, `${counts.file}: ${counts.students} students, ${counts.donations} donations`)
+  revalidatePath('/staff', 'layout')
+  redirect(counts ? `/staff/import/?done=${counts.students}&dons=${counts.donations}` : '/staff/import/')
+}
+
+export async function cancelImport() {
+  await requireStaff()
+  await update((d) => { d.pendingImport = undefined })
+  redirect('/staff/import/')
 }
 
 // ── Test site only ──

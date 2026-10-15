@@ -1,6 +1,6 @@
 import 'server-only'
 import type { Enrollment, Trip } from './types'
-import { paidTotal, balance, scheduleStatus, isoToday, daysUntil, formDone, isActive } from './store'
+import { paidTotal, balance, scheduleStatus, isoToday, daysUntil, formDone, statusOf, ageAt } from './store'
 
 // One row per student for the management dashboard and exports: money,
 // documents and medical status worked out in one place.
@@ -24,7 +24,9 @@ export function studentRow(e: Enrollment, trip: Trip, today = isoToday()) {
   const passportShort = Boolean(m?.passportExpiry && daysUntil(m.passportExpiry, trip.returns) < 183)
   return {
     e,
-    active: isActive(e),
+    status: statusOf(e),
+    active: statusOf(e) === 'accepted',
+    age: ageAt(e.profile?.birthdate, trip.departs),
     name: `${e.student.firstName} ${e.student.lastName}`,
     sortName: `${e.student.lastName} ${e.student.firstName}`.toLowerCase(),
     guardians: e.guardians,
@@ -47,7 +49,8 @@ export function studentRow(e: Enrollment, trip: Trip, today = isoToday()) {
 }
 
 export const FILTERS = [
-  { key: 'all', label: 'All students' },
+  { key: 'all', label: 'Accepted' },
+  { key: 'applicants', label: 'Applicants' },
   { key: 'overdue', label: 'Past due' },
   { key: 'owing', label: 'Balance owing' },
   { key: 'paid', label: 'Paid in full' },
@@ -62,8 +65,9 @@ export type FilterKey = (typeof FILTERS)[number]['key']
 export function applyFilter(rows: StudentRow[], f: FilterKey, q = '') {
   const needle = q.trim().toLowerCase()
   return rows.filter((r) => {
-    // Withdrawn students only show under their own filter, so they never skew the money or document counts.
-    if ((f === 'withdrawn') !== !r.active) return false
+    // Applicants and withdrawn students only show under their own filter, so they never skew the money or document counts.
+    const wants = f === 'applicants' ? 'applicant' : f === 'withdrawn' ? 'withdrawn' : 'accepted'
+    if (r.status !== wants) return false
     if (needle && !(r.name.toLowerCase().includes(needle) || r.guardians.some((g) => `${g.name} ${g.email}`.toLowerCase().includes(needle)))) return false
     switch (f) {
       case 'overdue': return r.isOverdue

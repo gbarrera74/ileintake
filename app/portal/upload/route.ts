@@ -51,6 +51,7 @@ export async function POST(req: NextRequest) {
     }
     if (kind === 'passport') tick('passport')
     if (kind === 'insurance') tick('insurance')
+    if (kind === 'photo') tick('photo')
     if (kind === 'form') syncContracts(en, d.trips.find((x) => x.id === en.tripId) ?? d.trips[0])
   })
   await audit(email, 'uploaded document', `${e.student.firstName} ${e.student.lastName}`, `${kind}: ${checked.fileName}`)

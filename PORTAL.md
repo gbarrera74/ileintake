@@ -48,10 +48,31 @@ and land on **/staff/**:
   alerts), search, and one row per student with payments, next installment,
   missing documents and medical alerts (allergies, medication, conditions,
   passport expiring too soon).
-- **Accepted only:** a family can sign in only once staff add the student
-  (*Add an accepted student*). Applicants who haven't been accepted aren't in
-  the system, so no link is ever sent to them. Each student has a status:
-  **Accepted** or **Withdrawn**. *Mark as withdrawn* ends the family's access
+- **Applicants, accepted, withdrawn:** every student has a status. **Applicants**
+  are tracked (profile, paperwork checklist, payments) but can't sign in.
+  *Accept* turns on the family's access and (ticked by default) sends the
+  welcome email. **Withdrawn** students keep their records but can't sign in.
+  Each status has its own filter; only accepted students count in the totals.
+- **Spreadsheet replacement:** each student's page holds everything from the
+  old *ILE Applicants* workbook: program, middle name, sex, birthdate (age at
+  departure is worked out), grade, shirt size, school, address, phones, both
+  parents with phones, lives with, connecting flights, extension, bike, fun
+  fact and private staff notes. The checklist follows the spreadsheet's
+  columns (applications, recommendations, transcript, acceptance packet,
+  handbook, flight info, medical, agreement, passport, permission to travel,
+  physician's forms, picture, medical deposit, insurance card, reminder).
+  Uploads, medical info and returned forms tick their own items; when adding a
+  blank form, staff choose which checklist item it ticks.
+- **Import:** *Import* takes the .xlsx (or .csv) workbook, matches columns by
+  heading, shows everything before saving, skips students already present,
+  imports the Canceled tab as withdrawn and the Donations tab as donations.
+  Nothing is emailed by importing.
+- **Download applicant spreadsheet:** the same columns, in the same order, as
+  the old workbook, for anyone who still wants Excel.
+- **Donations:** gifts from societies and individuals with totals; applying
+  one to a student records a scholarship payment on their account (editing or
+  removing the donation updates it).
+- **Status:** *Mark as withdrawn* ends the family's access
   straight away (open sessions included) but keeps their payments, forms and
   files; *Restore to accepted* turns it back on. Withdrawn students sit under
   their own filter and don't count in the totals or the travel roster.

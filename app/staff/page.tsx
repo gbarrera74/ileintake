@@ -39,9 +39,11 @@ export default async function AdminHome({ searchParams }: { searchParams: Promis
       <header className="ilad-head">
         <div>
           <h1 className="ilpo-h1">{trip.name}</h1>
-          <p className="ilpo-muted">{active.length} students{rows.length > active.length ? ` (+${rows.length - active.length} withdrawn)` : ''} · {toGo > 0 ? `${toGo} days until departure` : toGo === 0 ? 'Departs today' : 'Trip underway or complete'}</p>
+          <p className="ilpo-muted">{active.length} accepted · {count('applicants')} {count('applicants') === 1 ? 'applicant' : 'applicants'}{count('withdrawn') ? ` · ${count('withdrawn')} withdrawn` : ''} · {toGo > 0 ? `${toGo} days until departure` : toGo === 0 ? 'Departs today' : 'Trip underway or complete'}</p>
         </div>
         <div className="ilad-head-actions">
+          {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- file download; Link would prefetch it */}
+          <a href="/staff/export/tracker/" className="ile-btn ile-btn--ghost ile-btn--sm">Download applicant spreadsheet (CSV)</a>
           {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- file download; Link would prefetch it */}
           <a href="/staff/export/students/" className="ile-btn ile-btn--ghost ile-btn--sm">Download student list (CSV)</a>
           {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- file download; Link would prefetch it */}
@@ -86,8 +88,10 @@ export default async function AdminHome({ searchParams }: { searchParams: Promis
                         <span className="ilad-initial" aria-hidden="true">{r.e.student.firstName.slice(0, 1)}{r.e.student.lastName.slice(0, 1)}</span>
                         <div>
                           <Link href={`/staff/students/${r.e.id}/`} className="ilad-name">{r.e.student.lastName}, {r.e.student.firstName}</Link>
-                          {!r.active && <em className="ilpo-chip ilpo-chip--overdue">Withdrawn</em>}
+                          {r.status === 'withdrawn' && <em className="ilpo-chip ilpo-chip--overdue">Withdrawn</em>}
+                          {r.status === 'applicant' && <em className="ilpo-chip ilpo-chip--due">Applicant</em>}
                           {r.active && !r.e.welcomeSentAt && <em className="ilpo-chip ilpo-chip--due">Welcome email not sent</em>}
+                          {(r.e.profile?.program || r.e.profile?.grade || r.age) && <span className="ilad-sub">{[r.e.profile?.program, r.e.profile?.grade && `Grade ${r.e.profile.grade}`, r.age && `Age ${r.age}`].filter(Boolean).join(' · ')}</span>}
                           <span className="ilad-sub">{r.guardians.map((g) => testMode() ? `${g.name} · ${g.email}` : g.name || g.email).join(', ') || 'No guardian email'}</span>
                         </div>
                       </div>
@@ -134,20 +138,31 @@ export default async function AdminHome({ searchParams }: { searchParams: Promis
       )}
 
       <details className="ilpo-card ilad-add" open={rows.length === 0}>
-        <summary><h2>Add an accepted student</h2></summary>
+        <summary><h2>Add a student</h2></summary>
         <form action={createEnrollment} className="ilpo-form">
+          <fieldset className="ilpo-radios">
+            <legend className="ilpo-sr">Status</legend>
+            <label><input type="radio" name="status" value="applicant" defaultChecked /> <span><strong>Applicant</strong>: track their paperwork; they can&apos;t sign in yet</span></label>
+            <label><input type="radio" name="status" value="accepted" /> <span><strong>Accepted</strong>: the family can sign in now</span></label>
+          </fieldset>
           <div className="ilpo-form-grid">
             <label>Student first name<input name="firstName" className="ilm-input" required /></label>
             <label>Student last name<input name="lastName" className="ilm-input" required /></label>
+            <label>Program
+              <select name="p_program" className="ilm-input" defaultValue="ILE">
+                <option>ILE</option><option>ILE/Junior Counselor</option><option>GI</option><option>IW</option>
+              </select>
+            </label>
+            <label>Grade<input name="p_grade" className="ilm-input" inputMode="numeric" /></label>
             <label>Student email (optional)<input name="studentEmail" type="email" className="ilm-input" /></label>
             <label>Program price ($)<input name="price" className="ilm-input" defaultValue="6550" inputMode="decimal" /></label>
-            <label>Parent / guardian 1 name<input name="g1Name" className="ilm-input" /></label>
-            <label>Parent / guardian 1 email<input name="g1Email" type="email" className="ilm-input" required /></label>
-            <label>Parent / guardian 2 name<input name="g2Name" className="ilm-input" /></label>
-            <label>Parent / guardian 2 email<input name="g2Email" type="email" className="ilm-input" /></label>
+            <label>Mother / guardian 1 name<input name="g1Name" className="ilm-input" /><input type="hidden" name="g1Relation" value="Mother" /></label>
+            <label>Mother / guardian 1 email<input name="g1Email" type="email" className="ilm-input" required /></label>
+            <label>Father / guardian 2 name<input name="g2Name" className="ilm-input" /><input type="hidden" name="g2Relation" value="Father" /></label>
+            <label>Father / guardian 2 email<input name="g2Email" type="email" className="ilm-input" /></label>
           </div>
-          <label className="ilpo-consent"><input type="checkbox" name="sendWelcome" defaultChecked /> <span>Email the family their acceptance &amp; welcome pack now (sign-in link, forms, payment schedule)</span></label>
-          <p className="ilpo-small">The payment schedule ($600 deposit, $1,000 by March 1, balance by June 1) and checklist fill in automatically, and can be adjusted on the next screen. Early-bird price is $6,050.</p>
+          <label className="ilpo-consent"><input type="checkbox" name="sendWelcome" defaultChecked /> <span>If accepted: email the family their acceptance &amp; welcome pack now</span></label>
+          <p className="ilpo-small">Add the rest of the profile (address, phones, shirt size, school…) on the next screen, or <Link href="/staff/import/">import your spreadsheet</Link>. The payment schedule ($600 deposit, $1,000 by March 1, balance by June 1) and checklist fill in automatically. Early-bird price is $6,050.</p>
           <button type="submit" className="ile-btn ile-btn--primary">Add student</button>
         </form>
       </details>

@@ -2233,6 +2233,15 @@ body:has(.ilpo) .ileh-wrap:not(.is-scrolled) .ileh-bar { background: var(--ile-g
 .ilad-stats span { font-family: var(--font-head); font-weight: 700; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; color: var(--ile-ink-muted); }
 .ilad-stats strong { font-family: var(--font-head); font-size: 26px; color: var(--ile-green-900); font-variant-numeric: tabular-nums; }
 .ilad-stats em { font-style: normal; font-size: 13px; color: var(--ile-ink-muted); }
+.ilad-stats--3 { margin-bottom: 18px; }
+.ilpo-guardian { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding-bottom: 12px; border-bottom: 1px solid var(--ile-line); }
+.ilpo-form-grid--tight { gap: 10px; }
+.ilpo-accept { display: flex; flex-direction: column; gap: 4px; align-items: flex-start; }
+.ilpo-accept label { display: flex; gap: 6px; align-items: center; margin: 0; }
+.ilpo-radios { border: 0; padding: 0; margin: 0 0 14px; display: flex; flex-direction: column; gap: 8px; }
+.ilpo-radios label { display: flex; gap: 10px; align-items: flex-start; font-size: 14.5px; }
+.ilpo-bullets { margin: 4px 0 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; }
+.ilpo-fieldset-title { margin: 18px 0 4px; font-family: var(--font-head); font-size: 16px; color: var(--ile-green-900); }
 .ilad-stats > div.is-bad { border-color: #F3C4C4; background: #FFF8F8; }
 .ilad-stats > div.is-bad strong { color: #9B1C1C; }
 .ilad-filters { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; justify-content: space-between; margin-bottom: 16px; }

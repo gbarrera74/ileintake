@@ -1,5 +1,7 @@
 import type { Metadata } from 'next'
-import { read } from '@/lib/portal/store'
+import { read, DEFAULT_CHECKLIST, FORM_CHECKLIST_KEYS } from '@/lib/portal/store'
+
+const CHECK_LABEL: Record<string, string> = Object.fromEntries(DEFAULT_CHECKLIST.map((c) => [c.key, c.label]))
 import { requireStaff } from '@/lib/portal/session'
 import { saveTrip, deleteForm } from '@/lib/portal/actions'
 import StaffNav from '../StaffNav'
@@ -23,7 +25,7 @@ export default async function EditTrip({ searchParams }: { searchParams: Promise
 
       <section className="ilpo-card ilpo-form" id="forms">
         <h2>Blank ILE forms</h2>
-        <p className="ilpo-small" style={{ marginTop: 0 }}>Families download these from their dashboard (and get them attached to their welcome email). Most are filled in and uploaded back; forms we need the <em>original</em> of, like the notarized parent release, are mailed to the office instead and you tick them off when they arrive. When every <em>required</em> form is back, the family&apos;s &ldquo;Signed contracts&rdquo; checklist item ticks itself.</p>
+        <p className="ilpo-small" style={{ marginTop: 0 }}>Families download these from their dashboard (and get them attached to their welcome email). Most are filled in and uploaded back; forms we need the <em>original</em> of, like the notarized parent release, are mailed to the office instead and you tick them off when they arrive. When a form comes back, the checklist item you link it to (e.g. &ldquo;Physician&apos;s forms received&rdquo;) ticks itself.</p>
         {formOk && <div className="ilpo-success">Form added — families can download it now.</div>}
         {formErr && <div className="ilpo-alert">{formErr}</div>}
         {t.forms.length > 0 && (
@@ -32,7 +34,7 @@ export default async function EditTrip({ searchParams }: { searchParams: Promise
               {t.forms.map((f) => (
                 <tr key={f.id}>
                   <td><strong>{f.title}</strong>{f.description ? <><br /><span className="ilpo-small">{f.description}</span></> : null}</td>
-                  <td>{f.required ? 'Required' : 'Optional'}<br /><span className="ilpo-small">{f.returnBy === 'mail' ? `Mail original${f.notarize ? ', notarized' : ''}` : 'Upload'}</span></td>
+                  <td>{f.required ? 'Required' : 'Optional'}<br /><span className="ilpo-small">{f.returnBy === 'mail' ? `Mail original${f.notarize ? ', notarized' : ''}` : 'Upload'}{f.checklistKey ? ` · ticks “${CHECK_LABEL[f.checklistKey] ?? f.checklistKey}”` : ''}</span></td>
                   <td><a href={`/portal/form/${f.id}/`}>{f.fileName}</a></td>
                   <td><form action={deleteForm}><input type="hidden" name="formId" value={f.id} /><button type="submit" className="ilpo-linkbtn">Remove</button></form></td>
                 </tr>
@@ -50,6 +52,12 @@ export default async function EditTrip({ searchParams }: { searchParams: Promise
                 <option value="upload">Fill in and upload to the dashboard</option>
                 <option value="mail-notarized">Sign in front of a notary and mail us the original</option>
                 <option value="mail">Sign and mail us the original (no notary)</option>
+              </select>
+            </label>
+            <label className="ilpo-span2">When it&apos;s back, tick this checklist item
+              <select name="checklistKey" className="ilm-input" defaultValue="">
+                <option value="">None</option>
+                {FORM_CHECKLIST_KEYS.map((k) => <option key={k} value={k}>{CHECK_LABEL[k]}</option>)}
               </select>
             </label>
           </div>

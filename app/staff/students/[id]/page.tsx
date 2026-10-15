@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { read, paidTotal, balance, money, scheduleStatus } from '@/lib/portal/store'
+import { read, paidTotal, balance, money, scheduleStatus, statusOf, ageAt } from '@/lib/portal/store'
 import { requireStaff } from '@/lib/portal/session'
 import { audit } from '@/lib/portal/audit'
 import StaffNav from '../../StaffNav'
@@ -26,9 +26,14 @@ export default async function ManageEnrollment({ params, searchParams }: { param
   const m = e.medical
   const KIND: Record<string, string> = { passport: 'Passport', photo: 'Photo', insurance: 'Insurance', other: 'Other' }
   const label = (u: (typeof uploads)[number]) => u.kind === 'form' ? trip.forms.find((f) => f.id === u.formId)?.title ?? 'Form (removed)' : KIND[u.kind]
-  const g = [e.guardians[0] ?? { name: '', email: '' }, e.guardians[1] ?? { name: '', email: '' }]
+  const blank = { name: '', email: '', phone: '', relation: '' }
+  const g = [{ ...blank, relation: 'Mother', ...e.guardians[0] }, { ...blank, relation: 'Father', ...e.guardians[1] }]
+  const p = e.profile ?? {}
+  const st = statusOf(e)
+  const age = ageAt(p.birthdate, trip.departs)
   const sched = scheduleStatus(e)
-  const withdrawn = e.status === 'withdrawn'
+  const withdrawn = st === 'withdrawn'
+  const applicant = st === 'applicant'
   const mailForms = trip.forms.filter((f) => f.returnBy === 'mail')
   const recipients = [...e.guardians.map((x) => x.email), e.student.email].filter(Boolean)
   const when = (iso: string) => new Date(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
@@ -49,21 +54,30 @@ export default async function ManageEnrollment({ params, searchParams }: { param
       <h1 className="ilpo-h1">{e.student.firstName} {e.student.lastName}</h1>
       {saved && <div className="ilpo-success">Saved — the family dashboard is updated.</div>}
       {welcome && WELCOME[welcome] && <div className={welcome === 'error' || welcome === 'none' ? 'ilpo-alert' : 'ilpo-success'} role="status">{WELCOME[welcome]}</div>}
-      {status && <div className="ilpo-success" role="status">{status === 'withdrawn' ? 'Marked as withdrawn. The family can no longer sign in; their records are kept.' : 'Restored to accepted. The family can sign in again.'}</div>}
+      {status && <div className="ilpo-success" role="status">{status === 'withdrawn' ? 'Marked as withdrawn. The family can no longer sign in; their records are kept.' : status === 'accepted-new' ? `${e.student.firstName} is accepted. The family can now sign in.` : 'Restored to accepted. The family can sign in again.'}</div>}
 
       <div className={`ilpo-card ilpo-status${withdrawn ? ' is-withdrawn' : ''}`}>
         <div className="ilpo-status-main">
           <div>
-            <h2 style={{ margin: 0 }}>Status: {withdrawn ? <em className="ilpo-chip ilpo-chip--overdue">Withdrawn</em> : <em className="ilpo-chip ilpo-chip--paid">Accepted</em>}</h2>
+            <h2 style={{ margin: 0 }}>Status: {withdrawn ? <em className="ilpo-chip ilpo-chip--overdue">Withdrawn</em> : applicant ? <em className="ilpo-chip ilpo-chip--due">Applicant</em> : <em className="ilpo-chip ilpo-chip--paid">Accepted</em>}</h2>
             <p className="ilpo-small" style={{ margin: '6px 0 0' }}>
               {withdrawn
                 ? `Withdrawn${e.statusChangedAt ? ` ${when(e.statusChangedAt)}` : ''}. The family can't sign in; records, payments and files are kept.`
+                : applicant ? 'Tracking their application. The family can’t sign in until you accept them.'
                 : 'The family can sign in to their dashboard.'}
-              {!withdrawn && (e.welcomeSentAt ? ` Welcome email sent ${when(e.welcomeSentAt)}.` : ' Welcome email not sent yet.')}
+              {st === 'accepted' && (e.welcomeSentAt ? ` Welcome email sent ${when(e.welcomeSentAt)}.` : ' Welcome email not sent yet.')}
             </p>
           </div>
           <div className="ilpo-status-actions">
-            {!withdrawn && (
+            {applicant && (
+              <form action={setStatus} className="ilpo-accept">
+                <input type="hidden" name="id" value={e.id} />
+                <input type="hidden" name="status" value="accepted" />
+                <button type="submit" className="ile-btn ile-btn--primary ile-btn--sm">Accept {e.student.firstName}</button>
+                <label className="ilpo-small"><input type="checkbox" name="sendWelcome" defaultChecked /> and send the welcome email</label>
+              </form>
+            )}
+            {st === 'accepted' && (
               <form action={sendWelcomeEmail}>
                 <input type="hidden" name="id" value={e.id} />
                 <button type="submit" className="ile-btn ile-btn--primary ile-btn--sm">{e.welcomeSentAt ? 'Resend welcome email' : 'Send welcome email'}</button>
@@ -73,7 +87,7 @@ export default async function ManageEnrollment({ params, searchParams }: { param
             <form action={setStatus}>
               <input type="hidden" name="id" value={e.id} />
               <input type="hidden" name="status" value={withdrawn ? 'accepted' : 'withdrawn'} />
-              <button type="submit" className="ile-btn ile-btn--ghost ile-btn--sm">{withdrawn ? 'Restore to accepted' : 'Mark as withdrawn'}</button>
+              <button type="submit" className="ile-btn ile-btn--ghost ile-btn--sm">{withdrawn ? 'Restore to accepted' : applicant ? 'Mark as withdrawn / not accepted' : 'Mark as withdrawn'}</button>
             </form>
           </div>
         </div>
@@ -88,13 +102,59 @@ export default async function ManageEnrollment({ params, searchParams }: { param
           <div className="ilpo-form-grid">
             <label>First name<input name="firstName" className="ilm-input" defaultValue={e.student.firstName} required /></label>
             <label>Last name<input name="lastName" className="ilm-input" defaultValue={e.student.lastName} required /></label>
+            <label>Middle name<input name="p_middleName" className="ilm-input" defaultValue={p.middleName ?? ''} /></label>
+            <label>Program
+              <select name="p_program" className="ilm-input" defaultValue={p.program ?? 'ILE'}>
+                {[...new Set(['ILE', 'ILE/Junior Counselor', 'GI', 'IW', p.program ?? 'ILE'])].map((x) => <option key={x}>{x}</option>)}
+              </select>
+            </label>
+            <label>Sex<input name="p_sex" className="ilm-input" defaultValue={p.sex ?? ''} /></label>
+            <label>Birthdate{age !== undefined ? ` (${age} at departure)` : ''}<input name="p_birthdate" type="date" className="ilm-input" defaultValue={p.birthdate ?? ''} /></label>
+            <label>Grade<input name="p_grade" className="ilm-input" defaultValue={p.grade ?? ''} /></label>
+            <label>Shirt size<input name="p_shirt" className="ilm-input" defaultValue={p.shirt ?? ''} /></label>
+            <label className="ilpo-span2">School<input name="p_school" className="ilm-input" defaultValue={p.school ?? ''} /></label>
             <label className="ilpo-span2">Student email (lets the student sign in; they won&apos;t see payments)<input name="studentEmail" type="email" className="ilm-input" defaultValue={e.student.email ?? ''} /></label>
-            <label>Guardian 1 name<input name="g1Name" className="ilm-input" defaultValue={g[0].name} /></label>
-            <label>Guardian 1 email<input name="g1Email" type="email" className="ilm-input" defaultValue={g[0].email} /></label>
-            <label>Guardian 2 name<input name="g2Name" className="ilm-input" defaultValue={g[1].name} /></label>
-            <label>Guardian 2 email<input name="g2Email" type="email" className="ilm-input" defaultValue={g[1].email} /></label>
-            <label className="ilpo-span2">Connecting flight (blank if starting at Logan)<input name="connectingFrom" className="ilm-input" defaultValue={e.connectingFrom ?? ''} placeholder="e.g. Chicago O'Hare → Boston, AA 1234, lands 2:10 PM" /></label>
+            <label>Student cell phone<input name="p_studentPhone" className="ilm-input" defaultValue={p.studentPhone ?? ''} /></label>
+            <label>Home phone<input name="p_homePhone" className="ilm-input" defaultValue={p.homePhone ?? ''} /></label>
+            <label className="ilpo-span2">Home address<input name="p_street" className="ilm-input" defaultValue={p.street ?? ''} /></label>
+            <label>City<input name="p_city" className="ilm-input" defaultValue={p.city ?? ''} /></label>
+            <div className="ilpo-form-grid ilpo-form-grid--tight">
+              <label>State<input name="p_state" className="ilm-input" defaultValue={p.state ?? ''} /></label>
+              <label>Zip<input name="p_zip" className="ilm-input" defaultValue={p.zip ?? ''} /></label>
+            </div>
+            <label className="ilpo-span2">Lives with<input name="p_livesWith" className="ilm-input" defaultValue={p.livesWith ?? ''} placeholder="Both, Mother, Father…" /></label>
+          </div>
+
+          <h2>Parents &amp; guardians</h2>
+          <div className="ilpo-form-grid">
+            {g.map((x, i) => (
+              <div key={i} className="ilpo-guardian ilpo-span2">
+                <label>Relation<input name={`g${i + 1}Relation`} className="ilm-input" defaultValue={x.relation ?? ''} /></label>
+                <label>Name<input name={`g${i + 1}Name`} className="ilm-input" defaultValue={x.name} /></label>
+                <label>Email (signs in)<input name={`g${i + 1}Email`} type="email" className="ilm-input" defaultValue={x.email} /></label>
+                <label>Cell phone<input name={`g${i + 1}Phone`} className="ilm-input" defaultValue={x.phone ?? ''} /></label>
+              </div>
+            ))}
+          </div>
+
+          <h2>Travel</h2>
+          <div className="ilpo-form-grid">
+            {([['inboundConnecting', 'Inbound connecting flight'], ['outboundConnecting', 'Outbound connecting flight'], ['extension', 'Extension in Ireland'], ['canBike', 'Can ride a bike?']] as const).map(([k, label]) => (
+              <label key={k}>{label}
+                <select name={`p_${k}`} className="ilm-input" defaultValue={p[k] ?? ''}>
+                  <option value="">—</option><option>Yes</option><option>No</option>
+                </select>
+              </label>
+            ))}
+            <label className="ilpo-span2">Connecting flight details (shown to the family)<input name="connectingFrom" className="ilm-input" defaultValue={e.connectingFrom ?? ''} placeholder="e.g. Chicago O'Hare → Boston, AA 1234, lands 2:10 PM" /></label>
+          </div>
+
+          <h2>Notes</h2>
+          <div className="ilpo-form-grid">
+            <label className="ilpo-span2">Fun fact / from the application<textarea name="p_funFact" className="ilm-input" rows={2} defaultValue={p.funFact ?? ''} /></label>
+            <label className="ilpo-span2">Staff notes (never shown to the family)<textarea name="staffNotes" className="ilm-input" rows={3} defaultValue={e.staffNotes ?? ''} /></label>
             <label className="ilpo-span2">Personal note shown to the family<textarea name="roommateNotes" className="ilm-input" rows={2} defaultValue={e.roommateNotes ?? ''} /></label>
+            <input type="hidden" name="p_irish" value={p.irish ?? ''} />
           </div>
 
           <h2>Price &amp; schedule</h2>
@@ -136,7 +196,7 @@ export default async function ManageEnrollment({ params, searchParams }: { param
                     <tr key={p.id}>
                       <td>{p.date}</td><td>{p.method}{p.note ? ` · ${p.note}` : ''}</td><td>{money(p.amount)}</td>
                       <td>
-                        {!p.stripeSessionId && (
+                        {!p.stripeSessionId && !p.donationId && (
                           <form action={deletePayment}><input type="hidden" name="id" value={e.id} /><input type="hidden" name="paymentId" value={p.id} /><button className="ilpo-linkbtn" type="submit">Remove</button></form>
                         )}
                       </td>

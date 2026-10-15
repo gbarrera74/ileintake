@@ -4,7 +4,9 @@ import { staffSignOut } from '@/lib/portal/actions'
 const LINKS = [
   { href: '/staff/', label: 'Students', key: 'students' },
   { href: '/staff/payments/', label: 'Payments', key: 'payments' },
+  { href: '/staff/donations/', label: 'Donations', key: 'donations' },
   { href: '/staff/trip/', label: 'Trip, forms & itinerary', key: 'trip' },
+  { href: '/staff/import/', label: 'Import', key: 'import' },
   { href: '/staff/activity/', label: 'Access log', key: 'activity' },
 ] as const
 

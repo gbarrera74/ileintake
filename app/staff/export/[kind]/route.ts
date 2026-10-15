@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { sessionEmail } from '@/lib/portal/session'
-import { read, isoToday } from '@/lib/portal/store'
+import { read, isoToday, statusOf } from '@/lib/portal/store'
 import { studentRow } from '@/lib/portal/overview'
 import { audit } from '@/lib/portal/audit'
 
@@ -28,8 +28,37 @@ export async function GET(_req: NextRequest, { params }: { params: Promise<{ kin
   let table: (string | number | undefined)[][]
   if (kind === 'students') {
     table = [['Status', 'Last name', 'First name', 'Guardian 1', 'Guardian 1 email', 'Guardian 2', 'Guardian 2 email', 'Student email', 'Price', 'Paid', 'Balance', 'Past due', 'Next due date', 'Next amount', 'Documents', 'Missing documents', 'Medical info', 'Checklist'],
-      ...rows.map((r) => [r.active ? 'Accepted' : 'Withdrawn', r.e.student.lastName, r.e.student.firstName, r.guardians[0]?.name, r.guardians[0]?.email, r.guardians[1]?.name, r.guardians[1]?.email, r.e.student.email,
+      ...rows.map((r) => [({ applicant: 'Applicant', accepted: 'Accepted', withdrawn: 'Withdrawn' } as const)[r.status], r.e.student.lastName, r.e.student.firstName, r.guardians[0]?.name, r.guardians[0]?.email, r.guardians[1]?.name, r.guardians[1]?.email, r.e.student.email,
         usd(r.price), usd(r.paid), usd(r.balance), usd(r.overdueAmount), r.next?.due, r.next ? usd(r.next.remaining) : '', `${r.docsDone}/${r.docs.length}`, r.docsMissing.join('; '), r.medicalDone ? 'Yes' : 'No', `${r.checklistDone}/${r.checklistTotal}`])]
+  } else if (kind === 'tracker') {
+    // Same columns, in the same order, as the office's applicant spreadsheet.
+    const mdy = (iso?: string) => { if (!iso) return ''; const [y, m, d] = iso.split('-'); return `${Number(m)}/${Number(d)}/${y}` }
+    const done = (r: (typeof rows)[number], key: string) => { const c = r.e.checklist.find((x) => x.key === key); return c?.done ? (c.doneAt ? mdy(c.doneAt) : 'Yes') : '' }
+    const maxPays = Math.max(4, ...rows.map((r) => r.e.payments.length))
+    const STATUS: Record<string, string> = { applicant: 'Applicant', accepted: 'Accepted', withdrawn: 'Withdrawn' }
+    table = [['GI/ILE/IW', 'First Name', 'Irish', 'Middle Name', 'Last Name', 'Sex', 'Birthdate', 'Age', 'Grade', 'Address', 'City', 'State', 'Zip', 'Home Phone', 'Cell Phone', 'E-Mail', 'Shirt Size', 'School Name',
+      "Mother's Name", "Mother's Cell Phone", "Mother's E-Mail", "Father's Name", "Father's Cell Phone", "Father's E-Mail", 'Lives With',
+      'Student Application Received', 'Parent Application Received', 'Teacher Recommendation Received', 'Counselor Recommendation Received', 'Transcript Received', 'Acceptance Packet Sent', 'Handbook Sent',
+      'Flight Information Received', 'Inbound Connecting Flight', 'Outbound Connecting Flight', 'Extension in Ireland', 'Medical Information Received', 'Participant/Parent Received', 'Passport',
+      'Permission to Travel Received', "Physician's Forms Received", 'One Picture Received', 'Medical Deposit', 'Medical Insurance Card Received', 'Can You Ride a Bike?', 'Outstanding Reminder',
+      ...Array.from({ length: maxPays }, (_, i) => `Payment ${i + 1}`), 'Paid in Full', 'Status', 'Balance', 'Notes', 'Staff Notes'],
+      ...[...rows].sort((a, b) => ['accepted', 'applicant', 'withdrawn'].indexOf(statusOf(a.e)) - ['accepted', 'applicant', 'withdrawn'].indexOf(statusOf(b.e)) || a.sortName.localeCompare(b.sortName)).map((r) => {
+        const p = r.e.profile ?? {}, m = r.e.medical
+        const mom = r.e.guardians.find((g) => /mother|mom/i.test(g.relation ?? '')) ?? r.e.guardians[0]
+        const dad = r.e.guardians.find((g) => /father|dad/i.test(g.relation ?? '')) ?? r.e.guardians.find((g) => g !== mom)
+        const med = done(r, 'medical') && [m?.conditions, m?.medications?.replace(/\n/g, '; ')].filter((x) => x && !/^\s*(none|n\/a|no)\.?\s*$/i.test(x)).join(' / ')
+        return [p.program, r.e.student.firstName, p.irish, p.middleName, r.e.student.lastName, p.sex, mdy(p.birthdate), r.age, p.grade, p.street, p.city, p.state, p.zip, p.homePhone, p.studentPhone, r.e.student.email, p.shirt, p.school,
+          mom?.name, mom?.phone, mom?.email, dad?.name, dad?.phone, dad?.email, p.livesWith,
+          done(r, 'application'), done(r, 'parentApp'), done(r, 'teacherRec'), done(r, 'counselorRec'), done(r, 'transcript'), done(r, 'acceptance'), done(r, 'handbook'),
+          done(r, 'flight'), p.inboundConnecting, p.outboundConnecting, p.extension, med ? `Yes/${med}` : done(r, 'medical'), done(r, 'agreement'), done(r, 'passport'),
+          done(r, 'permission'), done(r, 'physician'), done(r, 'photo'), done(r, 'medicalDeposit'), done(r, 'insurance'), p.canBike, done(r, 'reminder'),
+          ...Array.from({ length: maxPays }, (_, i) => { const x = r.e.payments[i]; return x ? `${usd(x.amount)}${x.method === 'scholarship' ? ' (scholarship)' : ''}` : '' }),
+          r.balance === 0 && r.price > 0 ? 'Yes' : '', STATUS[statusOf(r.e)], usd(r.balance), p.funFact, r.e.staffNotes]
+      })]
+  } else if (kind === 'donations') {
+    const nameOf = (id?: string) => { const e = data.enrollments.find((x) => x.id === id); return e ? `${e.student.firstName} ${e.student.lastName}` : '' }
+    table = [['Date', 'First Name', 'Last Name', 'Who/Program', 'Address', 'E-Mail', 'Phone', 'Amount', 'Applied to student', 'Note'],
+      ...(data.donations ?? []).map((d) => [d.date, d.firstName, d.lastName, d.organization, d.address, d.email, d.phone, usd(d.amount), nameOf(d.enrollmentId), d.note])]
   } else if (kind === 'payments') {
     table = [['Date', 'Last name', 'First name', 'Method', 'Note', 'Amount'],
       ...data.enrollments.flatMap((e) => e.payments.map((p) => [p.date, e.student.lastName, e.student.firstName, p.method, p.note, usd(p.amount)])).sort((a, b) => String(a[0]).localeCompare(String(b[0])))]

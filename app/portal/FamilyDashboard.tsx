@@ -28,7 +28,8 @@ export default function FamilyDashboard({ enrollment, trip, siblings = [], email
   const due = balance(enrollment)
   const pct = enrollment.price ? Math.min(100, Math.round((paidCents / enrollment.price) * 100)) : 0
   const nextDue = sched.find((x) => x.remaining > 0)
-  const doneCount = enrollment.checklist.filter((c) => c.done).length
+  const checklist = enrollment.checklist.filter((c) => !c.staffOnly)
+  const doneCount = checklist.filter((c) => c.done).length
   const upcomingDates = trip.importantDates.filter((d) => d.date >= today).slice(0, 5)
   const name = enrollment.student.firstName
   const uploads = enrollment.uploads ?? []
@@ -128,7 +129,7 @@ export default function FamilyDashboard({ enrollment, trip, siblings = [], email
                 <summary>Payment history ({enrollment.payments.length})</summary>
                 <ul>
                   {[...enrollment.payments].sort((a, b) => b.date.localeCompare(a.date)).map((p) => (
-                    <li key={p.id}><span>{fmt(p.date)}</span><span>{p.method === 'card' ? 'Card' : p.method === 'check' ? 'Check' : p.method === 'transfer' ? 'Bank transfer' : 'Payment'}{p.note ? ` · ${p.note}` : ''}</span><strong>{money(p.amount)}</strong></li>
+                    <li key={p.id}><span>{fmt(p.date)}</span><span>{p.method === 'card' ? 'Card' : p.method === 'check' ? 'Check' : p.method === 'transfer' ? 'Bank transfer' : p.method === 'scholarship' ? 'Scholarship' : 'Payment'}{p.note ? ` · ${p.note}` : ''}</span><strong>{money(p.amount)}</strong></li>
                   ))}
                 </ul>
               </details>
@@ -154,9 +155,9 @@ export default function FamilyDashboard({ enrollment, trip, siblings = [], email
         </article>
 
         <article className="ilpo-card">
-          <h2>Before you go <span className="ilpo-count-small">{doneCount}/{enrollment.checklist.length}</span></h2>
+          <h2>Before you go <span className="ilpo-count-small">{doneCount}/{checklist.length}</span></h2>
           <ul className="ilpo-check">
-            {enrollment.checklist.map((c) => (
+            {checklist.map((c) => (
               <li key={c.key} className={c.done ? 'is-done' : ''}>
                 <span className="ilpo-tick" aria-hidden="true">{c.done ? '✓' : ''}</span>
                 <span>{c.label}{c.done && c.doneAt ? <em> · received {fmtShort(c.doneAt)}</em> : null}</span>

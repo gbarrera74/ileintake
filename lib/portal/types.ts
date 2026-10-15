@@ -39,6 +39,8 @@ export type FormTemplate = {
   returnBy?: 'upload' | 'mail'
   /** Mail-in forms only: must be signed in front of a notary. */
   notarize?: boolean
+  /** Checklist item this form ticks once it's back (e.g. 'agreement', 'physician', 'permission'). */
+  checklistKey?: string
   builtin?: string // file name in content/portal-forms/ for forms shipped with the site
 }
 
@@ -74,7 +76,7 @@ export type Medical = {
   updatedBy: string
 }
 
-export type PaymentMethod = 'check' | 'card' | 'transfer' | 'other'
+export type PaymentMethod = 'check' | 'card' | 'transfer' | 'scholarship' | 'other'
 
 export type Payment = {
   id: string
@@ -83,17 +85,61 @@ export type Payment = {
   method: PaymentMethod
   note?: string
   stripeSessionId?: string // set for online payments; keeps the webhook idempotent
+  donationId?: string // set when a donation or scholarship is applied to this student
 }
 
 export type Installment = { label: string; amount: number /* cents */; due: string /* YYYY-MM-DD */ }
 
-export type ChecklistItem = { key: string; label: string; done: boolean; doneAt?: string; note?: string }
+export type ChecklistItem = { key: string; label: string; done: boolean; doneAt?: string; note?: string; staffOnly?: boolean }
+
+export type Guardian = { name: string; email: string; phone?: string; relation?: string }
+
+/** Everything from the applicant spreadsheet that isn't money, forms or medical. */
+export type Profile = {
+  program?: string // GI / ILE / IW / Junior Counselor
+  irish?: string // the spreadsheet's "Irish" column
+  middleName?: string
+  sex?: string
+  birthdate?: string // YYYY-MM-DD
+  grade?: string
+  shirt?: string
+  school?: string
+  street?: string
+  city?: string
+  state?: string
+  zip?: string
+  homePhone?: string
+  studentPhone?: string
+  livesWith?: string
+  canBike?: string // Yes / No
+  inboundConnecting?: string // Yes / No
+  outboundConnecting?: string // Yes / No
+  extension?: string // Extension in Ireland: Yes / No
+  funFact?: string
+}
+
+/** A donation or scholarship gift (the spreadsheet's Donations tab). */
+export type Donation = {
+  id: string
+  date?: string // YYYY-MM-DD
+  firstName?: string
+  lastName?: string
+  organization?: string // "Who / Program"
+  address?: string
+  email?: string
+  phone?: string
+  amount: number // cents
+  note?: string
+  /** Student the gift is applied to; recorded as a scholarship payment on their account. */
+  enrollmentId?: string
+  paymentId?: string
+}
 
 export type Enrollment = {
   id: string
   tripId: string
   student: { firstName: string; lastName: string; email?: string }
-  guardians: { name: string; email: string }[]
+  guardians: Guardian[]
   price: number // cents, total program price for this student
   schedule: Installment[]
   payments: Payment[]
@@ -102,8 +148,10 @@ export type Enrollment = {
   roommateNotes?: string // anything personal to show the family (room, dietary note acknowledged…)
   uploads?: Upload[]
   medical?: Medical
-  /** Accepted students (the default) can use the dashboard. Withdrawn ones can't sign in, but their records are kept. */
-  status?: 'accepted' | 'withdrawn'
+  /** Applicants are tracked but can't sign in; accepted students (the default) can; withdrawn ones can't, but their records are kept. */
+  status?: 'applicant' | 'accepted' | 'withdrawn'
+  profile?: Profile
+  staffNotes?: string // internal; never shown to the family
   statusChangedAt?: string
   /** When the acceptance & welcome email last went out. */
   welcomeSentAt?: string
@@ -118,4 +166,9 @@ export type PortalData = {
   trips: Trip[]
   enrollments: Enrollment[]
   tokens: LoginToken[]
+  donations?: Donation[]
+  /** A spreadsheet upload waiting for staff to confirm. */
+  pendingImport?: PendingImport
 }
+
+export type PendingImport = { id: string; fileName: string; createdAt: string; by: string; enrollments: Enrollment[]; donations: Donation[]; skipped: string[] }

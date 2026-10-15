@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { portalUrl } from '@/lib/portal/url'
 import { sessionEmail } from '@/lib/portal/session'
-import { update, newId } from '@/lib/portal/store'
+import { update, newId, FORM_CHECKLIST_KEYS } from '@/lib/portal/store'
 import { checkFile, saveForm } from '@/lib/portal/files'
 
 export const runtime = 'nodejs'
@@ -25,6 +25,7 @@ export async function POST(req: NextRequest) {
       description: String(fd.get('description') ?? '').trim() || undefined,
       fileName: checked.fileName, mime: checked.mime,
       required: fd.get('required') === 'on',
+      ...((FORM_CHECKLIST_KEYS as readonly string[]).includes(String(fd.get('checklistKey'))) ? { checklistKey: String(fd.get('checklistKey')) } : {}),
       ...(String(fd.get('returnBy')).startsWith('mail') ? { returnBy: 'mail' as const, notarize: fd.get('returnBy') === 'mail-notarized' } : {}),
     })
   })
