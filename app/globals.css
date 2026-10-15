@@ -1748,8 +1748,15 @@ select.ilm-input { appearance: none; -webkit-appearance: none; cursor: pointer;
   .ilpg-hero .ilp-hero-inner > * { max-width: 600px; }
   .ilpg-hero h1 { font-size: clamp(30px, 3vw, 44px); }
   .ilpg-hero .ilp-hero-sub { font-size: 16px; line-height: 1.6; }
-  .ilpg-hero.ilp-hero--split .ilp-hero-img { left: 46% !important; width: 54% !important; }
-  .ilpg-hero.ilp-hero--split::after { background: linear-gradient(90deg, #0c2812 0%, rgba(12,40,18,0.97) 47%, rgba(12,40,18,0.5) 55%, rgba(12,40,18,0.08) 68%, rgba(12,40,18,0) 100%); }
+  .ilpg-hero.ilp-hero--split .ilp-hero-img { left: 46% !important; width: 54% !important; -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 22%); mask-image: linear-gradient(90deg, transparent 0%, #000 22%); }
+  /* A soft, blurred copy of the photo fills the whole hero so the green panel is see-through. */
+  .ilpg-hero.ilp-hero--split::before {
+    content: ''; position: absolute; inset: -30px; z-index: 0;
+    background: url('/_next/image/?url=%2Fimages%2Fprograms-hero-kilkenny-castle.jpg&w=1200&q=75') 50% 60% / cover no-repeat;
+    filter: blur(14px) saturate(1.05);
+  }
+  .ilpg-hero.ilp-hero--split::after { background: linear-gradient(90deg, rgba(36,86,30,0.86) 0%, rgba(52,108,38,0.78) 40%, rgba(71,124,42,0.45) 52%, rgba(71,124,42,0.12) 64%, rgba(71,124,42,0) 76%); }
+  .ilpg-hero h1, .ilpg-hero .ilp-hero-sub { text-shadow: 0 2px 16px rgba(10,30,12,0.45); }
 }
 
 
