@@ -1715,20 +1715,22 @@ select.ilm-input { appearance: none; -webkit-appearance: none; cursor: pointer;
   .ilc-hero .ilp-hero-img { object-position: 50% min(0px, calc(max(56vh, 475px) - 80px - 46vw)); }
 }
 
-/* Parents hero: standard height, with the photo shifted so the group's faces sit near the bottom,
-   below the text. */
-.ilpa-hero .ilp-hero-img { object-position: 50% 75%; }
-/* Lighter tint than --light, fading out toward the bottom so the group stands out; the text keeps its shadow. */
-.ilpa-hero::after { background: linear-gradient(180deg, rgba(8,20,10,0.72) 0%, rgba(8,20,10,0.6) 45%, rgba(8,20,10,0.2) 75%, rgba(8,20,10,0.08) 100%); }
-/* Text sits high, over the clouds and mountains, leaving the group clear below. */
+/* Parents hero (group at Poulnabrone, the Burren): standard height. The text sits high in the blue sky
+   and the photo is shifted so the group's faces start just below it (about 320px down at any width). */
+.ilpa-hero .ilp-hero-img { object-position: 50% 42%; }
+/* Light tint, darkest behind the text and fading out over the group so they stand out. */
+.ilpa-hero::after { background: linear-gradient(180deg, rgba(8,20,10,0.62) 0%, rgba(8,20,10,0.45) 40%, rgba(8,20,10,0.12) 62%, rgba(8,20,10,0.04) 100%); }
 @media (min-width: 900px) {
   .ilpa-hero { align-items: flex-start; }
   .ilpa-hero .ilp-hero-inner { padding-top: calc(var(--ile-header-h) + 4px); }
+  .ilpa-hero .ilp-hero-inner { max-width: 1180px; }
+  .ilpa-hero h1 { font-size: clamp(30px, 3vw, 44px); }
+  .ilpa-hero .ilp-hero-sub { max-width: 860px; margin-left: auto; margin-right: auto; }
+  /* At least 960px tall (anchored to the top), so on narrower screens the group stays the same size and their
+     faces stay below the text instead of rising behind it; wider screens scale it by width as usual. */
+  .ilpa-hero .ilp-hero-img { height: max(100%, 960px) !important; bottom: auto !important; object-position: 50% min(0px, calc(320px - 23vw)); }
 }
 .ilpa-hero .ilp-hero-sub { text-shadow: 0 1px 3px rgba(0,0,0,0.6), 0 2px 18px rgba(0,0,0,0.55); }
-@media (min-width: 1100px) {
-  .ilpa-hero .ilp-hero-img { object-position: 50% min(0px, calc(max(56vh, 475px) - 45px - 48vw)); }
-}
 
 /* Parents FAQ hero: standard height, with the photo shifted down so the students on the beach stay in frame. */
 .ilpf-hero .ilp-hero-img { object-position: 50% 78%; }
