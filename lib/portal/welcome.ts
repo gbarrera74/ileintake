@@ -72,7 +72,8 @@ export function buildWelcome(e: Enrollment, trip: Trip, to: WelcomeFor, link: st
     `by check made payable to "Irish Life Experience"${address ? `, mailed to ${address.split('\n').map((l) => l.trim()).filter(Boolean).join(', ')}.` : '. Call 855-IRISH-LIFE or email info@irishlifeexperience.com for our mailing address.'}`,
     'Payments show on your dashboard as soon as we receive them.',
   ].join(' ')
-  const dates = trip.importantDates.filter((d) => d.date >= new Date().toISOString().slice(0, 10))
+  // Upcoming dates only, minus application deadlines (meaningless to a family that's already accepted).
+  const dates = trip.importantDates.filter((d) => d.date >= new Date().toISOString().slice(0, 10) && !/application/i.test(d.label))
   const signInNote = `This button signs you straight in and works once within 7 days. After that, sign in any time at irishlifeexperience.com/login with ${to.email}.`
 
   // ── Plain text ──
