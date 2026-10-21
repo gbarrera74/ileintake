@@ -74,6 +74,8 @@ Bank (ACH) payments take a few business days: the family sees "your bank payment
 way", and the payment appears once Stripe reports it cleared (via the webhook, so
 `checkout.session.async_payment_succeeded` must be selected on the webhook too).
 
+**Confirmed by ILE (October 2026):** the 3% card fee is correct as set up.
+
 **Debit cards:** Stripe's form can't tell a credit card from a debit card before the payment,
 so the 3% fee applies to debit cards paid on the card form as well. Card-network rules don't
 allow surcharging debit cards. To charge credit cards only, Stripe's *automatic surcharge*
