@@ -1884,7 +1884,7 @@ a.ilt-tile:focus-visible { outline: 3px solid var(--ile-gold); outline-offset: 3
 /* Testimonials hero: students at the Guinness gate. Standard height, faces pinned near the bottom. */
 .iltst-hero .ilp-hero-img { object-position: 50% 62%; }
 /* Darker at the top so the gate's gold lettering recedes behind the text; light at the bottom so faces stay bright. */
-.iltst-hero::after { background: linear-gradient(180deg, rgba(8,20,10,0.68) 0%, rgba(8,20,10,0.55) 45%, rgba(8,20,10,0.16) 75%, rgba(8,20,10,0.05) 100%); }
+.iltst-hero::after { background: linear-gradient(180deg, rgba(8,20,10,0.86) 0%, rgba(8,20,10,0.76) 42%, rgba(8,20,10,0.2) 68%, rgba(8,20,10,0.05) 100%); }
 /* Text sits high, on the black of the gate, leaving the students clear below. */
 @media (min-width: 900px) {
   .iltst-hero { align-items: flex-start; }
