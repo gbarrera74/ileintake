@@ -7,8 +7,9 @@ export const SITE = {
   phone: '+1-855-474-7454',
   phoneDisplay: '855-IRISH-LIFE',
   email: 'info@irishlifeexperience.com',
-  /** Taryn's booking page, linked from the hero Request Information form. Empty hides the link. */
-  consultationUrl: '',
+  /** Taryn's Google Calendar appointment schedule: embedded on /contact/, linked from the
+   *  hero Request Information form and the thank-you page. Empty hides it everywhere. */
+  consultationUrl: 'https://calendar.google.com/calendar/appointments/schedules/AcZssZ0KEONfe_Wm0nMSIRAUTkrLJMA3cDXPszAV7b832K18CeLyNqEYTqhN-GYKNLs3egpTztptMSzr',
   address: {
     street: '1 Central Street, Suite 205',
     city: 'Middleton',
