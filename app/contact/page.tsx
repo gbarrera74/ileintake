@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import Image from 'next/image'
 import PageHero from '@/components/PageHero'
 import ContactForm from '@/components/ContactForm'
 import { SITE } from '@/lib/seo/schemas'
@@ -7,7 +8,7 @@ export const metadata: Metadata = {
   alternates: { canonical: '/contact/' },
   title: 'Contact Us',
   description:
-    'Get in touch with the Irish Life Experience. Call 855-IRISH-LIFE, email info@irishlifeexperience.com, or send us a message — a real person will reply.',
+    'Get in touch with the Irish Life Experience. Book a call with founder Taryn Harrison, call 855-IRISH-LIFE, email info@irishlifeexperience.com, or send us a message — a real person will reply.',
 }
 
 function Pin() { return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0Z" /><circle cx="12" cy="10" r="3" /></svg> }
@@ -20,32 +21,51 @@ export default function ContactPage() {
       <PageHero
         eyebrow="Contact"
         title={<>Get in <em>Touch</em></>}
-        subtitle="Have a question about the program, pricing, or what your student's summer will look like? We'd love to hear from you."
+        subtitle="Have a question about the program, pricing, or what your student's summer will look like? Book a call with Taryn or send us a message."
         image="/images/ile-blarney-castle-group.jpg"
         breadcrumb={[{ label: 'Contact' }]}
       />
       <section className="ile-section ile-section--cream">
         <div className="ile-container">
-          <div className="ilm-lead-grid">
-            <div>
-              <span className="ile-eyebrow">Reach Us</span>
-              <h2 className="ile-h2" style={{ marginBottom: 24 }}>We&apos;re Here to Help</h2>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
-                <a href={`tel:${SITE.phone}`} style={{ display: 'flex', gap: 16, alignItems: 'center' }}>
-                  <span style={{ width: 50, height: 50, borderRadius: 14, background: 'var(--ile-white)', border: '1px solid var(--ile-line)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--ile-green-700)', flexShrink: 0 }}><span style={{ width: 22, height: 22 }}><Phone /></span></span>
-                  <span><span style={{ display: 'block', fontSize: 12, fontWeight: 700, letterSpacing: 1, textTransform: 'uppercase', color: 'var(--ile-ink-muted)' }}>Call Us</span><span style={{ fontFamily: 'var(--font-head)', fontWeight: 700, fontSize: 18, color: 'var(--ile-green-900)' }}>{SITE.phoneDisplay}</span></span>
-                </a>
-                <a href={`mailto:${SITE.email}`} style={{ display: 'flex', gap: 16, alignItems: 'center' }}>
-                  <span style={{ width: 50, height: 50, borderRadius: 14, background: 'var(--ile-white)', border: '1px solid var(--ile-line)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--ile-green-700)', flexShrink: 0 }}><span style={{ width: 22, height: 22 }}><Mail /></span></span>
-                  <span><span style={{ display: 'block', fontSize: 12, fontWeight: 700, letterSpacing: 1, textTransform: 'uppercase', color: 'var(--ile-ink-muted)' }}>Email Us</span><span style={{ fontFamily: 'var(--font-head)', fontWeight: 700, fontSize: 18, color: 'var(--ile-green-900)' }}>{SITE.email}</span></span>
-                </a>
-                <div style={{ display: 'flex', gap: 16, alignItems: 'center' }}>
-                  <span style={{ width: 50, height: 50, borderRadius: 14, background: 'var(--ile-white)', border: '1px solid var(--ile-line)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--ile-green-700)', flexShrink: 0 }}><span style={{ width: 22, height: 22 }}><Pin /></span></span>
-                  <span><span style={{ display: 'block', fontSize: 12, fontWeight: 700, letterSpacing: 1, textTransform: 'uppercase', color: 'var(--ile-ink-muted)' }}>Visit Us</span><span style={{ fontFamily: 'var(--font-head)', fontWeight: 700, fontSize: 18, color: 'var(--ile-green-900)' }}>{SITE.address.street}, {SITE.address.city}, {SITE.address.region} {SITE.address.postalCode}</span></span>
+          <div className={SITE.consultationUrl ? 'ilc-grid' : 'ilm-lead-grid'}>
+            {SITE.consultationUrl && (
+              // Taryn's Google Calendar appointment schedule, embedded (`gv=true` is Google's embed mode).
+              <div className="ilc-book" id="book-a-call">
+                <div className="ilc-book-head">
+                  <Image className="ilc-book-photo" src="/images/team-taryn-harrison.png" alt="Taryn Harrison" width={297} height={313} />
+                  <div>
+                    <span className="ile-eyebrow">Talk to the Founder</span>
+                    <h2>Book a call with Taryn</h2>
+                    <p>Taryn Harrison has taken high school students to Ireland for over 25 years. Pick a time for a free 30-minute video call and ask her anything: safety, the itinerary, cost, or whether ILE is right for your student.</p>
+                  </div>
                 </div>
+                <iframe
+                  className="ilc-book-cal"
+                  src={`${SITE.consultationUrl}?gv=true`}
+                  title="Book a call with Taryn Harrison"
+                  loading="lazy"
+                />
+                <p className="ilc-book-note">
+                  Calendar not loading? <a href={SITE.consultationUrl} target="_blank" rel="noopener noreferrer">Open Taryn&apos;s booking page</a>
+                </p>
               </div>
-            </div>
+            )}
             <ContactForm />
+          </div>
+
+          <div className="ilc-reach">
+            <a className="ilc-reach-item" href={`tel:${SITE.phone}`}>
+              <span className="ic"><Phone /></span>
+              <span><span className="lbl">Call Us</span><span className="val">{SITE.phoneDisplay}</span></span>
+            </a>
+            <a className="ilc-reach-item" href={`mailto:${SITE.email}`}>
+              <span className="ic"><Mail /></span>
+              <span><span className="lbl">Email Us</span><span className="val">{SITE.email}</span></span>
+            </a>
+            <div className="ilc-reach-item">
+              <span className="ic"><Pin /></span>
+              <span><span className="lbl">Visit Us</span><span className="val">{SITE.address.street}, {SITE.address.city}, {SITE.address.region} {SITE.address.postalCode}</span></span>
+            </div>
           </div>
         </div>
       </section>
