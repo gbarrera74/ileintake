@@ -810,6 +810,10 @@ select.ilm-input { appearance: none; -webkit-appearance: none; cursor: pointer;
 }
 .ilm-ri-consult .ic svg { width: 18px; height: 18px; }
 .ilm-ri-consult strong { font-family: var(--font-head); display: block; }
+/* Blog Parent Guide popup (components/blog/GuideRequest.tsx) reuses the modal above. */
+.ilm-gr-check { display: flex; align-items: center; gap: 10px; margin: 4px 0 18px; font-size: 14.5px; color: var(--ile-ink); cursor: pointer; }
+.ilm-gr-check input { width: 18px; height: 18px; accent-color: var(--ile-green-600); flex-shrink: 0; }
+.ilm-form-success .ilm-gr-download { margin-top: 20px; }
 @media (max-width: 560px) {
   .ilm-ri-dialog .ilm-form { padding: 28px 20px; }
   .ilm-ri-logo { width: 140px; margin: -10px 0 0 -10px; }

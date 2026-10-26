@@ -1,7 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { appendFile } from 'fs/promises'
+import { appendFile, readFile } from 'fs/promises'
 import { join } from 'path'
 import { IS_PRODUCTION } from '@/lib/seo/site'
+import { PARENT_GUIDE } from '@/lib/forms/guide'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -16,6 +17,9 @@ const LIVE = process.env.NODE_ENV === 'production' && IS_PRODUCTION
 const HS_PORTAL_ID = process.env.HUBSPOT_PORTAL_ID || (LIVE ? '20930077' : undefined)
 // "Website - Request Information (irishlifeexperience.com)" in HubSpot → Marketing → Forms
 const HS_FORM_GUID = process.env.HUBSPOT_LEAD_FORM_GUID || (LIVE ? '65d5f642-a3d1-4ba1-b585-ed56b1004de5' : undefined)
+// The Parent Guide email goes out through SendGrid, the account /api/apply and /api/contact use.
+const SG_KEY = process.env.SENDGRID_API_KEY
+const FROM = process.env.INQUIRY_FROM ?? 'website@irishlifeexperience.com'
 
 type Payload = {
   firstName?: string
@@ -27,6 +31,8 @@ type Payload = {
   message?: string
   /** Which form sent it, e.g. 'hero-request-info'. Logged only. */
   source?: string
+  /** Email the Parent Guide PDF to this address (the blog's guide popup). */
+  emailGuide?: boolean
   // honeypot — real users leave this empty
   company?: string
 }
@@ -61,6 +67,44 @@ async function forwardToHubspot(lead: Record<string, string>, req: NextRequest, 
   }
 }
 
+// Sends the Parent Guide to the parent, attached and as a link.
+async function emailGuide(to: string, firstName: string): Promise<string> {
+  if (!SG_KEY) return 'not-configured'
+  try {
+    const pdf = await readFile(join(process.cwd(), 'public', PARENT_GUIDE.path))
+    const res = await fetch('https://api.sendgrid.com/v3/mail/send', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${SG_KEY}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        personalizations: [{ to: [{ email: to }] }],
+        from: { email: FROM, name: 'Irish Life Experience' },
+        reply_to: { email: 'info@irishlifeexperience.com', name: 'Irish Life Experience' },
+        subject: `Your ${PARENT_GUIDE.title}`,
+        content: [{
+          type: 'text/plain',
+          value: [
+            `Hi ${firstName},`,
+            '',
+            `Thanks for your interest in the Irish Life Experience. Your ${PARENT_GUIDE.title} is attached: dates, pricing, a sample day, our safety protocols and how to apply.`,
+            '',
+            `You can also download it here: https://irishlifeexperience.com${PARENT_GUIDE.path}`,
+            '',
+            'Questions? Just reply to this email and a real person will answer.',
+            '',
+            'Go raibh maith agat,',
+            'The Irish Life Experience team',
+          ].join('\n'),
+        }],
+        attachments: [{ content: pdf.toString('base64'), filename: PARENT_GUIDE.filename, type: 'application/pdf', disposition: 'attachment' }],
+      }),
+      signal: AbortSignal.timeout(10_000),
+    })
+    return res.ok ? 'sent' : `failed: ${res.status} ${(await res.text()).slice(0, 300)}`
+  } catch (e) {
+    return `failed: ${(e as Error).message}`
+  }
+}
+
 export async function POST(req: NextRequest) {
   const cl = req.headers.get('content-length')
   if (cl && Number(cl) > MAX_BODY_BYTES) return new NextResponse(null, { status: 413 })
@@ -83,10 +127,13 @@ export async function POST(req: NextRequest) {
   const grade = str(body.studentGrade, 40); if (grade) lead.grade = grade
   const year = str(body.programYear, 20); if (year) lead.program_year = year
   const message = str(body.message, 800); if (message) lead.message = message
+  const source = str(body.source, 40) ?? 'lead-form'
+  // Tell the team in HubSpot that this lead came for the guide.
+  if (source === PARENT_GUIDE.source) lead.message = [`Requested the ${PARENT_GUIDE.title}.`, message].filter(Boolean).join('\n\n')
 
   const record = {
     ts: new Date().toISOString(),
-    source: str(body.source, 40) ?? 'lead-form',
+    source,
     ip: req.headers.get('x-forwarded-for') ?? req.headers.get('cf-connecting-ip') ?? undefined,
     ua: req.headers.get('user-agent') ?? undefined,
     lead,
@@ -95,7 +142,11 @@ export async function POST(req: NextRequest) {
   try { await appendFile(LOG_PATH, JSON.stringify(record) + '\n') } catch { /* ignore */ }
 
   // HubSpot is best-effort: the lead is already in the log, so the visitor still gets a success.
-  const hubspot = await forwardToHubspot(lead, req, record.source)
-  console.error('[lead]', JSON.stringify({ ...record, hubspot }))
-  return NextResponse.json({ ok: true }, { status: 200 })
+  const [hubspot, guide] = await Promise.all([
+    forwardToHubspot(lead, req, record.source),
+    body.emailGuide === true ? emailGuide(email, firstName) : Promise.resolve(undefined),
+  ])
+  console.error('[lead]', JSON.stringify({ ...record, hubspot, ...(guide && { guide }) }))
+  // `emailed` lets the popup say whether the guide is on its way; the download works either way.
+  return NextResponse.json({ ok: true, ...(guide && { emailed: guide === 'sent' }) }, { status: 200 })
 }

@@ -5,6 +5,7 @@ import { notFound } from 'next/navigation'
 import Clover from '@/components/Clover'
 import PostCard from '@/components/blog/PostCard'
 import PostBody from '@/components/blog/PostBody'
+import GuideRequest from '@/components/blog/GuideRequest'
 import JsonLd from '@/lib/seo/JsonLd'
 import { breadcrumb, SITE } from '@/lib/seo/schemas'
 import { allPosts, getPost, neighbours, relatedPosts } from '@/lib/blog/posts'
@@ -116,6 +117,7 @@ export default async function BlogPostPage({ params }: Props) {
           <article className="ilp-prose ilp-prose--center ilb-article">
             <PostBody blocks={post.blocks} />
           </article>
+          {post.blocks.some((b) => b.t === 'html' && b.html.includes('data-cta="guide"')) && <GuideRequest />}
 
           {hub && (
             <p className="ilb-hub">
