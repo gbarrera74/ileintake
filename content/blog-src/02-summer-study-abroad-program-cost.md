@@ -35,7 +35,7 @@ A high school summer abroad program costs between $3,500 and $8,000 for two to f
 
 <div class="ile-cta ile-cta--top" data-cta="worksheet">
   <p>Download the "What It Really Costs" worksheet: compare any two programs and a DIY family trip side by side.</p>
-  <a class="ile-cta__button" href="https://irishlifeexperience.com/contact/?utm_source=blog&utm_medium=cta&utm_campaign=summer-study-abroad-program-cost&utm_content=top">Download the cost worksheet →</a>
+  <a class="ile-cta__button" href="https://irishlifeexperience.com/contact/" data-track="summer-study-abroad-program-cost:top">Download the cost worksheet →</a>
 </div>
 
 ## Why prices vary so much
@@ -79,7 +79,7 @@ ILE recommends $500–$700 for 25 days. That covers souvenirs (a handmade hurley
 
 <div class="ile-cta ile-cta--mid" data-cta="call">
   <p>Want the honest version of "is it worth it" from someone who has run the program since 1998? Book 15 minutes with Taryn.</p>
-  <a class="ile-cta__button" href="https://irishlifeexperience.com/contact/?utm_source=blog&utm_medium=cta&utm_campaign=summer-study-abroad-program-cost&utm_content=mid">Book a call with Taryn →</a>
+  <a class="ile-cta__button" href="https://irishlifeexperience.com/contact/" data-track="summer-study-abroad-program-cost:mid">Book a call with Taryn →</a>
 </div>
 
 ## How to pay: deposit, schedule, and the early-bird $500
@@ -113,7 +113,7 @@ ILE handles these case by case. In most situations the family pays for the one-w
 
 <div class="ile-cta ile-cta--end" data-cta="apply">
   <p>Apply and pay in full before January 1 to lock in $6,050 for Summer 2027. A $600 deposit holds the spot while we review it.</p>
-  <a class="ile-cta__button" href="https://irishlifeexperience.com/apply/?utm_source=blog&utm_medium=cta&utm_campaign=summer-study-abroad-program-cost&utm_content=end#application">Apply for Summer 2027 →</a>
+  <a class="ile-cta__button" href="https://irishlifeexperience.com/apply/#application" data-track="summer-study-abroad-program-cost:end">Apply for Summer 2027 →</a>
 </div>
 
 <script type="application/ld+json">

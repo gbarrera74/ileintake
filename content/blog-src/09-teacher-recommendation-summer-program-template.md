@@ -22,7 +22,7 @@ To get a recommendation for a summer program, ask a teacher who has taught you t
 
 <div class="ile-cta ile-cta--top" data-cta="brief">
   <p>Download the one-page recommendation brief (fill-in template) — give it to your teacher with the email below.</p>
-  <a class="ile-cta__button" href="https://irishlifeexperience.com/contact/?utm_source=blog&utm_medium=cta&utm_campaign=teacher-recommendation-summer-program-template&utm_content=top">Download the recommendation brief →</a>
+  <a class="ile-cta__button" href="https://irishlifeexperience.com/contact/" data-track="teacher-recommendation-summer-program-template:top">Download the recommendation brief →</a>
 </div>
 
 ## Who to ask
@@ -79,7 +79,7 @@ Teachers write good letters fast when they do not have to look anything up. Give
 
 <div class="ile-cta ile-cta--mid" data-cta="apply">
   <p>Letters requested? The rest of the application — student and parent sections, transcript, $600 deposit — takes one evening.</p>
-  <a class="ile-cta__button" href="https://irishlifeexperience.com/apply/?utm_source=blog&utm_medium=cta&utm_campaign=teacher-recommendation-summer-program-template&utm_content=mid#application">Apply for Summer 2027 →</a>
+  <a class="ile-cta__button" href="https://irishlifeexperience.com/apply/#application" data-track="teacher-recommendation-summer-program-template:mid">Apply for Summer 2027 →</a>
 </div>
 
 ## For parents: what you can and can't do
@@ -102,7 +102,7 @@ Thank them and ask someone else the same day. A "no" three weeks out is a gift; 
 
 <div class="ile-cta ile-cta--end" data-cta="apply">
   <p>Final deadline April 1, 2027. Ask this week, submit before January 1 for the early-bird price, and spend the spring planning the trip instead of chasing letters.</p>
-  <a class="ile-cta__button" href="https://irishlifeexperience.com/apply/?utm_source=blog&utm_medium=cta&utm_campaign=teacher-recommendation-summer-program-template&utm_content=end#application">Apply for Summer 2027 →</a>
+  <a class="ile-cta__button" href="https://irishlifeexperience.com/apply/#application" data-track="teacher-recommendation-summer-program-template:end">Apply for Summer 2027 →</a>
 </div>
 
 <script type="application/ld+json">

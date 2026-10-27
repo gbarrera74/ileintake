@@ -36,7 +36,7 @@ The Irish Life Experience (ILE) Summer 2028 program runs [June XX – July XX, 2
 
 <div class="ile-cta ile-cta--top" data-cta="apply">
   <p>Apply for Summer 2028 — the $600 deposit holds a place while we review the application.</p>
-  <a class="ile-cta__button" href="https://irishlifeexperience.com/apply/?utm_source=blog&utm_medium=cta&utm_campaign=irish-life-experience-summer-2028&utm_content=top#application">Apply for Summer 2028 →</a>
+  <a class="ile-cta__button" href="https://irishlifeexperience.com/apply/#application" data-track="irish-life-experience-summer-2028:top">Apply for Summer 2028 →</a>
 </div>
 
 ## What's new for 2028
@@ -65,7 +65,7 @@ Admission decisions take two to three weeks from a complete application. Familie
 
 <div class="ile-cta ile-cta--mid" data-cta="guide">
   <p>New to ILE? Download the 2028 Parent Guide — what's included, a sample day, safety protocols, and the application checklist.</p>
-  <a class="ile-cta__button" href="https://irishlifeexperience.com/contact/?utm_source=blog&utm_medium=cta&utm_campaign=irish-life-experience-summer-2028&utm_content=mid">Download the 2027 Parent Guide →</a>
+  <a class="ile-cta__button" href="https://irishlifeexperience.com/contact/" data-track="irish-life-experience-summer-2028:mid">Download the 2027 Parent Guide →</a>
 </div>
 
 ## Who 2028 is for
@@ -88,7 +88,7 @@ April 1, 2028.
 
 <div class="ile-cta ile-cta--end" data-cta="apply">
   <p>Apply for Summer 2028 today, or call 855-IRISH-LIFE with any question. Céad míle fáilte.</p>
-  <a class="ile-cta__button" href="https://irishlifeexperience.com/apply/?utm_source=blog&utm_medium=cta&utm_campaign=irish-life-experience-summer-2028&utm_content=end#application">Apply for Summer 2028 →</a>
+  <a class="ile-cta__button" href="https://irishlifeexperience.com/apply/#application" data-track="irish-life-experience-summer-2028:end">Apply for Summer 2028 →</a>
 </div>
 
 <script type="application/ld+json">

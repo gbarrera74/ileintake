@@ -22,7 +22,7 @@ Packing for 25 days in Ireland comes down to one rule: layers you can wash, a re
 
 <div class="ile-cta ile-cta--top" data-cta="packing">
   <p>Download the printable checklist — tick it off as you pack.</p>
-  <a class="ile-cta__button" href="https://irishlifeexperience.com/contact/?utm_source=blog&utm_medium=cta&utm_campaign=packing-list-ireland-summer-program-teens&utm_content=top">Download the packing list →</a>
+  <a class="ile-cta__button" href="https://irishlifeexperience.com/contact/" data-track="packing-list-ireland-summer-program-teens:top">Download the packing list →</a>
 </div>
 
 ## The weather, honestly
@@ -89,7 +89,7 @@ Ireland in July is mild, not warm. Expect highs in the mid-60s, lows in the low 
 
 <div class="ile-cta ile-cta--mid" data-cta="faq">
   <p>Parents: the FAQ covers money, phones, laundry, and medical care in detail.</p>
-  <a class="ile-cta__button" href="https://irishlifeexperience.com/parents/faq/?utm_source=blog&utm_medium=cta&utm_campaign=packing-list-ireland-summer-program-teens&utm_content=mid">Read the Parent FAQ →</a>
+  <a class="ile-cta__button" href="https://irishlifeexperience.com/parents/faq/" data-track="packing-list-ireland-summer-program-teens:mid">Read the Parent FAQ →</a>
 </div>
 
 ## Leave at home
@@ -112,7 +112,7 @@ One checked bag within the airline allowance, a carry-on, and a personal item. Y
 
 <div class="ile-cta ile-cta--end" data-cta="apply">
   <p>Not on the program yet? Summer 2027 applications are open, and families who pay in full before January 1 save $500. Apply for Summer 2027 or call 855-IRISH-LIFE.</p>
-  <a class="ile-cta__button" href="https://irishlifeexperience.com/apply/?utm_source=blog&utm_medium=cta&utm_campaign=packing-list-ireland-summer-program-teens&utm_content=end#application">Apply for Summer 2027 →</a>
+  <a class="ile-cta__button" href="https://irishlifeexperience.com/apply/#application" data-track="packing-list-ireland-summer-program-teens:end">Apply for Summer 2027 →</a>
 </div>
 
 <script type="application/ld+json">

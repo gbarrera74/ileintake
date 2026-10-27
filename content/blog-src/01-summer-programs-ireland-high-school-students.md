@@ -33,7 +33,7 @@ Summer programs in Ireland for high school students generally run two to five we
 
 <div class="ile-cta ile-cta--top" data-cta="guide">
   <p>Download the 2027 ILE Parent Guide (PDF): dates, pricing, a sample day, safety protocols, and how to apply.</p>
-  <a class="ile-cta__button" href="https://irishlifeexperience.com/contact/?utm_source=blog&utm_medium=cta&utm_campaign=summer-programs-ireland-high-school-students&utm_content=top">Download the 2027 Parent Guide →</a>
+  <a class="ile-cta__button" href="https://irishlifeexperience.com/contact/" data-track="summer-programs-ireland-high-school-students:top">Download the 2027 Parent Guide →</a>
 </div>
 
 ## Why Ireland is the easiest "first time abroad" for an American teenager
@@ -68,7 +68,7 @@ Seven questions separate a well-run program from a brochure. Ask every provider 
 
 <div class="ile-cta ile-cta--mid" data-cta="call">
   <p>Have a question these seven don't cover? Book a 15-minute call with Taryn Harrison, ILE's founder, who has led the program since 1998.</p>
-  <a class="ile-cta__button" href="https://irishlifeexperience.com/contact/?utm_source=blog&utm_medium=cta&utm_campaign=summer-programs-ireland-high-school-students&utm_content=mid">Book a call with Taryn →</a>
+  <a class="ile-cta__button" href="https://irishlifeexperience.com/contact/" data-track="summer-programs-ireland-high-school-students:mid">Book a call with Taryn →</a>
 </div>
 
 ## What a summer with the Irish Life Experience looks like
@@ -122,7 +122,7 @@ Yes, during free time, with a parental permission slip and pre-approval from the
 
 <div class="ile-cta ile-cta--end" data-cta="apply">
   <p>Summer 2027 runs June 28 – July 23. Spots fill before April 1, and a $600 deposit holds a place.</p>
-  <a class="ile-cta__button" href="https://irishlifeexperience.com/apply/?utm_source=blog&utm_medium=cta&utm_campaign=summer-programs-ireland-high-school-students&utm_content=end#application">Apply for Summer 2027 →</a>
+  <a class="ile-cta__button" href="https://irishlifeexperience.com/apply/#application" data-track="summer-programs-ireland-high-school-students:end">Apply for Summer 2027 →</a>
 </div>
 
 <script type="application/ld+json">

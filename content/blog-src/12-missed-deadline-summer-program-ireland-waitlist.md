@@ -24,7 +24,7 @@ If you missed the Irish Life Experience (ILE) April 1 deadline, you can still ap
 
 <div class="ile-cta ile-cta--top" data-cta="contact">
   <p>Call 855-IRISH-LIFE today for this week's availability. It takes two minutes.</p>
-  <a class="ile-cta__button" href="https://irishlifeexperience.com/contact/?utm_source=blog&utm_medium=cta&utm_campaign=missed-deadline-summer-program-ireland-waitlist&utm_content=top">Contact us →</a>
+  <a class="ile-cta__button" href="https://irishlifeexperience.com/contact/" data-track="missed-deadline-summer-program-ireland-waitlist:top">Contact us →</a>
 </div>
 
 ## How late applications work
@@ -39,7 +39,7 @@ Over 25 years, late applicants have joined the program most summers, and some su
 
 <div class="ile-cta ile-cta--mid" data-cta="contact">
   <p>Want a straight answer on this week's numbers? Call Taryn: 855-IRISH-LIFE.</p>
-  <a class="ile-cta__button" href="https://irishlifeexperience.com/contact/?utm_source=blog&utm_medium=cta&utm_campaign=missed-deadline-summer-program-ireland-waitlist&utm_content=mid">Contact us →</a>
+  <a class="ile-cta__button" href="https://irishlifeexperience.com/contact/" data-track="missed-deadline-summer-program-ireland-waitlist:mid">Contact us →</a>
 </div>
 
 ## What to do today
@@ -69,7 +69,7 @@ September 2027. Pay in full before January 1, 2028 for the early-bird price.
 
 <div class="ile-cta ile-cta--end" data-cta="contact">
   <p>Two minutes on the phone beats two hours of guessing. Contact us or call 855-IRISH-LIFE.</p>
-  <a class="ile-cta__button" href="https://irishlifeexperience.com/contact/?utm_source=blog&utm_medium=cta&utm_campaign=missed-deadline-summer-program-ireland-waitlist&utm_content=end">Contact us →</a>
+  <a class="ile-cta__button" href="https://irishlifeexperience.com/contact/" data-track="missed-deadline-summer-program-ireland-waitlist:end">Contact us →</a>
 </div>
 
 <script type="application/ld+json">

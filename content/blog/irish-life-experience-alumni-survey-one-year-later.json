@@ -111,7 +111,7 @@
  "blocks": [
   {
    "t": "html",
-   "html": "<p>A year after the 2026 Irish Life Experience (ILE), we asked every student and parent from that summer the same ten questions. [X] of [Y] students and [X] of [Y] parents answered. Students rated the summer [X.X] out of 10 on average; [XX]% of parents said they would recommend the program to another parent, and [XX]% said it was worth the cost. Below are the numbers, the quotes, and the one thing both groups said we should change.</p>\n<div class=\"ile-cta ile-cta--top\" data-cta=\"guide\">\n  <p>Download the 2028 Parent Guide — dates, price, and what's included.</p>\n  <a class=\"ile-cta__button\" href=\"https://irishlifeexperience.com/contact/?utm_source=blog&utm_medium=cta&utm_campaign=irish-life-experience-alumni-survey-one-year-later&utm_content=top\">Download the 2027 Parent Guide →</a>\n</div>"
+   "html": "<p>A year after the 2026 Irish Life Experience (ILE), we asked every student and parent from that summer the same ten questions. [X] of [Y] students and [X] of [Y] parents answered. Students rated the summer [X.X] out of 10 on average; [XX]% of parents said they would recommend the program to another parent, and [XX]% said it was worth the cost. Below are the numbers, the quotes, and the one thing both groups said we should change.</p>\n<div class=\"ile-cta ile-cta--top\" data-cta=\"guide\">\n  <p>Download the 2028 Parent Guide — dates, price, and what's included.</p>\n  <a class=\"ile-cta__button\" href=\"https://irishlifeexperience.com/contact/\" data-track=\"irish-life-experience-alumni-survey-one-year-later:top\">Download the 2027 Parent Guide →</a>\n</div>"
   },
   {
    "t": "html",
@@ -127,7 +127,7 @@
   },
   {
    "t": "html",
-   "html": "<h2>What they&#39;d tell a nervous 15-year-old</h2>\n<p>[Four or five one-line student answers to question 8. These become social posts and the hero quote on the student page.]</p>\n<div class=\"ile-cta ile-cta--mid\" data-cta=\"alumni\">\n  <p>Want to ask an alum yourself? Alumni Ambassadors lists students and parents who have agreed to answer questions by email.</p>\n  <a class=\"ile-cta__button\" href=\"https://irishlifeexperience.com/alumni/?utm_source=blog&utm_medium=cta&utm_campaign=irish-life-experience-alumni-survey-one-year-later&utm_content=mid\">Talk to an ILE parent →</a>\n</div>"
+   "html": "<h2>What they&#39;d tell a nervous 15-year-old</h2>\n<p>[Four or five one-line student answers to question 8. These become social posts and the hero quote on the student page.]</p>\n<div class=\"ile-cta ile-cta--mid\" data-cta=\"alumni\">\n  <p>Want to ask an alum yourself? Alumni Ambassadors lists students and parents who have agreed to answer questions by email.</p>\n  <a class=\"ile-cta__button\" href=\"https://irishlifeexperience.com/alumni/\" data-track=\"irish-life-experience-alumni-survey-one-year-later:mid\">Talk to an ILE parent →</a>\n</div>"
   },
   {
    "t": "html",
@@ -139,7 +139,7 @@
   },
   {
    "t": "html",
-   "html": "<h2>Frequently asked questions</h2>\n<p><strong>What do parents say about the Irish Life Experience?</strong>\nIn the 2026 cohort survey, [XX]% of responding parents said they would recommend ILE and [XX]% said it was worth the cost. Read the full results above and the <a href=\"/testimonials/\">testimonials</a>.</p>\n<p><strong>Is the Irish Life Experience worth it?</strong>\n[XX]% of 2026 parents said yes. The most-cited reasons were independence, friendships, and the depth of the itinerary. The most-cited criticism was [X].</p>\n<p><strong>Can I talk to a past student or parent?</strong>\nYes. The <a href=\"/alumni/\">Alumni Ambassador</a> page lists families who have agreed to answer questions directly.</p>\n<div class=\"ile-cta ile-cta--end\" data-cta=\"contact\">\n  <p>Summer 2028 applications open in September. Pay in full before January 1 for the $500 early-bird saving. Join the 2028 interest list.</p>\n  <a class=\"ile-cta__button\" href=\"https://irishlifeexperience.com/contact/?utm_source=blog&utm_medium=cta&utm_campaign=irish-life-experience-alumni-survey-one-year-later&utm_content=end\">Contact us →</a>\n</div>"
+   "html": "<h2>Frequently asked questions</h2>\n<p><strong>What do parents say about the Irish Life Experience?</strong>\nIn the 2026 cohort survey, [XX]% of responding parents said they would recommend ILE and [XX]% said it was worth the cost. Read the full results above and the <a href=\"/testimonials/\">testimonials</a>.</p>\n<p><strong>Is the Irish Life Experience worth it?</strong>\n[XX]% of 2026 parents said yes. The most-cited reasons were independence, friendships, and the depth of the itinerary. The most-cited criticism was [X].</p>\n<p><strong>Can I talk to a past student or parent?</strong>\nYes. The <a href=\"/alumni/\">Alumni Ambassador</a> page lists families who have agreed to answer questions directly.</p>\n<div class=\"ile-cta ile-cta--end\" data-cta=\"contact\">\n  <p>Summer 2028 applications open in September. Pay in full before January 1 for the $500 early-bird saving. Join the 2028 interest list.</p>\n  <a class=\"ile-cta__button\" href=\"https://irishlifeexperience.com/contact/\" data-track=\"irish-life-experience-alumni-survey-one-year-later:end\">Contact us →</a>\n</div>"
   }
  ]
 }

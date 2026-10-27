@@ -22,7 +22,7 @@ I did the Irish Life Experience the summer after ninth grade, knowing nobody, an
 
 <div class="ile-cta ile-cta--top" data-cta="packing">
   <p>Grab the ILE packing list (the real one, with the stuff the handbook forgets).</p>
-  <a class="ile-cta__button" href="https://irishlifeexperience.com/contact/?utm_source=blog&utm_medium=cta&utm_campaign=what-summer-in-ireland-is-really-like-high-school&utm_content=top">Download the packing list →</a>
+  <a class="ile-cta__button" href="https://irishlifeexperience.com/contact/" data-track="what-summer-in-ireland-is-really-like-high-school:top">Download the packing list →</a>
 </div>
 
 ## "Will I know anyone?" — No, and that's the point
@@ -59,7 +59,7 @@ The full list is 40+ stops across 12 counties — Blarney, Kilmainham Gaol, the 
 
 <div class="ile-cta ile-cta--mid" data-cta="parents">
   <p>Convincing your parents? Send them the Parent's Guide — it answers the safety and cost questions so you don't have to.</p>
-  <a class="ile-cta__button" href="https://irishlifeexperience.com/blog/summer-programs-ireland-high-school-students/?utm_source=blog&utm_medium=cta&utm_campaign=what-summer-in-ireland-is-really-like-high-school&utm_content=mid">Send the Parent's Guide →</a>
+  <a class="ile-cta__button" href="https://irishlifeexperience.com/blog/summer-programs-ireland-high-school-students/" data-track="what-summer-in-ireland-is-really-like-high-school:mid">Send the Parent's Guide →</a>
 </div>
 
 ## The honest downsides
@@ -102,7 +102,7 @@ Yes, but most students come alone and leave with lifelong friends either way.
 
 <div class="ile-cta ile-cta--end" data-cta="apply">
   <p>Summer 2027 is June 28 – July 23. The application needs a teacher and a counselor recommendation, so start before winter break.</p>
-  <a class="ile-cta__button" href="https://irishlifeexperience.com/apply/?utm_source=blog&utm_medium=cta&utm_campaign=what-summer-in-ireland-is-really-like-high-school&utm_content=end#application">Apply for Summer 2027 →</a>
+  <a class="ile-cta__button" href="https://irishlifeexperience.com/apply/#application" data-track="what-summer-in-ireland-is-really-like-high-school:end">Apply for Summer 2027 →</a>
 </div>
 
 <script type="application/ld+json">

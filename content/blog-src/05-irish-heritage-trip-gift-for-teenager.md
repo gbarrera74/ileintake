@@ -22,7 +22,7 @@ An Irish heritage trip for a teenager is a gift that outlasts anything in a box:
 
 <div class="ile-cta ile-cta--top" data-cta="gift">
   <p>Request a printable ILE gift certificate to put under the tree — we send it the same day.</p>
-  <a class="ile-cta__button" href="https://irishlifeexperience.com/contact/?utm_source=blog&utm_medium=cta&utm_campaign=irish-heritage-trip-gift-for-teenager&utm_content=top">Request a gift certificate →</a>
+  <a class="ile-cta__button" href="https://irishlifeexperience.com/contact/" data-track="irish-heritage-trip-gift-for-teenager:top">Request a gift certificate →</a>
 </div>
 
 ## Why a heritage trip lands differently at 15
@@ -55,7 +55,7 @@ The full itinerary is on the [Tours page](/students/tours/). Not included: trave
 
 <div class="ile-cta ile-cta--mid" data-cta="call">
   <p>Want to give it but not sure the teen is ready? Taryn has had this conversation with hundreds of grandparents — book 15 minutes.</p>
-  <a class="ile-cta__button" href="https://irishlifeexperience.com/contact/?utm_source=blog&utm_medium=cta&utm_campaign=irish-heritage-trip-gift-for-teenager&utm_content=mid">Book a call with Taryn →</a>
+  <a class="ile-cta__button" href="https://irishlifeexperience.com/contact/" data-track="irish-heritage-trip-gift-for-teenager:mid">Book a call with Taryn →</a>
 </div>
 
 ## For the giver: what to know before you commit
@@ -89,7 +89,7 @@ Yes. Parents and relatives can meet the student on July 23 and travel together t
 
 <div class="ile-cta ile-cta--end" data-cta="apply">
   <p>Give a summer, not a gadget. Pay the $600 deposit before January 1 and we will send a printable gift certificate the same day — or call 855-IRISH-LIFE.</p>
-  <a class="ile-cta__button" href="https://irishlifeexperience.com/apply/?utm_source=blog&utm_medium=cta&utm_campaign=irish-heritage-trip-gift-for-teenager&utm_content=end#application">Apply for Summer 2027 →</a>
+  <a class="ile-cta__button" href="https://irishlifeexperience.com/apply/#application" data-track="irish-heritage-trip-gift-for-teenager:end">Apply for Summer 2027 →</a>
 </div>
 
 <script type="application/ld+json">
