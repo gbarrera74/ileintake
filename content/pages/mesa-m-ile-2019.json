@@ -19,7 +19,7 @@
   },
   {
    "t": "p",
-   "html": "Visit on Facebook»"
+   "html": "<a href=\"https://www.facebook.com/mesa.mckee\" target=\"_blank\" rel=\"noopener\">Visit Mesa on Facebook »</a>"
   }
  ],
  "photo": "/wp-images/2021/11/IMG_9941-scaled.webp",

@@ -19,7 +19,7 @@
   },
   {
    "t": "p",
-   "html": "Visit on Facebook»"
+   "html": "<a href=\"https://www.facebook.com/johanna.bastas\" target=\"_blank\" rel=\"noopener\">Visit Johanna on Facebook »</a>"
   }
  ],
  "photo": "/wp-images/2021/10/DSC02441-scaled.webp",
