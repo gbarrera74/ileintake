@@ -1,16 +1,14 @@
 # Family dashboard (/portal) and staff management (/staff)
 
-Everyone signs in at **/login/** (the site's **Login** button). Families just enter an email.
-Staff click the small **clover** in the bottom-right corner of the sign-in card (or
-bookmark **/login/?as=staff**) to switch to staff sign-in. Either way a one-time link is emailed, and it opens
-the right area. Staff sign-in only sends a link to an email in `PORTAL_ADMINS`;
-everyone gets the same neutral message, so the page can't be used to find out
-who is staff or enrolled. The two areas keep separate sessions:
+Everyone signs in at **/login/** (the site's **Login** button). Families enter their email and
+get a 6-digit code. Staff click the small **clover** in the bottom-right corner of the sign-in card (or
+bookmark **/login/?as=staff**) and use their email and password. Everyone gets the same neutral
+message, so the page can't be used to find out who is staff or enrolled. The two areas keep separate sessions:
 
 | | Address | Who | Sign-in |
 |---|---|---|---|
 | **Family dashboard** | irishlifeexperience.com/portal/ | Parents, guardians and students on an enrollment | /login/ |
-| **Staff management** | irishlifeexperience.com/staff/ | Emails in `PORTAL_ADMINS` | /login/ → clover, or /login/?as=staff |
+| **Staff management** | irishlifeexperience.com/staff/ | Emails in `PORTAL_ADMINS` or on **Staff logins** | /login/ → clover, or /login/?as=staff |
 
 A family session can't open staff pages and a staff session can't open family
 pages. Staff see a family's dashboard read-only via **Family view** on each
@@ -18,9 +16,16 @@ student. Staff sessions last 12 hours; family sessions 30 days.
 
 ## How it works
 
-- **Sign-in:** passwordless. A parent, guardian or student enters their email
-  and gets a one-time link (valid 30 minutes); the session then lasts 30 days.
-  Only emails on an enrollment (or staff emails) can sign in.
+- **Family sign-in:** no password. A parent, guardian or student enters their email
+  and gets a 6-digit code (valid 15 minutes, one use, 5 tries, newest code only); the
+  session then lasts 30 days. Only emails on an accepted enrollment get a code. The
+  welcome, reminder and scheduled emails also carry a one-time sign-in button (7 days).
+- **Staff sign-in:** email and password (at least 10 characters, stored only as a scrypt
+  hash). Nobody can sign themselves up: only emails in `PORTAL_ADMINS` (owners) or added
+  on **Staff logins** can create a password, through a one-time emailed link (7 days when
+  invited, 1 hour for "First time, or forgot your password?"). Removing someone ends their
+  access straight away, and changing a password signs out older sessions. Sign-ins are in
+  the access log.
 - **Who sees what:** guardians see everything, including payments. A student
   signing in with their own email sees the trip but not the money.
 - **Payments:** staff record checks and transfers on the student's admin page.
@@ -39,7 +44,7 @@ student. Staff sessions last 12 hours; family sessions 30 days.
 
 ## Management dashboard
 
-Staff whose emails are in `PORTAL_ADMINS` sign in at **/login/** via the clover (or **/login/?as=staff**)
+Owners in `PORTAL_ADMINS` and anyone added on **Staff logins** sign in at **/login/** via the clover (or **/login/?as=staff**)
 and land on **/staff/**:
 
 - **Students:** totals (collected, outstanding, past due, due in the next 30
@@ -135,9 +140,10 @@ and land on **/staff/**:
   or a backup is unreadable without the key. Keep the key in the office password
   manager as well as on the server: **losing it means losing the data.**
 - **Encrypted in transit:** HTTPS via Cloudflare, as for the rest of the site.
-- **Access:** passwordless sign-in links (single use, 30 minutes); signed,
-  HTTP-only session cookies (30 days). Families see only their own student;
-  students don't see payments; only `PORTAL_ADMINS` reach the management area.
+- **Access:** families use emailed one-time codes, staff use hashed passwords; wrong
+  attempts are limited; signed, HTTP-only session cookies (30 days for families, 12 hours
+  for staff). Families see only their own student; students don't see payments; only
+  `PORTAL_ADMINS` and people on Staff logins reach the management area.
   Documents are served only after that check — there are no public file URLs.
 - **Uploads:** PDFs and photos only (checked by file content), 10 MB maximum.
 - **Audit trail:** see the Access log above.
@@ -159,7 +165,7 @@ Run a private copy for staff to try everything with made-up families. **Step-by-
   `PORTAL_TEST_MODE=1`, its own `PORTAL_DATA_DIR` (e.g. `/var/www/webroot/ile/portal-test-data`),
   its own `PORTAL_SECRET` and `PORTAL_ENCRYPTION_KEY`, and `PORTAL_ADMINS` set to
   the testers' emails. **Never point it at the real data folder.**
-- **Test mode** shows a yellow "TEST SITE" bar, shows sign-in links on screen
+- **Test mode** shows a yellow "TEST SITE" bar, shows sign-in codes and password links on screen
   instead of emailing them (so no email setup is needed), and gives staff a
   **Load 6 sample families** button (made-up `.test` emails). Test mode can't
   switch on for irishlifeexperience.com itself, even if the variable is set.
@@ -196,7 +202,7 @@ Set these environment variables for the `ile` app, then deploy:
 | Variable | What it is |
 |---|---|
 | `PORTAL_SECRET` | A long random string that signs sign-in cookies. Generate with `openssl rand -base64 48`. **Required.** |
-| `PORTAL_ADMINS` | Comma-separated staff emails allowed into /staff/, e.g. `taryn@irishlifeexperience.com,gerardo@…` |
+| `PORTAL_ADMINS` | Comma-separated owner emails, always allowed into /staff/, e.g. `taryn@irishlifeexperience.com,gerardo@…`. Each one creates a password with "First time, or forgot your password?", then adds other staff on **Staff logins**. |
 | `PORTAL_DATA_DIR` | A folder **outside** the app directory, writable only by the `ile` user (`chmod 700`), e.g. `/var/www/webroot/ile/portal-data`. Back it up — it holds payment records, medical details and passport copies of minors, so keep backups encrypted and access limited. |
 | `PORTAL_ENCRYPTION_KEY` | Encrypts the data and uploads. Generate once with `openssl rand -base64 32`. **Required. Save a copy in the office password manager — without it the data can't be read.** |
 | `SENDGRID_API_KEY` | Already used by the application form; sign-in emails use it too. |

@@ -186,7 +186,13 @@ export type Enrollment = {
   createdAt: string
 }
 
-export type LoginToken = { hash: string; email: string; exp: number; scope?: "family" | "staff" }
+export type LoginToken = { hash: string; email: string; exp: number; scope?: 'family' | 'staff-setup' }
+
+/** A family's emailed 6-digit sign-in code (only ever one per email). */
+export type LoginCode = { email: string; hash: string; exp: number; tries: number }
+
+/** Someone allowed into /staff/. No passwordHash yet means they haven't created their password. */
+export type StaffAccount = { email: string; name?: string; passwordHash?: string; passwordChangedAt?: number; addedAt: string; addedBy: string; lastSignIn?: string }
 
 export type CampaignTrigger =
   | { type: 'date'; date: string } // YYYY-MM-DD
@@ -215,6 +221,8 @@ export type PortalData = {
   trips: Trip[]
   enrollments: Enrollment[]
   tokens: LoginToken[]
+  loginCodes?: LoginCode[]
+  staff?: StaffAccount[]
   donations?: Donation[]
   campaigns?: Campaign[]
   /** A spreadsheet upload waiting for staff to confirm. */

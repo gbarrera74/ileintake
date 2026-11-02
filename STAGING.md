@@ -48,7 +48,7 @@ module.exports = { apps: [{
   env: {
     NODE_ENV: 'production',
     SITE_URL: 'https://test.irishlifeexperience.com',   // keeps it noindex + enables test mode
-    PORTAL_TEST_MODE: '1',                               // sign-in links on screen, sample families
+    PORTAL_TEST_MODE: '1',                               // sign-in codes on screen, sample families
     PORTAL_DATA_DIR: '/var/www/webroot/ile-test/portal-data',
     PORTAL_SECRET: '<openssl rand -base64 48>',          // different from production
     PORTAL_ENCRYPTION_KEY: '<openssl rand -base64 32>',  // different from production

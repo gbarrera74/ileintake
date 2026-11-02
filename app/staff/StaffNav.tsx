@@ -9,6 +9,7 @@ const LINKS = [
   { href: '/staff/donations/', label: 'Donations', key: 'donations' },
   { href: '/staff/trip/', label: 'Trip, forms & itinerary', key: 'trip' },
   { href: '/staff/import/', label: 'Import', key: 'import' },
+  { href: '/staff/team/', label: 'Staff logins', key: 'team' },
   { href: '/staff/activity/', label: 'Access log', key: 'activity' },
 ] as const
 

@@ -2349,3 +2349,6 @@ body:has(.ilpo) .ileh-wrap:not(.is-scrolled) .ileh-bar { background: var(--ile-g
 .ilpo-staffdoor:hover, .ilpo-staffdoor:focus-visible { color: var(--ile-green-700); background: #F1F7EA; }
 .ilpo-staffnote { margin: 0; background: #F1F7EA; border: 1px solid #D5E8C2; border-radius: var(--ile-radius-sm); padding: 10px 14px; font-family: var(--font-head); font-weight: 700; font-size: 14px; color: var(--ile-green-900); }
 .ilpo-back { align-self: flex-start; color: var(--ile-green-700); }
+.ilpo-code-again { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 14px; }
+.ilpo-code-input { font-size: 24px; font-weight: 700; letter-spacing: 8px; text-align: center; }
+.ilpo-testcode { display: block; margin-top: 8px; font-size: 26px; font-weight: 700; letter-spacing: 6px; }

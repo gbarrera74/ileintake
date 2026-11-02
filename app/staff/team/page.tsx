@@ -1,0 +1,64 @@
+import type { Metadata } from 'next'
+import { read } from '@/lib/portal/store'
+import { requireStaff, adminEmails } from '@/lib/portal/session'
+import { addStaff, removeStaff, sendStaffLink } from '@/lib/portal/actions'
+import { testMode } from '@/lib/portal/testmode'
+import StaffNav from '../StaffNav'
+
+export const metadata: Metadata = { title: 'Staff logins' }
+
+const day = (iso?: string) => (iso ? new Date(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : '—')
+
+export default async function TeamPage({ searchParams }: { searchParams: Promise<{ err?: string; done?: string; testLink?: string }> }) {
+  const email = await requireStaff()
+  const { err, done, testLink } = await searchParams
+  const data = await read()
+  const owners = adminEmails()
+  const accounts = data.staff ?? []
+  const everyone = [...new Set([...owners, ...accounts.map((a) => a.email)])].map((e) => ({ email: e, owner: owners.includes(e), account: accounts.find((a) => a.email === e) }))
+
+  return (
+    <section className="ilpo-wrap">
+      <StaffNav active="team" email={email} />
+      <h1 className="ilpo-h1">Staff logins</h1>
+      <p className="ilpo-muted">Only people listed here can get into the staff dashboard, which holds students&apos; medical details and passports. Add someone and they&apos;ll get an email to create their own password. Nobody can sign themselves up.</p>
+      {err && <div className="ilpo-alert" role="alert">{err}</div>}
+      {done && <div className="ilpo-success" role="status">{done}</div>}
+      {testLink && testMode() && <div className="ilpo-success" role="status">Test site: no email is sent. <a href={testLink}>Open the create-password link</a> (sign out first to try it as them).</div>}
+
+      <div className="ilpo-card">
+        <h2>Who has access</h2>
+        <div className="ilad-table-wrap">
+          <table className="ilpo-table ilad-table">
+            <thead><tr><th>Name</th><th>Password</th><th>Last sign-in</th><th>Added</th><th></th></tr></thead>
+            <tbody>
+              {everyone.map(({ email: e, owner, account: a }) => (
+                <tr key={e}>
+                  <td><strong>{a?.name || e}</strong>{a?.name && <span className="ilad-sub">{e}</span>}{owner && <span className="ilad-sub">Owner (set on the server)</span>}</td>
+                  <td>{a?.passwordHash ? 'Set' : 'Not created yet'}</td>
+                  <td>{day(a?.lastSignIn)}</td>
+                  <td>{a && !owner ? <>{day(a.addedAt)}<span className="ilad-sub">by {a.addedBy}</span></> : '—'}</td>
+                  <td>
+                    <div className="ilad-head-actions">
+                      <form action={sendStaffLink}><input type="hidden" name="email" value={e} /><button type="submit" className="ile-btn ile-btn--ghost ile-btn--sm">Send password link</button></form>
+                      {!owner && e !== email && <form action={removeStaff}><input type="hidden" name="email" value={e} /><button type="submit" className="ilpo-linkbtn">Remove</button></form>}
+                    </div>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <form action={addStaff} className="ilpo-card ilpo-form">
+        <h2>Add someone</h2>
+        <div className="ilpo-form-grid">
+          <label>Name<input name="name" className="ilm-input" autoComplete="off" /></label>
+          <label>Email<input name="email" type="email" className="ilm-input" required autoComplete="off" /></label>
+        </div>
+        <button type="submit" className="ile-btn ile-btn--primary">Add and email them</button>
+      </form>
+    </section>
+  )
+}

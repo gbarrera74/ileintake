@@ -25,8 +25,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
         <div className="ilpo-login-card ilpo-login-card--door">
           <span className="ile-eyebrow">Irish Life Experience</span>
           <h1>Log in</h1>
-          <p className="ilpo-muted">Enter your email and we&apos;ll send you a secure sign-in link, so there&apos;s no password to remember.</p>
-          {expired && <p className="ilpo-alert">That sign-in link has expired or was already used. Request a new one below.</p>}
+          {expired && <p className="ilpo-alert">That sign-in link has expired or was already used. Request a code below instead.</p>}
           <LoginForm initial={as === 'staff' ? 'staff' : 'family'} />
           <p className="ilpo-small">Families: use the email on your application. Parents, guardians and enrolled students can each sign in with their own email. Not enrolled yet? <Link href="/apply/">Start your application</Link>.</p>
         </div>

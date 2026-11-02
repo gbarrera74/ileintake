@@ -7,9 +7,9 @@ import { SITE_URL } from '@/lib/seo/site'
 import { testMode } from './testmode'
 import { sampleEnrollments } from './sample'
 import { update, read, newId, defaultSchedule, DEFAULT_CHECKLIST, isActive, syncContracts, tick, balance, money, isoToday } from './store'
-import { normEmail, allowed, createLoginToken, endSession, requireStaff, requireFamily, isFamilyOf, type Scope } from './session'
+import { normEmail, allowed, isAdmin, createLoginToken, consumeLoginToken, createLoginCode, consumeLoginCode, checkStaffPassword, hashPassword, MIN_PASSWORD, startSession, endSession, requireStaff, requireFamily, isFamilyOf } from './session'
 import { removeUpload, removeForm, removeAllUploads, readFormFile } from './files'
-import { sendLoginEmail, sendEmail, type Attachment } from './email'
+import { sendLoginCode, sendStaffPasswordEmail, sendEmail, type Attachment } from './email'
 import { buildWelcome, type WelcomeFor } from './welcome'
 import { audit } from './audit'
 import { runReminders, sendReminderNow } from './reminders'
@@ -31,46 +31,178 @@ const isoDate = (v: string) => (/^\d{4}-\d{2}-\d{2}$/.test(v) ? v : '')
 // ── Sign-in ──
 
 const recent = new Map<string, number[]>()
-function throttled(key: string) {
+function throttled(key: string, limit = 5) {
   const now = Date.now()
   const hits = (recent.get(key) ?? []).filter((t) => now - t < 15 * 60_000)
   hits.push(now)
   recent.set(key, hits)
-  return hits.length > 5
+  return hits.length > limit
 }
+const clientIp = async () => (await headers()).get('cf-connecting-ip') ?? 'local'
+const validEmail = (e: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)
 
-export type LoginState = { status: 'idle' | 'sent' | 'error'; message?: string; testLink?: string }
+export type CodeState = { status: 'idle' | 'code' | 'error'; email?: string; message?: string; testCode?: string }
 
-export async function requestLink(_prev: LoginState, fd: FormData): Promise<LoginState> {
-  const scope: Scope = str(fd, 'scope') === 'staff' ? 'staff' : 'family'
+/** Family sign-in, step 1: email a 6-digit code. */
+export async function requestCode(_prev: CodeState, fd: FormData): Promise<CodeState> {
   const email = normEmail(str(fd, 'email'))
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return { status: 'error', message: 'Please enter a valid email address.' }
-
-  const ip = (await headers()).get('cf-connecting-ip') ?? 'local'
-  if (throttled(`e:${email}`) || throttled(`i:${ip}`)) {
-    return { status: 'error', message: 'Too many requests. Please wait a few minutes and try again.' }
+  if (!validEmail(email)) return { status: 'error', message: 'Please enter a valid email address.' }
+  if (throttled(`e:${email}`) || throttled(`i:${await clientIp()}`, 20)) {
+    return { status: 'error', email: str(fd, 'resend') ? email : undefined, message: 'Too many requests. Please wait a few minutes and try again.' }
   }
 
   // Same answer whether or not the email is on file, so the form can't be used to look people up.
-  const sent: LoginState = {
-    status: 'sent',
-    message: scope === 'staff'
-      ? `If ${email} is a staff account, a sign-in link is on its way.`
-      : `If ${email} is on an ILE enrollment, a sign-in link is on its way. Check your inbox (and spam folder).`,
-  }
-  if (!(await allowed(scope, email))) return sent
+  const sent: CodeState = { status: 'code', email, message: `If ${email} is on an accepted ILE enrollment, a 6-digit code is on its way. Check your inbox (and spam folder).` }
+  if (!(await allowed('family', email))) return sent
 
-  const link = async () => `${await origin()}/${scope === 'staff' ? 'staff' : 'portal'}/verify/?t=${await createLoginToken(scope, email)}`
-  // Test site only: show the link on screen so testers don't need email set up.
-  if (testMode()) return { ...sent, message: 'Test site: no email is sent. Use the button below to sign in.', testLink: await link() }
+  const code = await createLoginCode(email)
+  // Test site only: show the code on screen so testers don't need email set up.
+  if (testMode()) return { ...sent, message: 'Test site: no email is sent. Your code is below.', testCode: code }
 
   try {
-    await sendLoginEmail(email, await link())
+    await sendLoginCode(email, code)
   } catch (e) {
-    console.error('[portal] sign-in email failed', (e as Error).message)
+    console.error('[portal] sign-in code email failed', (e as Error).message)
     return { status: 'error', message: 'We couldn’t send the email just now. Please try again, or call 855-IRISH-LIFE.' }
   }
   return sent
+}
+
+export type LoginState = { status: 'idle' | 'error'; message?: string }
+
+/** Family sign-in, step 2: swap the code for a session. */
+export async function verifyCode(_prev: LoginState, fd: FormData): Promise<LoginState> {
+  const email = normEmail(str(fd, 'email'))
+  const code = str(fd, 'code').replace(/\D/g, '')
+  if (throttled(`v:${await clientIp()}`, 30)) return { status: 'error', message: 'Too many tries. Please wait a few minutes and try again.' }
+  // The email may have stopped being on an accepted enrollment since the code was sent.
+  if (code.length !== 6 || !(await consumeLoginCode(email, code)) || !(await allowed('family', email))) {
+    return { status: 'error', message: 'That code is wrong or has expired. Check your most recent email, or request a new code.' }
+  }
+  await startSession('family', email)
+  redirect('/portal/')
+}
+
+/** Staff sign-in: email and password. */
+export async function staffSignIn(_prev: LoginState, fd: FormData): Promise<LoginState> {
+  const email = normEmail(str(fd, 'email'))
+  const password = String(fd.get('password') ?? '')
+  const ip = await clientIp()
+  // Only wrong attempts count (see below), so check without adding one.
+  if (tooManyFailures(`pw:${email}`, 5) || tooManyFailures(`pwi:${ip}`, 20)) {
+    return { status: 'error', message: 'Too many tries. Please wait 15 minutes, or set a new password below.' }
+  }
+  if (!password || !(await checkStaffPassword(email, password))) {
+    throttled(`pw:${email}`)
+    throttled(`pwi:${ip}`)
+    return { status: 'error', message: 'That email and password don’t match. First time here, or forgot your password? Set one below.' }
+  }
+  recent.delete(`pw:${email}`)
+  await update((d) => { const a = d.staff?.find((x) => x.email === email); if (a) a.lastSignIn = new Date().toISOString() })
+  await startSession('staff', email)
+  await audit(email, 'staff sign-in')
+  redirect('/staff/')
+}
+
+function tooManyFailures(key: string, limit: number) {
+  const now = Date.now()
+  return (recent.get(key) ?? []).filter((t) => now - t < 15 * 60_000).length >= limit
+}
+
+const PASSWORD_LINK_MINUTES = 60
+const INVITE_DAYS = 7
+
+const staffPasswordLink = async (email: string, minutes: number) => `${await origin()}/staff/set-password/?t=${await createLoginToken('staff-setup', email, minutes)}`
+
+export type PasswordLinkState = { status: 'idle' | 'sent' | 'error'; message?: string; testLink?: string }
+
+/** First time or forgot: email a link for creating a password. Only staff emails get one. */
+export async function requestStaffPasswordLink(_prev: PasswordLinkState, fd: FormData): Promise<PasswordLinkState> {
+  const email = normEmail(str(fd, 'email'))
+  if (!validEmail(email)) return { status: 'error', message: 'Please enter a valid email address.' }
+  if (throttled(`e:${email}`) || throttled(`i:${await clientIp()}`, 20)) return { status: 'error', message: 'Too many requests. Please wait a few minutes and try again.' }
+  const sent: PasswordLinkState = { status: 'sent', message: `If ${email} is a staff account, a link to set your password is on its way.` }
+  if (!(await allowed('staff', email))) return sent
+  const link = await staffPasswordLink(email, PASSWORD_LINK_MINUTES)
+  if (testMode()) return { status: 'sent', message: 'Test site: no email is sent. Use the button below.', testLink: link }
+  try {
+    await sendStaffPasswordEmail(email, link, { invite: false })
+  } catch (e) {
+    console.error('[portal] staff password email failed', (e as Error).message)
+    return { status: 'error', message: 'We couldn’t send the email just now. Please try again.' }
+  }
+  return sent
+}
+
+/** The page behind the emailed link: save the new password and sign in. */
+export async function setStaffPassword(_prev: LoginState, fd: FormData): Promise<LoginState> {
+  const password = String(fd.get('password') ?? '')
+  if (password.length < MIN_PASSWORD) return { status: 'error', message: `Please use at least ${MIN_PASSWORD} characters.` }
+  if (password !== String(fd.get('confirm') ?? '')) return { status: 'error', message: 'Those two passwords don’t match.' }
+  const email = await consumeLoginToken('staff-setup', str(fd, 't'))
+  if (!email || !(await allowed('staff', email))) return { status: 'error', message: 'This link has expired or was already used. Request a new one on the staff login page.' }
+  const passwordHash = await hashPassword(password)
+  const now = Date.now()
+  await update((d) => {
+    d.staff ??= []
+    let a = d.staff.find((x) => x.email === email)
+    if (!a) { a = { email, addedAt: new Date(now).toISOString(), addedBy: 'PORTAL_ADMINS' }; d.staff.push(a) }
+    a.passwordHash = passwordHash
+    a.passwordChangedAt = now
+    a.lastSignIn = new Date(now).toISOString()
+  })
+  await audit(email, 'set staff password')
+  await startSession('staff', email)
+  redirect('/staff/')
+}
+
+// ── Staff logins ──
+
+const teamNote = (q: Record<string, string>) => redirect(`/staff/team/?${new URLSearchParams(q)}`)
+
+async function inviteStaff(email: string, by: string): Promise<Record<string, string>> {
+  const link = await staffPasswordLink(email, INVITE_DAYS * 24 * 60)
+  if (testMode()) return { testLink: link }
+  try {
+    await sendStaffPasswordEmail(email, link, { invite: true, days: INVITE_DAYS, invitedBy: by })
+    return { done: `Sent ${email} a link to create their password.` }
+  } catch (e) {
+    console.error('[portal] staff invite email failed', (e as Error).message)
+    return { err: `Couldn’t email ${email}. Try Send password link again in a minute.` }
+  }
+}
+
+/** Gives someone a staff login: they get an email to create their own password. */
+export async function addStaff(fd: FormData) {
+  const by = await requireStaff()
+  const email = normEmail(str(fd, 'email'))
+  if (!validEmail(email)) teamNote({ err: 'Please enter a valid email address.' })
+  if (await allowed('staff', email)) teamNote({ err: `${email} already has a staff login.` })
+  await update((d) => { (d.staff ??= []).push({ email, name: str(fd, 'name') || undefined, addedAt: new Date().toISOString(), addedBy: by }) })
+  await audit(by, 'added staff login', email)
+  teamNote(await inviteStaff(email, by))
+}
+
+export async function sendStaffLink(fd: FormData) {
+  const by = await requireStaff()
+  const email = normEmail(str(fd, 'email'))
+  if (!(await allowed('staff', email))) teamNote({ err: 'That person no longer has a staff login.' })
+  await audit(by, 'sent staff password link', email)
+  teamNote(await inviteStaff(email, by))
+}
+
+/** Ends someone's staff access straight away. Owners (PORTAL_ADMINS) can only be changed on the server. */
+export async function removeStaff(fd: FormData) {
+  const by = await requireStaff()
+  const email = normEmail(str(fd, 'email'))
+  if (email === by) teamNote({ err: 'You can’t remove your own login.' })
+  if (isAdmin(email)) teamNote({ err: `${email} is an owner, set on the server. Ask Edwin to remove it from PORTAL_ADMINS.` })
+  await update((d) => {
+    d.staff = (d.staff ?? []).filter((a) => a.email !== email)
+    d.tokens = d.tokens.filter((t) => !(t.scope === 'staff-setup' && t.email === email))
+  })
+  await audit(by, 'removed staff login', email)
+  teamNote({ done: `Removed ${email}. Their access has ended.` })
 }
 
 export async function signOut() {

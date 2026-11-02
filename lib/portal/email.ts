@@ -33,17 +33,44 @@ export async function sendEmail(msg: { to: string; subject: string; text: string
   return 'sent'
 }
 
-export function sendLoginEmail(to: string, link: string) {
+const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
+
+export function sendLoginCode(to: string, code: string) {
   const text = [
     'Hello from the Irish Life Experience!',
     '',
-    'Use the link below to open your family dashboard. It works once and expires in 30 minutes.',
+    `Your sign-in code is: ${code}`,
     '',
-    link,
+    'Enter it on the login page to open your family dashboard. It works once and expires in 15 minutes.',
     '',
     "If you didn't ask for this, you can ignore this email.",
     '',
     '— The ILE Team · 855-IRISH-LIFE · info@irishlifeexperience.com',
   ].join('\n')
-  return sendEmail({ to, subject: 'Your ILE family dashboard sign-in link', text })
+  const html = `<!doctype html><html><body style="margin:0;padding:24px 12px;background:#eef2ec;font-family:Helvetica,Arial,sans-serif;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:480px;margin:0 auto;background:#fff;border-radius:12px;"><tr><td style="padding:28px 32px;color:#1f2a22;font-size:15px;line-height:1.6;">
+  <div style="color:#16401F;font-size:12px;letter-spacing:3px;font-weight:700;">IRISH LIFE EXPERIENCE</div>
+  <p style="margin:14px 0 6px;">Your sign-in code is:</p>
+  <div style="font-size:34px;font-weight:700;letter-spacing:8px;color:#16401F;margin:0 0 14px;">${code}</div>
+  <p style="margin:0 0 12px;">Enter it on the login page to open your family dashboard. It works once and expires in 15 minutes.</p>
+  <p style="margin:0;font-size:13px;color:#5b675e;">If you didn&rsquo;t ask for this, you can ignore this email. Questions? Call 855-IRISH-LIFE.</p>
+</td></tr></table></body></html>`
+  return sendEmail({ to, subject: 'Your ILE sign-in code', text, html })
+}
+
+/** Staff: the one-time link for creating or resetting a password. */
+export function sendStaffPasswordEmail(to: string, link: string, opts: { invite: boolean; days?: number; invitedBy?: string }) {
+  const expires = opts.days ? `${opts.days} days` : '1 hour'
+  const lead = opts.invite
+    ? `${opts.invitedBy ? `${opts.invitedBy} added you` : 'You have been added'} to the ILE staff dashboard. Use the link below to create your password.`
+    : 'Use the link below to create or reset your ILE staff dashboard password.'
+  const text = [lead, `The link works once and expires in ${expires}.`, '', link, '', 'Then sign in with your email and password at irishlifeexperience.com/login/?as=staff', '', "If you weren't expecting this, you can ignore this email."].join('\n')
+  const html = `<!doctype html><html><body style="margin:0;padding:24px 12px;background:#eef2ec;font-family:Helvetica,Arial,sans-serif;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:480px;margin:0 auto;background:#fff;border-radius:12px;"><tr><td style="padding:28px 32px;color:#1f2a22;font-size:15px;line-height:1.6;">
+  <div style="color:#16401F;font-size:12px;letter-spacing:3px;font-weight:700;">ILE STAFF DASHBOARD</div>
+  <p style="margin:14px 0 12px;">${esc(lead)} It works once and expires in ${expires}.</p>
+  <div style="margin:18px 0;"><a href="${esc(link)}" style="display:inline-block;background:#F3C820;color:#16401F;font-weight:700;font-size:16px;text-decoration:none;padding:13px 24px;border-radius:999px;">${opts.invite ? 'Create your password' : 'Set your password'}</a></div>
+  <p style="margin:0;font-size:13px;color:#5b675e;">If you weren&rsquo;t expecting this, you can ignore this email.</p>
+</td></tr></table></body></html>`
+  return sendEmail({ to, subject: opts.invite ? 'Create your ILE staff dashboard password' : 'Your ILE staff dashboard password link', text, html })
 }
