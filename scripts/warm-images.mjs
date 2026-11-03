@@ -10,7 +10,7 @@
 
 const BASE = (process.argv[2] || 'https://irishlifeexperience.com').replace(/\/$/, '')
 const PAGES = [
-  '/', '/programs/', '/students/', '/students/classes/', '/students/workshops/', '/students/tours/',
+  '/', '/login/', '/programs/', '/students/', '/students/classes/', '/students/workshops/', '/students/tours/',
   '/parents/', '/parents/faq/', '/parents/accommodations/', '/parents/travel/',
   '/about-us/', '/meet-the-team/', '/alumni/', '/testimonials/', '/gallery/', '/contact/', '/apply/', '/blog/',
 ]
