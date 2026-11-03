@@ -33,7 +33,7 @@ The Irish Life Experience (ILE) early-bird price of $6,050 ended on January 1. T
 
 <div class="ile-cta ile-cta--top" data-cta="guide">
   <p>Download the 2027 Parent Guide — dates, what's included, the application checklist.</p>
-  <a class="ile-cta__button" href="https://irishlifeexperience.com/contact/?utm_source=blog&utm_medium=cta&utm_campaign=summer-program-ireland-deadlines-after-early-bird&utm_content=top">Download the 2027 Parent Guide →</a>
+  <a class="ile-cta__button" href="https://irishlifeexperience.com/contact/" data-track="summer-program-ireland-deadlines-after-early-bird:top">Download the 2027 Parent Guide →</a>
 </div>
 
 ## What you missed: $500
@@ -54,7 +54,7 @@ Then June 1 for the balance, and June 28 at Logan Airport.
 
 <div class="ile-cta ile-cta--mid" data-cta="call">
   <p>Not sure you can get recommendations in time? Call Taryn — she can tell you exactly how many places are left this week.</p>
-  <a class="ile-cta__button" href="https://irishlifeexperience.com/contact/?utm_source=blog&utm_medium=cta&utm_campaign=summer-program-ireland-deadlines-after-early-bird&utm_content=mid">Book a call with Taryn →</a>
+  <a class="ile-cta__button" href="https://irishlifeexperience.com/contact/" data-track="summer-program-ireland-deadlines-after-early-bird:mid">Book a call with Taryn →</a>
 </div>
 
 ## How to apply in under a week
@@ -90,7 +90,7 @@ Applications are accepted only if space remains, at a higher fare, or added to a
 
 <div class="ile-cta ile-cta--end" data-cta="apply">
   <p>Places go to January applicants. Start the application today — the $600 deposit holds a spot while we review it.</p>
-  <a class="ile-cta__button" href="https://irishlifeexperience.com/apply/?utm_source=blog&utm_medium=cta&utm_campaign=summer-program-ireland-deadlines-after-early-bird&utm_content=end#application">Apply for Summer 2027 →</a>
+  <a class="ile-cta__button" href="https://irishlifeexperience.com/apply/#application" data-track="summer-program-ireland-deadlines-after-early-bird:end">Apply for Summer 2027 →</a>
 </div>
 
 <script type="application/ld+json">

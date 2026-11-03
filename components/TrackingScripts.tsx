@@ -34,6 +34,14 @@ export default function TrackingScripts() {
             gtag('js', new Date());
             gtag('config', '${GA4_ID}', { anonymize_ip: true });
             ${GADS_ID ? `gtag('config', '${GADS_ID}');` : ''}
+            // Blog CTA clicks: links carry data-track="<post-slug>:<top|mid|end>"
+            // instead of utm_ params (internal UTMs restart the GA session).
+            document.addEventListener('click', function (e) {
+              var a = e.target && e.target.closest ? e.target.closest('a[data-track]') : null;
+              if (!a) return;
+              var t = (a.getAttribute('data-track') || '').split(':');
+              gtag('event', 'blog_cta_click', { campaign: t[0], position: t[1] || '', link_url: a.href });
+            }, true);
           `}</Script>
         </>
       )}

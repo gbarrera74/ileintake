@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import Link from 'next/link'
 import PageHero from '@/components/PageHero'
 
 export const metadata: Metadata = {
@@ -9,11 +10,31 @@ export const metadata: Metadata = {
 }
 
 const GROUPS = [
-  { title: 'Sport', items: ['Gaelic Football', 'Hurling', 'Advanced Irish Dance'] },
-  { title: 'Music & Dance', items: ['Irish Music Session', 'Tin Whistle'] },
-  { title: 'Food & Baking', items: ['Soda Bread', 'Scones', 'Boxty'] },
-  { title: 'Craft', items: ['Celtic Cards', 'Celtic Frames', 'County T-Shirts', "St. Brigid's Cross"] },
-  { title: 'Culture & Walking Tours', items: ['Dublin Walking Tour', 'Waterford Walking Tour', 'The Troubles'] },
+  {
+    title: 'Sport',
+    blurb: "Try Ireland's native games for yourself. In Waterford, students also visit Peter Flanagan's hurley workshop in Knockenduff to see a hurley made by hand, and most bring one home.",
+    items: ['Gaelic Football', 'Hurling', 'Advanced Irish Dance'],
+  },
+  {
+    title: 'Music & Dance',
+    blurb: 'Learn to read simple music and play well-known Irish tunes on the tin whistle. By the end of the session the whole group plays a song together. Then join a traditional Irish music session.',
+    items: ['Irish Music Session', 'Tin Whistle'],
+  },
+  {
+    title: 'Food & Baking',
+    blurb: 'Bake the staples of an Irish kitchen: soda bread, scones, and boxty, the traditional Irish potato pancake.',
+    items: ['Soda Bread', 'Scones', 'Boxty'],
+  },
+  {
+    title: 'Craft',
+    blurb: "Design Celtic cards and frames, make a t-shirt for your Irish county, and weave a St. Brigid's cross, a symbol of protection hung in Irish homes.",
+    items: ['Celtic Cards', 'Celtic Frames', 'County T-Shirts', "St. Brigid's Cross"],
+  },
+  {
+    title: 'Culture & Walking Tours',
+    blurb: "Walk the streets of Dublin and Waterford's Viking Triangle, and learn the history of the Troubles, the conflict in Northern Ireland that shaped modern Ireland.",
+    items: ['Dublin Walking Tour', 'Waterford Walking Tour', 'The Troubles'],
+  },
 ]
 
 export default function WorkshopsPage() {
@@ -28,9 +49,18 @@ export default function WorkshopsPage() {
       />
       <section className="ile-section ile-section--cream">
         <div className="ile-container">
+          <div style={{ maxWidth: 760, marginBottom: 40 }}>
+            <h2 className="ile-h2">How Workshops Fit the Day</h2>
+            <p>
+              Mornings on the Irish Life Experience are for <Link href="/students/classes/">classes</Link>. Afternoons are for{' '}
+              <Link href="/students/tours/">tours</Link>, workshops, or supervised free time in town. Workshops are where students stop
+              watching Irish culture and start doing it. Every student completes at least three.
+            </p>
+          </div>
           {GROUPS.map((g) => (
             <div key={g.title} style={{ marginBottom: 40 }}>
-              <span className="ile-eyebrow" style={{ marginBottom: 18, display: 'inline-flex' }}>{g.title}</span>
+              <span className="ile-eyebrow" style={{ marginBottom: 12, display: 'inline-flex' }}>{g.title}</span>
+              <p style={{ maxWidth: 760, marginBottom: 18 }}>{g.blurb}</p>
               <div className="ilp-grid-3">
                 {g.items.map((w) => (
                   <div className="ilm-card" key={w} style={{ padding: '26px 24px', display: 'flex', alignItems: 'center', gap: 14 }}>

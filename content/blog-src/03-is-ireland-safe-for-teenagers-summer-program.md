@@ -35,7 +35,7 @@ Yes — Ireland is one of the safest countries in Europe for a teenager, and Eng
 
 <div class="ile-cta ile-cta--top" data-cta="guide">
   <p>Download the 2027 Parent Guide, including the full safety protocols and a sample day.</p>
-  <a class="ile-cta__button" href="https://irishlifeexperience.com/contact/?utm_source=blog&utm_medium=cta&utm_campaign=is-ireland-safe-for-teenagers-summer-program&utm_content=top">Download the 2027 Parent Guide →</a>
+  <a class="ile-cta__button" href="https://irishlifeexperience.com/contact/" data-track="is-ireland-safe-for-teenagers-summer-program:top">Download the 2027 Parent Guide →</a>
 </div>
 
 ## The Ireland part: what the data says
@@ -68,7 +68,7 @@ These are the questions parents ask us most, with ILE's answers. Put the same ni
 
 <div class="ile-cta ile-cta--mid" data-cta="call">
   <p>The question you really want to ask is probably "would you send *your* kid?" Ask Taryn directly — book a 15-minute call.</p>
-  <a class="ile-cta__button" href="https://irishlifeexperience.com/contact/?utm_source=blog&utm_medium=cta&utm_campaign=is-ireland-safe-for-teenagers-summer-program&utm_content=mid">Book a call with Taryn →</a>
+  <a class="ile-cta__button" href="https://irishlifeexperience.com/contact/" data-track="is-ireland-safe-for-teenagers-summer-program:mid">Book a call with Taryn →</a>
 </div>
 
 ## The things that are not safety risks but feel like them
@@ -109,7 +109,7 @@ No. The group departs together from Boston Logan with ILE staff, and counselors 
 
 <div class="ile-cta ile-cta--end" data-cta="alumni">
   <p>Talk to a parent who has already sent their teen with us — the Alumni Ambassador page lists families you can email today. Or call 855-IRISH-LIFE and ask us anything.</p>
-  <a class="ile-cta__button" href="https://irishlifeexperience.com/alumni/?utm_source=blog&utm_medium=cta&utm_campaign=is-ireland-safe-for-teenagers-summer-program&utm_content=end">Talk to an ILE parent →</a>
+  <a class="ile-cta__button" href="https://irishlifeexperience.com/alumni/" data-track="is-ireland-safe-for-teenagers-summer-program:end">Talk to an ILE parent →</a>
 </div>
 
 <script type="application/ld+json">

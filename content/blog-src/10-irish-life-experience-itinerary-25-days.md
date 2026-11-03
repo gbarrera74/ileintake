@@ -35,7 +35,7 @@ The Irish Life Experience (ILE) runs 25 days, June 28 – July 23, 2027, across 
 
 <div class="ile-cta ile-cta--top" data-cta="itinerary">
   <p>Download the sample 25-day itinerary as a one-page PDF.</p>
-  <a class="ile-cta__button" href="https://irishlifeexperience.com/contact/?utm_source=blog&utm_medium=cta&utm_campaign=irish-life-experience-itinerary-25-days&utm_content=top">Download the sample itinerary →</a>
+  <a class="ile-cta__button" href="https://irishlifeexperience.com/contact/" data-track="irish-life-experience-itinerary-25-days:top">Download the sample itinerary →</a>
 </div>
 
 ## Day 0–1: Boston to Ireland
@@ -104,7 +104,7 @@ Diaries: [Croke Park](/blog/place/croke-park/) · [Kilmainham Gaol](/blog/place/
 
 <div class="ile-cta ile-cta--mid" data-cta="call">
   <p>Want the current year's confirmed schedule? Taryn sends it to families on request — book a call or email info@irishlifeexperience.com.</p>
-  <a class="ile-cta__button" href="https://irishlifeexperience.com/contact/?utm_source=blog&utm_medium=cta&utm_campaign=irish-life-experience-itinerary-25-days&utm_content=mid">Book a call with Taryn →</a>
+  <a class="ile-cta__button" href="https://irishlifeexperience.com/contact/" data-track="irish-life-experience-itinerary-25-days:mid">Book a call with Taryn →</a>
 </div>
 
 ## What a class day looks like
@@ -129,7 +129,7 @@ The bases and the core sites are consistent. The order of tours shifts with weat
 
 <div class="ile-cta ile-cta--end" data-cta="apply">
   <p>The 2027 program runs June 28 – July 23 and the final application deadline is April 1.</p>
-  <a class="ile-cta__button" href="https://irishlifeexperience.com/apply/?utm_source=blog&utm_medium=cta&utm_campaign=irish-life-experience-itinerary-25-days&utm_content=end#application">Apply for Summer 2027 →</a>
+  <a class="ile-cta__button" href="https://irishlifeexperience.com/apply/#application" data-track="irish-life-experience-itinerary-25-days:end">Apply for Summer 2027 →</a>
 </div>
 
 <script type="application/ld+json">

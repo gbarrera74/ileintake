@@ -22,7 +22,7 @@ A year after the 2026 Irish Life Experience (ILE), we asked every student and pa
 
 <div class="ile-cta ile-cta--top" data-cta="guide">
   <p>Download the 2028 Parent Guide — dates, price, and what's included.</p>
-  <a class="ile-cta__button" href="https://irishlifeexperience.com/contact/?utm_source=blog&utm_medium=cta&utm_campaign=irish-life-experience-alumni-survey-one-year-later&utm_content=top">Download the 2027 Parent Guide →</a>
+  <a class="ile-cta__button" href="https://irishlifeexperience.com/contact/" data-track="irish-life-experience-alumni-survey-one-year-later:top">Download the 2027 Parent Guide →</a>
 </div>
 
 ## The numbers
@@ -53,7 +53,7 @@ A year after the 2026 Irish Life Experience (ILE), we asked every student and pa
 
 <div class="ile-cta ile-cta--mid" data-cta="alumni">
   <p>Want to ask an alum yourself? Alumni Ambassadors lists students and parents who have agreed to answer questions by email.</p>
-  <a class="ile-cta__button" href="https://irishlifeexperience.com/alumni/?utm_source=blog&utm_medium=cta&utm_campaign=irish-life-experience-alumni-survey-one-year-later&utm_content=mid">Talk to an ILE parent →</a>
+  <a class="ile-cta__button" href="https://irishlifeexperience.com/alumni/" data-track="irish-life-experience-alumni-survey-one-year-later:mid">Talk to an ILE parent →</a>
 </div>
 
 ## The one thing to change
@@ -77,7 +77,7 @@ Yes. The [Alumni Ambassador](/alumni/) page lists families who have agreed to an
 
 <div class="ile-cta ile-cta--end" data-cta="contact">
   <p>Summer 2028 applications open in September. Pay in full before January 1 for the $500 early-bird saving. Join the 2028 interest list.</p>
-  <a class="ile-cta__button" href="https://irishlifeexperience.com/contact/?utm_source=blog&utm_medium=cta&utm_campaign=irish-life-experience-alumni-survey-one-year-later&utm_content=end">Contact us →</a>
+  <a class="ile-cta__button" href="https://irishlifeexperience.com/contact/" data-track="irish-life-experience-alumni-survey-one-year-later:end">Contact us →</a>
 </div>
 
 <script type="application/ld+json">

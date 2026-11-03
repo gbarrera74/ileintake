@@ -22,7 +22,7 @@ Study abroad in high school helps a college application indirectly but meaningfu
 
 <div class="ile-cta ile-cta--top" data-cta="guide">
   <p>Download the 2027 Parent Guide — includes the syllabus and grading rubric you can show a school counselor.</p>
-  <a class="ile-cta__button" href="https://irishlifeexperience.com/contact/?utm_source=blog&utm_medium=cta&utm_campaign=does-study-abroad-high-school-help-college-applications&utm_content=top">Download the 2027 Parent Guide →</a>
+  <a class="ile-cta__button" href="https://irishlifeexperience.com/contact/" data-track="does-study-abroad-high-school-help-college-applications:top">Download the 2027 Parent Guide →</a>
 </div>
 
 ## What admissions offices weigh — and where a summer abroad fits
@@ -47,7 +47,7 @@ Admissions readers see thousands of essays about "a trip that changed my perspec
 
 <div class="ile-cta ile-cta--mid" data-cta="call">
   <p>Want to know how ILE alumni have used the summer on applications? Taryn has read the essays — book 15 minutes.</p>
-  <a class="ile-cta__button" href="https://irishlifeexperience.com/contact/?utm_source=blog&utm_medium=cta&utm_campaign=does-study-abroad-high-school-help-college-applications&utm_content=mid">Book a call with Taryn →</a>
+  <a class="ile-cta__button" href="https://irishlifeexperience.com/contact/" data-track="does-study-abroad-high-school-help-college-applications:mid">Book a call with Taryn →</a>
 </div>
 
 ## The independence part, which is the real point
@@ -80,7 +80,7 @@ Before junior year gives the teacher a full year to know the student afterward; 
 
 <div class="ile-cta ile-cta--end" data-cta="apply">
   <p>Summer 2027 is June 28 – July 23 and the final application deadline is April 1. Apply — and ask your teacher for the recommendation this week.</p>
-  <a class="ile-cta__button" href="https://irishlifeexperience.com/apply/?utm_source=blog&utm_medium=cta&utm_campaign=does-study-abroad-high-school-help-college-applications&utm_content=end#application">Apply for Summer 2027 →</a>
+  <a class="ile-cta__button" href="https://irishlifeexperience.com/apply/#application" data-track="does-study-abroad-high-school-help-college-applications:end">Apply for Summer 2027 →</a>
 </div>
 
 <script type="application/ld+json">

@@ -24,7 +24,7 @@ The best summer program in Ireland for your teenager depends on three choices: h
 
 <div class="ile-cta ile-cta--top" data-cta="guide">
   <p>Download the 2027 ILE Parent Guide to keep alongside the brochures you are comparing.</p>
-  <a class="ile-cta__button" href="https://irishlifeexperience.com/contact/?utm_source=blog&utm_medium=cta&utm_campaign=best-summer-programs-ireland-teens-compared&utm_content=top">Download the 2027 Parent Guide →</a>
+  <a class="ile-cta__button" href="https://irishlifeexperience.com/contact/" data-track="best-summer-programs-ireland-teens-compared:top">Download the 2027 Parent Guide →</a>
 </div>
 
 ## The five programs at a glance
@@ -55,7 +55,7 @@ The best summer program in Ireland for your teenager depends on three choices: h
 
 <div class="ile-cta ile-cta--mid" data-cta="call">
   <p>Not sure which fits? Taryn has talked hundreds of families through this exact comparison — book a 15-minute call.</p>
-  <a class="ile-cta__button" href="https://irishlifeexperience.com/contact/?utm_source=blog&utm_medium=cta&utm_campaign=best-summer-programs-ireland-teens-compared&utm_content=mid">Book a call with Taryn →</a>
+  <a class="ile-cta__button" href="https://irishlifeexperience.com/contact/" data-track="best-summer-programs-ireland-teens-compared:mid">Book a call with Taryn →</a>
 </div>
 
 ## Where ILE is the wrong choice
@@ -90,7 +90,7 @@ For cultural immersion, yes: ten days is sightseeing, 25 days is living there. F
 
 <div class="ile-cta ile-cta--end" data-cta="apply">
   <p>If ILE is the fit, Summer 2027 runs June 28 – July 23 and admission is competitive. The $600 deposit holds a place while we review it.</p>
-  <a class="ile-cta__button" href="https://irishlifeexperience.com/apply/?utm_source=blog&utm_medium=cta&utm_campaign=best-summer-programs-ireland-teens-compared&utm_content=end#application">Apply for Summer 2027 →</a>
+  <a class="ile-cta__button" href="https://irishlifeexperience.com/apply/#application" data-track="best-summer-programs-ireland-teens-compared:end">Apply for Summer 2027 →</a>
 </div>
 
 <script type="application/ld+json">

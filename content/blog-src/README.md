@@ -17,7 +17,7 @@
 ## CTAs
 Lead-magnet CTAs (Parent Guide, cost worksheet, packing list, recommendation brief, itinerary, gift certificate) currently link to `/contact/`.
 When each HubSpot form exists, replace that `href` with the form URL — the `data-cta` attribute on the div tells you which one.
-Every CTA link carries `utm_source=blog&utm_medium=cta&utm_campaign=<slug>&utm_content=<top|mid|end>`.
+Internal CTA links must NOT carry utm_ parameters (they restart the GA session and make Semrush see duplicate pages). Instead each CTA link gets `data-track="<slug>:<top|mid|end>"`; `components/TrackingScripts.tsx` sends a GA4 `blog_cta_click` event (campaign, position, link) when one is clicked.
 
 ## Per-post holds (also in manifest.csv → pre_publish_notes)
 - #10 Itinerary: HOLD until Taryn confirms the day order. If not confirmed by Oct 28, publish #6 that day and run #10 on Nov 11.

@@ -35,7 +35,7 @@ The best St. Patrick's Day gift for a teenager who is Irish, or wishes they were
 
 <div class="ile-cta ile-cta--top" data-cta="gift">
   <p>Request a printable gift certificate — we email it the same day, in time for the 17th.</p>
-  <a class="ile-cta__button" href="https://irishlifeexperience.com/contact/?utm_source=blog&utm_medium=cta&utm_campaign=st-patricks-day-gift-teenager-summer-ireland&utm_content=top">Request a gift certificate →</a>
+  <a class="ile-cta__button" href="https://irishlifeexperience.com/contact/" data-track="st-patricks-day-gift-teenager-summer-ireland:top">Request a gift certificate →</a>
 </div>
 
 ## Why this gift works on March 17
@@ -56,7 +56,7 @@ Four bases — Waterford, Killarney, Galway, Dublin — classes in Irish languag
 
 <div class="ile-cta ile-cta--mid" data-cta="call">
   <p>Giving it as a grandparent, aunt, or godparent? Taryn will walk you through the parent sign-off in a 10-minute call.</p>
-  <a class="ile-cta__button" href="https://irishlifeexperience.com/contact/?utm_source=blog&utm_medium=cta&utm_campaign=st-patricks-day-gift-teenager-summer-ireland&utm_content=mid">Book a call with Taryn →</a>
+  <a class="ile-cta__button" href="https://irishlifeexperience.com/contact/" data-track="st-patricks-day-gift-teenager-summer-ireland:mid">Book a call with Taryn →</a>
 </div>
 
 ## If you're the teenager reading this
@@ -76,7 +76,7 @@ $500 of the $600 deposit is refunded.
 
 <div class="ile-cta ile-cta--end" data-cta="apply">
   <p>Two weeks between the parade and the deadline. Pay the deposit, print the certificate, and give a summer — or call 855-IRISH-LIFE.</p>
-  <a class="ile-cta__button" href="https://irishlifeexperience.com/apply/?utm_source=blog&utm_medium=cta&utm_campaign=st-patricks-day-gift-teenager-summer-ireland&utm_content=end#application">Apply for Summer 2027 →</a>
+  <a class="ile-cta__button" href="https://irishlifeexperience.com/apply/#application" data-track="st-patricks-day-gift-teenager-summer-ireland:end">Apply for Summer 2027 →</a>
 </div>
 
 <script type="application/ld+json">

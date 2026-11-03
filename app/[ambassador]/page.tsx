@@ -33,7 +33,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function AmbassadorPage({ params }: Props) {
   const a = getLegacyPage((await params).ambassador)
   if (!a || a.kind !== 'ambassador') notFound()
-  const others = ambassadors().filter((x) => x.slug !== a.slug).slice(0, 4)
+  // The next four ambassadors in list order (wrapping), so every profile is
+  // linked from four others — a fixed slice(0, 4) linked the same four everywhere.
+  const all = ambassadors()
+  const at = all.findIndex((x) => x.slug === a.slug)
+  const others = Array.from({ length: Math.min(4, all.length - 1) }, (_, i) => all[(at + 1 + i) % all.length])
 
   return (
     <main>

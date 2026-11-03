@@ -33,7 +33,7 @@ export default function ParentsPage() {
         eyebrow="For Parents"
         title={<>Book with <em>Confidence</em></>}
         subtitle="A fully chaperoned program, experienced staff who were once students themselves, and a track record since 1998 of bringing students home happier and more capable."
-        image="/images/parents-hero-killarney-group.jpg"
+        image="/images/parents-hero-burren-group.jpg"
         lightOverlay
         className="ilpa-hero"
         breadcrumb={[{ label: 'For Parents' }]}
