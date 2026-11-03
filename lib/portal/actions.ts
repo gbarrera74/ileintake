@@ -3,7 +3,7 @@
 import { headers } from 'next/headers'
 import { redirect } from 'next/navigation'
 import { revalidatePath } from 'next/cache'
-import { SITE_URL } from '@/lib/seo/site'
+import { PORTAL_ORIGIN } from '@/lib/seo/site'
 import { testMode } from './testmode'
 import { sampleEnrollments } from './sample'
 import { update, read, newId, defaultSchedule, DEFAULT_CHECKLIST, isActive, syncContracts, tick, balance, money, isoToday } from './store'
@@ -19,7 +19,7 @@ import type { PaymentMethod, Profile, Donation, Campaign, CampaignAudience, Camp
 
 /** Public origin for links in emails and Stripe redirects. */
 async function origin() {
-  if (process.env.NODE_ENV === 'production') return SITE_URL
+  if (process.env.NODE_ENV === 'production') return PORTAL_ORIGIN
   const h = await headers()
   return `${h.get('x-forwarded-proto') ?? 'http'}://${h.get('host')}`
 }

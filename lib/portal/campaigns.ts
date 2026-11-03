@@ -111,7 +111,7 @@ export function render(c: Campaign, e: Enrollment, trip: Trip, to: { name: strin
   const fill = (s: string) => s.replace(/\{\{\s*\w+\s*\}\}/g, (m) => fields[m.replace(/\s/g, '')] ?? m)
   const subject = fill(c.subject)
   const body = fill(c.body)
-  const text = `${body}\n\nOpen ${e.student.firstName}'s dashboard: ${link}\n(The link signs you in and works once within 7 days. After that, sign in at irishlifeexperience.com/login.)\n\nQuestions? Reply to this email or call 855-IRISH-LIFE.`
+  const text = `${body}\n\nOpen ${e.student.firstName}'s dashboard: ${link}\n(The link signs you in and works once within 7 days. After that, sign in at portal.irishlifeexperience.com.)\n\nQuestions? Reply to this email or call 855-IRISH-LIFE.`
   const paras = body.split(/\n{2,}/).map((p) => `<p style="margin:0 0 12px;font-size:15px;line-height:1.6;color:#1f2a22;">${esc(p).replace(/\n/g, '<br>')}</p>`).join('')
   const html = `<!doctype html><html><body style="margin:0;padding:0;background:#eef2ec;">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#eef2ec;padding:24px 12px;"><tr><td align="center">

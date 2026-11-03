@@ -1,14 +1,14 @@
 # Family dashboard (/portal) and staff management (/staff)
 
-Everyone signs in at **/login/** (the site's **Login** button). Families enter their email and
+Everyone signs in at **portal.irishlifeexperience.com** (the site's **Login** button goes there). Families enter their email and
 get a 6-digit code. Staff click the small **clover** in the bottom-right corner of the sign-in card (or
-bookmark **/login/?as=staff**) and use their email and password. Everyone gets the same neutral
+bookmark **portal.irishlifeexperience.com/login/?as=staff**) and use their email and password. Everyone gets the same neutral
 message, so the page can't be used to find out who is staff or enrolled. The two areas keep separate sessions:
 
 | | Address | Who | Sign-in |
 |---|---|---|---|
-| **Family dashboard** | irishlifeexperience.com/portal/ | Parents, guardians and students on an enrollment | /login/ |
-| **Staff management** | irishlifeexperience.com/staff/ | Emails in `PORTAL_ADMINS` or on **Staff logins** | /login/ → clover, or /login/?as=staff |
+| **Family dashboard** | portal.irishlifeexperience.com/portal/ | Parents, guardians and students on an enrollment | /login/ |
+| **Staff management** | portal.irishlifeexperience.com/staff/ | Emails in `PORTAL_ADMINS` or on **Staff logins** | /login/ → clover, or /login/?as=staff |
 
 A family session can't open staff pages and a staff session can't open family
 pages. Staff see a family's dashboard read-only via **Family view** on each
@@ -196,6 +196,8 @@ download the CSVs, check the access log.
    information collected, who can see it and how long it's kept.
 
 ## Server setup (once)
+
+**Portal address.** `portal.irishlifeexperience.com` is served by the same `ile` app as the main site. `proxy.ts` sends /login, /portal and /staff to the portal address and everything else back to the main site (test sites and local are one address, so it does nothing there). The server needs a vhost for it that proxies to `127.0.0.1:3002` like the main one, with a certificate Cloudflare accepts, and mod_proxy's default `X-Forwarded-Host` left on. **Do this before merging**: once merged, the site's Login button goes to that address. The Stripe webhook stays on the main address.
 
 Set these environment variables for the `ile` app, then deploy:
 

@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { SECTIONS, validate, type Answers } from '@/lib/forms/application'
-import { IS_PRODUCTION, SITE_URL } from '@/lib/seo/site'
+import { IS_PRODUCTION, PORTAL_ORIGIN } from '@/lib/seo/site'
 import { saveApplication } from '@/lib/portal/intake'
 
 export const runtime = 'nodejs'
@@ -145,7 +145,7 @@ export async function POST(req: NextRequest) {
   let saved = false
   try {
     const id = await saveApplication(v.answers)
-    const origin = process.env.NODE_ENV === 'production' ? SITE_URL : req.nextUrl.origin
+    const origin = process.env.NODE_ENV === 'production' ? PORTAL_ORIGIN : req.nextUrl.origin
     reviewUrl = `${origin}/staff/applications/${id}/`
     saved = true
   } catch (e) {

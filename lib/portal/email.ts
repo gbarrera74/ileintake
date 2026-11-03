@@ -64,7 +64,7 @@ export function sendStaffPasswordEmail(to: string, link: string, opts: { invite:
   const lead = opts.invite
     ? `${opts.invitedBy ? `${opts.invitedBy} added you` : 'You have been added'} to the ILE staff dashboard. Use the link below to create your password.`
     : 'Use the link below to create or reset your ILE staff dashboard password.'
-  const text = [lead, `The link works once and expires in ${expires}.`, '', link, '', 'Then sign in with your email and password at irishlifeexperience.com/login/?as=staff', '', "If you weren't expecting this, you can ignore this email."].join('\n')
+  const text = [lead, `The link works once and expires in ${expires}.`, '', link, '', 'Then sign in with your email and password at portal.irishlifeexperience.com/login/?as=staff', '', "If you weren't expecting this, you can ignore this email."].join('\n')
   const html = `<!doctype html><html><body style="margin:0;padding:24px 12px;background:#eef2ec;font-family:Helvetica,Arial,sans-serif;">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:480px;margin:0 auto;background:#fff;border-radius:12px;"><tr><td style="padding:28px 32px;color:#1f2a22;font-size:15px;line-height:1.6;">
   <div style="color:#16401F;font-size:12px;letter-spacing:3px;font-weight:700;">ILE STAFF DASHBOARD</div>

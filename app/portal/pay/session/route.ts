@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { SITE_URL } from '@/lib/seo/site'
+import { PORTAL_ORIGIN } from '@/lib/seo/site'
 import { sessionEmail, isFamilyOf } from '@/lib/portal/session'
 import { read, balance, scheduleStatus } from '@/lib/portal/store'
 import { createCheckout, stripeEnabled, PAY_METHODS, type PayMethod } from '@/lib/portal/stripe'
@@ -27,7 +27,7 @@ export async function POST(req: NextRequest) {
       studentName: `${e.student.firstName} ${e.student.lastName}`,
       amountCents: amount,
       email,
-      origin: process.env.NODE_ENV === 'production' ? SITE_URL : req.nextUrl.origin,
+      origin: process.env.NODE_ENV === 'production' ? PORTAL_ORIGIN : req.nextUrl.origin,
       method: PAY_METHODS.includes(method as PayMethod) ? (method as PayMethod) : 'card',
     })
     return NextResponse.json({ client_secret })

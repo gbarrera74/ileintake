@@ -31,3 +31,8 @@ function resolve(): string {
 
 export const SITE_URL = resolve()
 export const IS_PRODUCTION = PRODUCTION_ORIGINS.has(SITE_URL)
+
+// The dashboard (/login, /portal, /staff) has its own address on the real site.
+// Everywhere else (test sites, local) it stays on the deployment's own address.
+// PORTAL_URL overrides it, for trying the two-address setup locally.
+export const PORTAL_ORIGIN = process.env.PORTAL_URL?.replace(/\/$/, '') || (IS_PRODUCTION ? 'https://portal.irishlifeexperience.com' : SITE_URL)
