@@ -8,13 +8,12 @@ import Clover from '@/components/Clover'
 // and get a 6-digit code. Staff switch to email and password with the small clover
 // in the corner (or a bookmarked /login/?as=staff). Hiding it only keeps it out of
 // families' way: only approved staff emails can ever have a password.
-export default function LoginForm({ initial = 'family' }: { initial?: 'family' | 'staff' }) {
-  const [staff, setStaff] = useState(initial === 'staff')
-  if (staff) return <StaffForm onBack={() => setStaff(false)} />
+export default function LoginForm({ staff, onStaff }: { staff: boolean; onStaff: (staff: boolean) => void }) {
+  if (staff) return <StaffForm onBack={() => onStaff(false)} />
   return (
     <>
       <FamilyForm />
-      <button type="button" className="ilpo-staffdoor" onClick={() => setStaff(true)} aria-label="Staff sign-in" title="Staff sign-in">
+      <button type="button" className="ilpo-staffdoor" onClick={() => onStaff(true)} aria-label="Staff sign-in" title="Staff sign-in">
         <Clover size={18} />
       </button>
     </>
@@ -94,7 +93,6 @@ function StaffForm({ onBack }: { onBack: () => void }) {
 
   return (
     <form action={signIn} className="ilpo-login-form">
-      <p className="ilpo-staffnote">ILE staff sign-in</p>
       <label htmlFor="ilpo-email">Staff email</label>
       <input id="ilpo-email" name="email" type="email" className="ilm-input" required autoComplete="username" placeholder="you@irishlifeexperience.com" />
       <label htmlFor="ilpo-password">Password</label>

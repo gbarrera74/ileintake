@@ -2402,3 +2402,51 @@ body:has(.ilpo) .ileh-wrap:not(.is-scrolled) .ileh-bar { background: var(--ile-g
 .ilpo-code-again { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 14px; }
 .ilpo-code-input { font-size: 24px; font-weight: 700; letter-spacing: 8px; text-align: center; }
 .ilpo-testcode { display: block; margin-top: 8px; font-size: 26px; font-weight: 700; letter-spacing: 6px; }
+
+/* ── Login page: photos behind the headline and sign-in card ── */
+.ilpo--scene { padding: 0; background: var(--ile-green-900); }
+.ilpo--scene .ilpo-testbar { margin-top: var(--ile-header-h); margin-bottom: calc(-1 * var(--ile-header-h)); position: relative; top: 0; }
+.ilsc { position: relative; isolation: isolate; overflow: hidden; display: flex; align-items: center; min-height: 100vh; min-height: 100svh; padding: calc(var(--ile-header-h) + 32px) 0 72px; color: #fff; }
+.ilsc-photos { position: absolute; inset: 0; z-index: -2; background: var(--ile-green-900); }
+.ilsc-photos img { opacity: 0; transition: opacity 1.8s ease; transform: scale(1.03); animation: ilsc-drift 28s ease-in-out infinite alternate; }
+.ilsc-photos img.is-on { opacity: 1; }
+@keyframes ilsc-drift { to { transform: scale(1.1); } }
+.ilsc::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(ellipse 70% 85% at 50% 45%, rgba(14, 44, 21, 0.62), rgba(14, 44, 21, 0.2) 75%), linear-gradient(to top, rgba(14, 44, 21, 0.5), transparent 28%); }
+.ilsc-in { width: 100%; max-width: 980px; margin: 0 auto; padding: 0 20px; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.ilsc-eyebrow { font-family: var(--font-head); font-weight: 700; font-size: 14px; letter-spacing: 3px; text-transform: uppercase; color: var(--ile-gold-soft); text-shadow: 0 1px 8px rgba(0, 0, 0, 0.5); }
+.ilsc-in h1 { margin: 10px 0 22px; color: #fff; font-size: clamp(32px, 4.6vw, 58px); line-height: 1.08; letter-spacing: -0.015em; text-shadow: 0 2px 24px rgba(0, 0, 0, 0.45); }
+.ilsc-in h1 em { font-style: normal; color: var(--ile-gold); }
+
+.ilsc-card { position: relative; width: 100%; max-width: 456px; padding: 30px 32px 44px; text-align: left; color: var(--ile-ink); background: rgba(255, 255, 255, 0.97); border-radius: 26px; box-shadow: 0 34px 80px -24px rgba(5, 25, 10, 0.75), 0 0 0 1px rgba(255, 255, 255, 0.5); animation: ilsc-rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.ilsc-card::before { content: ''; position: absolute; left: 32px; right: 32px; top: 0; height: 4px; border-radius: 0 0 4px 4px; background: linear-gradient(90deg, var(--ile-green), var(--ile-gold)); }
+.ilsc-card h2 { margin: 0 0 8px; font-size: 26px; color: var(--ile-green-900); }
+.ilsc-card .ilpo-muted { margin: 0; }
+.ilsc-card .ilm-input { padding-top: 14px; padding-bottom: 14px; font-size: 16px; }
+.ilsc-card .ilm-input:focus { box-shadow: 0 0 0 4px rgba(116, 184, 67, 0.22); }
+.ilsc-card .ile-btn--primary { margin-top: 4px; padding-top: 15px; padding-bottom: 15px; font-size: 16px; background: var(--ile-gold); color: var(--ile-green-900); transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease; }
+.ilsc-card .ile-btn--primary:hover { background: var(--ile-gold-soft); color: var(--ile-green-900); transform: translateY(-2px); box-shadow: 0 12px 24px -10px rgba(120, 90, 0, 0.6); }
+.ilsc-card .ilpo-small { margin-bottom: 0; }
+.ilsc-card .ilpo-success { margin-top: 16px; }
+@keyframes ilsc-rise { from { opacity: 0; transform: translateY(14px); } }
+
+/* Small countdown: bottom-right on a computer, under the card on a phone. */
+.ilsc-count { position: absolute; right: 28px; bottom: 20px; margin: 0; display: inline-flex; align-items: baseline; gap: 6px; padding: 7px 14px; font-family: var(--font-head); font-weight: 600; font-size: 13px; color: #fff; background: rgba(14, 44, 21, 0.55); border: 1px solid rgba(255, 255, 255, 0.22); border-radius: 999px; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+.ilsc-count > span:first-child { color: var(--ile-gold); }
+.ilsc-count .ilt-pass-count-num { font-size: 13px; line-height: inherit; color: var(--ile-gold); }
+.ilsc-count .ilt-pass-count-label { font-size: 13px; line-height: inherit; color: #fff; letter-spacing: 0; text-transform: none; }
+.ilsc-caption { position: absolute; left: 28px; bottom: 26px; margin: 0; font-family: var(--font-head); font-weight: 600; font-size: 13px; color: rgba(255, 255, 255, 0.85); text-shadow: 0 1px 8px rgba(0, 0, 0, 0.6); }
+
+@media (max-width: 760px) {
+  .ilsc { padding: calc(var(--ile-header-h) + 20px) 0 32px; align-items: flex-start; }
+  .ilsc-in { padding: 0 16px; }
+  .ilsc-eyebrow { font-size: 12.5px; }
+  .ilsc-in h1 { margin: 6px 0 16px; font-size: 32px; }
+  .ilsc-in h1 em { display: block; }
+  .ilsc-card { padding: 24px 22px 44px; border-radius: 22px; }
+  .ilsc-card::before { left: 22px; right: 22px; }
+  .ilsc-count { position: static; margin-top: 16px; }
+  .ilsc-caption { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ilsc-photos img, .ilsc-card { animation: none; }
+}
