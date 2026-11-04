@@ -14,6 +14,10 @@ A family session can't open staff pages and a staff session can't open family
 pages. Staff see a family's dashboard read-only via **Family view** on each
 student. Staff sessions last 12 hours; family sessions 30 days.
 
+## The ILE Portal app
+
+The portal installs as an app (a Progressive Web App): an **ILE Portal** icon on the phone or computer that opens full screen, with the marketing menu and footer hidden. No app store is involved, and updates arrive with each deploy. A slim bar on the dashboards offers it: a button on Android and on desktop Chrome and Edge, instructions on iPhones. It's defined by `public/portal.webmanifest` and `lib/portal/appMeta.ts`. There's deliberately no offline storage, since these pages hold medical and payment details.
+
 ## How it works
 
 - **Family sign-in:** no password. A parent, guardian or student enters their email

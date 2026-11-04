@@ -2450,3 +2450,16 @@ body:has(.ilpo) .ileh-wrap:not(.is-scrolled) .ileh-bar { background: var(--ile-g
 @media (prefers-reduced-motion: reduce) {
   .ilsc-photos img, .ilsc-card { animation: none; }
 }
+
+/* ── The ILE Portal app ── */
+.ilapp-bar { display: flex; align-items: center; gap: 12px; max-width: 1180px; margin: -12px auto 18px; padding: 10px 14px; background: #fff; border: 1px solid var(--ile-line); border-radius: var(--ile-radius-sm); font-size: 14px; }
+.ilpo-testbar + .ilapp-bar { margin-top: 14px; }
+.ilapp-bar p { flex: 1; margin: 0; line-height: 1.4; color: var(--ile-ink); }
+.ilapp-icon { flex-shrink: 0; display: flex; color: var(--ile-green-700); }
+.ilapp-close { flex-shrink: 0; width: 28px; height: 28px; border: 0; background: none; font-size: 20px; line-height: 1; color: var(--ile-ink-muted); cursor: pointer; }
+@media (max-width: 1212px) { .ilapp-bar { margin-left: 16px; margin-right: 16px; } }
+/* Inside the installed app: just the portal, without the marketing site's menu and footer. */
+@media (display-mode: standalone) {
+  .ileh-nav, .ileh-cta-group, .ileh-burger, .ileh-mobile, .ilef, .ilsc-caption { display: none !important; }
+  .ileh-logo { pointer-events: none; }
+}

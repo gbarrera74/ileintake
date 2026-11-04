@@ -1,15 +1,18 @@
-import type { Metadata } from 'next'
+import type { Metadata, Viewport } from 'next'
 import { redirect } from 'next/navigation'
 import { sessionEmail } from '@/lib/portal/session'
 import { testMode } from '@/lib/portal/testmode'
+import { appMetadata, appViewport } from '@/lib/portal/appMeta'
 import LoginScene from './LoginScene'
 
 // The page behind the site's Login button, for families and staff alike.
 export const metadata: Metadata = {
+  ...appMetadata,
   title: 'Log In',
   robots: { index: false, follow: false },
   alternates: { canonical: '/login/' },
 }
+export const viewport: Viewport = appViewport
 export const dynamic = 'force-dynamic'
 
 export default async function LoginPage({ searchParams }: { searchParams: Promise<{ expired?: string; as?: string }> }) {

@@ -1,0 +1,16 @@
+{
+  "id": "/login/",
+  "name": "Irish Life Experience Portal",
+  "short_name": "ILE Portal",
+  "description": "Your ILE trip: itinerary, forms, payments and packing list. For ILE families and staff.",
+  "start_url": "/login/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#16401F",
+  "theme_color": "#16401F",
+  "icons": [
+    { "src": "/app-icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/app-icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/app-icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
