@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { read } from '@/lib/portal/store'
-import { requireStaff, adminEmails } from '@/lib/portal/session'
-import { addStaff, removeStaff, sendStaffLink } from '@/lib/portal/actions'
+import { requireOwner, adminEmails, isOwner } from '@/lib/portal/session'
+import { addStaff, removeStaff, sendStaffLink, resetStaffMfa, setStaffRole } from '@/lib/portal/actions'
 import { testMode } from '@/lib/portal/testmode'
 import StaffNav from '../StaffNav'
 
@@ -10,12 +10,12 @@ export const metadata: Metadata = { title: 'Staff logins' }
 const day = (iso?: string) => (iso ? new Date(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : '—')
 
 export default async function TeamPage({ searchParams }: { searchParams: Promise<{ err?: string; done?: string; testLink?: string }> }) {
-  const email = await requireStaff()
+  const email = await requireOwner()
   const { err, done, testLink } = await searchParams
   const data = await read()
   const owners = adminEmails()
   const accounts = data.staff ?? []
-  const everyone = [...new Set([...owners, ...accounts.map((a) => a.email)])].map((e) => ({ email: e, owner: owners.includes(e), account: accounts.find((a) => a.email === e) }))
+  const everyone = [...new Set([...owners, ...accounts.map((a) => a.email)])].map((e) => ({ email: e, serverOwner: owners.includes(e), owner: isOwner(data, e), account: accounts.find((a) => a.email === e) }))
 
   return (
     <section className="ilpo-wrap">
@@ -30,18 +30,22 @@ export default async function TeamPage({ searchParams }: { searchParams: Promise
         <h2>Who has access</h2>
         <div className="ilad-table-wrap">
           <table className="ilpo-table ilad-table">
-            <thead><tr><th>Name</th><th>Password</th><th>Last sign-in</th><th>Added</th><th></th></tr></thead>
+            <thead><tr><th>Name</th><th>Role</th><th>Password</th><th>Authenticator</th><th>Last sign-in</th><th>Added</th><th></th></tr></thead>
             <tbody>
-              {everyone.map(({ email: e, owner, account: a }) => (
+              {everyone.map(({ email: e, serverOwner, owner, account: a }) => (
                 <tr key={e}>
-                  <td><strong>{a?.name || e}</strong>{a?.name && <span className="ilad-sub">{e}</span>}{owner && <span className="ilad-sub">Owner (set on the server)</span>}</td>
+                  <td><strong>{a?.name || e}</strong>{a?.name && <span className="ilad-sub">{e}</span>}{serverOwner && <span className="ilad-sub">Set on the server</span>}</td>
+                  <td>{owner ? 'Owner' : 'Staff'}</td>
                   <td>{a?.passwordHash ? 'Set' : 'Not created yet'}</td>
+                  <td>{a?.totpSecret ? 'Set up' : 'Not yet'}</td>
                   <td>{day(a?.lastSignIn)}</td>
-                  <td>{a && !owner ? <>{day(a.addedAt)}<span className="ilad-sub">by {a.addedBy}</span></> : '—'}</td>
+                  <td>{a && !serverOwner ? <>{day(a.addedAt)}<span className="ilad-sub">by {a.addedBy}</span></> : '—'}</td>
                   <td>
                     <div className="ilad-head-actions">
                       <form action={sendStaffLink}><input type="hidden" name="email" value={e} /><button type="submit" className="ile-btn ile-btn--ghost ile-btn--sm">Send password link</button></form>
-                      {!owner && e !== email && <form action={removeStaff}><input type="hidden" name="email" value={e} /><button type="submit" className="ilpo-linkbtn">Remove</button></form>}
+                      {a?.totpSecret && <form action={resetStaffMfa}><input type="hidden" name="email" value={e} /><button type="submit" className="ilpo-linkbtn" title="Use if they lost their phone and recovery codes">Reset authenticator</button></form>}
+                      {a && !serverOwner && e !== email && <form action={setStaffRole}><input type="hidden" name="email" value={e} /><input type="hidden" name="role" value={owner ? 'staff' : 'owner'} /><button type="submit" className="ilpo-linkbtn">{owner ? 'Make regular staff' : 'Make owner'}</button></form>}
+                      {!serverOwner && e !== email && <form action={removeStaff}><input type="hidden" name="email" value={e} /><button type="submit" className="ilpo-linkbtn">Remove</button></form>}
                     </div>
                   </td>
                 </tr>

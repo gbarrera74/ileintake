@@ -2,7 +2,7 @@
 
 Everyone signs in at **portal.irishlifeexperience.com** (the site's **Login** button goes there). Families enter their email and
 get a 6-digit code. Staff click the small **clover** in the bottom-right corner of the sign-in card (or
-bookmark **portal.irishlifeexperience.com/login/?as=staff**) and use their email and password. Everyone gets the same neutral
+bookmark **portal.irishlifeexperience.com/login/?as=staff**) and use their email and password, then a 6-digit code from an authenticator app. Everyone gets the same neutral
 message, so the page can't be used to find out who is staff or enrolled. The two areas keep separate sessions:
 
 | | Address | Who | Sign-in |
@@ -12,7 +12,7 @@ message, so the page can't be used to find out who is staff or enrolled. The two
 
 A family session can't open staff pages and a staff session can't open family
 pages. Staff see a family's dashboard read-only via **Family view** on each
-student. Staff sessions last 12 hours; family sessions 30 days.
+student. Staff sessions last 12 hours (or end after 2 idle hours); family sessions last up to 30 days (or end after 14 idle days). Families can end every session at once with **Sign out everywhere**.
 
 ## The ILE Portal app
 
@@ -25,11 +25,19 @@ The portal installs as an app (a Progressive Web App): an **ILE Portal** icon on
   session then lasts 30 days. Only emails on an accepted enrollment get a code. The
   welcome, reminder and scheduled emails also carry a one-time sign-in button (7 days).
 - **Staff sign-in:** email and password (at least 10 characters, stored only as a scrypt
-  hash). Nobody can sign themselves up: only emails in `PORTAL_ADMINS` (owners) or added
-  on **Staff logins** can create a password, through a one-time emailed link (7 days when
-  invited, 1 hour for "First time, or forgot your password?"). Removing someone ends their
-  access straight away, and changing a password signs out older sessions. Sign-ins are in
-  the access log.
+  hash), then a 6-digit code from an authenticator app (Google/Microsoft Authenticator,
+  1Password…). The first sign-in shows a QR code to set the app up and 8 one-time
+  **recovery codes** to save in the password manager. Nobody can sign themselves up: only
+  emails in `PORTAL_ADMINS` or added on **Staff logins** can create a password, through a
+  one-time emailed link (7 days when invited, 1 hour for "First time, or forgot your
+  password?"). A new password never signs anyone in by itself, so a stolen email can't skip
+  the authenticator. Removing someone ends their access straight away, and changing a
+  password signs out their older sessions. Sign-ins are in the access log. The test site
+  skips the authenticator step (`PORTAL_STAFF_MFA=off` does the same anywhere, for emergencies only).
+- **Owners and staff:** owners (everyone in `PORTAL_ADMINS`, plus anyone an owner promotes on
+  **Staff logins**) can add and remove staff logins, reset someone's authenticator and permanently
+  delete a student. Other staff can do everything else. If someone loses their phone and their
+  recovery codes, an owner clicks **Reset authenticator**; they set it up again at their next sign-in.
 - **Who sees what:** guardians see everything, including payments. A student
   signing in with their own email sees the trip but not the money.
 - **Payments:** staff record checks and transfers on the student's admin page.
@@ -43,8 +51,11 @@ The portal installs as an app (a Progressive Web App): an **ILE Portal** icon on
 - **Medical & travel info:** allergies, medications, conditions, diet, doctor,
   insurance, emergency contacts, passport name/expiry (warns if it expires
   within six months of the return date) and treatment consent.
-- **Data:** a single JSON file (`portal.json`, with a `.bak` of the previous
-  version) in `PORTAL_DATA_DIR`. No database to install.
+- **Data:** a MariaDB database (`ile_portal`). Each student, trip, donation, staff login and
+  email is one encrypted row, so edits are saved safely even if two people save at once or the
+  server restarts mid-save, and only the rows that changed are written. Uploaded files stay in
+  `PORTAL_DATA_DIR/uploads/`. An older `portal.json` is imported automatically, once, the first time
+  the app starts against an empty database (it's renamed `portal.json.imported`).
 
 ## Management dashboard
 
@@ -135,25 +146,61 @@ and land on **/staff/**:
 
 ## Security
 
-- **Where it lives:** on ILE's own server (104.131.166.16), in `PORTAL_DATA_DIR`,
-  a folder outside the website files that only the `ile` user can read
-  (`chmod 700`). Nothing is stored with a third party except card payments,
-  which Stripe handles (card numbers never touch ILE's server).
-- **Encrypted at rest:** the data file and every uploaded document are
-  encrypted with AES-256-GCM using `PORTAL_ENCRYPTION_KEY`. A copy of the folder
-  or a backup is unreadable without the key. Keep the key in the office password
+- **Where it lives:** on ILE's own server (104.131.166.16): the MariaDB database `ile_portal`
+  (reachable only from the server itself) and `PORTAL_DATA_DIR`, a folder outside the website
+  files that only the `ile` user can read (`chmod 700`). Nothing is stored with a third party except
+  card payments, which Stripe handles (card numbers never touch ILE's server).
+- **Encrypted at rest:** every record in the database, the access log and every uploaded
+  document are encrypted with AES-256-GCM using `PORTAL_ENCRYPTION_KEY`. A database dump, a copy of
+  the folder or a backup is unreadable without the key. Keep the key in the office password
   manager as well as on the server: **losing it means losing the data.**
 - **Encrypted in transit:** HTTPS via Cloudflare, as for the rest of the site.
-- **Access:** families use emailed one-time codes, staff use hashed passwords; wrong
-  attempts are limited; signed, HTTP-only session cookies (30 days for families, 12 hours
-  for staff). Families see only their own student; students don't see payments; only
-  `PORTAL_ADMINS` and people on Staff logins reach the management area.
-  Documents are served only after that check — there are no public file URLs.
-- **Uploads:** PDFs and photos only (checked by file content), 10 MB maximum.
-- **Audit trail:** see the Access log above.
-- **Backups:** back up `PORTAL_DATA_DIR` nightly (it is already encrypted), e.g.
-  DigitalOcean droplet backups or an rsync to storage the office controls.
-  Test a restore once before the season starts.
+- **Access:** families use emailed one-time codes; staff use a hashed password plus an
+  authenticator code. Wrong attempts are limited, and the limits live in the database so
+  restarts and deploys don't reset them (5 requests per email and address per 15 minutes, and 10 wrong
+  codes per email per hour). A session is a random id in an HTTP-only cookie; the session itself is a
+  database row, so it can be ended any time (sign out, sign out everywhere, password change, removal).
+  Families see only their own student; students don't see payments; only `PORTAL_ADMINS` and people on
+  Staff logins reach the management area. Documents are served only after that check — there are no
+  public file URLs. Buttons in emails open a page with an **Open my dashboard** button, and the one-time
+  link is only used up when that is pressed (mail scanners that open links first can't spoil it); email
+  links last 3 days.
+- **Uploads:** PDFs and photos only (checked by file content), 10 MB each, 40 files and 150 MB per
+  student. Every file is scanned before it is saved (see *Virus scanning* below), and blocked files are
+  written to the access log. Uploaded files are served with a policy that stops them running anything or
+  loading anything from the site.
+- **Medical and passport records need a fresh authenticator code.** Signing in opens everything for 15
+  minutes (`PORTAL_STEPUP_MINUTES`); after that, a staff member opening a student's medical & emergency
+  details, a passport scan, insurance card, physician's form or "other" document, or downloading the
+  travel roster or applicant spreadsheet, is first asked for a code from their authenticator app (or a
+  recovery code). Until then the details aren't sent to the browser at all, only a "locked" notice.
+  Each check, failure and held-back request is logged. A student's own family opens their documents
+  without this. Not asked on the test site.
+- **Browser protections:** the dashboard can't be shown inside another site's frame, forms can only
+  post back to itself, and referrers aren't sent to other sites. A stricter script policy is in
+  report-only mode (see `next.config.ts`).
+- **Audit trail:** see the Access log above. Entries are encrypted and kept for 2 years
+  (`PORTAL_AUDIT_DAYS`). It records, with who, when and (for sign-ins) the address, and never the
+  contents of medical or document records:
+  - **Sign-ins:** every family and staff sign-in, sign-out and "sign out everywhere"; code and link requests;
+    failed and blocked attempts (a flood of blocked attempts is logged once an hour, so it can't fill the log).
+  - **Records:** opening a student record, viewing medical & passport details, opening or downloading
+    a document, refused or held-back requests, uploads, deleted documents, blocked uploads, and every
+    data export.
+  - **Changes:** adding or editing a student (which parts changed, and old → new for price), payments recorded or
+    deleted, trip and form changes, imports, medical info updates by families, staff logins added,
+    removed, promoted or reset, permanent deletions, scheduled emails and reminders sent, and the daily task.
+  - **Money:** online payments started and recorded, plus failed bank payments, refunds and disputes from Stripe.
+  - **Searching:** the Access log page shows the newest 500 entries and has a search box (for example "failed", "passport" or a name).
+- **Payments that come back:** failed bank payments, refunds and disputes reported by Stripe are
+  taken off the ledger (refunds and lost disputes become negative payments), flagged in red on the student's
+  page and the staff home, emailed to the office, and recorded in the access log. Staff click *Mark handled*.
+- **Backups:** see *Backups and restore* below.
+- **Keep the server's front door shut.** The sign-in limits identify visitors by the address
+  Cloudflare reports. Make Apache accept web traffic only from
+  [Cloudflare's address ranges](https://www.cloudflare.com/ips/) (firewall rule on ports 80/443), or anyone who finds the
+  server's real address could forge it. Add a Cloudflare *rate limiting* rule on `/login/*` as well, e.g. 20 requests per
+  minute per address, and consider Cloudflare Turnstile on the sign-in form if a real parent is ever locked out by a stranger.
 - **Who can reach the raw files:** anyone with root on the server. Keep root
   access to the people who need it (currently Edwin).
 
@@ -186,8 +233,11 @@ download the CSVs, check the access log.
 
 1. **Edwin (server, ~30 minutes):**
    - Create the data folder: `sudo mkdir -p /var/www/webroot/ile/portal-data && sudo chown ile: /var/www/webroot/ile/portal-data && sudo chmod 700 /var/www/webroot/ile/portal-data`
-   - Add the environment variables below to the `ile` pm2 app and restart it.
-   - Set up nightly backups of the data folder.
+   - Create the database and its two users (edit the passwords in the file first): `mariadb -u root -p < scripts/portal-db-setup.sql`
+   - Add the environment variables below to the `ile` pm2 app and restart it. The first start creates the tables.
+   - Set up the nightly backup and **test a restore** (see *Backups and restore*).
+   - Lock Apache to Cloudflare's addresses and add the `/login/*` rate-limit rule (see *Security*).
+   - Add the webhook events listed under `STRIPE_WEBHOOK_SECRET` below.
 2. **Merge the pull request** and run `deploy-ile`, then `node scripts/warm-images.mjs`.
 3. **Staff:** sign in at /login/?as=staff, open *Trip, forms & itinerary*, fill in
    the itinerary, flights, contacts and **office mailing address**, and upload the
@@ -209,12 +259,17 @@ Set these environment variables for the `ile` app, then deploy:
 |---|---|
 | `PORTAL_SECRET` | A long random string that signs sign-in cookies. Generate with `openssl rand -base64 48`. **Required.** |
 | `PORTAL_ADMINS` | Comma-separated owner emails, always allowed into /staff/, e.g. `taryn@irishlifeexperience.com,gerardo@…`. Each one creates a password with "First time, or forgot your password?", then adds other staff on **Staff logins**. |
-| `PORTAL_DATA_DIR` | A folder **outside** the app directory, writable only by the `ile` user (`chmod 700`), e.g. `/var/www/webroot/ile/portal-data`. Back it up — it holds payment records, medical details and passport copies of minors, so keep backups encrypted and access limited. |
+| `PORTAL_DATA_DIR` | A folder **outside** the app directory, writable only by the `ile` user (`chmod 700`), e.g. `/var/www/webroot/ile/portal-data`. It holds the uploaded files (passport copies, photos) of minors, so keep backups encrypted and access limited. |
+| `PORTAL_DB_URL` | The MariaDB login, e.g. `mysql://ile_portal:<password>@127.0.0.1:3306/ile_portal` (a password with symbols must be URL-encoded). Or set `PORTAL_DB_HOST`, `PORTAL_DB_PORT` (or `PORTAL_DB_SOCKET`), `PORTAL_DB_USER`, `PORTAL_DB_PASSWORD` and `PORTAL_DB_NAME` separately. **Required.** |
 | `PORTAL_ENCRYPTION_KEY` | Encrypts the data and uploads. Generate once with `openssl rand -base64 32`. **Required. Save a copy in the office password manager — without it the data can't be read.** |
 | `SENDGRID_API_KEY` | Already used by the application form; sign-in emails use it too. |
 | `STRIPE_SECRET_KEY` | Optional. `sk_live_…` to turn on "Pay online" (with the key below). Leave unset to hide it. See STRIPE_INTEGRATION_TODO.md. |
 | `STRIPE_PUBLISHABLE_KEY` | With Stripe: the matching `pk_live_…`. It's public by design; the embedded card form needs it. |
-| `STRIPE_WEBHOOK_SECRET` | With Stripe: in the Stripe dashboard add a webhook to `https://irishlifeexperience.com/api/stripe/webhook/` for `checkout.session.completed` and `checkout.session.async_payment_succeeded` (bank payments), and paste its `whsec_…` here. |
+| `STRIPE_WEBHOOK_SECRET` | With Stripe: in the Stripe dashboard add a webhook to `https://irishlifeexperience.com/api/stripe/webhook/` for these events: `checkout.session.completed`, `checkout.session.async_payment_succeeded`, `checkout.session.async_payment_failed`, `charge.refunded`, `charge.dispute.created` and `charge.dispute.closed`, and paste its `whsec_…` here. |
+| `PORTAL_CLAMD` | Optional. Address of a ClamAV daemon, e.g. `unix:/run/clamd.scan/clamd.sock` or `10.0.0.5:3310`. When set, every upload is also scanned by ClamAV, and uploads are refused if it can't be reached. See *Virus scanning*. |
+| `PORTAL_STEPUP_MINUTES` | Optional. How long an authenticator check keeps medical and passport records open; default 15. |
+| `PORTAL_AUDIT_DAYS` | Optional. How long the access log is kept; default 730 (two years). |
+| `CONTACT_TO` | Optional. Where the office alerts go (checks in the mail, failed payments, refunds, disputes); default `info@irishlifeexperience.com`. |
 | `PORTAL_CRON_SECRET` | For the daily task (payment reminders and scheduled emails). Generate with `openssl rand -hex 32`. |
 
 **Daily task (payment reminders and scheduled emails).** Add one line to the `ile` user's crontab
@@ -228,6 +283,43 @@ Use the same value as `PORTAL_CRON_SECRET`. Staff set the timing (default: 10, 7
 before each due date) under *Trip → Payment reminder emails*, see upcoming and
 sent reminders on *Payments → Payment reminders*, and can pause one family or send a
 reminder now from the student's page.
+
+## Virus scanning
+
+Every upload is checked after the file-type check and before it is saved. Families see a plain "didn't pass our safety check" message; the reason goes in the Access log (*upload blocked by safety scan*).
+
+- **Built in (always on, nothing to install):** the standard EICAR test file; scripts or PHP hidden inside a photo; and PDFs that carry programs: embedded files, launch actions, multimedia and, except in blank/fillable forms (some legitimately use JavaScript), JavaScript. PDFs are also inspected inside their compressed objects, and names disguised with `#` escapes are decoded first. This catches the common tricks but is **not** a full antivirus: it knows nothing about malware signatures.
+- **ClamAV (optional, recommended if you can run it):** set `PORTAL_CLAMD` and every upload and the applicant spreadsheet are also streamed to ClamAV's daemon (`clamd`) over its standard socket. **If it is configured but unreachable, uploads are refused** rather than accepted unchecked, so monitor it.
+
+**Resource warning:** `clamd` loads its virus signatures into memory, typically 1 GB or more, and this server has 1.7 GB shared by three apps. Don't install it on the same machine unless the server is upsized. Options: (1) upsize the server; (2) run `clamd` on a small separate machine and set `PORTAL_CLAMD=<its private address>:3310`. That protocol is not encrypted, so only do this over a private network or VPN, never the open internet; (3) stay on the built-in checks only. Whatever you pick, the staff who open uploads should keep their computers' own antivirus on.
+
+On a RHEL-style server (this one uses `httpd`), the install is roughly: `dnf install epel-release && dnf install clamd clamav-update`, set `LocalSocket /run/clamd.scan/clamd.sock` in `/etc/clamd.d/scan.conf`, run `freshclam` once, `systemctl enable --now clamd@scan`, make sure the `ile` user can read the socket, then set `PORTAL_CLAMD=unix:/run/clamd.scan/clamd.sock` and restart the app. Test with the EICAR file (any text file holding the standard EICAR string): the upload should be refused.
+
+## Backups and restore
+
+Everything the dashboard holds is in two places: the **MariaDB database** and **`PORTAL_DATA_DIR`** (uploaded files). `scripts/portal-backup.sh` copies both into one encrypted archive, checks that the archive opens, keeps the newest 30, and can copy it to another machine.
+
+1. Create a login file for the read-only backup user (`/etc/ile-portal-backup.my.cnf`, `chmod 600`): `[client]`, `user=ile_portal_backup`, `password=<the backup password>`.
+2. Create a passphrase file (`openssl rand -base64 32 > /etc/ile-portal-backup.pass; chmod 600 …`) and **also save the passphrase in the office password manager**.
+3. Create `/etc/ile-portal-backup.env` (`chmod 600`) with `PORTAL_BACKUP_DIR=/var/backups/ile-portal`, `PORTAL_BACKUP_PASSPHRASE_FILE=/etc/ile-portal-backup.pass`, `PORTAL_DB_DEFAULTS_FILE=/etc/ile-portal-backup.my.cnf`, `PORTAL_DATA_DIR=…` and (strongly recommended) `PORTAL_BACKUP_COPY_TO=<user@another-machine:path/>` so a copy survives losing this server.
+4. Add to root's crontab: `30 7 * * * /var/www/webroot/ile/public_html/scripts/portal-backup.sh >> /var/log/ile-portal-backup.log 2>&1`. Check the log now and then; the script prints `ok <file>` on success and an error otherwise.
+
+An archive can only be read with **both** the backup passphrase and (for the contents) `PORTAL_ENCRYPTION_KEY`. Keep copies of both away from the server.
+
+**Restore (practise this once before the season, into a scratch database):**
+
+```bash
+mkdir restore && openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 -pass file:/etc/ile-portal-backup.pass -in ile-portal-<date>.tar.enc | tar -C restore -xf -
+mariadb -u root -p -e "CREATE DATABASE ile_portal_restore CHARACTER SET utf8mb4"
+mariadb -u root -p ile_portal_restore < restore/database.sql      # the data
+tar -C /var/www/webroot/ile/portal-data -xf restore/files.tar      # the uploaded files
+```
+
+For a real restore, load into `ile_portal` instead (drop and recreate it first) with the app stopped, then start it with the same `PORTAL_ENCRYPTION_KEY`.
+
+## Tests
+
+`npm test` runs the checks for the dashboard's data layer, sign-in codes and links, rate limits, authenticator codes, legacy-file import and Stripe events. They need a local MariaDB where the current user may use a database named `test_ile_portal_ci` (the Homebrew default allows any database starting `test_`). Override with `PORTAL_DB_NAME`, `PORTAL_DB_USER`, `PORTAL_DB_PASSWORD`. For local development with nothing set, the app uses the database `test_ile_portal`.
 
 ## Each year
 

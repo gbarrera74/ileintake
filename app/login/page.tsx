@@ -15,15 +15,15 @@ export const metadata: Metadata = {
 export const viewport: Viewport = appViewport
 export const dynamic = 'force-dynamic'
 
-export default async function LoginPage({ searchParams }: { searchParams: Promise<{ expired?: string; as?: string }> }) {
-  const { expired, as } = await searchParams
+export default async function LoginPage({ searchParams }: { searchParams: Promise<{ expired?: string; as?: string; saved?: string }> }) {
+  const { expired, as, saved } = await searchParams
   // Already signed in? Go straight to the right place.
   if (as !== 'staff' && await sessionEmail('family')) redirect('/portal/')
   if (as === 'staff' && await sessionEmail('staff')) redirect('/staff/')
   return (
     <main className="ilpo ilpo--scene">
       {testMode() && <div className="ilpo-testbar">TEST SITE — sample data only. Nothing here is real or live.</div>}
-      <LoginScene initial={as === 'staff' ? 'staff' : 'family'} expired={!!expired} />
+      <LoginScene initial={as === 'staff' ? 'staff' : 'family'} expired={!!expired} saved={!!saved} />
     </main>
   )
 }

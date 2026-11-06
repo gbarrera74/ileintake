@@ -2,7 +2,8 @@ import { NextRequest, NextResponse } from 'next/server'
 import { portalUrl } from '@/lib/portal/url'
 import { sessionEmail } from '@/lib/portal/session'
 import { update, newId, FORM_CHECKLIST_KEYS } from '@/lib/portal/store'
-import { checkFile, saveForm } from '@/lib/portal/files'
+import { checkFile, saveForm, bodyTooLarge } from '@/lib/portal/files'
+import { audit } from '@/lib/portal/audit'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -11,11 +12,12 @@ export const dynamic = 'force-dynamic'
 export async function POST(req: NextRequest) {
   const email = await sessionEmail('staff')
   if (!email) return NextResponse.redirect(portalUrl('/login/?as=staff', req.url), 303)
+  if (bodyTooLarge(req)) return NextResponse.json({ error: 'That file is larger than 10 MB.' }, { status: 413 })
   const fd = await req.formData()
   const back = (q: string) => NextResponse.redirect(portalUrl(`/staff/trip/?${q}#forms`, req.url), 303)
   const title = String(fd.get('title') ?? '').trim()
   if (!title) return back('formErr=' + encodeURIComponent('Please give the form a title.'))
-  const checked = await checkFile(fd.get('file') as File | null)
+  const checked = await checkFile(fd.get('file') as File | null, { kind: 'form', by: email, target: 'blank form' })
   if (typeof checked === 'string') return back('formErr=' + encodeURIComponent(checked))
   const id = newId()
   await saveForm(id, checked.buf)
@@ -29,5 +31,6 @@ export async function POST(req: NextRequest) {
       ...(String(fd.get('returnBy')).startsWith('mail') ? { returnBy: 'mail' as const, notarize: fd.get('returnBy') === 'mail-notarized' } : {}),
     })
   })
+  await audit(email, 'added blank form', title, checked.fileName)
   return back('formOk=1')
 }

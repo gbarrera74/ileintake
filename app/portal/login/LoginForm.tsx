@@ -1,7 +1,7 @@
 'use client'
 
 import { useActionState, useState } from 'react'
-import { requestCode, verifyCode, staffSignIn, requestStaffPasswordLink, type CodeState, type LoginState, type PasswordLinkState } from '@/lib/portal/actions'
+import { requestCode, verifyCode, staffSignIn, staffVerifyMfa, staffFinishSignIn, requestStaffPasswordLink, type CodeState, type LoginState, type PasswordLinkState } from '@/lib/portal/actions'
 import Clover from '@/components/Clover'
 
 // The one sign-in form behind the site's Login button. Families enter their email
@@ -65,8 +65,60 @@ function FamilyForm() {
   )
 }
 
+// Step 2 of staff sign-in: the authenticator app. The first time, it also shows the QR code and recovery codes.
+function MfaStep({ state, onCancel }: { state: LoginState; onCancel: () => void }) {
+  const [checked, verify, verifying] = useActionState<LoginState, FormData>(staffVerifyMfa, { status: 'idle' })
+  // Each answer from the server replaces the last: show the newest, falling back to the one that brought us here.
+  const now = checked.status === 'idle' ? state : checked
+  const [finished, finish, finishing] = useActionState<LoginState, FormData>(staffFinishSignIn, { status: 'idle' })
+
+  if (now.status === 'recovery') {
+    return (
+      <div className="ilpo-login-form">
+        <p className="ilpo-success" role="status">Your authenticator is set up.</p>
+        <p className="ilpo-staffnote"><strong>Save these recovery codes</strong> somewhere safe, like your password manager. Each works once if you lose your phone. They won&apos;t be shown again.</p>
+        <ul className="ilpo-recovery">{now.codes?.map((c) => <li key={c}><code>{c}</code></li>)}</ul>
+        <form action={finish} className="ilpo-login-form">
+          <input type="hidden" name="mfa" value={now.mfa} />
+          <button type="submit" className="ile-btn ile-btn--primary" disabled={finishing} aria-busy={finishing}>{finishing ? 'Opening…' : 'I’ve saved them — open the dashboard'}</button>
+          {finished.status === 'error' && <p className="ilm-form-error" role="alert">{finished.message}</p>}
+        </form>
+      </div>
+    )
+  }
+  if (now.status === 'error' || !now.mfa) {
+    return (
+      <div className="ilpo-login-form">
+        <p className="ilm-form-error" role="alert">{now.message ?? 'That sign-in timed out. Please sign in again.'}</p>
+        <button type="button" className="ilpo-linkbtn ilpo-back" onClick={onCancel}>← Back to staff sign-in</button>
+      </div>
+    )
+  }
+  return (
+    <form action={verify} className="ilpo-login-form">
+      <input type="hidden" name="mfa" value={now.mfa} />
+      {now.status === 'enroll' ? (
+        <>
+          <p className="ilpo-staffnote">Staff sign-in needs a second step. Scan this with an authenticator app (Google Authenticator, Microsoft Authenticator, 1Password…), then type the 6-digit code it shows.</p>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          {now.qr && <img src={now.qr} alt="QR code for your authenticator app" width={220} height={220} className="ilpo-qr" />}
+          <p className="ilpo-small">Can&apos;t scan? Enter this key instead: <code>{now.secret}</code></p>
+        </>
+      ) : (
+        <p className="ilpo-staffnote">Open your authenticator app and enter the 6-digit code for ILE.</p>
+      )}
+      <label htmlFor="ilpo-mfa">{now.status === 'enroll' ? '6-digit code' : '6-digit code (or a recovery code)'}</label>
+      <input id="ilpo-mfa" name="code" className="ilm-input ilpo-code-input" required inputMode="text" autoComplete="one-time-code" maxLength={12} autoFocus />
+      <button type="submit" className="ile-btn ile-btn--primary" disabled={verifying} aria-busy={verifying}>{verifying ? 'Checking…' : now.status === 'enroll' ? 'Finish setup and sign in' : 'Sign in'}</button>
+      {now.message && <p className="ilm-form-error" role="alert">{now.message}</p>}
+      <button type="button" className="ilpo-linkbtn ilpo-back" onClick={onCancel}>← Start over</button>
+    </form>
+  )
+}
+
 function StaffForm({ onBack }: { onBack: () => void }) {
   const [signedIn, signIn, signingIn] = useActionState<LoginState, FormData>(staffSignIn, { status: 'idle' })
+  const [restart, setRestart] = useState(0)
   const [link, askLink, asking] = useActionState<PasswordLinkState, FormData>(requestStaffPasswordLink, { status: 'idle' })
   const [setting, setSetting] = useState(false)
 
@@ -91,8 +143,12 @@ function StaffForm({ onBack }: { onBack: () => void }) {
     )
   }
 
+  if ((signedIn.status === 'mfa' || signedIn.status === 'enroll') && restart === 0) {
+    return <MfaStep state={signedIn} onCancel={() => setRestart(1)} />
+  }
+
   return (
-    <form action={signIn} className="ilpo-login-form">
+    <form action={(fd) => { setRestart(0); signIn(fd) }} className="ilpo-login-form">
       <label htmlFor="ilpo-email">Staff email</label>
       <input id="ilpo-email" name="email" type="email" className="ilm-input" required autoComplete="username" placeholder="you@irishlifeexperience.com" />
       <label htmlFor="ilpo-password">Password</label>

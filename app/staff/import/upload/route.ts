@@ -4,6 +4,9 @@ import { sessionEmail } from '@/lib/portal/session'
 import { read, update, newId } from '@/lib/portal/store'
 import { readSpreadsheet } from '@/lib/portal/xlsx'
 import { importWorkbook } from '@/lib/portal/importer'
+import { bodyTooLarge } from '@/lib/portal/files'
+import { scanOther } from '@/lib/portal/scan'
+import { audit } from '@/lib/portal/audit'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -15,14 +18,23 @@ export async function POST(req: NextRequest) {
   const email = await sessionEmail('staff')
   if (!email) return NextResponse.redirect(portalUrl('/login/?as=staff', req.url), 303)
   const back = (q = '') => NextResponse.redirect(portalUrl(`/staff/import/${q}`, req.url), 303)
+  if (bodyTooLarge(req, MAX)) return back('?err=' + encodeURIComponent('That file is larger than 10 MB.'))
   const fd = await req.formData()
   const file = fd.get('file') as File | null
   if (!file || !file.size) return back('?err=' + encodeURIComponent('Please choose a spreadsheet.'))
   if (file.size > MAX) return back('?err=' + encodeURIComponent('That file is larger than 10 MB.'))
 
+  const bytes = Buffer.from(await file.arrayBuffer())
+  const verdict = await scanOther(bytes)
+  if (!verdict.ok) {
+    await audit(email, 'upload blocked by safety scan', 'applicant spreadsheet', `${file.name}: ${verdict.threat}`)
+    return back('?err=' + encodeURIComponent(verdict.message))
+  }
+  await audit(email, 'uploaded applicant spreadsheet', undefined, file.name)
+
   let parsed
   try {
-    const sheets = readSpreadsheet(Buffer.from(await file.arrayBuffer()))
+    const sheets = readSpreadsheet(bytes)
     const price = Math.round(parseFloat(String(fd.get('price') ?? '6550').replace(/[$,\s]/g, '')) * 100) || 655000
     parsed = importWorkbook(sheets, {
       status: fd.get('status') === 'accepted' ? 'accepted' : 'applicant',

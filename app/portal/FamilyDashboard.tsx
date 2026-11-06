@@ -2,7 +2,7 @@ import Link from 'next/link'
 import { isGuardian, paidTotal, balance, scheduleStatus, daysUntil, isoToday, money, checksOnTheWay } from '@/lib/portal/store'
 import { stripeEnabled, publishableKey } from '@/lib/portal/stripe'
 import PayOnline from './PayOnline'
-import { signOut } from '@/lib/portal/actions'
+import { signOut, signOutEverywhere } from '@/lib/portal/actions'
 import { parts } from '@/lib/program'
 import type { Enrollment, Trip } from '@/lib/portal/types'
 
@@ -244,6 +244,7 @@ export function Topbar({ email }: { email: string }) {
       <span>Signed in as <strong>{email}</strong></span>
       <div className="ilpo-top-actions">
         <form action={signOut}><button type="submit" className="ile-btn ile-btn--ghost ile-btn--sm">Sign out</button></form>
+        <form action={signOutEverywhere}><button type="submit" className="ilpo-linkbtn" title="Ends your sign-in on every phone and computer">Sign out everywhere</button></form>
       </div>
     </div>
   )

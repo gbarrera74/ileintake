@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { sessionEmail } from '@/lib/portal/session'
+import { sessionEmail, stepUpOk, stepUpHref } from '@/lib/portal/session'
+import { portalUrl } from '@/lib/portal/url'
 import { read, isoToday, statusOf } from '@/lib/portal/store'
 import { studentRow } from '@/lib/portal/overview'
 import { audit } from '@/lib/portal/audit'
@@ -17,10 +18,15 @@ const csv = (rows: (string | number | undefined)[][]) =>
 
 // Staff-only spreadsheet downloads: students (money + status), payments, and the
 // travel roster (emergency contacts and medical alerts for staff on the trip).
-export async function GET(_req: NextRequest, { params }: { params: Promise<{ kind: string }> }) {
+export async function GET(req: NextRequest, { params }: { params: Promise<{ kind: string }> }) {
   const email = await sessionEmail('staff')
   if (!email) return new NextResponse('Not found', { status: 404 })
   const { kind } = await params
+  // The travel roster and the applicant spreadsheet carry medical details and passport names.
+  if ((kind === 'roster' || kind === 'tracker') && !(await stepUpOk())) {
+    await audit(email, 'export held back: authenticator check needed', undefined, kind)
+    return NextResponse.redirect(portalUrl(stepUpHref(req.nextUrl.pathname), req.url), 303)
+  }
   const data = await read()
   const trip = data.trips[0]
   const rows = data.enrollments.map((e) => studentRow(e, data.trips.find((t) => t.id === e.tripId) ?? trip)).sort((a, b) => a.sortName.localeCompare(b.sortName))

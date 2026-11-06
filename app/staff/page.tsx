@@ -4,6 +4,7 @@ import { read, money, isoToday, daysUntil } from '@/lib/portal/store'
 import { requireStaff } from '@/lib/portal/session'
 import { createEnrollment, loadSampleFamilies, clearAllStudents } from '@/lib/portal/actions'
 import { testMode } from '@/lib/portal/testmode'
+import { openAlerts } from '@/lib/portal/stripe'
 import { studentRow, applyFilter, FILTERS, type FilterKey } from '@/lib/portal/overview'
 import { parts } from '@/lib/program'
 import StaffNav from './StaffNav'
@@ -50,6 +51,12 @@ export default async function AdminHome({ searchParams }: { searchParams: Promis
           <a href="/staff/export/roster/" className="ile-btn ile-btn--ghost ile-btn--sm">Download travel roster (CSV)</a>
         </div>
       </header>
+
+      {data.enrollments.filter((e) => openAlerts(e).length > 0).map((e) => (
+        <div key={e.id} className="ilpo-alert" role="alert">
+          <Link href={`/staff/students/${e.id}/`}><strong>{e.student.firstName} {e.student.lastName}</strong></Link>: {openAlerts(e).length} payment {openAlerts(e).length === 1 ? 'alert needs' : 'alerts need'} a look (failed bank payment, refund or dispute).
+        </div>
+      ))}
 
       <div className="ilad-stats">
         <div><span>Collected</span><strong>{money(collected)}</strong><em>{totalPrice ? Math.round((collected / totalPrice) * 100) : 0}% of {money(totalPrice)}</em></div>

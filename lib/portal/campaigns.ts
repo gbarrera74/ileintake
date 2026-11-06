@@ -15,7 +15,7 @@ import type { Campaign, CampaignAudience, CampaignTrigger, Enrollment, Trip } fr
 // CATCH_UP_DAYS; older ones are never blasted out late.
 
 const CATCH_UP_DAYS = 3
-const LINK_MINUTES = 7 * 24 * 60
+const LINK_MINUTES = 3 * 24 * 60
 
 export const AUDIENCES: { value: CampaignAudience; label: string }[] = [
   { value: 'all', label: 'All accepted families' },
@@ -111,7 +111,7 @@ export function render(c: Campaign, e: Enrollment, trip: Trip, to: { name: strin
   const fill = (s: string) => s.replace(/\{\{\s*\w+\s*\}\}/g, (m) => fields[m.replace(/\s/g, '')] ?? m)
   const subject = fill(c.subject)
   const body = fill(c.body)
-  const text = `${body}\n\nOpen ${e.student.firstName}'s dashboard: ${link}\n(The link signs you in and works once within 7 days. After that, sign in at portal.irishlifeexperience.com.)\n\nQuestions? Reply to this email or call 855-IRISH-LIFE.`
+  const text = `${body}\n\nOpen ${e.student.firstName}'s dashboard: ${link}\n(The link signs you in and works once within 3 days. After that, sign in at portal.irishlifeexperience.com.)\n\nQuestions? Reply to this email or call 855-IRISH-LIFE.`
   const paras = body.split(/\n{2,}/).map((p) => `<p style="margin:0 0 12px;font-size:15px;line-height:1.6;color:#1f2a22;">${esc(p).replace(/\n/g, '<br>')}</p>`).join('')
   const html = `<!doctype html><html><body style="margin:0;padding:0;background:#eef2ec;">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#eef2ec;padding:24px 12px;"><tr><td align="center">
@@ -119,7 +119,7 @@ export function render(c: Campaign, e: Enrollment, trip: Trip, to: { name: strin
   <tr><td style="background:#16401F;padding:20px 28px;"><div style="color:#F3C820;font-size:12px;letter-spacing:3px;font-weight:700;">IRISH LIFE EXPERIENCE</div><div style="color:#fff;font-size:21px;font-weight:700;margin-top:6px;">${esc(subject)}</div></td></tr>
   <tr><td style="padding:26px 28px 8px;">${paras}
     <div style="margin:18px 0 8px;"><a href="${esc(link)}" style="display:inline-block;background:#F3C820;color:#16401F;font-weight:700;font-size:16px;text-decoration:none;padding:13px 24px;border-radius:999px;">Open ${esc(to.isStudent ? 'your' : `${e.student.firstName}’s`)} dashboard</a></div>
-    <p style="margin:0 0 22px;font-size:12.5px;color:#5b675e;">The button signs you in and works once within 7 days. Questions? Reply to this email or call 855-IRISH-LIFE.</p>
+    <p style="margin:0 0 22px;font-size:12.5px;color:#5b675e;">The button signs you in and works once within 3 days. Questions? Reply to this email or call 855-IRISH-LIFE.</p>
   </td></tr>
 </table></td></tr></table></body></html>`
   return { subject, text, html }

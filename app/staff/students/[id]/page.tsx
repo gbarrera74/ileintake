@@ -1,12 +1,13 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { read, paidTotal, balance, money, scheduleStatus, statusOf, ageAt, checksOnTheWay } from '@/lib/portal/store'
-import { requireStaff } from '@/lib/portal/session'
+import { read, paidTotal, balance, money, scheduleStatus, statusOf, ageAt, checksOnTheWay, isSensitiveUpload } from '@/lib/portal/store'
+import { requireStaff, stepUpOk, stepUpHref, STEPUP_MINUTES } from '@/lib/portal/session'
 import { audit } from '@/lib/portal/audit'
 import StaffNav from '../../StaffNav'
-import { saveEnrollment, addPayment, deletePayment, deleteEnrollment, staffDeleteUpload, sendWelcomeEmail, setStatus, setOriginalReceived, setRemindersPaused, remindNow, receiveCheck, dismissCheck } from '@/lib/portal/actions'
+import { resolvePaymentAlert, saveEnrollment, addPayment, deletePayment, deleteEnrollment, staffDeleteUpload, sendWelcomeEmail, setStatus, setOriginalReceived, setRemindersPaused, remindNow, receiveCheck, dismissCheck } from '@/lib/portal/actions'
 import { testMode } from '@/lib/portal/testmode'
+import { openAlerts } from '@/lib/portal/stripe'
 
 export const metadata: Metadata = { title: 'Manage student' }
 
@@ -19,7 +20,11 @@ export default async function ManageEnrollment({ params, searchParams }: { param
   const data = await read()
   const e = data.enrollments.find((x) => x.id === id)
   if (!e) notFound()
-  await audit(staff, 'opened student record', `${e.student.firstName} ${e.student.lastName}`)
+  const who = `${e.student.firstName} ${e.student.lastName}`
+  const verified = await stepUpOk()
+  const here = stepUpHref(`/staff/students/${e.id}/`)
+  await audit(staff, 'opened student record', who)
+  if (verified && e.medical) await audit(staff, 'viewed medical & passport details', who)
   const trip = data.trips.find((t) => t.id === e.tripId) ?? data.trips[0]
   const uploads = e.uploads ?? []
   const photo = uploads.filter((u) => u.kind === 'photo').at(-1)
@@ -52,6 +57,12 @@ export default async function ManageEnrollment({ params, searchParams }: { param
         <Link href={`/staff/students/${e.id}/preview/`} className="ile-btn ile-btn--ghost ile-btn--sm">View as family</Link>
       </div>
       <h1 className="ilpo-h1">{e.student.firstName} {e.student.lastName}</h1>
+      {openAlerts(e).map((a) => (
+        <div key={a.id} className="ilpo-alert" role="alert">
+          <strong>{a.kind === 'failed' ? 'Bank payment failed' : a.kind === 'refund' ? 'Refund' : 'Card dispute'} · {when(a.at)}</strong> {a.note}
+          <form action={resolvePaymentAlert} style={{ marginTop: 8 }}><input type="hidden" name="id" value={e.id} /><input type="hidden" name="alertId" value={a.id} /><button type="submit" className="ile-btn ile-btn--ghost ile-btn--sm">Mark handled</button></form>
+        </div>
+      ))}
       {saved && <div className="ilpo-success">Saved — the family dashboard is updated.</div>}
       {welcome && WELCOME[welcome] && <div className={welcome === 'error' || welcome === 'none' ? 'ilpo-alert' : 'ilpo-success'} role="status">{WELCOME[welcome]}</div>}
       {status && <div className="ilpo-success" role="status">{status === 'withdrawn' ? 'Marked as withdrawn. The family can no longer sign in; their records are kept.' : status === 'accepted-new' ? `${e.student.firstName} is accepted. The family can now sign in.` : 'Restored to accepted. The family can sign in again.'}</div>}
@@ -261,7 +272,9 @@ export default async function ManageEnrollment({ params, searchParams }: { param
 
           <div className="ilpo-card">
             <h2>Medical &amp; emergency</h2>
-            {m ? (
+            {!verified ? (
+              <p className="ilpo-muted">Medical details and passport information are locked. <Link href={here}>Confirm with your authenticator</Link> to open them for {STEPUP_MINUTES} minutes.</p>
+            ) : m ? (
               <dl className="ilpo-dl">
                 <dt>Allergies</dt><dd>{m.allergies || '—'}</dd>
                 <dt>Medications</dt><dd className="ilpo-pre">{m.medications || '—'}</dd>
@@ -275,7 +288,7 @@ export default async function ManageEnrollment({ params, searchParams }: { param
                 {m.otherNotes && <><dt>Other</dt><dd>{m.otherNotes}</dd></>}
               </dl>
             ) : <p className="ilpo-muted">The family hasn&apos;t filled this in yet.</p>}
-            {m && <p className="ilpo-small">Updated {m.updatedAt.slice(0, 10)} by {m.updatedBy}</p>}
+            {verified && m && <p className="ilpo-small">Updated {m.updatedAt.slice(0, 10)} by {m.updatedBy}</p>}
           </div>
 
           {mailForms.length > 0 && (
@@ -317,7 +330,7 @@ export default async function ManageEnrollment({ params, searchParams }: { param
                   {[...uploads].reverse().map((u) => (
                     <tr key={u.id}>
                       <td><strong>{label(u)}</strong></td>
-                      <td><a href={`/portal/file/${u.id}/`} target="_blank" rel="noopener noreferrer">{u.fileName}</a></td>
+                      <td>{isSensitiveUpload(u, trip) && !verified ? <Link href={here}>🔒 Confirm to open</Link> : <a href={`/portal/file/${u.id}/`} target="_blank" rel="noopener noreferrer">{u.fileName}</a>}</td>
                       <td>{u.uploadedAt.slice(0, 10)}</td>
                       <td><form action={staffDeleteUpload}><input type="hidden" name="id" value={e.id} /><input type="hidden" name="uploadId" value={u.id} /><button type="submit" className="ilpo-linkbtn">Remove</button></form></td>
                     </tr>

@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { portalUrl } from '@/lib/portal/url'
 import { sessionEmail, isFamilyOf } from '@/lib/portal/session'
 import { read, update, newId, syncContracts } from '@/lib/portal/store'
-import { checkFile, saveUpload } from '@/lib/portal/files'
+import { checkFile, saveUpload, bodyTooLarge, overQuota } from '@/lib/portal/files'
 import type { UploadKind } from '@/lib/portal/types'
 import { audit } from '@/lib/portal/audit'
 
@@ -17,6 +17,7 @@ export async function POST(req: NextRequest) {
   const email = await sessionEmail('family')
   if (!email) return NextResponse.redirect(portalUrl('/login/', req.url), 303)
 
+  if (bodyTooLarge(req)) return NextResponse.json({ error: 'That file is larger than 10 MB. Please upload a smaller photo or PDF.' }, { status: 413 })
   const fd = await req.formData()
   const enrollmentId = String(fd.get('enrollmentId') ?? '')
   const kind = String(fd.get('kind') ?? '') as UploadKind
@@ -30,12 +31,17 @@ export async function POST(req: NextRequest) {
 
   const data = await read()
   const e = data.enrollments.find((x) => x.id === enrollmentId)
-  if (!e || !isFamilyOf(email, e) || !KINDS.includes(kind)) return back('Something went wrong. Please try again.')
+  if (!e || !isFamilyOf(email, e) || !KINDS.includes(kind)) {
+    await audit(email, 'upload refused', e ? `${e.student.firstName} ${e.student.lastName}` : enrollmentId, !e || !isFamilyOf(email, e) ? 'not this family’s student' : 'unknown kind of document')
+    return back('Something went wrong. Please try again.')
+  }
   const trip = data.trips.find((t) => t.id === e.tripId) ?? data.trips[0]
   if (kind === 'form' && !trip.forms.some((f) => f.id === formId && f.returnBy !== 'mail')) return back('That form is no longer listed.')
 
-  const checked = await checkFile(fd.get('file') as File | null, kind === 'photo')
+  const checked = await checkFile(fd.get('file') as File | null, { imagesOnly: kind === 'photo', kind, by: email, target: `${e.student.firstName} ${e.student.lastName}` })
   if (typeof checked === 'string') return back(checked)
+  const full = overQuota(e.uploads ?? [], checked.size)
+  if (full) return back(full)
 
   const id = newId()
   await saveUpload(e.id, id, checked.buf)

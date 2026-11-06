@@ -74,7 +74,7 @@ export function buildWelcome(e: Enrollment, trip: Trip, to: WelcomeFor, link: st
   ].join(' ')
   // Upcoming dates only, minus application deadlines (meaningless to a family that's already accepted).
   const dates = trip.importantDates.filter((d) => d.date >= new Date().toISOString().slice(0, 10) && !/application/i.test(d.label))
-  const signInNote = `This button signs you straight in and works once within 7 days. After that, sign in any time at portal.irishlifeexperience.com with ${to.email}.`
+  const signInNote = `This button signs you straight in and works once within 3 days. After that, sign in any time at portal.irishlifeexperience.com with ${to.email}.`
 
   // ── Plain text ──
   const text = [

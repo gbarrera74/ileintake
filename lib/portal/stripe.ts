@@ -1,6 +1,10 @@
 import 'server-only'
 import { createHmac, timingSafeEqual } from 'crypto'
 import { update, newId } from './store'
+import { audit } from './audit'
+import { sendEmail } from './email'
+import { testMode } from './testmode'
+import type { Enrollment, PaymentAlert } from './types'
 
 // Online card payments through Stripe Checkout's embedded form (configured in
 // Checkout Studio), called over its REST API (no SDK). The form itself renders
@@ -109,9 +113,9 @@ export async function recordCheckoutSession(sessionId: string): Promise<'recorde
   const type = (s.payment_intent?.payment_method?.type as string | undefined) ?? 'card'
   const via = METHOD_NOTE[type] ?? type.replace(/_/g, ' ')
   const usd = (c: number) => (c / 100).toLocaleString('en-US', { style: 'currency', currency: 'USD' })
-  await update((d) => {
+  const recorded = await update((d) => {
     const e = d.enrollments.find((x) => x.id === enrollmentId)
-    if (!e || e.payments.some((p) => p.stripeSessionId === s.id)) return false
+    if (!e || e.payments.some((p) => p.stripeSessionId === s.id)) return null
     e.payments.push({
       id: newId(),
       date: new Date((s.created as number) * 1000).toISOString().slice(0, 10),
@@ -120,9 +124,11 @@ export async function recordCheckoutSession(sessionId: string): Promise<'recorde
       note: `Paid online (${via})${fee ? ` + ${usd(fee)} card fee` : ''}`,
       fee: fee || undefined,
       stripeSessionId: s.id,
+      stripePaymentIntent: (s.payment_intent?.id as string | undefined) ?? (typeof s.payment_intent === 'string' ? s.payment_intent : undefined),
     })
-    return true
+    return `${e.student.firstName} ${e.student.lastName}`
   })
+  if (recorded) await audit('stripe', 'recorded online payment', recorded, `${usd(base)} by ${via}${fee ? ` + ${usd(fee)} card fee` : ''}`)
   return 'recorded'
 }
 
@@ -141,3 +147,110 @@ export function verifyWebhook(payload: string, header: string | null): boolean {
     return got.length === want.length && timingSafeEqual(got, want)
   })
 }
+
+// ── Everything else Stripe tells us about: failed bank payments, refunds, disputes ──
+//
+// A payment that comes back to the family must not stay on the ledger as money received.
+// Refunds and lost disputes are recorded as negative payments (so the balance owing goes back up),
+// and every one of these also raises an alert for staff on the student's page and the dashboard.
+
+type StripeEvent = { id: string; type: string; data: { object: Record<string, any> } } // eslint-disable-line @typescript-eslint/no-explicit-any
+
+const usd = (c: number) => (c / 100).toLocaleString('en-US', { style: 'currency', currency: 'USD' })
+
+/** Which student a payment intent belongs to (set when the Checkout Session was made). */
+async function enrollmentIdFor(paymentIntent: unknown): Promise<string | undefined> {
+  const id = typeof paymentIntent === 'string' ? paymentIntent : (paymentIntent as { id?: string } | null)?.id
+  if (!id) return undefined
+  const pi = await stripe(`payment_intents/${encodeURIComponent(id)}`)
+  return pi.metadata?.enrollmentId as string | undefined
+}
+
+async function notifyOffice(subject: string, lines: string[]) {
+  if (testMode()) return
+  const to = (process.env.CONTACT_TO || 'info@irishlifeexperience.com').split(',')[0].trim()
+  try { await sendEmail({ to, subject, text: lines.join('\n') }) } catch (e) { console.error('[stripe] office email failed', (e as Error).message) }
+}
+
+/**
+ * Notes the event on the student: an alert for staff and, for money that went back, a negative payment.
+ * `give` is how much of the Stripe amount to take off the ledger (the card fee never counted toward the balance).
+ * Safe to call twice for the same event.
+ */
+async function recordReturn(enrollmentId: string, alert: PaymentAlert, ledger?: { id: string; stripeRefundId: string; paymentIntent?: string; stripeAmount: number }) {
+  let who = ''
+  const fresh = await update((d) => {
+    const e = d.enrollments.find((x) => x.id === enrollmentId)
+    if (!e) return false
+    who = `${e.student.firstName} ${e.student.lastName}`
+    if ((e.paymentAlerts ?? []).some((a) => a.id === alert.id)) return false
+    ;(e.paymentAlerts ??= []).push(alert)
+    if (ledger && !e.payments.some((p) => p.stripeRefundId === ledger.stripeRefundId)) {
+      // Take back the same share of the refund that the original payment put on the ledger.
+      const original = e.payments.find((p) => ledger.paymentIntent && p.stripePaymentIntent === ledger.paymentIntent)
+      const share = original ? original.amount / (original.amount + (original.fee ?? 0)) : 1
+      const amount = Math.round(ledger.stripeAmount * share)
+      e.payments.push({ id: newId(), date: new Date().toISOString().slice(0, 10), amount: -amount, method: original?.method ?? 'other', note: alert.note, stripeRefundId: ledger.stripeRefundId })
+      alert.note += original ? '' : ' Could not match the original payment, so the full amount was taken off the ledger; please check it.'
+    }
+    return true
+  })
+  if (!fresh) return
+  await audit('stripe', `payment ${alert.kind}`, who, alert.note)
+  await notifyOffice(`Payment ${alert.kind}: ${who}`, [alert.note, '', 'Review it in the staff dashboard under the student, then mark it handled.'])
+}
+
+export async function handleStripeEvent(ev: StripeEvent): Promise<void> {
+  const o = ev.data.object
+  switch (ev.type) {
+    case 'checkout.session.completed':
+    case 'checkout.session.async_payment_succeeded':
+      await recordCheckoutSession(o.id)
+      return
+
+    case 'checkout.session.async_payment_failed': {
+      const enrollmentId = o.metadata?.enrollmentId as string | undefined
+      if (!enrollmentId) return
+      const base = Number(o.metadata?.baseAmount) || (o.amount_total as number) || 0
+      await recordReturn(enrollmentId, { id: ev.id, kind: 'failed', at: new Date().toISOString(), amount: base, note: `A bank payment of ${usd(base)} did not go through. It was not added to the balance; the family may need to try again.` })
+      return
+    }
+
+    case 'charge.refunded': {
+      const enrollmentId = await enrollmentIdFor(o.payment_intent)
+      if (!enrollmentId) return
+      const list = await stripe(`refunds?charge=${encodeURIComponent(o.id)}&limit=100`)
+      for (const r of list.data as { id: string; amount: number; status: string }[]) {
+        if (r.status !== 'succeeded') continue
+        await recordReturn(enrollmentId, { id: r.id, kind: 'refund', at: new Date().toISOString(), amount: r.amount, note: `${usd(r.amount)} was refunded through Stripe and taken off the ledger.` },
+          { id: r.id, stripeRefundId: r.id, paymentIntent: typeof o.payment_intent === 'string' ? o.payment_intent : undefined, stripeAmount: r.amount })
+      }
+      return
+    }
+
+    case 'charge.dispute.created': {
+      const enrollmentId = await enrollmentIdFor(o.payment_intent)
+      if (!enrollmentId) return
+      await recordReturn(enrollmentId, { id: o.id, kind: 'dispute', at: new Date().toISOString(), amount: o.amount, note: `The card holder disputed ${usd(o.amount)} (${String(o.reason ?? 'no reason given').replace(/_/g, ' ')}). The money is on hold with Stripe; respond in the Stripe dashboard before the deadline.` })
+      return
+    }
+
+    case 'charge.dispute.closed': {
+      const enrollmentId = await enrollmentIdFor(o.payment_intent)
+      if (!enrollmentId) return
+      if (o.status === 'lost') {
+        await recordReturn(enrollmentId, { id: `${o.id}:lost`, kind: 'dispute', at: new Date().toISOString(), amount: o.amount, note: `The dispute for ${usd(o.amount)} was lost, so the money went back to the card holder and was taken off the ledger.` },
+          { id: `${o.id}:lost`, stripeRefundId: `${o.id}:lost`, paymentIntent: typeof o.payment_intent === 'string' ? o.payment_intent : undefined, stripeAmount: o.amount })
+      } else {
+        await update((d) => {
+          const a = d.enrollments.find((x) => x.id === enrollmentId)?.paymentAlerts?.find((x) => x.id === o.id)
+          if (a && !a.resolvedAt) { a.resolvedAt = new Date().toISOString(); a.resolvedBy = `Stripe (dispute ${String(o.status)})` }
+        })
+      }
+      return
+    }
+  }
+}
+
+/** Staff have looked at an alert. */
+export const openAlerts = (e: Enrollment) => (e.paymentAlerts ?? []).filter((a) => !a.resolvedAt)

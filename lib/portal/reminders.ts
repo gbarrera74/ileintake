@@ -17,7 +17,7 @@ import type { Enrollment, Trip } from './types'
 export const DEFAULT_REMINDERS = { enabled: true, daysBefore: [10, 7, 3] }
 export const reminderSettings = (t: Trip) => t.reminders ?? DEFAULT_REMINDERS
 
-const LINK_MINUTES = 7 * 24 * 60
+const LINK_MINUTES = 3 * 24 * 60
 const longDate = (iso: string) => { const p = parts(iso); return `${p.weekday}, ${p.month} ${p.day}` }
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 
@@ -59,7 +59,7 @@ export function buildReminder(r: { e: Enrollment; label: string; due: string; re
   const card = stripeEnabled() ? `Pay from your dashboard with Klarna, Affirm or your U.S. bank account (no fee), or by credit or debit card (${money(r.remaining)} plus a 3% card processing fee of ${money(cardFee(r.remaining))}).` : ''
   const check = `Or mail a check payable to "Irish Life Experience"${address ? ` to ${address.split('\n').map((l) => l.trim()).filter(Boolean).join(', ')}` : ' (call 855-IRISH-LIFE for our mailing address)'}; checks have no fee.`
   const done = "Already sent it? Thank you, and please ignore this email; checks can take a few days to reach us."
-  const text = [hello, '', intro, '', card, check, '', `Open ${name}'s dashboard: ${link}`, '(The link signs you in and works once within 7 days. After that, sign in at portal.irishlifeexperience.com.)', '', done, '', 'Questions? Reply to this email or call 855-IRISH-LIFE.', '', '— The ILE Team'].filter((l, i, a) => l || a[i - 1]).join('\n')
+  const text = [hello, '', intro, '', card, check, '', `Open ${name}'s dashboard: ${link}`, '(The link signs you in and works once within 3 days. After that, sign in at portal.irishlifeexperience.com.)', '', done, '', 'Questions? Reply to this email or call 855-IRISH-LIFE.', '', '— The ILE Team'].filter((l, i, a) => l || a[i - 1]).join('\n')
   const p = (t: string, st = '') => `<p style="margin:0 0 12px;font-size:15px;line-height:1.6;color:#1f2a22;${st}">${t}</p>`
   const html = `<!doctype html><html><body style="margin:0;padding:0;background:#eef2ec;">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#eef2ec;padding:24px 12px;"><tr><td align="center">
@@ -70,7 +70,7 @@ export function buildReminder(r: { e: Enrollment; label: string; due: string; re
     ${p(esc(hello))}${p(esc(intro))}
     ${card ? p(esc(card), 'font-size:14px;') : ''}${p(esc(check), 'font-size:14px;')}
     <div style="margin:20px 0 8px;"><a href="${esc(link)}" style="display:inline-block;background:#F3C820;color:#16401F;font-weight:700;font-size:16px;text-decoration:none;padding:13px 24px;border-radius:999px;">Open ${esc(name)}’s dashboard</a></div>
-    ${p('The button signs you in and works once within 7 days. After that, sign in at portal.irishlifeexperience.com.', 'font-size:12.5px;color:#5b675e;')}
+    ${p('The button signs you in and works once within 3 days. After that, sign in at portal.irishlifeexperience.com.', 'font-size:12.5px;color:#5b675e;')}
     ${p(esc(done), 'font-size:14px;color:#5b675e;margin-top:18px;')}
     ${p('Questions? Reply to this email or call <strong>855-IRISH-LIFE</strong>.')}${p('— The ILE Team', 'margin-bottom:24px;')}
   </td></tr>

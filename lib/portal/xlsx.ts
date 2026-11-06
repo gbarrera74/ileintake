@@ -30,7 +30,8 @@ function unzip(buf: Buffer): Map<string, Buffer> {
     if (!/^(xl\/|\[Content_Types\])/.test(name)) continue
     const start = local + 30 + buf.readUInt16LE(local + 26) + buf.readUInt16LE(local + 28)
     const data = buf.subarray(start, start + size)
-    files.set(name, method === 8 ? inflateRawSync(data) : Buffer.from(data))
+    // A spreadsheet that inflates past 50 MB is not an applicant list.
+    files.set(name, method === 8 ? inflateRawSync(data, { maxOutputLength: 50 * 1024 * 1024 }) : Buffer.from(data))
   }
   return files
 }

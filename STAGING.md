@@ -11,7 +11,7 @@ process, port, settings and data**. It never touches the live site or live data.
 | Folder | `/var/www/webroot/ile/public_html` | `/var/www/webroot/ile-test/public_html` |
 | pm2 app | `ile` on 127.0.0.1:3002 | `ile-test` on 127.0.0.1:3003 |
 | Branch | `main` | `portal` |
-| Dashboard data | `PORTAL_DATA_DIR` (live) | `/var/www/webroot/ile-test/portal-data` (sample only) |
+| Dashboard data | database `ile_portal` + `PORTAL_DATA_DIR` (live) | database `ile_portal_test` + `/var/www/webroot/ile-test/portal-data` (sample only) |
 
 Estimated time: about an hour. Everything below runs as root unless noted.
 
@@ -19,6 +19,18 @@ Estimated time: about an hour. Everything below runs as root unless noted.
 
 Add a proxied record: **`test` → `104.131.166.16`** (orange cloud on), same as the
 apex record. Use the same SSL mode as the main site.
+
+## 1b. Test database
+
+The test site gets its **own** database and user, never the live one:
+
+```bash
+sudo mariadb -e "CREATE DATABASE ile_portal_test CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+  CREATE USER 'ile_portal_test'@'localhost' IDENTIFIED BY '<openssl rand -base64 24>';
+  GRANT SELECT, INSERT, UPDATE, DELETE, CREATE, ALTER, INDEX ON ile_portal_test.* TO 'ile_portal_test'@'localhost';"
+```
+
+The tables are created the first time the app starts.
 
 ## 2. Folder and code (as the `ile` user)
 
@@ -50,6 +62,7 @@ module.exports = { apps: [{
     SITE_URL: 'https://test.irishlifeexperience.com',   // keeps it noindex + enables test mode
     PORTAL_TEST_MODE: '1',                               // sign-in codes on screen, sample families
     PORTAL_DATA_DIR: '/var/www/webroot/ile-test/portal-data',
+    PORTAL_DB_URL: 'mysql://ile_portal_test:<that password, URL-encoded>@127.0.0.1:3306/ile_portal_test',
     PORTAL_SECRET: '<openssl rand -base64 48>',          // different from production
     PORTAL_ENCRYPTION_KEY: '<openssl rand -base64 32>',  // different from production
     PORTAL_ADMINS: '<tester emails, comma-separated>',

@@ -1,5 +1,7 @@
 import Link from 'next/link'
 import { staffSignOut } from '@/lib/portal/actions'
+import { read } from '@/lib/portal/store'
+import { isOwner } from '@/lib/portal/session'
 
 const LINKS = [
   { href: '/staff/applications/', label: 'Applications', key: 'applications' },
@@ -14,7 +16,8 @@ const LINKS = [
 ] as const
 
 /** Top bar for every staff page. */
-export default function StaffNav({ active, email }: { active: (typeof LINKS)[number]['key']; email: string }) {
+export default async function StaffNav({ active, email }: { active: (typeof LINKS)[number]['key']; email: string }) {
+  const owner = isOwner(await read(), email)
   return (
     <div className="ilad-nav">
       <div className="ilad-nav-brand">
@@ -22,7 +25,7 @@ export default function StaffNav({ active, email }: { active: (typeof LINKS)[num
         <span className="ilpo-small" style={{ margin: 0 }}>Signed in as {email}</span>
       </div>
       <nav className="ilad-tabs" aria-label="Management">
-        {LINKS.map((l) => (
+        {LINKS.filter((l) => owner || l.key !== 'team').map((l) => (
           <Link key={l.key} href={l.href} className={`ilad-tab${l.key === active ? ' is-active' : ''}`} aria-current={l.key === active ? 'page' : undefined}>{l.label}</Link>
         ))}
       </nav>

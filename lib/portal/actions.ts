@@ -6,12 +6,16 @@ import { revalidatePath } from 'next/cache'
 import { PORTAL_ORIGIN } from '@/lib/seo/site'
 import { testMode } from './testmode'
 import { sampleEnrollments } from './sample'
+import QRCode from 'qrcode'
 import { update, read, newId, defaultSchedule, DEFAULT_CHECKLIST, isActive, syncContracts, tick, balance, money, isoToday } from './store'
-import { normEmail, allowed, isAdmin, createLoginToken, consumeLoginToken, createLoginCode, consumeLoginCode, checkStaffPassword, hashPassword, MIN_PASSWORD, startSession, endSession, requireStaff, requireFamily, isFamilyOf } from './session'
+import { normEmail, allowed, isAdmin, staffAccount, sessionEmail, mfaRequired, markStepUp, safeNext, createLoginToken, consumeLoginToken, createLoginCode, consumeLoginCode, checkStaffPassword, hashPassword, MIN_PASSWORD, startSession, endSession, revokeSessions, requireStaff, requireOwner, requireFamily, isFamilyOf, createMfaToken, readMfaToken, failMfaToken, markMfaFinish, dropToken } from './session'
+import { rateHit, rateBlocked, rateClear, HOUR } from './ratelimit'
+import { checkCode, newSecret, otpauthUrl, newRecoveryCodes, hashRecovery } from './totp'
+import { exec } from './db'
 import { removeUpload, removeForm, removeAllUploads, readFormFile } from './files'
 import { sendLoginCode, sendStaffPasswordEmail, sendEmail, type Attachment } from './email'
 import { buildWelcome, type WelcomeFor } from './welcome'
-import { audit } from './audit'
+import { audit, auditOnce } from './audit'
 import { runReminders, sendReminderNow } from './reminders'
 import { starterCampaigns, sendCampaignNow, sendCampaignTest, runCampaigns } from './campaigns'
 import { stripeEnabled } from './stripe'
@@ -30,15 +34,16 @@ const isoDate = (v: string) => (/^\d{4}-\d{2}-\d{2}$/.test(v) ? v : '')
 
 // ── Sign-in ──
 
-const recent = new Map<string, number[]>()
-function throttled(key: string, limit = 5) {
-  const now = Date.now()
-  const hits = (recent.get(key) ?? []).filter((t) => now - t < 15 * 60_000)
-  hits.push(now)
-  recent.set(key, hits)
-  return hits.length > limit
+// Sign-in throttles live in the database (ratelimit.ts), so restarts and deploys don't reset them.
+// The visitor's address comes from Cloudflare. Apache must only accept traffic from Cloudflare,
+// or this header could be forged (see PORTAL.md).
+const clientIp = async () => {
+  const h = await headers()
+  // Through Cloudflare: the visitor's address. Straight to the server: the address that connected to Apache,
+  // which Apache adds last in X-Forwarded-For (so unlike the first entry, it can't be forged).
+  const forwarded = (h.get('x-forwarded-for') ?? '').split(',').map((x) => x.trim()).filter(Boolean)
+  return h.get('cf-connecting-ip') ?? forwarded.at(-1) ?? h.get('x-real-ip') ?? 'unknown'
 }
-const clientIp = async () => (await headers()).get('cf-connecting-ip') ?? 'local'
 const validEmail = (e: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)
 
 export type CodeState = { status: 'idle' | 'code' | 'error'; email?: string; message?: string; testCode?: string }
@@ -47,7 +52,11 @@ export type CodeState = { status: 'idle' | 'code' | 'error'; email?: string; mes
 export async function requestCode(_prev: CodeState, fd: FormData): Promise<CodeState> {
   const email = normEmail(str(fd, 'email'))
   if (!validEmail(email)) return { status: 'error', message: 'Please enter a valid email address.' }
-  if (throttled(`e:${email}`) || throttled(`i:${await clientIp()}`, 20)) {
+  // Limits are per address and email together, so one stranger can't lock a parent out of asking for a code;
+  // a looser per-email cap still stops someone flooding a family's inbox.
+  const ip = await clientIp()
+  if (await rateHit(`req:${email}:${ip}`, 5) || await rateHit(`req:${email}`, 20, HOUR) || await rateHit(`reqi:${ip}`, 30)) {
+    await auditOnce(`reqblock:${email}`, email, 'sign-in code request blocked: too many requests', undefined, ip)
     return { status: 'error', email: str(fd, 'resend') ? email : undefined, message: 'Too many requests. Please wait a few minutes and try again.' }
   }
 
@@ -56,6 +65,7 @@ export async function requestCode(_prev: CodeState, fd: FormData): Promise<CodeS
   if (!(await allowed('family', email))) return sent
 
   const code = await createLoginCode(email)
+  await audit(email, 'sign-in code requested', undefined, ip)
   // Test site only: show the code on screen so testers don't need email set up.
   if (testMode()) return { ...sent, message: 'Test site: no email is sent. Your code is below.', testCode: code }
 
@@ -68,45 +78,200 @@ export async function requestCode(_prev: CodeState, fd: FormData): Promise<CodeS
   return sent
 }
 
-export type LoginState = { status: 'idle' | 'error'; message?: string }
+export type LoginState = {
+  status: 'idle' | 'error' | 'mfa' | 'enroll' | 'recovery'
+  message?: string
+  /** Staff sign-in, step 2: identifies the half-finished sign-in (password already accepted). */
+  mfa?: string
+  /** First sign-in with an authenticator: the key to type in, and the same as a QR code. */
+  secret?: string
+  qr?: string
+  /** Recovery codes, shown once. */
+  codes?: string[]
+}
 
+/** Family sign-in, step 2: swap the code for a session. */
 /** Family sign-in, step 2: swap the code for a session. */
 export async function verifyCode(_prev: LoginState, fd: FormData): Promise<LoginState> {
   const email = normEmail(str(fd, 'email'))
   const code = str(fd, 'code').replace(/\D/g, '')
-  if (throttled(`v:${await clientIp()}`, 30)) return { status: 'error', message: 'Too many tries. Please wait a few minutes and try again.' }
+  // A new code gets five tries, but asking for new codes must not reset the count of wrong guesses on an email.
+  const ip = await clientIp()
+  if (await rateHit(`ver:${ip}`, 30) || await rateBlocked(`verfail:${email}`, 10, HOUR)) {
+    await auditOnce(`verblock:${email}`, email, 'family sign-in blocked: too many tries', undefined, ip)
+    return { status: 'error', message: 'Too many tries. Please wait a while and try again.' }
+  }
   // The email may have stopped being on an accepted enrollment since the code was sent.
   if (code.length !== 6 || !(await consumeLoginCode(email, code)) || !(await allowed('family', email))) {
+    await rateHit(`verfail:${email}`, 10, HOUR)
+    await audit(email, 'failed family sign-in', undefined, ip)
     return { status: 'error', message: 'That code is wrong or has expired. Check your most recent email, or request a new code.' }
   }
+  await rateClear(`verfail:${email}`)
   await startSession('family', email)
+  await audit(email, 'family sign-in', undefined, `code · ${ip}`)
   redirect('/portal/')
 }
 
-/** Staff sign-in: email and password. */
+/** The button on the page an emailed link opens: swap the one-time link for a session. */
+export async function continueWithLink(fd: FormData) {
+  const ip = await clientIp()
+  if (await rateHit(`lnk:${ip}`, 30)) { await auditOnce(`lnkblock:${ip}`, 'unknown', 'emailed-link sign-in blocked: too many tries', undefined, ip); redirect('/login/?expired=1') }
+  const raw = str(fd, 't')
+  const email = raw ? await consumeLoginToken('family', raw) : null
+  if (!email || !(await allowed('family', email))) {
+    await audit(email ?? 'unknown', 'failed family sign-in', undefined, `emailed link expired, used or invalid · ${ip}`)
+    redirect('/login/?expired=1')
+  }
+  await startSession('family', email)
+  await audit(email, 'family sign-in', undefined, `emailed link · ${ip}`)
+  redirect('/portal/')
+}
+
+async function finishStaffSignIn(email: string): Promise<never> {
+  await update((d) => { const a = staffAccount(d, email); if (a) a.lastSignIn = new Date().toISOString() })
+  await startSession('staff', email, { mfa: mfaRequired() })
+  await audit(email, 'staff sign-in')
+  redirect('/staff/')
+}
+
+async function enrolling(email: string, secret: string, token?: string, message?: string): Promise<LoginState> {
+  return {
+    status: 'enroll', message, secret,
+    mfa: token ?? await createMfaToken(email, secret),
+    qr: await QRCode.toDataURL(otpauthUrl(email, secret), { margin: 1, width: 220 }),
+  }
+}
+
+/** Staff sign-in, step 1: email and password. Then an authenticator code (step 2) unless it's the test site. */
 export async function staffSignIn(_prev: LoginState, fd: FormData): Promise<LoginState> {
   const email = normEmail(str(fd, 'email'))
   const password = String(fd.get('password') ?? '')
   const ip = await clientIp()
   // Only wrong attempts count (see below), so check without adding one.
-  if (tooManyFailures(`pw:${email}`, 5) || tooManyFailures(`pwi:${ip}`, 20)) {
+  if (await rateBlocked(`pw:${email}`, 5) || await rateBlocked(`pwi:${ip}`, 20)) {
+    await auditOnce(`pwblock:${email}`, email, 'staff sign-in blocked: too many tries', undefined, ip)
     return { status: 'error', message: 'Too many tries. Please wait 15 minutes, or set a new password below.' }
   }
   if (!password || !(await checkStaffPassword(email, password))) {
-    throttled(`pw:${email}`)
-    throttled(`pwi:${ip}`)
+    await rateHit(`pw:${email}`, 5)
+    await rateHit(`pwi:${ip}`, 20)
+    await audit(email, 'failed staff sign-in', undefined, `wrong email or password · ${ip}`)
     return { status: 'error', message: 'That email and password don’t match. First time here, or forgot your password? Set one below.' }
   }
-  recent.delete(`pw:${email}`)
-  await update((d) => { const a = d.staff?.find((x) => x.email === email); if (a) a.lastSignIn = new Date().toISOString() })
-  await startSession('staff', email)
-  await audit(email, 'staff sign-in')
-  redirect('/staff/')
+  await rateClear(`pw:${email}`)
+  if (!mfaRequired()) return finishStaffSignIn(email)
+  const account = staffAccount(await read(), email)
+  if (account?.totpSecret) return { status: 'mfa', mfa: await createMfaToken(email) }
+  return enrolling(email, newSecret())
 }
 
-function tooManyFailures(key: string, limit: number) {
-  const now = Date.now()
-  return (recent.get(key) ?? []).filter((t) => now - t < 15 * 60_000).length >= limit
+/** Staff sign-in, last step of first-time setup: the recovery codes have been saved, so open the dashboard. */
+export async function staffFinishSignIn(_prev: LoginState, fd: FormData): Promise<LoginState> {
+  const token = str(fd, 'mfa')
+  const pending = await readMfaToken(token)
+  if (!pending?.finish) return { status: 'error', message: 'That sign-in timed out. Please sign in again.' }
+  await dropToken(token)
+  return finishStaffSignIn(pending.email)
+}
+
+/**
+ * Checks a typed authenticator code (or an unused recovery code) for this staff member, and uses it up so it
+ * can't be replayed. Shared by sign-in and by the check before medical and passport records open.
+ */
+async function checkSecondFactor(email: string, typed: string): Promise<{ ok: boolean; recovery: boolean }> {
+  const account = staffAccount(await read(), email)
+  if (!account?.totpSecret) return { ok: false, recovery: false }
+  const recoveryHash = hashRecovery(typed)
+  const looksLikeRecovery = typed.replace(/[^a-z0-9]/gi, '').length === 10
+  const step = looksLikeRecovery ? null : checkCode(account.totpSecret, typed, account.totpLastStep ?? 0)
+  const ok = await update((d) => {
+    const a = staffAccount(d, email)
+    if (!a?.totpSecret) return false
+    if (step) {
+      if (step <= (a.totpLastStep ?? 0)) return false // that code was just used
+      a.totpLastStep = step
+      return true
+    }
+    if (looksLikeRecovery && a.recoveryHashes?.includes(recoveryHash)) {
+      a.recoveryHashes = a.recoveryHashes.filter((h) => h !== recoveryHash)
+      return true
+    }
+    return false
+  })
+  return { ok, recovery: ok && !step }
+}
+
+/** Staff: confirm an authenticator code before medical and passport records open (see session.ts → step-up). */
+export async function staffStepUp(_prev: LoginState, fd: FormData): Promise<LoginState> {
+  const email = await requireStaff()
+  const next = safeNext(str(fd, 'next'))
+  if (!mfaRequired()) redirect(next)
+  const ip = await clientIp()
+  if (await rateHit(`mfai:${ip}`, 30) || await rateBlocked(`mfa:${email}`, 10, HOUR)) {
+    await audit(email, 'authenticator check blocked: too many tries', undefined, ip)
+    return { status: 'error', message: 'Too many wrong codes. Please wait an hour, or ask an owner to reset your authenticator.' }
+  }
+  const second = await checkSecondFactor(email, str(fd, 'code'))
+  if (!second.ok) {
+    await rateHit(`mfa:${email}`, 10, HOUR)
+    await audit(email, 'failed authenticator check for medical & passport records', undefined, ip)
+    return { status: 'error', message: 'That code didn’t work. Check the code in your app and try again.' }
+  }
+  await rateClear(`mfa:${email}`)
+  await markStepUp()
+  await audit(email, 'authenticator check passed for medical & passport records', undefined, second.recovery ? 'used a recovery code' : undefined)
+  redirect(next)
+}
+
+/** Staff sign-in, step 2: the 6-digit code from the authenticator app (or a recovery code). The first time, this also sets the app up. */
+export async function staffVerifyMfa(_prev: LoginState, fd: FormData): Promise<LoginState> {
+  const token = str(fd, 'mfa')
+  const typed = str(fd, 'code')
+  if (await rateHit(`mfai:${await clientIp()}`, 30)) return { status: 'error', message: 'Too many tries. Please wait 15 minutes and sign in again.' }
+  const pending = await readMfaToken(token)
+  if (!pending) return { status: 'error', message: 'That sign-in timed out. Please sign in again.' }
+  const { email } = pending
+  if (pending.finish) return { status: 'error', message: 'Please sign in again.' }
+  if (await rateBlocked(`mfa:${email}`, 10, HOUR)) return { status: 'error', message: 'Too many wrong codes. Please wait an hour, or ask an owner to reset your authenticator.' }
+  const wrong = async (): Promise<LoginState> => {
+    await audit(email, 'failed staff sign-in', undefined, 'wrong authenticator code')
+    await rateHit(`mfa:${email}`, 10, HOUR)
+    await failMfaToken(token)
+    const again = await readMfaToken(token)
+    if (!again) return { status: 'error', message: 'Too many wrong codes. Please sign in again.' }
+    const message = 'That code didn’t work. Check the code in your app and try again.'
+    return pending.secret ? enrolling(email, pending.secret, token, message) : { status: 'mfa', mfa: token, message }
+  }
+
+  // First sign-in: the code proves the app was set up correctly, then it's saved.
+  if (pending.secret) {
+    const step = checkCode(pending.secret, typed)
+    if (!step) return wrong()
+    const codes = newRecoveryCodes()
+    const saved = await update((d) => {
+      const a = staffAccount(d, email)
+      if (!a || a.totpSecret) return false
+      a.totpSecret = pending.secret
+      a.totpLastStep = step
+      a.recoveryHashes = codes.map(hashRecovery)
+      a.lastSignIn = new Date().toISOString()
+      return true
+    })
+    if (!saved) return { status: 'error', message: 'Something went wrong. Please sign in again.' }
+    // The session starts only once they've confirmed they saved the recovery codes (staffFinishSignIn).
+    await markMfaFinish(token)
+    await audit(email, 'authenticator set up')
+    return { status: 'recovery', codes, mfa: token }
+  }
+
+  // Every later sign-in: a code from the app, or one of the recovery codes.
+  const second = await checkSecondFactor(email, typed)
+  if (!second.ok) return wrong()
+  await dropToken(token)
+  await rateClear(`mfa:${email}`)
+  if (second.recovery) await audit(email, 'staff sign-in', undefined, 'used a recovery code')
+  return finishStaffSignIn(email)
 }
 
 const PASSWORD_LINK_MINUTES = 60
@@ -120,9 +285,11 @@ export type PasswordLinkState = { status: 'idle' | 'sent' | 'error'; message?: s
 export async function requestStaffPasswordLink(_prev: PasswordLinkState, fd: FormData): Promise<PasswordLinkState> {
   const email = normEmail(str(fd, 'email'))
   if (!validEmail(email)) return { status: 'error', message: 'Please enter a valid email address.' }
-  if (throttled(`e:${email}`) || throttled(`i:${await clientIp()}`, 20)) return { status: 'error', message: 'Too many requests. Please wait a few minutes and try again.' }
+  const ip = await clientIp()
+  if (await rateHit(`pwl:${email}:${ip}`, 5) || await rateHit(`pwl:${email}`, 10, HOUR) || await rateHit(`pwli:${ip}`, 20)) return { status: 'error', message: 'Too many requests. Please wait a few minutes and try again.' }
   const sent: PasswordLinkState = { status: 'sent', message: `If ${email} is a staff account, a link to set your password is on its way.` }
   if (!(await allowed('staff', email))) return sent
+  await audit(email, 'requested staff password link', undefined, ip)
   const link = await staffPasswordLink(email, PASSWORD_LINK_MINUTES)
   if (testMode()) return { status: 'sent', message: 'Test site: no email is sent. Use the button below.', testLink: link }
   try {
@@ -134,7 +301,7 @@ export async function requestStaffPasswordLink(_prev: PasswordLinkState, fd: For
   return sent
 }
 
-/** The page behind the emailed link: save the new password and sign in. */
+/** The page behind the emailed link: save the new password. A new password never signs anyone in by itself: they still need their authenticator code. */
 export async function setStaffPassword(_prev: LoginState, fd: FormData): Promise<LoginState> {
   const password = String(fd.get('password') ?? '')
   if (password.length < MIN_PASSWORD) return { status: 'error', message: `Please use at least ${MIN_PASSWORD} characters.` }
@@ -149,11 +316,11 @@ export async function setStaffPassword(_prev: LoginState, fd: FormData): Promise
     if (!a) { a = { email, addedAt: new Date(now).toISOString(), addedBy: 'PORTAL_ADMINS' }; d.staff.push(a) }
     a.passwordHash = passwordHash
     a.passwordChangedAt = now
-    a.lastSignIn = new Date(now).toISOString()
   })
+  await revokeSessions(email, 'staff') // a new password signs out every older session
   await audit(email, 'set staff password')
-  await startSession('staff', email)
-  redirect('/staff/')
+  if (!mfaRequired()) { await startSession('staff', email); redirect('/staff/') }
+  redirect('/login/?as=staff&saved=1')
 }
 
 // ── Staff logins ──
@@ -174,7 +341,7 @@ async function inviteStaff(email: string, by: string): Promise<Record<string, st
 
 /** Gives someone a staff login: they get an email to create their own password. */
 export async function addStaff(fd: FormData) {
-  const by = await requireStaff()
+  const by = await requireOwner()
   const email = normEmail(str(fd, 'email'))
   if (!validEmail(email)) teamNote({ err: 'Please enter a valid email address.' })
   if (await allowed('staff', email)) teamNote({ err: `${email} already has a staff login.` })
@@ -184,7 +351,7 @@ export async function addStaff(fd: FormData) {
 }
 
 export async function sendStaffLink(fd: FormData) {
-  const by = await requireStaff()
+  const by = await requireOwner()
   const email = normEmail(str(fd, 'email'))
   if (!(await allowed('staff', email))) teamNote({ err: 'That person no longer has a staff login.' })
   await audit(by, 'sent staff password link', email)
@@ -193,25 +360,66 @@ export async function sendStaffLink(fd: FormData) {
 
 /** Ends someone's staff access straight away. Owners (PORTAL_ADMINS) can only be changed on the server. */
 export async function removeStaff(fd: FormData) {
-  const by = await requireStaff()
+  const by = await requireOwner()
   const email = normEmail(str(fd, 'email'))
   if (email === by) teamNote({ err: 'You can’t remove your own login.' })
   if (isAdmin(email)) teamNote({ err: `${email} is an owner, set on the server. Ask Edwin to remove it from PORTAL_ADMINS.` })
-  await update((d) => {
-    d.staff = (d.staff ?? []).filter((a) => a.email !== email)
-    d.tokens = d.tokens.filter((t) => !(t.scope === 'staff-setup' && t.email === email))
-  })
+  await update((d) => { d.staff = (d.staff ?? []).filter((a) => a.email !== email) })
+  await exec('DELETE FROM auth_tokens WHERE email = ?', [email])
+  await revokeSessions(email, 'staff')
   await audit(by, 'removed staff login', email)
   teamNote({ done: `Removed ${email}. Their access has ended.` })
 }
 
+/** Owner: someone lost their phone and recovery codes. They set up the authenticator again at their next sign-in. */
+export async function resetStaffMfa(fd: FormData) {
+  const by = await requireOwner()
+  const email = normEmail(str(fd, 'email'))
+  const done = await update((d) => {
+    const a = staffAccount(d, email)
+    if (!a) return false
+    a.totpSecret = undefined; a.totpLastStep = undefined; a.recoveryHashes = undefined
+    return true
+  })
+  if (!done) teamNote({ err: 'That person has no staff login yet.' })
+  await revokeSessions(email, 'staff')
+  await audit(by, 'reset authenticator', email)
+  teamNote({ done: `${email} will set up their authenticator app again the next time they sign in.` })
+}
+
+/** Owner: make someone an owner (or take it back). Owners set on the server (PORTAL_ADMINS) can't be changed here. */
+export async function setStaffRole(fd: FormData) {
+  const by = await requireOwner()
+  const email = normEmail(str(fd, 'email'))
+  const role = str(fd, 'role') === 'owner' ? 'owner' : 'staff'
+  if (isAdmin(email)) teamNote({ err: `${email} is an owner set on the server.` })
+  if (email === by && role !== 'owner') teamNote({ err: 'You can’t take away your own owner access.' })
+  const done = await update((d) => { const a = staffAccount(d, email); if (a) a.role = role; return !!a })
+  if (!done) teamNote({ err: 'That person has no staff login yet.' })
+  await audit(by, role === 'owner' ? 'made owner' : 'removed owner access', email)
+  teamNote({ done: `${email} is now ${role === 'owner' ? 'an owner' : 'regular staff'}.` })
+}
+
 export async function signOut() {
+  const email = await sessionEmail('family')
   await endSession('family')
+  if (email) await audit(email, 'signed out')
+  redirect('/login/')
+}
+
+/** Family: sign out of every browser and device. */
+export async function signOutEverywhere() {
+  const email = await requireFamily()
+  await revokeSessions(email, 'family')
+  await endSession('family')
+  await audit(email, 'signed out everywhere')
   redirect('/login/')
 }
 
 export async function staffSignOut() {
+  const email = await sessionEmail('staff')
   await endSession('staff')
+  if (email) await audit(email, 'signed out')
   redirect('/login/?as=staff')
 }
 
@@ -251,6 +459,20 @@ export async function reportCheckMailed(_prev: CheckNoticeState, fd: FormData): 
   revalidatePath('/portal', 'layout')
   revalidatePath('/staff', 'layout')
   return { status: 'done', message: `We'll watch for your check for ${money(amount)} and mark it paid when it arrives. Reminders for this payment are paused while it's on its way.` }
+}
+
+/** Staff: they've looked at a failed payment, refund or dispute. */
+export async function resolvePaymentAlert(fd: FormData) {
+  const by = await requireStaff()
+  const id = str(fd, 'id')
+  const alertId = str(fd, 'alertId')
+  await update((d) => {
+    const a = d.enrollments.find((x) => x.id === id)?.paymentAlerts?.find((x) => x.id === alertId)
+    if (a && !a.resolvedAt) { a.resolvedAt = new Date().toISOString(); a.resolvedBy = by }
+  })
+  await audit(by, 'marked a payment alert handled', id)
+  revalidatePath('/staff', 'layout')
+  redirect(`/staff/students/${id}/`)
 }
 
 /** Staff: the check arrived. Records it as a payment and closes the notice. */
@@ -333,13 +555,14 @@ export async function createEnrollment(fd: FormData) {
     })
     return id
   })
+  await audit(staff, 'added student', `${str(fd, 'firstName')} ${str(fd, 'lastName')}`, `${str(fd, 'status') === 'accepted' ? 'accepted' : 'applicant'}, price ${money(price)}`)
   const welcome = str(fd, 'status') === 'accepted' && fd.get('sendWelcome') === 'on' ? `?welcome=${await deliverWelcome(id, staff)}` : ''
   redirect(`/staff/students/${id}/${welcome}`)
 }
 
 // ── Acceptance & welcome email ──
 
-const WELCOME_LINK_MINUTES = 7 * 24 * 60
+const WELCOME_LINK_MINUTES = 3 * 24 * 60
 const MAX_ATTACH = 15 * 1024 * 1024
 
 /** Emails each guardian (and the student, without payment details) their welcome pack with their own sign-in link. */
@@ -437,11 +660,17 @@ export async function setOriginalReceived(fd: FormData) {
 }
 
 export async function saveEnrollment(fd: FormData) {
-  await requireStaff()
+  const by = await requireStaff()
   const id = str(fd, 'id')
-  await update((d) => {
+  const result = await update((d) => {
     const e = d.enrollments.find((x) => x.id === id)
-    if (!e) return
+    if (!e) return null
+    // Which parts changed, by name (never their contents, except money), for the access log.
+    const changed: string[] = []
+    const note = (label: string, before: unknown, after: unknown) => { if (JSON.stringify(before) !== JSON.stringify(after)) changed.push(label) }
+    const oldPrice = e.price
+    const ticks = e.checklist.filter((c) => c.done).length
+    const was = { student: e.student, guardians: e.guardians, profile: e.profile, notes: e.staffNotes, connecting: e.connectingFrom, roommate: e.roommateNotes, schedule: e.schedule }
     e.student = { firstName: str(fd, 'firstName'), lastName: str(fd, 'lastName'), email: normEmail(str(fd, 'studentEmail')) || undefined }
     e.guardians = parseGuardians(fd)
     e.profile = parseProfile(fd)
@@ -458,26 +687,42 @@ export async function saveEnrollment(fd: FormData) {
       const done = fd.get(`c_${c.key}`) === 'on'
       return { ...c, done, doneAt: done ? c.doneAt ?? new Date().toISOString().slice(0, 10) : undefined }
     })
+    note('student name or email', was.student, e.student)
+    note('parents or guardians', was.guardians, e.guardians)
+    note('profile', was.profile, e.profile)
+    note('staff notes', was.notes, e.staffNotes)
+    note('connecting flight', was.connecting, e.connectingFrom)
+    note('roommate notes', was.roommate, e.roommateNotes)
+    note('payment schedule', was.schedule, e.schedule)
+    if (oldPrice !== e.price) changed.push(`price ${money(oldPrice)} → ${money(e.price)}`)
+    const nowTicks = e.checklist.filter((c) => c.done).length
+    if (nowTicks !== ticks) changed.push(`checklist ${ticks} → ${nowTicks} done`)
+    return { who: `${e.student.firstName} ${e.student.lastName}`, changed }
   })
+  if (result) await audit(by, 'edited student record', result.who, result.changed.join('; ') || 'no changes')
   revalidatePath('/portal', 'layout')
   revalidatePath('/staff', 'layout')
   redirect(`/staff/students/${id}/?saved=1`)
 }
 
 export async function addPayment(fd: FormData) {
-  await requireStaff()
+  const by = await requireStaff()
   const id = str(fd, 'id')
   const amount = cents(str(fd, 'amount'))
   if (amount > 0) {
-    await update((d) => {
-      d.enrollments.find((x) => x.id === id)?.payments.push({
+    const method = (str(fd, 'method') || 'check') as PaymentMethod
+    const who = await update((d) => {
+      const e = d.enrollments.find((x) => x.id === id)
+      e?.payments.push({
         id: newId(),
         date: isoDate(str(fd, 'date')) || new Date().toISOString().slice(0, 10),
         amount,
-        method: (str(fd, 'method') || 'check') as PaymentMethod,
+        method,
         note: str(fd, 'note') || undefined,
       })
+      return e ? `${e.student.firstName} ${e.student.lastName}` : undefined
     })
+    if (who) await audit(by, 'recorded payment', who, `${money(amount)} by ${method}`)
   }
   revalidatePath('/portal', 'layout')
   revalidatePath('/staff', 'layout')
@@ -485,30 +730,35 @@ export async function addPayment(fd: FormData) {
 }
 
 export async function deletePayment(fd: FormData) {
-  await requireStaff()
+  const by = await requireStaff()
   const id = str(fd, 'id')
   const pid = str(fd, 'paymentId')
-  await update((d) => {
+  const gone = await update((d) => {
     const e = d.enrollments.find((x) => x.id === id)
-    if (e) e.payments = e.payments.filter((p) => p.id !== pid)
+    const p = e?.payments.find((x) => x.id === pid)
+    if (e) e.payments = e.payments.filter((x) => x.id !== pid)
+    return e && p ? { who: `${e.student.firstName} ${e.student.lastName}`, p } : null
   })
+  if (gone) await audit(by, 'deleted payment', gone.who, `${money(gone.p.amount)} by ${gone.p.method} on ${gone.p.date}${gone.p.stripeSessionId ? ' (online payment)' : ''}`)
   revalidatePath('/portal', 'layout')
   revalidatePath('/staff', 'layout')
   redirect(`/staff/students/${id}/`)
 }
 
 export async function deleteEnrollment(fd: FormData) {
-  await requireStaff()
+  const by = await requireOwner()
   const id = str(fd, 'id')
   if (str(fd, 'confirm') !== 'DELETE') redirect(`/staff/students/${id}/`)
+  const e = (await read()).enrollments.find((x) => x.id === id)
   await update((d) => { d.enrollments = d.enrollments.filter((x) => x.id !== id) })
   await removeAllUploads(id)
+  await audit(by, 'permanently deleted student', e ? `${e.student.firstName} ${e.student.lastName}` : id)
   redirect('/staff/')
 }
 
 /** Itinerary lines: "YYYY-MM-DD | Base | Title | Details". Contacts: "Name | Role | Phone | Email". Dates: "YYYY-MM-DD | Label". */
 export async function saveTrip(fd: FormData) {
-  await requireStaff()
+  const by = await requireStaff()
   const lines = (k: string) => str(fd, k).split('\n').map((l) => l.trim()).filter(Boolean)
   const cells = (l: string) => l.split('|').map((c) => c.trim())
   await update((d) => {
@@ -529,6 +779,7 @@ export async function saveTrip(fd: FormData) {
     t.contacts = lines('contacts').map(cells).map(([name, role, phone, email]) => ({ name: name ?? '', role: role ?? '', phone: phone || undefined, email: email || undefined }))
     t.importantDates = lines('importantDates').map(cells).map(([date, ...label]) => ({ date: isoDate(date ?? '') || t.departs, label: label.join(' | ') }))
   })
+  await audit(by, 'edited trip settings')
   revalidatePath('/portal', 'layout')
   redirect('/staff/trip/?saved=1')
 }
@@ -562,19 +813,27 @@ export async function saveMedical(fd: FormData) {
     if (c && !c.done && e.medical.consentTreatment && e.medical.emergency.length) { c.done = true; c.doneAt = new Date().toISOString().slice(0, 10) }
     return true
   })
+  await audit(email, ok ? 'updated medical & emergency information' : 'medical information update refused', id)
   revalidatePath('/portal', 'layout')
   redirect(ok ? `/portal/medical/?s=${id}&saved=1` : '/portal/')
 }
 
-async function removeUploadFor(id: string, uploadId: string, may: (e: Parameters<typeof isFamilyOf>[1]) => boolean) {
-  const removed = await update((d) => {
+async function removeUploadFor(by: string, id: string, uploadId: string, may: (e: Parameters<typeof isFamilyOf>[1]) => boolean) {
+  const result = await update((d) => {
     const e = d.enrollments.find((x) => x.id === id)
-    if (!e || !may(e)) return false
-    const before = e.uploads?.length ?? 0
+    if (!e) return null
+    const who = `${e.student.firstName} ${e.student.lastName}`
+    if (!may(e)) return { who, removed: undefined, refused: true }
+    const upload = (e.uploads ?? []).find((u) => u.id === uploadId)
     e.uploads = (e.uploads ?? []).filter((u) => u.id !== uploadId)
-    return e.uploads.length < before
+    return { who, removed: upload, refused: false }
   })
-  if (removed) await removeUpload(id, uploadId)
+  if (result?.removed) {
+    await removeUpload(id, uploadId)
+    await audit(by, 'deleted document', result.who, `${result.removed.kind}: ${result.removed.fileName}`)
+  } else if (result?.refused) {
+    await audit(by, 'document delete refused', result.who, uploadId)
+  }
   revalidatePath('/portal', 'layout')
   revalidatePath('/staff', 'layout')
 }
@@ -582,20 +841,21 @@ async function removeUploadFor(id: string, uploadId: string, may: (e: Parameters
 export async function deleteUpload(fd: FormData) {
   const email = await requireFamily()
   const id = str(fd, 'id')
-  await removeUploadFor(id, str(fd, 'uploadId'), (e) => isFamilyOf(email, e))
+  await removeUploadFor(email, id, str(fd, 'uploadId'), (e) => isFamilyOf(email, e))
   redirect(`/portal/documents/?s=${id}`)
 }
 
 export async function staffDeleteUpload(fd: FormData) {
-  await requireStaff()
+  const by = await requireStaff()
   const id = str(fd, 'id')
-  await removeUploadFor(id, str(fd, 'uploadId'), () => true)
+  await removeUploadFor(by, id, str(fd, 'uploadId'), () => true)
   redirect(`/staff/students/${id}/`)
 }
 
 export async function deleteForm(fd: FormData) {
-  await requireStaff()
+  const by = await requireStaff()
   const formId = str(fd, 'formId')
+  const title = (await read()).trips.flatMap((t) => t.forms).find((f) => f.id === formId)?.title
   await update((d) => {
     for (const t of d.trips) {
       t.forms = t.forms.filter((f) => f.id !== formId)
@@ -603,6 +863,7 @@ export async function deleteForm(fd: FormData) {
     }
   })
   if (!formId.startsWith('builtin-')) await removeForm(formId)
+  await audit(by, 'deleted blank form', title ?? formId)
   revalidatePath('/portal', 'layout')
   redirect('/staff/trip/#forms')
 }
@@ -868,25 +1129,28 @@ export async function confirmImport(fd: FormData) {
 }
 
 export async function cancelImport() {
-  await requireStaff()
+  const by = await requireStaff()
   await update((d) => { d.pendingImport = undefined })
+  await audit(by, 'cancelled spreadsheet import')
   redirect('/staff/import/')
 }
 
 // ── Test site only ──
 
 export async function loadSampleFamilies() {
-  await requireStaff()
+  const by = await requireStaff()
   if (!testMode()) redirect('/staff/')
   await update((d) => { d.enrollments.push(...sampleEnrollments(d.trips[0].id)) })
+  await audit(by, 'loaded sample families (test site)')
   revalidatePath('/staff', 'layout')
   redirect('/staff/?sample=1')
 }
 
 export async function clearAllStudents(fd: FormData) {
-  await requireStaff()
+  const by = await requireStaff()
   if (!testMode() || str(fd, 'confirm') !== 'CLEAR') redirect('/staff/')
   const ids = (await read()).enrollments.map((e) => e.id)
+  await audit(by, 'cleared all students (test site)', undefined, `${ids.length} students`)
   await update((d) => { d.enrollments = [] })
   for (const id of ids) await removeAllUploads(id)
   revalidatePath('/staff', 'layout')

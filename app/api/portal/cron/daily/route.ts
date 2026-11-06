@@ -3,6 +3,7 @@ import { timingSafeEqual } from 'crypto'
 import { PORTAL_ORIGIN } from '@/lib/seo/site'
 import { runReminders } from '@/lib/portal/reminders'
 import { runCampaigns } from '@/lib/portal/campaigns'
+import { audit } from '@/lib/portal/audit'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -18,5 +19,6 @@ export async function POST(req: NextRequest) {
   const origin = process.env.NODE_ENV === 'production' ? PORTAL_ORIGIN : req.nextUrl.origin
   const reminders = await runReminders(origin)
   const emails = await runCampaigns(origin)
+  await audit('daily task', 'ran the daily task', undefined, `reminders sent ${reminders.sent}, failed ${reminders.failed}; emails sent ${emails.sent}, failed ${emails.failed}`)
   return NextResponse.json({ reminders, emails })
 }

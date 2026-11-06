@@ -89,6 +89,19 @@ export type Payment = {
   stripeSessionId?: string // set for online payments; keeps the webhook idempotent
   donationId?: string // set when a donation or scholarship is applied to this student
   fee?: number // cents: card processing fee paid on top (not counted toward the balance)
+  stripePaymentIntent?: string // set for online payments; lets a later refund find the payment it came from
+  stripeRefundId?: string // set on a refund or lost dispute, which is recorded as a negative payment
+}
+
+/** Something about an online payment that staff need to look at: a failed bank payment, a refund or a dispute. */
+export type PaymentAlert = {
+  id: string // Stripe's id for it (event, refund or dispute): keeps the webhook idempotent
+  kind: 'failed' | 'refund' | 'dispute'
+  at: string // ISO time
+  amount?: number // cents
+  note: string
+  resolvedAt?: string
+  resolvedBy?: string
 }
 
 /** A family telling the office they've mailed a check, so staff know to expect it. */
@@ -183,16 +196,34 @@ export type Enrollment = {
   remindersSent?: Record<string, string>
   /** Mail-in forms: formId → date the office received the signed original. */
   originals?: Record<string, string>
+  /** Failed bank payments, refunds and disputes reported by Stripe. */
+  paymentAlerts?: PaymentAlert[]
   createdAt: string
 }
 
-export type LoginToken = { hash: string; email: string; exp: number; scope?: 'family' | 'staff-setup' }
+export type LoginToken = { hash: string; email: string; exp: number; scope?: 'family' | 'staff-setup' | 'staff-mfa' }
 
 /** A family's emailed 6-digit sign-in code (only ever one per email). */
 export type LoginCode = { email: string; hash: string; exp: number; tries: number }
 
 /** Someone allowed into /staff/. No passwordHash yet means they haven't created their password. */
-export type StaffAccount = { email: string; name?: string; passwordHash?: string; passwordChangedAt?: number; addedAt: string; addedBy: string; lastSignIn?: string }
+export type StaffAccount = {
+  email: string
+  name?: string
+  /** Owners (everyone in PORTAL_ADMINS, plus anyone an owner promotes) can manage staff logins and permanently delete students. */
+  role?: 'owner' | 'staff'
+  passwordHash?: string
+  passwordChangedAt?: number
+  /** Authenticator-app secret (base32). The whole record is encrypted in the database. */
+  totpSecret?: string
+  /** The last 30-second step accepted, so one code can't be used twice. */
+  totpLastStep?: number
+  /** SHA-256 hashes of unused recovery codes. */
+  recoveryHashes?: string[]
+  addedAt: string
+  addedBy: string
+  lastSignIn?: string
+}
 
 export type CampaignTrigger =
   | { type: 'date'; date: string } // YYYY-MM-DD
@@ -220,8 +251,6 @@ export type Campaign = {
 export type PortalData = {
   trips: Trip[]
   enrollments: Enrollment[]
-  tokens: LoginToken[]
-  loginCodes?: LoginCode[]
   staff?: StaffAccount[]
   donations?: Donation[]
   campaigns?: Campaign[]

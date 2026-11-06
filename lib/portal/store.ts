@@ -1,26 +1,37 @@
 import 'server-only'
-import { mkdir, readFile, rename, writeFile, copyFile } from 'fs/promises'
+import { readFile, rename } from 'fs/promises'
 import { existsSync } from 'fs'
 import { join } from 'path'
 import { randomUUID } from 'crypto'
-import type { PortalData, Trip, Enrollment, ChecklistItem, Installment } from './types'
+import type { PoolConnection, RowDataPacket } from 'mysql2/promise'
+import type { PortalData, Trip, Enrollment, ChecklistItem, Installment, StaffAccount, Donation, Campaign, PendingImport } from './types'
 import { PROGRAM } from '@/lib/program'
 import { encrypt, decrypt } from './crypto'
+import { DIR } from './dir'
+import { pool, transaction, dbReady } from './db'
+import { importLegacyAudit } from './audit'
 import builtinForms from '@/content/portal-forms/forms.json'
 import type { FormTemplate } from './types'
 
-// A single JSON file holds the portal's data. ILE enrolls on the order of a
-// hundred students a year, so this is plenty — and it needs no database on the
-// small server. Writes are serialised and atomic (write temp file, rename), and
-// the previous version is kept as portal.json.bak.
+// The portal's records live in MariaDB (see db.ts). Each trip, student, donation,
+// staff login and email campaign is one encrypted row; the rest of the app keeps
+// working with one PortalData object through read() and update(), as before.
 //
-// PORTAL_DATA_DIR should point outside the app folder on the server so data
-// survives every deploy; it defaults to ./.data (gitignored) for development.
+//   read()    a consistent snapshot. Cached until some process changes the data.
+//   update()  read-modify-write inside a transaction that holds a database-wide
+//             lock, so writers in any number of processes take turns and a failed
+//             update changes nothing. Only the rows that changed are written.
+//
+// ILE enrolls on the order of a hundred students a year, so loading everything
+// for each snapshot is cheap. If the data ever outgrows that, the rows are already
+// keyed by kind and id.
+//
+// Uploaded files stay on disk under PORTAL_DATA_DIR (encrypted; see files.ts).
+// An older portal.json in that folder is imported once, automatically, the first
+// time the app connects to an empty database, then renamed to portal.json.imported.
 
-export const DIR = process.env.PORTAL_DATA_DIR || join(process.cwd(), '.data')
-const FILE = join(DIR, 'portal.json')
-
-let queue: Promise<unknown> = Promise.resolve()
+export { DIR }
+const LEGACY_FILE = join(DIR, 'portal.json')
 
 export const newId = () => randomUUID().replace(/-/g, '').slice(0, 12)
 
@@ -132,47 +143,162 @@ const BUILTIN_FORMS: FormTemplate[] = (builtinForms as BuiltinForm[]).map((f) =>
   builtin: f.file,
 }))
 
-const empty = (): PortalData => ({ trips: [seedTrip()], enrollments: [], tokens: [] })
+const empty = (): PortalData => ({ trips: [], enrollments: [] })
 
-async function readRaw(): Promise<PortalData> {
-  if (!existsSync(FILE)) { const d = empty(); d.trips[0].forms.push(...BUILTIN_FORMS); return d }
-  const data = JSON.parse(decrypt(await readFile(FILE)).toString('utf8')) as PortalData
+/** Fills in anything an older record is missing, so the rest of the app can rely on it. */
+function shape(data: PortalData): PortalData {
   if (!data.trips?.length) data.trips = [seedTrip()]
   data.enrollments ??= []
-  data.tokens ??= []
+  data.staff ??= []
+  data.donations ??= []
+  data.campaigns ??= []
   for (const t of data.trips) {
     t.forms ??= []
     // Forms shipped with the site (content/portal-forms) appear unless staff removed them.
     for (const f of BUILTIN_FORMS) if (!t.forms.some((x) => x.id === f.id) && !t.hiddenForms?.includes(f.id)) t.forms.push(f)
   }
   for (const e of data.enrollments) { e.uploads ??= []; normalizeChecklist(e) }
-  data.donations ??= []
   return data
 }
 
-async function writeRaw(data: PortalData) {
-  await mkdir(DIR, { recursive: true })
-  if (existsSync(FILE)) await copyFile(FILE, FILE + '.bak')
-  const tmp = `${FILE}.${process.pid}.tmp`
-  await writeFile(tmp, encrypt(Buffer.from(JSON.stringify(data, null, 2))), { mode: 0o600 })
-  await rename(tmp, FILE)
+// ── Rows ──
+
+type Kind = 'trip' | 'enrollment' | 'donation' | 'staff' | 'campaign' | 'pending'
+type Row = { kind: Kind; id: string; pos: number; json: string }
+const rowKey = (r: { kind: string; id: string }) => `${r.kind}\u0000${r.id}`
+const fingerprint = (r: Row) => `${r.pos}|${r.json}`
+
+/** Every record in the data, as the rows that store it. */
+function toRows(d: PortalData): Row[] {
+  const out: Row[] = []
+  const list = <T,>(kind: Kind, items: T[] | undefined, id: (x: T) => string) =>
+    (items ?? []).forEach((x, pos) => out.push({ kind, id: id(x), pos, json: JSON.stringify(x) }))
+  list<Trip>('trip', d.trips, (x) => x.id)
+  list<Enrollment>('enrollment', d.enrollments, (x) => x.id)
+  list<Donation>('donation', d.donations, (x) => x.id)
+  list<StaffAccount>('staff', d.staff, (x) => x.email)
+  list<Campaign>('campaign', d.campaigns, (x) => x.id)
+  if (d.pendingImport) out.push({ kind: 'pending', id: 'import', pos: 0, json: JSON.stringify(d.pendingImport) })
+  return out
 }
 
-export async function read(): Promise<PortalData> {
-  await queue
-  return readRaw()
+function fromRows(rs: Row[]): PortalData {
+  const d = empty()
+  for (const r of rs) {
+    const v = JSON.parse(r.json)
+    if (r.kind === 'trip') d.trips.push(v)
+    else if (r.kind === 'enrollment') d.enrollments.push(v)
+    else if (r.kind === 'donation') (d.donations ??= []).push(v)
+    else if (r.kind === 'staff') (d.staff ??= []).push(v as StaffAccount)
+    else if (r.kind === 'campaign') (d.campaigns ??= []).push(v)
+    else if (r.kind === 'pending') d.pendingImport = v as PendingImport
+  }
+  return d
 }
 
-/** Read-modify-write under a lock. The callback mutates `data` and may return a value. */
-export function update<T>(fn: (data: PortalData) => T | Promise<T>): Promise<T> {
-  const run = queue.then(async () => {
-    const data = await readRaw()
-    const out = await fn(data)
-    await writeRaw(data)
+type Snapshot = { data: PortalData; stored: Map<string, string> }
+
+async function loadAll(conn: PoolConnection | ReturnType<typeof pool>): Promise<Snapshot> {
+  const [found] = await conn.query<RowDataPacket[]>('SELECT kind, id, pos, data FROM records ORDER BY kind, pos, id')
+  const rs: Row[] = found.map((r) => ({ kind: r.kind, id: r.id, pos: r.pos, json: decrypt(r.data as Buffer).toString('utf8') }))
+  const stored = new Map(rs.map((r) => [rowKey(r), fingerprint(r)]))
+  return { data: shape(fromRows(rs)), stored }
+}
+
+/** Writes only what changed since `snap` was loaded. Returns whether anything did. */
+async function saveChanges(conn: PoolConnection, snap: Snapshot, data: PortalData): Promise<boolean> {
+  const now = toRows(data)
+  const seen = new Set<string>()
+  let changed = false
+  for (const r of now) {
+    const key = rowKey(r)
+    if (seen.has(key)) throw new Error(`duplicate ${r.kind} id ${r.id}`)
+    seen.add(key)
+    if (snap.stored.get(key) === fingerprint(r)) continue
+    await conn.query(
+      'INSERT INTO records (kind, id, pos, data) VALUES (?, ?, ?, ?) ON DUPLICATE KEY UPDATE pos = VALUES(pos), data = VALUES(data)',
+      [r.kind, r.id, r.pos, encrypt(Buffer.from(r.json, 'utf8'))],
+    )
+    changed = true
+  }
+  for (const key of snap.stored.keys()) {
+    if (seen.has(key)) continue
+    const [kind, id] = key.split('\u0000')
+    await conn.query('DELETE FROM records WHERE kind = ? AND id = ?', [kind, id])
+    changed = true
+  }
+  if (changed) await conn.query("UPDATE meta SET v = v + 1 WHERE k = 'version'")
+  return changed
+}
+
+/** The write path: takes the database-wide lock, loads, runs `fn`, saves what changed. */
+async function locked<T>(fn: (data: PortalData, conn: PoolConnection) => T | Promise<T>): Promise<T> {
+  return transaction(async (conn) => {
+    await conn.query("SELECT v FROM meta WHERE k = 'lock' FOR UPDATE")
+    const snap = await loadAll(conn)
+    const out = await fn(snap.data, conn)
+    await saveChanges(conn, snap, snap.data)
     return out
   })
-  queue = run.catch(() => undefined)
-  return run
+}
+
+// ── First run: bring in an older portal.json ──
+
+async function importLegacy() {
+  if (existsSync(LEGACY_FILE)) {
+    await locked(async (d, conn) => {
+      const [[m]] = await conn.query<RowDataPacket[]>("SELECT v FROM meta WHERE k = 'imported' FOR UPDATE")
+      if (m.v) return
+      const old = JSON.parse(decrypt(await readFile(LEGACY_FILE)).toString('utf8')) as PortalData
+      // Sign-in tokens and codes from the old file are short-lived; people simply sign in again.
+      d.trips = old.trips?.length ? old.trips : d.trips
+      d.enrollments = old.enrollments ?? []
+      d.staff = old.staff ?? []
+      d.donations = old.donations ?? []
+      d.campaigns = old.campaigns ?? []
+      if (old.pendingImport) d.pendingImport = old.pendingImport
+      shape(d)
+      await conn.query("UPDATE meta SET v = 1 WHERE k = 'imported'")
+    })
+    await rename(LEGACY_FILE, `${LEGACY_FILE}.imported`).catch(() => undefined)
+  }
+  await importLegacyAudit()
+}
+
+type G = typeof globalThis & { __ileStore?: Promise<void>; __ileCache?: { ver: number; data: PortalData } }
+const g = globalThis as G
+
+function ready() {
+  g.__ileStore ??= dbReady().then(importLegacy).catch((e) => { g.__ileStore = undefined; throw e })
+  return g.__ileStore
+}
+
+// ── Public API ──
+
+/** A snapshot of everything. Treat it as read-only; use update() to change data. */
+export async function read(): Promise<PortalData> {
+  await ready()
+  const [[v]] = await pool().query<RowDataPacket[]>("SELECT v FROM meta WHERE k = 'version'")
+  const cached = g.__ileCache
+  if (cached && cached.ver === Number(v.v)) return structuredClone(cached.data)
+
+  const conn = await pool().getConnection()
+  try {
+    await conn.query('START TRANSACTION WITH CONSISTENT SNAPSHOT')
+    const [[ver]] = await conn.query<RowDataPacket[]>("SELECT v FROM meta WHERE k = 'version'")
+    const { data } = await loadAll(conn)
+    await conn.query('COMMIT')
+    g.__ileCache = { ver: Number(ver.v), data }
+    return structuredClone(data)
+  } finally {
+    conn.release()
+  }
+}
+
+/** Read-modify-write under a lock. The callback mutates `data` and may return a value; if it throws, nothing is saved. */
+export async function update<T>(fn: (data: PortalData) => T | Promise<T>): Promise<T> {
+  await ready()
+  return locked((data) => fn(data))
 }
 
 // ── Derived values ──
@@ -223,6 +349,14 @@ export function syncContracts(e: Enrollment, trip: Trip) {
     if (forms.length && forms.every((f) => formDone(e, f))) tick(e, key)
   }
 }
+
+/**
+ * Uploads that are medical or identity records: passport scans, insurance cards, physician's forms, and anything
+ * labelled "other" (we can't tell what it is). Staff need a recent authenticator check to open them.
+ */
+export const isSensitiveUpload = (u: { kind: string; formId?: string }, trip: Trip) =>
+  u.kind === 'passport' || u.kind === 'insurance' || u.kind === 'other' ||
+  (u.kind === 'form' && trip.forms.find((f) => f.id === u.formId)?.checklistKey === 'physician')
 
 /** Age on the day the trip departs. */
 export function ageAt(birthdate: string | undefined, onDate: string) {
