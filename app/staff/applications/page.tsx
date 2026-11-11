@@ -1,16 +1,19 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { read, ageAt } from '@/lib/portal/store'
-import { requireStaff } from '@/lib/portal/session'
+import { requireStaff, isOwner } from '@/lib/portal/session'
+import { deleteEnrollment } from '@/lib/portal/actions'
 import StaffNav from '../StaffNav'
 
 export const metadata: Metadata = { title: 'Applications' }
 
 const when = (iso: string) => new Date(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
 
-export default async function Applications() {
+export default async function Applications({ searchParams }: { searchParams: Promise<{ err?: string; deleted?: string }> }) {
   const email = await requireStaff()
+  const { err, deleted } = await searchParams
   const data = await read()
+  const owner = isOwner(data, email)
   const trip = data.trips[0]
   const fromWebsite = data.enrollments.filter((e) => e.application).sort((a, b) => b.application!.submittedAt.localeCompare(a.application!.submittedAt))
   const waiting = fromWebsite.filter((e) => (e.status ?? 'accepted') === 'applicant')
@@ -24,7 +27,21 @@ export default async function Applications() {
         <td><Link href={`/staff/applications/${e.id}/`} className="ilad-name">{e.student.lastName}, {e.student.firstName}</Link><span className="ilad-sub">{[p.grade && `Grade ${p.grade}`, age !== undefined && `Age ${age}`, p.sex, [p.city, p.state].filter(Boolean).join(', ')].filter(Boolean).join(' · ')}</span></td>
         <td><span className="ilad-sub">{e.guardians.map((g) => g.name).filter(Boolean).join(', ') || '—'}</span></td>
         <td>{when(e.application!.submittedAt)}</td>
-        <td>{e.review ? <em className={`ilpo-chip ${e.review.decision === 'approved' ? 'ilpo-chip--paid' : 'ilpo-chip--overdue'}`}>{e.review.decision === 'approved' ? 'Approved' : 'Not accepted'}</em> : <Link href={`/staff/applications/${e.id}/`} className="ile-btn ile-btn--primary ile-btn--sm">Review</Link>}</td>
+        <td>
+          {e.review ? <em className={`ilpo-chip ${e.review.decision === 'approved' ? 'ilpo-chip--paid' : 'ilpo-chip--overdue'}`}>{e.review.decision === 'approved' ? 'Approved' : 'Not accepted'}</em> : <Link href={`/staff/applications/${e.id}/`} className="ile-btn ile-btn--primary ile-btn--sm">Review</Link>}
+          {owner && (
+            <details className="ilad-delete">
+              <summary className="ilpo-linkbtn">Delete</summary>
+              <form action={deleteEnrollment}>
+                <input type="hidden" name="id" value={e.id} />
+                <input type="hidden" name="back" value="applications" />
+                <p className="ilpo-small">Permanently removes {e.student.firstName} {e.student.lastName} and their records. Type DELETE to confirm.</p>
+                <input name="confirm" className="ilm-input" placeholder="DELETE" aria-label={`Type DELETE to remove ${e.student.firstName} ${e.student.lastName}`} autoComplete="off" required />
+                <button type="submit" className="ile-btn ile-btn--ghost ile-btn--sm">Delete student</button>
+              </form>
+            </details>
+          )}
+        </td>
       </tr>
     )
   }
@@ -33,6 +50,8 @@ export default async function Applications() {
     <section className="ilpo-wrap">
       <StaffNav active="applications" email={email} />
       <h1 className="ilpo-h1">Applications</h1>
+      {err && <div className="ilpo-alert" role="alert">{err}</div>}
+      {deleted && <div className="ilpo-success" role="status">Deleted {deleted}.</div>}
       <p className="ilpo-muted">Every application submitted on the website lands here, and staff get an email with a link. Approving one turns on the family&apos;s dashboard and sends the congratulations email with their next steps.</p>
 
       <div className="ilpo-card">

@@ -748,12 +748,17 @@ export async function deletePayment(fd: FormData) {
 export async function deleteEnrollment(fd: FormData) {
   const by = await requireOwner()
   const id = str(fd, 'id')
-  if (str(fd, 'confirm') !== 'DELETE') redirect(`/staff/students/${id}/`)
+  // The Applications list deletes from its own rows and returns there.
+  const fromApplications = str(fd, 'back') === 'applications'
+  if (str(fd, 'confirm') !== 'DELETE') {
+    redirect(fromApplications ? '/staff/applications/?err=' + encodeURIComponent('Type DELETE in capitals to remove an application.') : `/staff/students/${id}/`)
+  }
   const e = (await read()).enrollments.find((x) => x.id === id)
   await update((d) => { d.enrollments = d.enrollments.filter((x) => x.id !== id) })
   await removeAllUploads(id)
-  await audit(by, 'permanently deleted student', e ? `${e.student.firstName} ${e.student.lastName}` : id)
-  redirect('/staff/')
+  const who = e ? `${e.student.firstName} ${e.student.lastName}` : id
+  await audit(by, 'permanently deleted student', who)
+  redirect(fromApplications ? '/staff/applications/?deleted=' + encodeURIComponent(who) : '/staff/')
 }
 
 /** Itinerary lines: "YYYY-MM-DD | Base | Title | Details". Contacts: "Name | Role | Phone | Email". Dates: "YYYY-MM-DD | Label". */

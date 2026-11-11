@@ -2225,6 +2225,11 @@ body:has(.ilpo) .ileh-wrap:not(.is-scrolled) .ileh-bar { background: var(--ile-g
 .ilpo-mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; line-height: 1.6; }
 .ilpo-form code { font-size: 12.5px; background: var(--ile-cream); padding: 1px 6px; border-radius: 4px; }
 .ilpo-danger { border-color: #F3C4C4; }
+.ilad-delete { margin-top: 8px; }
+.ilad-delete summary { list-style: none; display: inline; }
+.ilad-delete summary::-webkit-details-marker { display: none; }
+.ilad-delete form { display: grid; gap: 6px; margin-top: 8px; max-width: 220px; }
+.ilad-delete .ilpo-small { margin: 0; }
 
 @media (max-width: 900px) {
   .ilpo-grid, .ilpo-form-grid { grid-template-columns: 1fr; }
