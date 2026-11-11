@@ -6,8 +6,12 @@ import { SECTIONS, FIELDS, type Field } from '@/lib/forms/application'
 import { logFormError } from '@/lib/forms/logger'
 import { APPLY_NAME_KEY } from '@/components/ThankYouGreeting'
 
-// POSTs to /api/apply, which emails the application to the team and sends the
-// contact details to HubSpot. Field definitions live in lib/forms/application.ts.
+// On the live site, POSTs to the staff dashboard's /api/apply at
+// portal.irishlifeexperience.com (a separate app), which saves the application to
+// its Applications tab, emails the team a link to review it and sends the contact
+// details to HubSpot. If the dashboard can't be reached, it falls back to this
+// site's /api/apply, which emails the full application instead. Local and test
+// sites post to their own /api/apply. Field definitions live in lib/forms/application.ts.
 //
 // Shown one step at a time: each step unfolds once the one before it is valid,
 // finished steps fold up into a one-line summary with an Edit link. Every step
@@ -16,6 +20,25 @@ import { APPLY_NAME_KEY } from '@/components/ThankYouGreeting'
 // Progress auto-saves to localStorage on this device only (never the server),
 // so a family can close the tab and finish later. The draft expires after
 // DRAFT_DAYS, can be cleared from the form, and is deleted on submit.
+const PORTAL_APPLY_URL = 'https://portal.irishlifeexperience.com/api/apply/'
+const LIVE_HOSTS = new Set(['irishlifeexperience.com', 'www.irishlifeexperience.com'])
+
+const postJson = (url: string, body: string) =>
+  fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body, credentials: 'include' })
+
+/** Dashboard first; this site's emailer when the dashboard is unreachable or says it saved nothing (5xx). */
+async function submitApplication(body: string): Promise<Response> {
+  if (!LIVE_HOSTS.has(window.location.hostname)) return postJson('/api/apply/', body)
+  try {
+    const res = await postJson(PORTAL_APPLY_URL, body)
+    if (res.status < 500) return res
+    logFormError('apply', new Error(`portal HTTP ${res.status}, using email fallback`))
+  } catch (e) {
+    logFormError('apply', new Error(`portal unreachable (${(e as Error).message}), using email fallback`))
+  }
+  return postJson('/api/apply/', body)
+}
+
 const DRAFT_KEY = 'ile-apply-draft-v1'
 const DRAFT_DAYS = 30
 
@@ -201,7 +224,7 @@ export default function ApplicationForm() {
       payload[field.name] = field.type === 'checkbox' ? fd.getAll(field.name).map(String) : String(fd.get(field.name) ?? '')
     }
     try {
-      const res = await fetch('/api/apply/', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
+      const res = await submitApplication(JSON.stringify(payload))
       const data = (await res.json().catch(() => ({}))) as { error?: string; invalid?: string[] }
       if (!res.ok) {
         if (data.invalid?.length) {
