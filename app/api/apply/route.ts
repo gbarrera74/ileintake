@@ -19,6 +19,27 @@ export const dynamic = 'force-dynamic'
 //   HUBSPOT_APPLICATION_FORM_GUID  overrides the application form GUID below
 
 const MAX_BODY_BYTES = 64 * 1024
+// The form is on irishlifeexperience.com/apply but this app answers at
+// portal.irishlifeexperience.com, so the browser needs CORS to post here. Cookies
+// are allowed through so HubSpot's tracking cookie still reaches sendHubspot.
+const FORM_ORIGINS = new Set(['https://irishlifeexperience.com', 'https://www.irishlifeexperience.com'])
+
+function withCors(req: NextRequest, res: NextResponse): NextResponse {
+  const origin = req.headers.get('origin')
+  res.headers.append('Vary', 'Origin')
+  if (origin && FORM_ORIGINS.has(origin)) {
+    res.headers.set('Access-Control-Allow-Origin', origin)
+    res.headers.set('Access-Control-Allow-Credentials', 'true')
+  }
+  return res
+}
+
+export function OPTIONS(req: NextRequest) {
+  return withCors(req, new NextResponse(null, {
+    status: 204,
+    headers: { 'Access-Control-Allow-Methods': 'POST, OPTIONS', 'Access-Control-Allow-Headers': 'Content-Type', 'Access-Control-Max-Age': '86400' },
+  }))
+}
 // Every application always goes to these addresses, whatever APPLY_TO says.
 const ALWAYS_TO = ['tharrison@irishlifeexperience.com', 'gbarrera@gobluetours.com']
 const RECIPIENTS = [...new Set([...ALWAYS_TO, ...(process.env.APPLY_TO ?? '').split(',')].map((s) => s.trim().toLowerCase()).filter(Boolean))]
@@ -125,6 +146,10 @@ async function sendHubspot(a: Answers, req: NextRequest): Promise<boolean> {
 }
 
 export async function POST(req: NextRequest) {
+  return withCors(req, await handle(req))
+}
+
+async function handle(req: NextRequest): Promise<NextResponse> {
   const cl = req.headers.get('content-length')
   if (cl && Number(cl) > MAX_BODY_BYTES) return new NextResponse(null, { status: 413 })
 
