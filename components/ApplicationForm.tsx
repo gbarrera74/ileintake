@@ -219,7 +219,7 @@ export default function ApplicationForm() {
     }
     setBusy(true); setErr(null)
     const fd = new FormData(e.currentTarget)
-    const payload: Record<string, string | string[]> = { company: String(fd.get('company') ?? '') }
+    const payload: Record<string, string | string[]> = { company: String(fd.get('ile_trap') ?? '') }
     for (const field of FIELDS) {
       payload[field.name] = field.type === 'checkbox' ? fd.getAll(field.name).map(String) : String(fd.get(field.name) ?? '')
     }
@@ -317,7 +317,8 @@ export default function ApplicationForm() {
         )
       })}
 
-      <input type="text" name="company" tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ position: 'absolute', left: '-9999px', width: 1, height: 1, opacity: 0 }} />
+      {/* Spam trap. Its name must not look like a real field ("company", "url", "name"…): browser autofill fills those even when hidden, and the server silently drops anything with this filled in. */}
+      <input type="text" name="ile_trap" tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ position: 'absolute', left: '-9999px', width: 1, height: 1, opacity: 0 }} />
       <p className="ilm-form-note ilf-save-note">
         {savedAt ? <>✓ Progress saved on this device. You can close this page and finish later.</> : <>Your progress saves automatically on this device, so you can finish later.</>}
         {' '}On a shared computer? <button type="button" onClick={startOver}>Clear my answers</button>

@@ -113,7 +113,10 @@ export async function POST(req: NextRequest) {
   try { body = (await req.json()) as Payload } catch { return NextResponse.json({ error: 'invalid-json' }, { status: 400 }) }
 
   // Honeypot: silently accept, do not log
-  if (str(body.company)) return NextResponse.json({ ok: true }, { status: 200 })
+  if (str(body.company)) {
+    console.error('[lead] honeypot filled, dropped', new Date().toISOString())
+    return NextResponse.json({ ok: true }, { status: 200 })
+  }
 
   const email = str(body.email, 200)
   const firstName = str(body.firstName, 100)
