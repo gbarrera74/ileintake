@@ -36,7 +36,7 @@ export default function ContactForm() {
         email:     String(fd.get('email') ?? ''),
         phone:     String(fd.get('phone') ?? ''),
         message:   String(fd.get('message') ?? ''),
-        company:   String(fd.get('company') ?? ''),
+        company:   String(fd.get('ile_trap') ?? ''),
       }
       try {
         const res = await fetch('/api/contact/', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
@@ -73,7 +73,7 @@ export default function ContactForm() {
         <label htmlFor="cf-msg">Your Message <span className="req">*</span></label>
         <textarea id="cf-msg" name="message" className="ilm-input" required rows={5} style={{ resize: 'vertical' }} />
       </div>
-      <input type="text" name="company" tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ position: 'absolute', left: '-9999px', width: 1, height: 1, opacity: 0 }} />
+      <input type="text" name="ile_trap" tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ position: 'absolute', left: '-9999px', width: 1, height: 1, opacity: 0 }} />
       <button type="submit" className="ile-btn ile-btn--primary" disabled={busy} aria-busy={busy}>
         {busy ? 'Sending…' : 'Send Message'}
       </button>

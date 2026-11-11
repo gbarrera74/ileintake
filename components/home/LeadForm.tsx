@@ -27,7 +27,7 @@ export default function LeadForm() {
         phone:     String(fd.get('phone') ?? ''),
         programYear: String(fd.get('programYear') ?? ''),
         studentGrade: String(fd.get('grade') ?? ''),
-        company:   String(fd.get('company') ?? ''),
+        company:   String(fd.get('ile_trap') ?? ''),
       }
       try {
         const res = await fetch('/api/lead/', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
@@ -89,7 +89,7 @@ export default function LeadForm() {
       </div>
 
       {/* honeypot — bots fill hidden fields; humans never see it */}
-      <input type="text" name="company" tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ position: 'absolute', left: '-9999px', width: 1, height: 1, opacity: 0 }} />
+      <input type="text" name="ile_trap" tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ position: 'absolute', left: '-9999px', width: 1, height: 1, opacity: 0 }} />
 
       <button type="submit" className="ile-btn ile-btn--primary" disabled={busy} aria-busy={busy}>
         {busy ? 'Sending…' : 'Send My Request'}

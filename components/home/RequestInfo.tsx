@@ -56,7 +56,7 @@ export default function RequestInfo() {
               email:     String(fd.get('email') ?? ''),
               phone:     String(fd.get('phone') ?? ''),
               message:   String(fd.get('message') ?? ''),
-              company:   String(fd.get('company') ?? ''),
+              company:   String(fd.get('ile_trap') ?? ''),
               source:    'hero-request-info',
             }
             try {
@@ -98,7 +98,7 @@ export default function RequestInfo() {
             </div>
 
             {/* honeypot — bots fill hidden fields; humans never see it */}
-            <input type="text" name="company" tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ position: 'absolute', left: '-9999px', width: 1, height: 1, opacity: 0 }} />
+            <input type="text" name="ile_trap" tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ position: 'absolute', left: '-9999px', width: 1, height: 1, opacity: 0 }} />
 
             <button type="submit" className="ile-btn ile-btn--primary" disabled={busy} aria-busy={busy}>
               {busy ? 'Sending…' : 'Request Information'}

@@ -132,7 +132,10 @@ export async function POST(req: NextRequest) {
   try { body = (await req.json()) as Record<string, unknown> } catch { return NextResponse.json({ error: 'invalid-json' }, { status: 400 }) }
 
   // Honeypot: accept silently so bots learn nothing, deliver nothing.
-  if (typeof body.company === 'string' && body.company.trim()) return NextResponse.json({ ok: true })
+  if (typeof body.company === 'string' && body.company.trim()) {
+    console.error('[apply] honeypot filled, dropped', new Date().toISOString())
+    return NextResponse.json({ ok: true })
+  }
 
   const v = validate(body)
   if (!v.ok) return NextResponse.json({ error: 'invalid-fields', invalid: v.invalid }, { status: 400 })
