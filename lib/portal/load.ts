@@ -3,9 +3,10 @@ import { redirect } from 'next/navigation'
 import { read } from './store'
 import { requireFamily, isFamilyOf } from './session'
 
-/** For family pages: the signed-in family email plus the student they asked for (?s=) on their own enrollments. */
-export async function loadEnrollment(s?: string) {
-  const email = await requireFamily()
+/** For family pages: the signed-in family email plus the student they asked for (?s=) on their own enrollments.
+ *  `next` is the page to come back to if they have to sign in first. */
+export async function loadEnrollment(s?: string, next?: string) {
+  const email = await requireFamily(next)
   const data = await read()
   const mine = data.enrollments.filter((e) => isFamilyOf(email, e))
   const e = mine.find((x) => x.id === s) ?? mine[0]

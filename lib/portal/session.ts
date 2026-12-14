@@ -299,6 +299,10 @@ export function safeNext(next: string | undefined | null, fallback = '/staff/') 
   return /^\/(staff|portal\/file)\//.test(n) && !n.includes('//') && !n.includes('\\') && !/[\r\n]/.test(n) ? n : fallback
 }
 
+/** After family sign-in: back to the form or page an email linked to, never anywhere else. */
+export const familyNext = (next: string | undefined | null) =>
+  /^\/portal\/(forms\/[a-z]+|medical|documents)\/$/.test(String(next ?? '')) ? String(next) : '/portal/'
+
 export const stepUpHref = (next: string) => `/staff/verify/?next=${encodeURIComponent(next)}`
 
 /** For pages and routes that show sensitive records: send staff to the authenticator check first if it's been a while. */
@@ -307,9 +311,9 @@ export async function requireStepUp(next: string) {
 }
 
 /** For family pages: the signed-in family email, or a redirect to the family sign-in page. */
-export async function requireFamily() {
+export async function requireFamily(next?: string) {
   const email = await sessionEmail('family')
-  if (!email) redirect(LOGIN_PATH.family)
+  if (!email) redirect(next ? `${LOGIN_PATH.family}?next=${encodeURIComponent(next)}` : LOGIN_PATH.family)
   return email
 }
 

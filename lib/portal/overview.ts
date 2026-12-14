@@ -1,6 +1,7 @@
 import 'server-only'
 import type { Enrollment, Trip } from './types'
 import { paidTotal, balance, scheduleStatus, isoToday, daysUntil, formDone, statusOf, ageAt } from './store'
+import { REQUIRED_ONLINE, conditionsText, medicalComplete, onlineDone, passportOf } from './online'
 
 // One row per student for the management dashboard and exports: money,
 // documents and medical status worked out in one place.
@@ -14,14 +15,16 @@ export function studentRow(e: Enrollment, trip: Trip, today = isoToday()) {
   const uploads = e.uploads ?? []
   const has = (kind: string, formId?: string) => uploads.some((u) => u.kind === kind && (!formId || u.formId === formId))
   const docs = [
+    ...REQUIRED_ONLINE.map((f) => ({ label: f.title, done: onlineDone(e, f.id) })),
     ...trip.forms.filter((f) => f.required).map((f) => ({ label: f.title, done: formDone(e, f) })),
-    { label: 'Passport', done: has('passport') },
+    { label: 'Passport photo page', done: has('passport') },
     { label: 'Photo', done: has('photo') },
     { label: 'Insurance', done: has('insurance') },
   ]
   const m = e.medical
   const flag = (v?: string) => Boolean(v && !/^\s*(none|n\/a|no)\.?\s*$/i.test(v))
-  const passportShort = Boolean(m?.passportExpiry && daysUntil(m.passportExpiry, trip.returns) < 183)
+  const passport = passportOf(e)
+  const passportShort = Boolean(passport.expiry && daysUntil(passport.expiry, trip.returns) < 183)
   return {
     e,
     status: statusOf(e),
@@ -39,8 +42,8 @@ export function studentRow(e: Enrollment, trip: Trip, today = isoToday()) {
     docs,
     docsDone: docs.filter((d) => d.done).length,
     docsMissing: docs.filter((d) => !d.done).map((d) => d.label),
-    medicalDone: Boolean(m?.consentTreatment && m.emergency.length),
-    medicalAlerts: [flag(m?.allergies) && 'Allergies', flag(m?.medications) && 'Medication', flag(m?.conditions) && 'Condition'].filter(Boolean) as string[],
+    medicalDone: medicalComplete(e),
+    medicalAlerts: [flag(m?.allergies) && 'Allergies', flag(m?.medications) && 'Medication', flag(conditionsText(m)) && 'Condition'].filter(Boolean) as string[],
     passportShort,
     checklistDone: e.checklist.filter((c) => c.done).length,
     checklistTotal: e.checklist.length,

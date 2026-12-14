@@ -4,6 +4,7 @@ import { stripeEnabled, publishableKey } from '@/lib/portal/stripe'
 import PayOnline from './PayOnline'
 import { signOut, signOutEverywhere } from '@/lib/portal/actions'
 import { parts } from '@/lib/program'
+import { REQUIRED_ONLINE, medicalComplete, onlineDone } from '@/lib/portal/online'
 import type { Enrollment, Trip } from '@/lib/portal/types'
 
 // The family dashboard itself. Families see it at /portal/; staff see the same
@@ -37,11 +38,12 @@ export default function FamilyDashboard({ enrollment, trip, siblings = [], email
   const photo = uploads.filter((u) => u.kind === 'photo').at(-1)
   const has = (kind: string, formId?: string) => uploads.some((u) => u.kind === kind && (!formId || u.formId === formId))
   const docItems = [
+    ...REQUIRED_ONLINE.map((f) => ({ label: f.title, done: onlineDone(enrollment, f.id) })),
+    { label: 'Medical form', done: medicalComplete(enrollment) },
     ...trip.forms.filter((f) => f.required).map((f) => ({ label: f.title, done: has('form', f.id) })),
     { label: 'Passport photo page', done: has('passport') },
     { label: `Photo of ${name}`, done: has('photo') },
     { label: 'Health insurance proof', done: has('insurance') },
-    { label: 'Medical & emergency information', done: Boolean(enrollment.medical?.consentTreatment) },
   ]
   const docsDone = docItems.filter((d) => d.done).length
 
@@ -142,8 +144,7 @@ export default function FamilyDashboard({ enrollment, trip, siblings = [], email
               ))}
             </ul>
             {!preview && <div className="ilpo-docs-actions">
-              <Link href={`/portal/documents/?s=${enrollment.id}`} className="ile-btn ile-btn--primary ile-btn--sm">Upload forms &amp; documents</Link>
-              <Link href={`/portal/medical/?s=${enrollment.id}`} className="ile-btn ile-btn--ghost ile-btn--sm">{enrollment.medical ? 'Update' : 'Add'} medical info</Link>
+              <Link href={`/portal/documents/?s=${enrollment.id}`} className="ile-btn ile-btn--primary ile-btn--sm">Complete forms &amp; documents</Link>
             </div>}
           </article>
           <article className="ilpo-card">

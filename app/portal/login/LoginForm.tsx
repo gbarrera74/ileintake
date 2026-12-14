@@ -8,11 +8,11 @@ import Clover from '@/components/Clover'
 // and get a 6-digit code. Staff switch to email and password with the small clover
 // in the corner (or a bookmarked /login/?as=staff). Hiding it only keeps it out of
 // families' way: only approved staff emails can ever have a password.
-export default function LoginForm({ staff, onStaff }: { staff: boolean; onStaff: (staff: boolean) => void }) {
+export default function LoginForm({ staff, onStaff, next }: { staff: boolean; onStaff: (staff: boolean) => void; next?: string }) {
   if (staff) return <StaffForm onBack={() => onStaff(false)} />
   return (
     <>
-      <FamilyForm />
+      <FamilyForm next={next} />
       <button type="button" className="ilpo-staffdoor" onClick={() => onStaff(true)} aria-label="Staff sign-in" title="Staff sign-in">
         <Clover size={18} />
       </button>
@@ -20,7 +20,7 @@ export default function LoginForm({ staff, onStaff }: { staff: boolean; onStaff:
   )
 }
 
-function FamilyForm() {
+function FamilyForm({ next }: { next?: string }) {
   const [sent, request, sending] = useActionState<CodeState, FormData>(requestCode, { status: 'idle' })
   const [checked, verify, verifying] = useActionState<LoginState, FormData>(verifyCode, { status: 'idle' })
   const [changing, setChanging] = useState(false)
@@ -37,6 +37,7 @@ function FamilyForm() {
         {sent.status === 'error' && <p className="ilm-form-error" role="alert">{sent.message}</p>}
         <form action={verify} className="ilpo-login-form">
           <input type="hidden" name="email" value={sent.email} />
+          {next && <input type="hidden" name="next" value={next} />}
           <label htmlFor="ilpo-code">6-digit code</label>
           <input id="ilpo-code" name="code" className="ilm-input ilpo-code-input" required inputMode="numeric" autoComplete="one-time-code" pattern="[0-9 ]*" maxLength={7} autoFocus />
           <button type="submit" className="ile-btn ile-btn--primary" disabled={verifying} aria-busy={verifying}>{verifying ? 'Checking…' : 'Sign in'}</button>

@@ -3,6 +3,7 @@ import { sessionEmail, stepUpOk, stepUpHref } from '@/lib/portal/session'
 import { portalUrl } from '@/lib/portal/url'
 import { read, isoToday, statusOf } from '@/lib/portal/store'
 import { studentRow } from '@/lib/portal/overview'
+import { conditionsText, passportOf } from '@/lib/portal/online'
 import { audit } from '@/lib/portal/audit'
 
 export const runtime = 'nodejs'
@@ -52,7 +53,7 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ kind
         const p = r.e.profile ?? {}, m = r.e.medical
         const mom = r.e.guardians.find((g) => /mother|mom/i.test(g.relation ?? '')) ?? r.e.guardians[0]
         const dad = r.e.guardians.find((g) => /father|dad/i.test(g.relation ?? '')) ?? r.e.guardians.find((g) => g !== mom)
-        const med = done(r, 'medical') && [m?.conditions, m?.medications?.replace(/\n/g, '; ')].filter((x) => x && !/^\s*(none|n\/a|no)\.?\s*$/i.test(x)).join(' / ')
+        const med = done(r, 'medical') && [conditionsText(m), m?.medications?.replace(/\n/g, '; ')].filter((x) => x && !/^\s*(none|n\/a|no)\.?\s*$/i.test(x)).join(' / ')
         return [p.program, r.e.student.firstName, p.irish, p.middleName, r.e.student.lastName, p.sex, mdy(p.birthdate), r.age, p.grade, p.street, p.city, p.state, p.zip, p.homePhone, p.studentPhone, r.e.student.email, p.shirt, p.school,
           mom?.name, mom?.phone, mom?.email, dad?.name, dad?.phone, dad?.email, p.livesWith,
           done(r, 'application'), done(r, 'parentApp'), done(r, 'teacherRec'), done(r, 'counselorRec'), done(r, 'transcript'), done(r, 'acceptance'), done(r, 'handbook'),
@@ -69,8 +70,8 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ kind
     table = [['Date', 'Last name', 'First name', 'Method', 'Note', 'Amount', 'Card fee'],
       ...data.enrollments.flatMap((e) => e.payments.map((p) => [p.date, e.student.lastName, e.student.firstName, p.method, p.note, usd(p.amount), p.fee ? usd(p.fee) : ''])).sort((a, b) => String(a[0]).localeCompare(String(b[0])))]
   } else if (kind === 'roster') {
-    table = [['Last name', 'First name', 'Passport name', 'Passport expires', 'Allergies', 'Medications', 'Conditions', 'Dietary', 'Emergency contact 1', 'Phone 1', 'Emergency contact 2', 'Phone 2', 'Doctor', 'Doctor phone', 'Insurance', 'Policy', 'Treatment consent', 'Connecting flight'],
-      ...rows.filter((r) => r.active).map((r) => { const m = r.e.medical; return [r.e.student.lastName, r.e.student.firstName, m?.passportName, m?.passportExpiry, m?.allergies, m?.medications?.replace(/\n/g, '; '), m?.conditions, m?.dietary,
+    table = [['Last name', 'First name', 'Passport name', 'Passport number', 'Issuing country', 'Nationality', 'Passport expires', 'Allergies', 'Medications', 'Conditions', 'Dietary', 'Emergency contact 1', 'Phone 1', 'Emergency contact 2', 'Phone 2', 'Doctor', 'Doctor phone', 'Insurance', 'Policy', 'Treatment consent', 'Connecting flight'],
+      ...rows.filter((r) => r.active).map((r) => { const m = r.e.medical, pp = passportOf(r.e); return [r.e.student.lastName, r.e.student.firstName, pp.name, pp.number, pp.country, pp.nationality, pp.expiry, m?.allergies, m?.medications?.replace(/\n/g, '; '), conditionsText(m), m?.dietary,
         m?.emergency[0] ? `${m.emergency[0].name} (${m.emergency[0].relation})` : '', m?.emergency[0]?.phone, m?.emergency[1] ? `${m.emergency[1].name} (${m.emergency[1].relation})` : '', m?.emergency[1]?.phone,
         m?.doctorName, m?.doctorPhone, m?.insuranceProvider, m?.insurancePolicy, m ? (m.consentTreatment ? 'Yes' : 'No') : '', r.e.connectingFrom] })]
   } else {

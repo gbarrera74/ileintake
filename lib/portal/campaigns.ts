@@ -5,6 +5,7 @@ import { createLoginToken } from './session'
 import { sendEmail } from './email'
 import { testMode } from './testmode'
 import { audit } from './audit'
+import { REQUIRED_ONLINE, medicalComplete, onlineDone } from './online'
 import type { Campaign, CampaignAudience, CampaignTrigger, Enrollment, Trip } from './types'
 
 // Scheduled emails to accepted families: staff write an email once, choose when it
@@ -66,11 +67,14 @@ export function sendDate(c: Campaign, trip: Trip, e?: Enrollment): string | unde
 
 export function missingItems(e: Enrollment, trip: Trip): string[] {
   const has = (k: string) => (e.uploads ?? []).some((u) => u.kind === k)
-  const out = trip.forms.filter((f) => f.required && !formDone(e, f)).map((f) => f.title)
+  const out = [
+    ...REQUIRED_ONLINE.filter((f) => !onlineDone(e, f.id)).map((f) => f.title),
+    ...trip.forms.filter((f) => f.required && !formDone(e, f)).map((f) => f.title),
+  ]
   if (!has('passport')) out.push('Passport photo page')
   if (!has('photo')) out.push(`Photo of ${e.student.firstName}`)
   if (!has('insurance')) out.push('Health insurance card')
-  if (!(e.medical?.consentTreatment && e.medical.emergency.length)) out.push('Medical & emergency information')
+  if (!medicalComplete(e)) out.push('Medical & emergency information')
   return out
 }
 
@@ -80,9 +84,9 @@ export function inAudience(c: Campaign, e: Enrollment, trip: Trip) {
   switch (c.audience) {
     case 'all': return true
     case 'missing_docs': return missingItems(e, trip).some((m) => m !== 'Medical & emergency information')
-    case 'missing_forms': return trip.forms.some((f) => f.required && !formDone(e, f))
+    case 'missing_forms': return REQUIRED_ONLINE.some((f) => !onlineDone(e, f.id)) || trip.forms.some((f) => f.required && !formDone(e, f))
     case 'missing_passport': return !has('passport')
-    case 'missing_medical': return !(e.medical?.consentTreatment && e.medical.emergency.length)
+    case 'missing_medical': return !medicalComplete(e)
     case 'balance_owing': return balance(e) > 0
     case 'paid_in_full': return balance(e) === 0
   }

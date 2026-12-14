@@ -3,9 +3,11 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { read, paidTotal, balance, money, scheduleStatus, statusOf, ageAt, checksOnTheWay, isSensitiveUpload } from '@/lib/portal/store'
 import { requireStaff, stepUpOk, stepUpHref, STEPUP_MINUTES } from '@/lib/portal/session'
+import { ONLINE_FORMS, applies, clock, historyYes, passportOf, sectionsFor } from '@/lib/portal/online'
 import { audit } from '@/lib/portal/audit'
+import ReleaseText from '@/app/portal/forms/ReleaseText'
 import StaffNav from '../../StaffNav'
-import { resolvePaymentAlert, saveEnrollment, addPayment, deletePayment, deleteEnrollment, staffDeleteUpload, sendWelcomeEmail, setStatus, setOriginalReceived, setRemindersPaused, remindNow, receiveCheck, dismissCheck } from '@/lib/portal/actions'
+import { resolvePaymentAlert, saveEnrollment, addPayment, deletePayment, deleteEnrollment, staffDeleteUpload, sendWelcomeEmail, setStatus, setOriginalReceived, setRemindersPaused, remindNow, reopenRelease, receiveCheck, dismissCheck } from '@/lib/portal/actions'
 import { testMode } from '@/lib/portal/testmode'
 import { openAlerts } from '@/lib/portal/stripe'
 
@@ -24,7 +26,7 @@ export default async function ManageEnrollment({ params, searchParams }: { param
   const verified = await stepUpOk()
   const here = stepUpHref(`/staff/students/${e.id}/`)
   await audit(staff, 'opened student record', who)
-  if (verified && e.medical) await audit(staff, 'viewed medical & passport details', who)
+  if (verified && (e.medical || e.online?.passport)) await audit(staff, 'viewed medical & passport details', who)
   const trip = data.trips.find((t) => t.id === e.tripId) ?? data.trips[0]
   const uploads = e.uploads ?? []
   const photo = uploads.filter((u) => u.kind === 'photo').at(-1)
@@ -271,24 +273,58 @@ export default async function ManageEnrollment({ params, searchParams }: { param
           </form>
 
           <div className="ilpo-card">
-            <h2>Medical &amp; emergency</h2>
+            <h2>Medical form</h2>
             {!verified ? (
               <p className="ilpo-muted">Medical details and passport information are locked. <Link href={here}>Confirm with your authenticator</Link> to open them for {STEPUP_MINUTES} minutes.</p>
             ) : m ? (
               <dl className="ilpo-dl">
                 <dt>Allergies</dt><dd>{m.allergies || '—'}</dd>
                 <dt>Medications</dt><dd className="ilpo-pre">{m.medications || '—'}</dd>
-                <dt>Conditions</dt><dd>{m.conditions || '—'}</dd>
+                <dt>Conditions</dt><dd>{historyYes(m).length > 0 && <strong>{historyYes(m).join(', ')}<br /></strong>}{m.conditions || (historyYes(m).length ? '' : '—')}</dd>
                 <dt>Dietary</dt><dd>{m.dietary || '—'}</dd>
                 <dt>Doctor</dt><dd>{[m.doctorName, m.doctorPhone].filter(Boolean).join(' · ') || '—'}</dd>
-                <dt>Insurance</dt><dd>{[m.insuranceProvider, m.insurancePolicy].filter(Boolean).join(' · ') || '—'}</dd>
+                <dt>Insurance</dt><dd>{[m.insuranceProvider, m.insurancePolicy, m.full?.insurancePhone, m.full && `Covers overseas: ${m.full.overseasCover}`].filter(Boolean).join(' · ') || '—'}</dd>
                 <dt>Emergency contacts</dt><dd>{m.emergency.map((c) => `${c.name}${c.relation ? ` (${c.relation})` : ''} ${c.phone}`).join(' · ') || '—'}</dd>
-                <dt>Passport</dt><dd>{m.passportName || '—'}{m.passportExpiry ? ` · expires ${m.passportExpiry}` : ''}</dd>
+                {m.full && <>
+                  <dt>Tetanus immunization</dt><dd>{m.full.tetanus}</dd>
+                  <dt>Counseling</dt><dd>Past two years: {m.full.counselingPast} · Current: {m.full.counselingNow}{[m.full.counselingReason, m.full.counselingHowLong, m.full.counselorName, m.full.counselorClinic, m.full.counselorPhone, m.full.counselorRelease && `Release of information arranged: ${m.full.counselorRelease}`].filter(Boolean).map((x) => ` · ${x}`)}</dd>
+                  <dt>Signed</dt><dd>{m.full.studentSignature} and {m.full.parentSignature}, {when(m.full.signedAt)}</dd>
+                </>}
                 <dt>Treatment consent</dt><dd>{m.consentTreatment ? 'Given' : 'Not given'}</dd>
                 {m.otherNotes && <><dt>Other</dt><dd>{m.otherNotes}</dd></>}
               </dl>
             ) : <p className="ilpo-muted">The family hasn&apos;t filled this in yet.</p>}
             {verified && m && <p className="ilpo-small">Updated {m.updatedAt.slice(0, 10)} by {m.updatedBy}</p>}
+          </div>
+
+          <div className="ilpo-card" id="online-forms">
+            <h2>Online forms</h2>
+            {ONLINE_FORMS.map((f) => {
+              const got = e.online?.[f.id]
+              return (
+                <details key={f.id} className="ilpo-online">
+                  <summary><strong>{f.title}</strong> {got ? <em className="ilpo-chip ilpo-chip--paid">{f.id === 'release' ? 'Signed' : 'Received'} {when(got.submittedAt)}</em> : <em className={`ilpo-chip ilpo-chip--${f.required ? 'partial' : 'due'}`}>{f.required ? 'Waiting' : 'Not requested'}</em>}</summary>
+                  {!got ? <p className="ilpo-small">The family hasn&apos;t submitted this yet.</p>
+                    : f.id === 'passport' && !verified ? <p className="ilpo-small">🔒 <Link href={here}>Confirm with your authenticator</Link> to see passport details.</p>
+                    : (
+                      <>
+                        {sectionsFor(f.id, trip).map((s) => {
+                          const rows = s.fields.filter((x) => applies(x, got.answers) && got.answers[x.name])
+                          return rows.length > 0 && <dl key={s.title} className="ilpo-dl"><dt className="ilpo-online-head">{s.title}</dt>{rows.map((x) => <div key={x.name}><dt>{x.label}</dt><dd>{x.type === 'time' ? clock(got.answers[x.name]) : got.answers[x.name]}</dd></div>)}</dl>
+                        })}
+                        <p className="ilpo-small">Submitted {new Date(got.submittedAt).toLocaleString('en-US', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'America/New_York' })} ET, signed in as {got.submittedBy}.</p>
+                        {got.terms && (
+                          <>
+                            <details className="ilpo-online"><summary>The exact text they signed</summary><ReleaseText blocks={got.terms} /></details>
+                            <form action={reopenRelease}><input type="hidden" name="id" value={e.id} /><button type="submit" className="ilpo-linkbtn">Clear this signature so they can sign again</button></form>
+                          </>
+                        )}
+                      </>
+                    )}
+                </details>
+              )
+            })}
+            {!e.online?.passport && verified && passportOf(e).name && <p className="ilpo-small">Passport entered earlier: {passportOf(e).name}{passportOf(e).expiry ? `, expires ${passportOf(e).expiry}` : ''}.</p>}
           </div>
 
           {mailForms.length > 0 && (

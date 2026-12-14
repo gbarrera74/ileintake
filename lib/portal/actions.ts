@@ -7,8 +7,8 @@ import { PORTAL_ORIGIN } from '@/lib/seo/site'
 import { testMode } from './testmode'
 import { sampleEnrollments } from './sample'
 import QRCode from 'qrcode'
-import { update, read, newId, defaultSchedule, DEFAULT_CHECKLIST, isActive, syncContracts, tick, balance, money, isoToday } from './store'
-import { normEmail, allowed, isAdmin, staffAccount, sessionEmail, mfaRequired, markStepUp, safeNext, createLoginToken, consumeLoginToken, createLoginCode, consumeLoginCode, checkStaffPassword, hashPassword, MIN_PASSWORD, startSession, endSession, revokeSessions, requireStaff, requireOwner, requireFamily, isFamilyOf, createMfaToken, readMfaToken, failMfaToken, markMfaFinish, dropToken } from './session'
+import { update, read, newId, defaultSchedule, DEFAULT_CHECKLIST, isActive, syncContracts, tick, balance, money, isoToday, isGuardian } from './store'
+import { normEmail, allowed, isAdmin, staffAccount, sessionEmail, mfaRequired, markStepUp, safeNext, familyNext, createLoginToken, consumeLoginToken, createLoginCode, consumeLoginCode, checkStaffPassword, hashPassword, MIN_PASSWORD, startSession, endSession, revokeSessions, requireStaff, requireOwner, requireFamily, isFamilyOf, createMfaToken, readMfaToken, failMfaToken, markMfaFinish, dropToken } from './session'
 import { rateHit, rateBlocked, rateClear, HOUR } from './ratelimit'
 import { checkCode, newSecret, otpauthUrl, newRecoveryCodes, hashRecovery } from './totp'
 import { exec } from './db'
@@ -21,6 +21,8 @@ import { FIELDS, validateEdit } from '@/lib/forms/application'
 import { runReminders, sendReminderNow } from './reminders'
 import { starterCampaigns, sendCampaignNow, sendCampaignTest, runCampaigns } from './campaigns'
 import { stripeEnabled } from './stripe'
+import { HISTORY, clock, medicalComplete, onlineForm, sectionsFor, validateOnline } from './online'
+import { releaseBlocks } from './release'
 import type { PaymentMethod, Profile, Donation, Campaign, CampaignAudience, CampaignTrigger } from './types'
 
 /** Public origin for links in emails and Stripe redirects. */
@@ -112,7 +114,7 @@ export async function verifyCode(_prev: LoginState, fd: FormData): Promise<Login
   await rateClear(`verfail:${email}`)
   await startSession('family', email)
   await audit(email, 'family sign-in', undefined, `code · ${ip}`)
-  redirect('/portal/')
+  redirect(familyNext(str(fd, 'next')))
 }
 
 /** The button on the page an emailed link opens: swap the one-time link for a session. */
@@ -796,9 +798,19 @@ export async function saveTrip(fd: FormData) {
 export async function saveMedical(fd: FormData) {
   const email = await requireFamily()
   const id = str(fd, 'id')
-  const ok = await update((d) => {
+  const yesNo = (k: string) => (['Yes', 'No'].includes(str(fd, k)) ? str(fd, k) : '')
+  const result = await update((d) => {
     const e = d.enrollments.find((x) => x.id === id)
-    if (!e || !isFamilyOf(email, e)) return false
+    // It's signed by a parent and grants consent to treatment, so a student's own login can't submit it.
+    if (!e || !isFamilyOf(email, e) || !isGuardian(e, email)) return 'refused'
+    const history = Object.fromEntries(HISTORY.map((h, i) => [h, yesNo(`h${i}`)]))
+    const signed = str(fd, 'studentSignature') && str(fd, 'parentSignature') && Object.values(history).every(Boolean) &&
+      yesNo('overseasCover') && yesNo('counselingPast') && yesNo('counselingNow') && isoDate(str(fd, 'tetanus')) && fd.get('consentTreatment') === 'on'
+    // The page requires all of these, so this only happens if something went around it.
+    if (!signed || !str(fd, 'e1Name') || !str(fd, 'e1Phone')) return 'incomplete'
+    const now = new Date().toISOString()
+    const counseling = yesNo('counselingPast') === 'Yes' || yesNo('counselingNow') === 'Yes'
+    const c = (k: string) => (counseling ? str(fd, k) : '')
     e.medical = {
       allergies: str(fd, 'allergies'),
       medications: str(fd, 'medications'),
@@ -810,19 +822,100 @@ export async function saveMedical(fd: FormData) {
       insuranceProvider: str(fd, 'insuranceProvider'),
       insurancePolicy: str(fd, 'insurancePolicy'),
       emergency: [1, 2].map((n) => ({ name: str(fd, `e${n}Name`), relation: str(fd, `e${n}Relation`), phone: str(fd, `e${n}Phone`) })).filter((x) => x.name || x.phone),
-      passportName: str(fd, 'passportName'),
-      passportExpiry: isoDate(str(fd, 'passportExpiry')),
-      consentTreatment: fd.get('consentTreatment') === 'on',
-      updatedAt: new Date().toISOString(),
+      // Passport details moved to their own form; keep anything entered here before that.
+      passportName: e.medical?.passportName ?? '',
+      passportExpiry: e.medical?.passportExpiry ?? '',
+      consentTreatment: true,
+      full: {
+        insurancePhone: str(fd, 'insurancePhone'),
+        overseasCover: yesNo('overseasCover'),
+        history,
+        tetanus: isoDate(str(fd, 'tetanus')),
+        counselingPast: yesNo('counselingPast'),
+        counselingNow: yesNo('counselingNow'),
+        counselingReason: c('counselingReason'),
+        counselingHowLong: c('counselingHowLong'),
+        counselorRelease: counseling ? yesNo('counselorRelease') : '',
+        counselorName: c('counselorName'),
+        counselorClinic: c('counselorClinic'),
+        counselorPhone: c('counselorPhone'),
+        studentSignature: str(fd, 'studentSignature'),
+        parentSignature: str(fd, 'parentSignature'),
+        signedAt: now,
+        signedBy: email,
+      },
+      updatedAt: now,
       updatedBy: email,
     }
-    const c = e.checklist.find((x) => x.key === 'medical')
-    if (c && !c.done && e.medical.consentTreatment && e.medical.emergency.length) { c.done = true; c.doneAt = new Date().toISOString().slice(0, 10) }
-    return true
+    if (medicalComplete(e)) tick(e, 'medical')
+    return 'saved'
   })
-  await audit(email, ok ? 'updated medical & emergency information' : 'medical information update refused', id)
+  await audit(email, result === 'saved' ? 'signed medical form' : `medical form ${result}`, id)
   revalidatePath('/portal', 'layout')
-  redirect(ok ? `/portal/medical/?s=${id}&saved=1` : '/portal/')
+  revalidatePath('/staff', 'layout')
+  redirect(result === 'refused' ? '/portal/' : `/portal/medical/?s=${id}&${result === 'saved' ? 'saved' : 'incomplete'}=1`)
+}
+
+export type OnlineFormState = { status: 'idle' | 'error'; message?: string }
+
+/** A family submits one of the online forms: release, flights, passport or school credit (see online.ts). */
+export async function saveOnlineForm(_prev: OnlineFormState, fd: FormData): Promise<OnlineFormState> {
+  const email = await requireFamily()
+  const id = str(fd, 'id')
+  const form = onlineForm(str(fd, 'form'))
+  if (!form) return { status: 'error', message: 'Something went wrong. Please reload the page and try again.' }
+  const result = await update<{ who?: string; error?: string }>((d) => {
+    const e = d.enrollments.find((x) => x.id === id)
+    if (!e || !isFamilyOf(email, e)) return { error: 'We couldn’t find that enrollment. Please sign in again.' }
+    if (form.guardianOnly && !isGuardian(e, email)) return { error: 'A parent or guardian needs to sign in with their own email to submit this form.' }
+    // A signed release stays as signed. Staff can reopen it if it has to be signed again.
+    if (form.id === 'release' && e.online?.release) return { error: 'This release has already been signed.' }
+    const trip = d.trips.find((t) => t.id === e.tripId) ?? d.trips[0]
+    const { answers, problem } = validateOnline(sectionsFor(form.id, trip), (k) => str(fd, k))
+    if (problem) return { error: `Please check “${problem}”.` }
+
+    e.online = { ...e.online, [form.id]: {
+      submittedAt: new Date().toISOString(),
+      submittedBy: email,
+      answers,
+      ...(form.id === 'release' && { terms: releaseBlocks(trip.departs.slice(0, 4)) }),
+    } }
+    if (form.id === 'release') tick(e, 'agreement')
+    if (form.id === 'flight') {
+      e.profile = { ...e.profile, inboundConnecting: answers.inConnecting, outboundConnecting: answers.outConnecting, extension: answers.extending }
+      e.connectingFrom = answers.inConnecting === 'Yes'
+        ? `${answers.inCity} → Boston, ${answers.inAirline} ${answers.inFlight}, lands ${clock(answers.inArrives)}`
+        : undefined
+      tick(e, 'flight')
+    }
+    return { who: `${e.student.firstName} ${e.student.lastName}` }
+  })
+  if (result.error) {
+    await audit(email, `${form.title} not accepted`, id)
+    return { status: 'error', message: result.error }
+  }
+  await audit(email, form.id === 'release' ? 'signed participant and parent release' : `submitted ${form.title.toLowerCase()}`, result.who)
+  revalidatePath('/portal', 'layout')
+  revalidatePath('/staff', 'layout')
+  redirect(`/portal/forms/${form.id}/?s=${id}&saved=1`)
+}
+
+/** Staff clear a signed release so the family can sign it again (wrong name, changed terms…). */
+export async function reopenRelease(fd: FormData) {
+  const by = await requireStaff()
+  const id = str(fd, 'id')
+  const who = await update((d) => {
+    const e = d.enrollments.find((x) => x.id === id)
+    if (!e?.online?.release) return null
+    delete e.online.release
+    const c = e.checklist.find((x) => x.key === 'agreement')
+    if (c) { c.done = false; c.doneAt = undefined }
+    return `${e.student.firstName} ${e.student.lastName}`
+  })
+  if (who) await audit(by, 'reopened signed release for signing again', who)
+  revalidatePath('/portal', 'layout')
+  revalidatePath('/staff', 'layout')
+  redirect(`/staff/students/${id}/?saved=1`)
 }
 
 async function removeUploadFor(by: string, id: string, uploadId: string, may: (e: Parameters<typeof isFamilyOf>[1]) => boolean) {

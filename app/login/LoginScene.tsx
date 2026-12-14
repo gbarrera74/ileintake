@@ -18,7 +18,7 @@ const SLIDES = [
 ]
 const SLIDE_MS = 7000
 
-export default function LoginScene({ initial, expired, saved }: { initial: 'family' | 'staff'; expired: boolean; saved?: boolean }) {
+export default function LoginScene({ initial, expired, saved, next }: { initial: 'family' | 'staff'; expired: boolean; saved?: boolean; next?: string }) {
   const [staff, setStaff] = useState(initial === 'staff')
   const [on, setOn] = useState(0)
   const loaded = useRef(new Set<number>([0]))
@@ -50,7 +50,7 @@ export default function LoginScene({ initial, expired, saved }: { initial: 'fami
           <h2>{staff ? 'Staff log in' : 'Family log in'}</h2>
           {expired && <p className="ilpo-alert">That sign-in link has expired or was already used. {staff ? 'Sign in below instead.' : 'Request a code below instead.'}</p>}
           {saved && staff && <p className="ilpo-success" role="status">Password saved. Sign in below.</p>}
-          <LoginForm staff={staff} onStaff={setStaff} />
+          <LoginForm staff={staff} onStaff={setStaff} next={next} />
           {!staff && <p className="ilpo-small">Use the email on your application. Parents, guardians and enrolled students can each sign in with their own. Not enrolled yet? <Link href="/apply/">Start your application</Link>.</p>}
         </div>
 

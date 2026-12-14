@@ -24,6 +24,8 @@ export type Trip = {
   announcements: string // shown at the top of every dashboard on this trip (blank = none)
   forms: FormTemplate[] // blank ILE forms families download, fill in and upload back
   hiddenForms?: string[] // ids of built-in forms staff have removed
+  /** Set once this trip's $1,000 due dates have been moved from March 1 to April 1 (store.ts). */
+  secondPaymentApril?: boolean
   mailingAddress?: string // where families mail checks and original (notarized) forms
   /** Automatic payment reminder emails to parents. */
   reminders?: { enabled: boolean; daysBefore: number[] }
@@ -74,8 +76,39 @@ export type Medical = {
   passportName: string // exactly as printed
   passportExpiry: string // YYYY-MM-DD
   consentTreatment: boolean
+  /** The rest of ILE's medical form. Missing on records saved before the full form moved into the portal. */
+  full?: MedicalFull
   updatedAt: string
   updatedBy: string
+}
+
+export type MedicalFull = {
+  insurancePhone: string
+  overseasCover: string // Yes / No
+  history: Record<string, string> // every condition on the form → Yes / No
+  tetanus: string // YYYY-MM-DD
+  counselingPast: string // Yes / No: in the past two years
+  counselingNow: string // Yes / No
+  counselingReason: string
+  counselingHowLong: string
+  counselorRelease: string // Yes / No: release of information arranged
+  counselorName: string
+  counselorClinic: string
+  counselorPhone: string
+  studentSignature: string // typed names
+  parentSignature: string
+  signedAt: string // ISO time
+  signedBy: string // signed-in email
+}
+
+/** Forms completed on the portal itself (lib/portal/online.ts). */
+export type OnlineFormId = 'release' | 'flight' | 'passport' | 'credit'
+export type OnlineForm = {
+  submittedAt: string // ISO time
+  submittedBy: string // signed-in email
+  answers: Record<string, string>
+  /** Release only: the exact text that was signed. */
+  terms?: { t: 'h' | 'p' | 'li'; text: string }[]
 }
 
 export type PaymentMethod = 'check' | 'card' | 'transfer' | 'scholarship' | 'other'
@@ -177,6 +210,7 @@ export type Enrollment = {
   roommateNotes?: string // anything personal to show the family (room, dietary note acknowledged…)
   uploads?: Upload[]
   medical?: Medical
+  online?: Partial<Record<OnlineFormId, OnlineForm>>
   /** Applicants are tracked but can't sign in; accepted students (the default) can; withdrawn ones can't, but their records are kept. */
   status?: 'applicant' | 'accepted' | 'withdrawn' | 'declined'
   profile?: Profile

@@ -2478,3 +2478,23 @@ body:has(.ilpo) .ileh-wrap:not(.is-scrolled) .ileh-bar { background: var(--ile-g
 .ilpo-qr { display: block; margin: 4px auto; border-radius: var(--ile-radius-sm); border: 1px solid #D5E8C2; background: #fff; }
 .ilpo-recovery { list-style: none; margin: 0; padding: 12px 14px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 16px; background: #F1F7EA; border: 1px solid #D5E8C2; border-radius: var(--ile-radius-sm); }
 .ilpo-recovery code { font-size: 15px; font-weight: 700; letter-spacing: 1px; }
+
+/* Portal: online forms, release text and the medical form */
+.ilpo-yn { display: flex; align-items: center; justify-content: space-between; gap: 8px 16px; font-size: 14.5px; line-height: 1.5; color: var(--ile-ink); }
+.ilpo-yn-opts { display: flex; gap: 14px; flex-shrink: 0; }
+.ilpo-form .ilpo-yn-opts label { flex-direction: row; align-items: center; gap: 6px; font-size: 14px; cursor: pointer; }
+.ilpo-yn-opts input { width: 17px; height: 17px; accent-color: var(--ile-green-700); }
+.ilpo-history-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 36px; }
+.ilpo-history-grid .ilpo-yn { padding: 9px 0; border-bottom: 1px solid var(--ile-line); }
+@media (max-width: 720px) { .ilpo-history-grid { grid-template-columns: 1fr; } .ilpo-span2.ilpo-yn { flex-direction: column; align-items: flex-start; } }
+.ilpo-release h3 { font-size: 16px; color: var(--ile-green-900); margin: 22px 0 6px; }
+.ilpo-release h3:first-child { margin-top: 0; }
+.ilpo-release p { font-size: 14.5px; line-height: 1.7; color: var(--ile-ink); margin: 0 0 10px; }
+.ilpo-release p:last-child { margin-bottom: 0; }
+.ilpo-release .ilpo-release-li { position: relative; padding-left: 18px; margin-bottom: 6px; }
+.ilpo-release .ilpo-release-li::before { content: '•'; position: absolute; left: 4px; color: var(--ile-green-700); }
+.ilpo-online { border-top: 1px solid var(--ile-line); padding: 10px 0; font-size: 14.5px; }
+.ilpo-online summary { cursor: pointer; }
+.ilpo-online .ilpo-online { margin-top: 10px; }
+.ilpo-online .ilpo-online-head { color: var(--ile-green-900); font-size: 14px; margin-top: 14px; }
+.ilpo-release a, .ilpo-card p a { color: var(--ile-green-700); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }

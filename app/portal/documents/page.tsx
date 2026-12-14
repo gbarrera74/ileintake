@@ -4,6 +4,7 @@ import { loadEnrollment } from '@/lib/portal/load'
 import { deleteUpload } from '@/lib/portal/actions'
 import { parts } from '@/lib/program'
 import { formDone } from '@/lib/portal/store'
+import { ONLINE_FORMS, medicalComplete } from '@/lib/portal/online'
 import type { Upload, UploadKind } from '@/lib/portal/types'
 
 export const metadata: Metadata = { title: 'Forms & Documents' }
@@ -13,7 +14,7 @@ const ACCEPT = 'application/pdf,image/jpeg,image/png,image/heic,image/heif,image
 
 export default async function Documents({ searchParams }: { searchParams: Promise<{ s?: string; ok?: string; err?: string }> }) {
   const { s, ok, err } = await searchParams
-  const { e, trip } = await loadEnrollment(s)
+  const { e, trip } = await loadEnrollment(s, '/portal/documents/')
   const uploads = e.uploads ?? []
   const latest = (kind: UploadKind, formId?: string) => uploads.filter((u) => u.kind === kind && (!formId || u.formId === formId)).at(-1)
   const all = (kind: UploadKind, formId?: string) => uploads.filter((u) => u.kind === kind && (!formId || u.formId === formId))
@@ -21,6 +22,12 @@ export default async function Documents({ searchParams }: { searchParams: Promis
   const name = e.student.firstName
   const requiredForms = trip.forms.filter((f) => f.required)
   const doneForms = requiredForms.filter((f) => formDone(e, f)).length
+
+  const online = [
+    ...ONLINE_FORMS.map((f) => ({ ...f, href: `/portal/forms/${f.id}/?s=${e.id}`, done: Boolean(e.online?.[f.id]), at: e.online?.[f.id]?.submittedAt })),
+    { id: 'medical', title: 'Medical form', short: 'Health history, medications, insurance and emergency contacts. A parent signs it.', required: true, href: `/portal/medical/?s=${e.id}`, done: medicalComplete(e), at: e.medical?.updatedAt },
+  ].sort((a, b) => Number(b.required) - Number(a.required))
+  const onlineTodo = online.filter((f) => f.required)
 
   return (
     <section className="ilpo-wrap">
@@ -31,8 +38,27 @@ export default async function Documents({ searchParams }: { searchParams: Promis
       {err && <div className="ilpo-alert" role="alert">{err}</div>}
 
       <article className="ilpo-card">
-        <h2>ILE forms {requiredForms.length > 0 && <span className="ilpo-count-small">{doneForms}/{requiredForms.length} required</span>}</h2>
-        {trip.forms.length ? (
+        <h2>Complete online <span className="ilpo-count-small">{onlineTodo.filter((f) => f.done).length}/{onlineTodo.length} required</span></h2>
+        <ul className="ilpo-forms">
+          {online.map((f) => (
+            <li key={f.href} className={f.done ? 'is-done' : ''}>
+              <div className="ilpo-forms-head">
+                <div>
+                  <strong>{f.title}</strong> <em className="ilpo-chip ilpo-chip--due">{f.required ? 'Required' : 'Optional'}</em>
+                  <p>{f.short}</p>
+                </div>
+                {f.done ? <em className="ilpo-chip ilpo-chip--paid">{f.id === 'release' ? 'Signed' : 'Received'} {when(f.at!)}</em> : f.required ? <em className="ilpo-chip ilpo-chip--partial">Needed</em> : null}
+              </div>
+              <div className="ilpo-steps">
+                <Link href={f.href} className={`ile-btn ile-btn--sm ${f.done ? 'ile-btn--ghost' : 'ile-btn--primary'}`}>{f.done ? (f.id === 'release' ? 'View signed copy' : 'View or update') : f.id === 'release' ? 'Read and sign' : 'Fill in'}</Link>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </article>
+
+      {trip.forms.length > 0 && <article className="ilpo-card">
+        <h2>Print and return {requiredForms.length > 0 && <span className="ilpo-count-small">{doneForms}/{requiredForms.length} required</span>}</h2>
           <ol className="ilpo-forms">
             {trip.forms.map((f) => {
               if (f.returnBy === 'mail') {
@@ -78,13 +104,12 @@ export default async function Documents({ searchParams }: { searchParams: Promis
               )
             })}
           </ol>
-        ) : <p className="ilpo-muted">The ILE office will post the forms here after acceptance.</p>}
-      </article>
+      </article>}
 
       <div className="ilpo-grid">
         <article className="ilpo-card">
           <h2>Passport {latest('passport') ? <em className="ilpo-chip ilpo-chip--paid">Received</em> : <em className="ilpo-chip ilpo-chip--partial">Needed</em>}</h2>
-          <p className="ilpo-small" style={{ marginTop: 0 }}>Upload a clear photo of the photo page. The passport must be valid for at least six months after the return date. Add the name and expiry date on the <Link href={`/portal/medical/?s=${e.id}`}>medical &amp; travel page</Link>.</p>
+          <p className="ilpo-small" style={{ marginTop: 0 }}>Upload a clear photo of the photo page. The passport must be valid for at least six months after the return date. Enter the passport details on the <Link href={`/portal/forms/passport/?s=${e.id}`}>passport form</Link>.</p>
           <UploadForm enrollmentId={e.id} kind="passport" label="Upload passport photo page" />
           <FileList files={all('passport')} enrollmentId={e.id} />
         </article>

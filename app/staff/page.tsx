@@ -170,7 +170,7 @@ export default async function AdminHome({ searchParams }: { searchParams: Promis
             <label>Father / guardian 2 email<input name="g2Email" type="email" className="ilm-input" /></label>
           </div>
           <label className="ilpo-consent"><input type="checkbox" name="sendWelcome" defaultChecked /> <span>If accepted: email the family their acceptance &amp; welcome pack now</span></label>
-          <p className="ilpo-small">Add the rest of the profile (address, phones, shirt size, school…) on the next screen, or <Link href="/staff/import/">import your spreadsheet</Link>. The payment schedule ($600 deposit, $1,000 by March 1, balance by June 1) and checklist fill in automatically. Early-bird price is $6,050.</p>
+          <p className="ilpo-small">Add the rest of the profile (address, phones, shirt size, school…) on the next screen, or <Link href="/staff/import/">import your spreadsheet</Link>. The payment schedule ($600 deposit, $1,000 by April 1, balance by June 1) and checklist fill in automatically. Early-bird price is $6,050.</p>
           <button type="submit" className="ile-btn ile-btn--primary">Add student</button>
         </form>
       </details>

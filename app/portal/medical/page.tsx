@@ -2,49 +2,78 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { loadEnrollment } from '@/lib/portal/load'
 import { saveMedical } from '@/lib/portal/actions'
-import { daysUntil } from '@/lib/portal/store'
+import { isGuardian } from '@/lib/portal/store'
+import { HISTORY } from '@/lib/portal/online'
+import { parts } from '@/lib/program'
+import YesNo from './YesNo'
+import Counseling from './Counseling'
 
-export const metadata: Metadata = { title: 'Medical & Travel Information' }
+export const metadata: Metadata = { title: 'Medical Form' }
 
-export default async function MedicalPage({ searchParams }: { searchParams: Promise<{ s?: string; saved?: string }> }) {
-  const { s, saved } = await searchParams
-  const { e, trip } = await loadEnrollment(s)
+export default async function MedicalPage({ searchParams }: { searchParams: Promise<{ s?: string; saved?: string; incomplete?: string }> }) {
+  const { s, saved, incomplete } = await searchParams
+  const { e, trip, email } = await loadEnrollment(s, '/portal/medical/')
   const m = e.medical
   const name = e.student.firstName
   const em = [m?.emergency[0] ?? { name: '', relation: '', phone: '' }, m?.emergency[1] ?? { name: '', relation: '', phone: '' }]
-  // Passport must be valid six months past the return date.
-  const passportShort = m?.passportExpiry && daysUntil(m.passportExpiry, trip.returns) < 183
+  const f = m?.full
+  const due = `June 1, ${trip.departs.slice(0, 4)}`
+  const day = (iso: string) => { const p = parts(iso.slice(0, 10)); return `${p.month} ${p.day}, ${p.year}` }
 
   return (
     <section className="ilpo-wrap">
-      <div className="ilpo-top"><span><Link href={`/portal/?s=${e.id}`}>← Back to {name}&apos;s dashboard</Link></span></div>
-      <h1 className="ilpo-h1">Medical &amp; travel information</h1>
-      <p className="ilpo-muted">This goes to the ILE staff who travel with {name}, so they can act quickly if needed. It&apos;s private to {name}&apos;s family and the ILE office. You can update it any time before departure.</p>
-      {saved && <div className="ilpo-success" role="status">Saved — thank you. The ILE team can now see the latest information.</div>}
-      {m && <p className="ilpo-small" style={{ marginTop: 0 }}>Last updated {m.updatedAt.slice(0, 10)} by {m.updatedBy}.</p>}
+      <div className="ilpo-top"><span><Link href={`/portal/documents/?s=${e.id}`}>← Back to {name}&apos;s forms</Link></span></div>
+      <h1 className="ilpo-h1">Medical form</h1>
+      <p className="ilpo-muted">Required for every student. Please complete it by {due}. It&apos;s private to {name}&apos;s family and the ILE staff, and you can update it any time before departure.</p>
+      {saved && <div className="ilpo-success" role="status">Saved. Thank you! The ILE team can now see the latest information.</div>}
+      {incomplete && <div className="ilpo-alert" role="alert">That wasn&apos;t saved because some required answers were missing. Please complete every section and try again.</div>}
+      {m && !f && <div className="ilpo-announce" role="note">Thank you for what you&apos;ve already entered. The full medical form is now here, so please answer the new questions and sign at the bottom.</div>}
+      {m && <p className="ilpo-small" style={{ marginTop: 0 }}>Last updated {day(m.updatedAt)} by {m.updatedBy}.</p>}
 
+      <article className="ilpo-card ilpo-release">
+        <h3>Please note</h3>
+        <p className="ilpo-release-li">Every item in every section must be completed. Write “None” or “N/A” for anything that doesn&apos;t apply. Any item or section that is not completed will require written or telephone follow-up and a follow-up fee.</p>
+        <p className="ilpo-release-li">Please upload both sides of the insurance card that covers {name} under <Link href={`/portal/documents/?s=${e.id}`}>Forms &amp; documents</Link>.</p>
+        <p className="ilpo-release-li">Please supply the Irish Life Experience with a $100 medical deposit, preferably by check.</p>
+        <p className="ilpo-release-li">The physical examination must take place within twelve months of the Irish Life Experience start date.</p>
+        <p className="ilpo-release-li">Your place on the Irish Life Experience is confirmed when we receive all forms. This medical form is a particularly important way to ensure a safe and enjoyable experience for you.</p>
+        <p>If your child is or has been on any medication, including for ADD/ADHD, they must continue to take it while on the Irish Life Experience. The Irish Life Experience staff will also collect and distribute all medication to students during the program to ensure that students are taking their medication on time and with the proper dosage.</p>
+      </article>
+
+      {!isGuardian(e, email) ? <div className="ilpo-alert">A parent or guardian needs to complete and sign this form. Ask them to sign in with their own email.</div> : (
       <form action={saveMedical} className="ilpo-form">
         <input type="hidden" name="id" value={e.id} />
 
         <fieldset className="ilpo-card ilpo-fieldset">
-          <legend>Health</legend>
+          <legend>Medical history</legend>
+          <p className="ilpo-small" style={{ marginTop: 0 }}>Does {name} have, or has {name} ever had, any of these?</p>
+          <div className="ilpo-history-grid">
+            {HISTORY.map((h, i) => <YesNo key={h} name={`h${i}`} label={h} value={f?.history[h]} />)}
+          </div>
+          <label>If you answered yes to any of these, please explain: specific conditions, symptoms and any restrictions
+            <textarea name="conditions" className="ilm-input" rows={4} defaultValue={m?.conditions ?? ''} />
+          </label>
+        </fieldset>
+
+        <fieldset className="ilpo-card ilpo-fieldset">
+          <legend>Allergies, medications and health</legend>
           <div className="ilpo-form-grid">
-            <label className="ilpo-span2">Allergies (food, medicine, insect, other) — write &ldquo;None&rdquo; if none
-              <textarea name="allergies" className="ilm-input" rows={2} defaultValue={m?.allergies ?? ''} />
+            <label className="ilpo-span2">Allergies: each allergy, the reaction, and any medication required, one per line. Write “None” if none *
+              <textarea name="allergies" className="ilm-input" rows={3} required defaultValue={m?.allergies ?? ''} placeholder={'e.g. Peanuts: hives and swelling, carries an EpiPen'} />
             </label>
-            <label className="ilpo-span2">Medications — name, dose and when it&apos;s taken, one per line
-              <textarea name="medications" className="ilm-input" rows={3} defaultValue={m?.medications ?? ''} placeholder={'e.g. Albuterol inhaler — 2 puffs as needed\nZyrtec 10 mg — every morning'} />
+            <label className="ilpo-span2">Medications: name, the condition it&apos;s for, dosage and when it&apos;s taken, and side effects, one per line. Write “None” if none *
+              <textarea name="medications" className="ilm-input" rows={3} required defaultValue={m?.medications ?? ''} placeholder={'e.g. Albuterol inhaler: asthma, 2 puffs as needed, no side effects'} />
             </label>
-            <label className="ilpo-span2">Medical conditions staff should know about (asthma, diabetes, anxiety, recent injuries…)
-              <textarea name="conditions" className="ilm-input" rows={2} defaultValue={m?.conditions ?? ''} />
-            </label>
-            <label className="ilpo-span2">Dietary needs (vegetarian, gluten-free, religious…)
+            <label>Date of last tetanus immunization *<input name="tetanus" type="date" required className="ilm-input" defaultValue={f?.tetanus ?? ''} /></label>
+            <label>Dietary needs (vegetarian, gluten-free, religious…)
               <input name="dietary" className="ilm-input" defaultValue={m?.dietary ?? ''} />
             </label>
             <label>Family doctor<input name="doctorName" className="ilm-input" defaultValue={m?.doctorName ?? ''} /></label>
             <label>Doctor&apos;s phone<input name="doctorPhone" type="tel" className="ilm-input" defaultValue={m?.doctorPhone ?? ''} /></label>
-            <label>Insurance provider<input name="insuranceProvider" className="ilm-input" defaultValue={m?.insuranceProvider ?? ''} /></label>
-            <label>Policy / member number<input name="insurancePolicy" className="ilm-input" defaultValue={m?.insurancePolicy ?? ''} /></label>
+            <label>Health / hospitalization plan *<input name="insuranceProvider" required className="ilm-input" defaultValue={m?.insuranceProvider ?? ''} /></label>
+            <label>Policy number / group name *<input name="insurancePolicy" required className="ilm-input" defaultValue={m?.insurancePolicy ?? ''} /></label>
+            <label>Phone of insurance company or agent<input name="insurancePhone" type="tel" className="ilm-input" defaultValue={f?.insurancePhone ?? ''} /></label>
+            <div className="ilpo-span2"><YesNo name="overseasCover" label={`Does ${name} have valid overseas insurance / medical coverage?`} value={f?.overseasCover} /></div>
             <label className="ilpo-span2">Anything else we should know
               <textarea name="otherNotes" className="ilm-input" rows={2} defaultValue={m?.otherNotes ?? ''} />
             </label>
@@ -52,7 +81,13 @@ export default async function MedicalPage({ searchParams }: { searchParams: Prom
         </fieldset>
 
         <fieldset className="ilpo-card ilpo-fieldset">
+          <legend>Counseling</legend>
+          <Counseling f={f} />
+        </fieldset>
+
+        <fieldset className="ilpo-card ilpo-fieldset">
           <legend>Emergency contacts at home</legend>
+          <p className="ilpo-small" style={{ marginTop: 0 }}>A parent or guardian first, then someone other than a parent.</p>
           {[0, 1].map((i) => (
             <div className="ilpo-form-grid ilpo-form-grid--3" key={i}>
               <label>Name{i === 0 && ' *'}<input name={`e${i + 1}Name`} className="ilm-input" defaultValue={em[i].name} required={i === 0} /></label>
@@ -63,25 +98,25 @@ export default async function MedicalPage({ searchParams }: { searchParams: Prom
         </fieldset>
 
         <fieldset className="ilpo-card ilpo-fieldset">
-          <legend>Passport</legend>
-          <div className="ilpo-form-grid">
-            <label>Full name exactly as on the passport<input name="passportName" className="ilm-input" defaultValue={m?.passportName ?? ''} /></label>
-            <label>Expiry date<input name="passportExpiry" type="date" className="ilm-input" defaultValue={m?.passportExpiry ?? ''} /></label>
+          <legend>Permission and signatures</legend>
+          <div className="ilpo-release">
+            <p>By signing this, you also grant permission to the Irish Life Experience and/or its assigns to hospitalize, treat, and order injections, anesthesia, or surgery of the child/ward. You further authorize the Irish Life Experience to use non-prescription medicine in the event of minor injuries and/or ailments. You understand and agree to pay all costs associated with medical care and transportation, including the cost of any evacuation, treatment, or medications. All information will remain confidential.</p>
+            <p>If the applicant has a pre-existing condition or injury that is not indicated on the medical form, and they are subsequently forced to leave the program because of that condition, then the applicant/parent and/or guardian will be responsible for an exit fee and will not receive any refund.</p>
           </div>
-          {passportShort && <p className="ilpo-alert">This passport expires less than six months after the trip ends. Please renew it before departure.</p>}
-          <p className="ilpo-small">Upload a photo of the passport page on the <Link href={`/portal/documents/?s=${e.id}`}>forms &amp; documents page</Link>.</p>
-        </fieldset>
-
-        <fieldset className="ilpo-card ilpo-fieldset">
-          <legend>Consent</legend>
           <label className="ilpo-consent">
-            <input type="checkbox" name="consentTreatment" defaultChecked={m?.consentTreatment ?? false} required />
-            <span>As {name}&apos;s parent or guardian, I authorise ILE staff to seek emergency medical treatment for {name} if I cannot be reached, and I confirm the information above is accurate.</span>
+            <input type="checkbox" name="consentTreatment" required />
+            <span>As {name}&apos;s parent or guardian, I grant the permission above and confirm that everything on this form is complete and accurate.</span>
           </label>
+          <div className="ilpo-form-grid">
+            <label>Student signature: type full name *<input name="studentSignature" className="ilm-input" required maxLength={200} autoComplete="off" /></label>
+            <label>Parent or guardian signature: type full name *<input name="parentSignature" className="ilm-input" required maxLength={200} autoComplete="off" /></label>
+          </div>
+          {f && <p className="ilpo-small">Last signed {day(f.signedAt)} by {f.studentSignature} and {f.parentSignature}. If you change anything, please sign again.</p>}
         </fieldset>
 
-        <button type="submit" className="ile-btn ile-btn--primary">Save medical &amp; travel information</button>
+        <button type="submit" className="ile-btn ile-btn--primary">Sign and save medical form</button>
       </form>
+      )}
     </section>
   )
 }

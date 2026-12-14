@@ -37,13 +37,13 @@ export const newId = () => randomUUID().replace(/-/g, '').slice(0, 12)
 
 const dollars = (n: number) => Math.round(n * 100)
 
-/** Facts from the public site: deposit with application, $1,000 by March 1, balance by June 1. */
+/** Facts from the public site: deposit with application, $1,000 by April 1, balance by June 1. */
 export function defaultSchedule(priceCents: number, year = PROGRAM.year): Installment[] {
   const deposit = dollars(600)
   const second = dollars(1000)
   return [
     { label: 'Deposit (with application)', amount: deposit, due: `${year - 1}-12-01` },
-    { label: 'Second payment', amount: second, due: `${year}-03-01` },
+    { label: 'Second payment', amount: second, due: `${year}-04-01` },
     { label: 'Final balance', amount: Math.max(0, priceCents - deposit - second), due: `${year}-06-01` },
   ]
 }
@@ -125,7 +125,7 @@ function seedTrip(): Trip {
     ],
     importantDates: [
       { date: `${PROGRAM.year}-01-01`, label: 'Pay in full by today for the early-bird rate' },
-      { date: `${PROGRAM.year}-03-01`, label: '$1,000 second payment due' },
+      { date: `${PROGRAM.year}-04-01`, label: '$1,000 second payment due' },
       { date: `${PROGRAM.year}-04-01`, label: 'Final application deadline' },
       { date: `${PROGRAM.year}-06-01`, label: 'Final balance due' },
       { date: PROGRAM.departs, label: 'Departure from Boston Logan' },
@@ -156,6 +156,15 @@ function shape(data: PortalData): PortalData {
     t.forms ??= []
     // Forms shipped with the site (content/portal-forms) appear unless staff removed them.
     for (const f of BUILTIN_FORMS) if (!t.forms.some((x) => x.id === f.id) && !t.hiddenForms?.includes(f.id)) t.forms.push(f)
+  }
+  // The $1,000 moved from March 1 to April 1 (Dec 2026). Done once per trip and then marked, so
+  // a different date staff choose for a family afterwards is left alone.
+  for (const t of data.trips) {
+    if (t.secondPaymentApril) continue
+    t.secondPaymentApril = true
+    const march = `${t.departs.slice(0, 4)}-03-01`, april = `${t.departs.slice(0, 4)}-04-01`
+    for (const d of t.importantDates ?? []) if (d.date === march && d.label === '$1,000 second payment due') d.date = april
+    for (const e of data.enrollments) if (e.tripId === t.id) for (const s of e.schedule) if (s.label === 'Second payment' && s.due === march) s.due = april
   }
   for (const e of data.enrollments) { e.uploads ??= []; normalizeChecklist(e) }
   return data
