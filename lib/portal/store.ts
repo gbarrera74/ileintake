@@ -94,14 +94,23 @@ export function tick(e: Enrollment, key: string, date = new Date().toISOString()
   if (c && !c.done) { c.done = true; c.doneAt = date }
 }
 
+// The 2027 group flights, and the placeholders a trip set up before they were booked still shows.
+// Staff can edit the text on the Trip page; only an untouched placeholder is replaced (see shape).
+const GROUP_FLIGHTS = {
+  out: 'Aer Lingus EI 136, Monday, June 28. Leaves Boston Logan (BOS) at 9:15 PM and lands in Dublin (DUB) at 8:25 AM on Tuesday, June 29. Meeting time at Logan will be posted here.',
+  home: 'Aer Lingus EI 135, Friday, July 23. Leaves Shannon (SNN) at 1:45 PM and lands at Boston Logan (BOS) at 3:40 PM. All times are local.',
+}
+const OLD_OUT = 'Group flight from Boston Logan (BOS). Flight number and meeting time will be posted here.'
+const OLD_HOME = 'Group flight back to Boston Logan (BOS). Arrival time will be posted here.'
+
 function seedTrip(): Trip {
   return {
     id: `ile-${PROGRAM.year}`,
     name: `Irish Life Experience ${PROGRAM.year}`,
     departs: PROGRAM.departs,
     returns: PROGRAM.returns,
-    outboundFlight: 'Group flight from Boston Logan (BOS). Flight number and meeting time will be posted here.',
-    returnFlight: 'Group flight back to Boston Logan (BOS). Arrival time will be posted here.',
+    outboundFlight: GROUP_FLIGHTS.out,
+    returnFlight: GROUP_FLIGHTS.home,
     itinerary: [
       { date: PROGRAM.departs, base: 'In the air', title: 'Depart Boston Logan', details: 'Meet the ILE team at the airport and fly together overnight to Ireland.' },
       { date: PROGRAM.departs, base: 'Waterford', title: 'Waterford — first home base', details: 'Draft itinerary: staff will replace these entries with the day-by-day plan.' },
@@ -154,6 +163,8 @@ function shape(data: PortalData): PortalData {
   data.campaigns ??= []
   for (const t of data.trips) {
     t.forms ??= []
+    if (t.id === 'ile-2027' && t.outboundFlight === OLD_OUT) t.outboundFlight = GROUP_FLIGHTS.out
+    if (t.id === 'ile-2027' && t.returnFlight === OLD_HOME) t.returnFlight = GROUP_FLIGHTS.home
     // Forms shipped with the site (content/portal-forms) appear unless staff removed them.
     for (const f of BUILTIN_FORMS) if (!t.forms.some((x) => x.id === f.id) && !t.hiddenForms?.includes(f.id)) t.forms.push(f)
   }

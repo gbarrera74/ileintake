@@ -44,7 +44,7 @@ export default async function OnlineFormPage({ params, searchParams }: { params:
         <article className="ilpo-card">
           <h2>Group flights</h2>
           <dl className="ilpo-dl"><dt>To Ireland</dt><dd>{trip.outboundFlight}</dd><dt>Home to Boston</dt><dd>{trip.returnFlight}</dd></dl>
-          <p className="ilpo-small">Booking a connecting flight? If the group’s times aren’t posted here yet, please check with us first at 855-IRISH-LIFE.</p>
+          <p className="ilpo-small">Booking a connecting flight? Leave plenty of time at Logan in both directions. If you’re not sure a flight will work, call us first at 855-IRISH-LIFE.</p>
         </article>
       )}
       {form.id === 'passport' && (
