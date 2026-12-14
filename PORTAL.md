@@ -76,6 +76,9 @@ and land on **/staff/**:
   gender, grade, school, address, phones, both parents, T-shirt size, bike, diet) and
   sends the congratulations email with their sign-in link and next steps. *Not
   accepted* can optionally send a kind "not this year" email. Either can be undone.
+  **Edit application** (top right) lets any staff member correct what the family typed, before
+  or after a decision. The same corrections carry over to the student record; nothing else there
+  changes, no email is sent, and the access log records which answers were edited and by whom.
 - **Applicants, accepted, withdrawn:** every student has a status. **Applicants**
   are tracked (profile, paperwork checklist, payments) but can't sign in.
   *Accept* turns on the family's access and (ticked by default) sends the

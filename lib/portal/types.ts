@@ -181,7 +181,7 @@ export type Enrollment = {
   status?: 'applicant' | 'accepted' | 'withdrawn' | 'declined'
   profile?: Profile
   /** The full application as submitted on the website (answers keyed by form field name). */
-  application?: { submittedAt: string; answers: Record<string, string> }
+  application?: { submittedAt: string; answers: Record<string, string>; editedAt?: string; editedBy?: string /* staff who last corrected it */ }
   /** Staff decision on a website application. */
   review?: { decision: 'approved' | 'declined'; at: string; by: string }
   staffNotes?: string // internal; never shown to the family

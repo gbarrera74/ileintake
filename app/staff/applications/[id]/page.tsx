@@ -11,7 +11,7 @@ import StaffNav from '../../StaffNav'
 
 export const metadata: Metadata = { title: 'Application' }
 
-export default async function ApplicationPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ approved?: string; declined?: string; welcome?: string; emailed?: string }> }) {
+export default async function ApplicationPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ approved?: string; declined?: string; welcome?: string; emailed?: string; edited?: string }> }) {
   const staff = await requireStaff()
   const { id } = await params
   const q = await searchParams
@@ -28,10 +28,11 @@ export default async function ApplicationPage({ params, searchParams }: { params
   return (
     <section className="ilpo-wrap">
       <StaffNav active="applications" email={staff} />
-      <div className="ilpo-top"><span><Link href="/staff/applications/">← All applications</Link></span>{st !== 'applicant' && <Link href={`/staff/students/${e.id}/`} className="ile-btn ile-btn--ghost ile-btn--sm">Open student record</Link>}</div>
+      <div className="ilpo-top"><span><Link href="/staff/applications/">← All applications</Link></span><span className="ilpo-top-actions">{st !== 'applicant' && <Link href={`/staff/students/${e.id}/`} className="ile-btn ile-btn--ghost ile-btn--sm">Open student record</Link>}<Link href={`/staff/applications/${e.id}/edit/`} className="ile-btn ile-btn--primary ile-btn--sm">Edit application</Link></span></div>
       <h1 className="ilpo-h1">{e.student.firstName} {e.student.lastName}</h1>
-      <p className="ilpo-muted">{[p.grade && `Grade ${p.grade}`, age !== undefined && `Age ${age} at departure`, p.sex, p.school, [p.city, p.state].filter(Boolean).join(', ')].filter(Boolean).join(' · ')} · Applied {new Date(e.application.submittedAt).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}</p>
+      <p className="ilpo-muted">{[p.grade && `Grade ${p.grade}`, age !== undefined && `Age ${age} at departure`, p.sex, p.school, [p.city, p.state].filter(Boolean).join(', ')].filter(Boolean).join(' · ')} · Applied {new Date(e.application.submittedAt).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}{e.application.editedAt && ` · Edited by ${e.application.editedBy} on ${e.application.editedAt.slice(0, 10)}`}</p>
 
+      {q.edited && <div className="ilpo-success" role="status">{q.edited === '0' ? 'Nothing was changed.' : 'Saved. The application and the student record are both updated.'}</div>}
       {q.approved && <div className="ilpo-success" role="status">Approved. {e.student.firstName}&apos;s family can now sign in. {q.welcome === 'sent' ? `The congratulations email went to ${recipients}.` : q.welcome === 'test' ? 'Test site: the congratulations email was not sent (preview it from the student record).' : q.welcome === 'skipped' ? 'No email was sent; send it from the student record when you’re ready.' : 'The congratulations email could not be sent; try again from the student record.'}</div>}
       {q.declined && <div className="ilpo-success" role="status">Marked as not accepted. {q.emailed === 'yes' ? 'A kind note was emailed to the family.' : q.emailed === 'test' ? 'Test site: no email was sent.' : 'No email was sent.'}</div>}
 

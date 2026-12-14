@@ -16,6 +16,8 @@ import { removeUpload, removeForm, removeAllUploads, readFormFile } from './file
 import { sendLoginCode, sendStaffPasswordEmail, sendEmail, type Attachment } from './email'
 import { buildWelcome, type WelcomeFor } from './welcome'
 import { audit, auditOnce } from './audit'
+import { editApplication } from './intake'
+import { FIELDS, validateEdit } from '@/lib/forms/application'
 import { runReminders, sendReminderNow } from './reminders'
 import { starterCampaigns, sendCampaignNow, sendCampaignTest, runCampaigns } from './campaigns'
 import { stripeEnabled } from './stripe'
@@ -1020,6 +1022,30 @@ export async function reopenApplication(fd: FormData) {
   revalidatePath('/staff', 'layout')
   revalidatePath('/portal', 'layout')
   redirect(`/staff/applications/${id}/`)
+}
+
+export type EditApplicationState = { status: 'idle' | 'error'; message?: string; invalid?: string[] }
+
+/** Staff corrections to what the family typed (a wrong email, birthdate…). The student record follows. */
+export async function saveApplicationEdits(_prev: EditApplicationState, fd: FormData): Promise<EditApplicationState> {
+  const staff = await requireStaff()
+  const id = str(fd, 'id')
+  const raw = Object.fromEntries(FIELDS.map((f) => [f.name, f.type === 'checkbox' ? fd.getAll(f.name).map(String) : String(fd.get(f.name) ?? '')]))
+  const result = await update((d) => {
+    const e = d.enrollments.find((x) => x.id === id)
+    if (!e?.application) return null
+    const v = validateEdit(e.application.answers, raw)
+    if (v.ok && v.changed.length) editApplication(e, v.answers, staff)
+    return { v, who: `${e.student.firstName} ${e.student.lastName}` }
+  })
+  if (!result) return { status: 'error', message: 'This application is no longer here. It may have been deleted.' }
+  const { v, who } = result
+  if (!v.ok) return { status: 'error', message: `Nothing was saved yet. Please check: ${v.invalid.map((f) => f.label).join(', ')}.`, invalid: v.invalid.map((f) => f.name) }
+  // Which answers changed, by name (never their contents), for the access log.
+  if (v.changed.length) await audit(staff, 'edited application', who, v.changed.map((f) => f.label).join('; '))
+  revalidatePath('/portal', 'layout')
+  revalidatePath('/staff', 'layout')
+  redirect(`/staff/applications/${id}/?edited=${v.changed.length}`)
 }
 
 // ── Payment reminders ──

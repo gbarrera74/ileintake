@@ -129,22 +129,48 @@ const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
 
 export type Answers = Record<string, string>
 
+/** One answer, normalised, and whether it's acceptable for its field. */
+function check(f: Field, v: unknown): { value: string; ok: boolean } {
+  const s = (Array.isArray(v) ? v.join(', ') : typeof v === 'string' ? v : '').trim().slice(0, f.max ?? 300)
+  if (!s) return { value: s, ok: !f.required }
+  if (f.type === 'email' && !EMAIL.test(s)) return { value: s, ok: false }
+  if (f.options && f.type !== 'checkbox' && !f.options.includes(s)) return { value: s, ok: false }
+  if (f.type === 'checkbox' && s.split(', ').some((x) => !f.options!.includes(x))) return { value: s, ok: false }
+  if (f.type === 'date' && !/^\d{4}-\d{2}-\d{2}$/.test(s)) return { value: s, ok: false }
+  return { value: s, ok: true }
+}
+
 /** Normalise and validate raw input. Returns cleaned answers or the names of invalid fields. */
 export function validate(raw: Record<string, unknown>): { ok: true; answers: Answers } | { ok: false; invalid: string[] } {
   const answers: Answers = {}
   const invalid: string[] = []
   for (const f of FIELDS) {
-    const v = raw[f.name]
-    const s = (Array.isArray(v) ? v.join(', ') : typeof v === 'string' ? v : '').trim().slice(0, f.max ?? 300)
-    if (!s) {
-      if (f.required) invalid.push(f.name)
-      continue
-    }
-    if (f.type === 'email' && !EMAIL.test(s)) { invalid.push(f.name); continue }
-    if (f.options && f.type !== 'checkbox' && !f.options.includes(s)) { invalid.push(f.name); continue }
-    if (f.type === 'checkbox' && s.split(', ').some((x) => !f.options!.includes(x))) { invalid.push(f.name); continue }
-    if (f.type === 'date' && !/^\d{4}-\d{2}-\d{2}$/.test(s)) { invalid.push(f.name); continue }
-    answers[f.name] = s
+    const { value, ok } = check(f, raw[f.name])
+    if (!ok) invalid.push(f.name)
+    else if (value) answers[f.name] = value
   }
   return invalid.length ? { ok: false, invalid } : { ok: true, answers }
+}
+
+/**
+ * Staff corrections to a saved application. Only answers that changed are checked, so an
+ * older application with a gap or an out-of-date choice can still have its other answers fixed.
+ */
+export function validateEdit(before: Answers, raw: Record<string, unknown>): { ok: true; answers: Answers; changed: Field[] } | { ok: false; invalid: Field[] } {
+  const answers: Answers = { ...before }
+  const invalid: Field[] = []
+  const changed: Field[] = []
+  // Browsers send line breaks as CRLF; that alone isn't an edit.
+  const tidy = (v: unknown) => (typeof v === 'string' ? v.replace(/\r\n/g, '\n') : v)
+  for (const f of FIELDS) {
+    const v = tidy(raw[f.name])
+    const asText = (Array.isArray(v) ? v.join(', ') : typeof v === 'string' ? v : '').trim()
+    if (asText === String(tidy(before[f.name] ?? '')).trim()) continue
+    const { value, ok } = check(f, v)
+    if (!ok) { invalid.push(f); continue }
+    if (value) answers[f.name] = value
+    else delete answers[f.name]
+    changed.push(f)
+  }
+  return invalid.length ? { ok: false, invalid } : { ok: true, answers, changed }
 }
