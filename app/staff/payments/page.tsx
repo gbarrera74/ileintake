@@ -1,7 +1,9 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { read, money, isoToday, daysUntil, scheduleStatus } from '@/lib/portal/store'
-import { requireStaff } from '@/lib/portal/session'
+import { requireStaff, isOwner } from '@/lib/portal/session'
+import { sendTestPaymentEmail } from '@/lib/portal/actions'
+import { paymentNoticeTo } from '@/lib/portal/paymentNotice'
 import { parts } from '@/lib/program'
 import StaffNav from '../StaffNav'
 
@@ -10,9 +12,11 @@ export const metadata: Metadata = { title: 'Payments' }
 const fmt = (iso: string) => { const p = parts(iso); return `${p.month.slice(0, 3)} ${p.day}, ${p.year}` }
 const METHOD: Record<string, string> = { check: 'Check', card: 'Card (online)', transfer: 'Bank transfer', scholarship: 'Scholarship', other: 'Other' }
 
-export default async function PaymentsPage() {
+export default async function PaymentsPage({ searchParams }: { searchParams: Promise<{ sent?: string; err?: string }> }) {
   const email = await requireStaff()
   const data = await read()
+  const { sent, err } = await searchParams
+  const owner = isOwner(data, email)
   const today = isoToday()
 
   const ledger = data.enrollments
@@ -37,8 +41,12 @@ export default async function PaymentsPage() {
           {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- file download; Link would prefetch it */}
           <a href="/staff/export/payments/" className="ile-btn ile-btn--ghost ile-btn--sm">Download payments (CSV)</a>
           <Link href="/staff/reminders/" className="ile-btn ile-btn--ghost ile-btn--sm">Payment reminders</Link>
+          {owner && <form action={sendTestPaymentEmail}><button type="submit" className="ile-btn ile-btn--ghost ile-btn--sm">Send test payment email</button></form>}
         </div>
       </header>
+      {owner && <p className="ilpo-small" style={{ marginTop: -8 }}>Every payment recorded emails {paymentNoticeTo().join(', ')}.</p>}
+      {sent && <p className="ilpo-success" role="status">Test payment email sent to {sent}. Nothing was recorded.</p>}
+      {err && <p className="ilm-form-error" role="alert">{err}</p>}
 
       {data.enrollments.some((e) => (e.checkNotices ?? []).some((c) => !c.receivedAt)) && (
         <article className="ilpo-card" style={{ marginBottom: 22 }}>

@@ -21,7 +21,7 @@ import { FIELDS, validateEdit } from '@/lib/forms/application'
 import { runReminders, sendReminderNow } from './reminders'
 import { starterCampaigns, sendCampaignNow, sendCampaignTest, runCampaigns } from './campaigns'
 import { stripeEnabled } from './stripe'
-import { sendPaymentNotice, payerName } from './paymentNotice'
+import { sendPaymentNotice, sendTestPaymentNotice, payerName } from './paymentNotice'
 import { HISTORY, clock, medicalComplete, onlineForm, sectionsFor, validateOnline } from './online'
 import { releaseBlocks } from './release'
 import type { PaymentMethod, Profile, Donation, Campaign, CampaignAudience, CampaignTrigger } from './types'
@@ -1289,4 +1289,16 @@ export async function clearAllStudents(fd: FormData) {
   for (const id of ids) await removeAllUploads(id)
   revalidatePath('/staff', 'layout')
   redirect('/staff/')
+}
+
+/** Owner: send the "payment received" email for a made-up payment, to check it arrives. Records nothing. */
+export async function sendTestPaymentEmail() {
+  const by = await requireOwner()
+  if (await rateHit(`test-payment-email:${by}`, 5, HOUR)) redirect('/staff/payments/?err=' + encodeURIComponent('That’s a lot of test emails. Try again in an hour.'))
+  const results = await sendTestPaymentNotice(by)
+  await audit(by, 'sent test payment email', undefined, results.map((r) => `${r.to}${r.ok ? '' : ' (failed)'}`).join(', '))
+  const failed = results.filter((r) => !r.ok).map((r) => r.to)
+  redirect('/staff/payments/?' + (failed.length
+    ? 'err=' + encodeURIComponent(`Couldn’t send to ${failed.join(', ')}.`)
+    : 'sent=' + encodeURIComponent(results.map((r) => r.to).join(', '))))
 }
