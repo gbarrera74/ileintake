@@ -166,6 +166,7 @@ export default function FamilyDashboard({ enrollment, trip, siblings = [], email
                 publishableKey={publishableKey()}
                 online={stripeEnabled()}
                 mailingAddress={trip.mailingAddress}
+                finalDue={sched.length ? fmt(sched[sched.length - 1].due) : undefined}
                 options={[
                   ...(nextDue && nextDue.remaining < due ? [{ value: 'next' as const, label: `Next payment (${nextDue.label}, due ${fmt(nextDue.due)})`, amount: nextDue.remaining }] : []),
                   { value: 'balance' as const, label: 'Pay the full balance', amount: due },

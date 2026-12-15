@@ -47,6 +47,7 @@ function loadStripeJs(): Promise<StripeFactory> {
 
 const usd = (c: number) => (c / 100).toLocaleString('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: c % 100 ? 2 : 0 })
 const cardFee = (c: number) => Math.round(c * 0.03) // keep in step with CARD_FEE_RATE in lib/portal/stripe.ts
+const MIN_OTHER = 5000 // $50; keep in step with app/portal/pay/session/route.ts
 
 type Method = 'card' | 'klarna' | 'affirm' | 'us_bank_account' | 'check'
 
@@ -58,26 +59,33 @@ const METHODS: { value: Method; title: string; note: string; fee: boolean; onlin
   { value: 'check', title: 'Check by mail', note: 'No fee. Made payable to the Irish Life Experience.', fee: false, online: false },
 ]
 
-export default function PayOnline({ enrollmentId, publishableKey, online, options, mailingAddress }: {
+export default function PayOnline({ enrollmentId, publishableKey, online, options, mailingAddress, finalDue }: {
   enrollmentId: string
   publishableKey: string
   online: boolean // Stripe is set up
   options: { value: 'next' | 'balance'; label: string; amount: number }[]
   mailingAddress?: string
+  finalDue?: string // e.g. "June 1, 2027": when the whole balance must be paid
 }) {
   const methods = online ? METHODS : METHODS.filter((x) => !x.online)
-  const [amount, setAmount] = useState(options[0].value)
+  const [amount, setAmount] = useState<'next' | 'balance' | 'other'>(options[0].value)
+  const [otherText, setOtherText] = useState('')
+  const max = Math.max(...options.map((o) => o.amount))
+  const min = Math.min(MIN_OTHER, max)
+  const otherCents = Math.round(parseFloat(otherText.replace(/[$,\s]/g, '')) * 100)
+  const otherOk = Number.isFinite(otherCents) && otherCents >= min && otherCents <= max
   const [method, setMethod] = useState<Method>(methods[0].value)
   const [stage, setStage] = useState<'choose' | 'loading' | 'form'>('choose')
   const [error, setError] = useState('')
   const started = useRef(false)
   const dialog = useRef<HTMLDialogElement>(null)
-  const chosen = options.find((o) => o.value === amount) ?? options[0]
+  const chosen = amount === 'other' ? { value: 'other' as const, label: 'Another amount', amount: otherOk ? otherCents : 0 } : options.find((o) => o.value === amount) ?? options[0]
+  const ready = amount !== 'other' || otherOk
   const m = METHODS.find((x) => x.value === method)!
   const total = chosen.amount + (m.fee ? cardFee(chosen.amount) : 0)
 
   async function open() {
-    if (started.current || !m.online) return
+    if (started.current || !m.online || !ready) return
     started.current = true
     setStage('loading')
     setError('')
@@ -87,7 +95,7 @@ export default function PayOnline({ enrollmentId, publishableKey, online, option
       const clientSecret = fetch('/portal/pay/session/', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ enrollmentId, amount, method }),
+        body: JSON.stringify({ enrollmentId, amount, method, otherCents: amount === 'other' ? otherCents : undefined }),
       }).then(async (r) => {
         const json = await r.json()
         if (!r.ok || !json.client_secret) throw new Error(json.error || 'Payment is unavailable right now')
@@ -138,7 +146,20 @@ export default function PayOnline({ enrollmentId, publishableKey, online, option
                 <strong className="ilpo-choice-amt">{usd(o.amount)}</strong>
               </label>
             ))}
+            <label className={`ilpo-choice${amount === 'other' ? ' is-on' : ''}`}>
+              <input type="radio" name="amount" value="other" checked={amount === 'other'} onChange={() => setAmount('other')} />
+              <span className="ilpo-choice-title">Another amount</span>
+              <span className="ilpo-choice-note ilpo-other-wrap">
+                <span className="ilpo-other">
+                  <span aria-hidden="true">$</span>
+                  <input className="ilm-input" inputMode="decimal" aria-label="Amount to pay, in dollars" placeholder={(min / 100).toFixed(0)} value={otherText}
+                    onFocus={() => setAmount('other')} onChange={(ev) => { setAmount('other'); setOtherText(ev.target.value) }} />
+                </span>
+                {amount === 'other' && otherText && !otherOk && <span className="ilpo-other-err" role="alert">Enter an amount between {usd(min)} and {usd(max)}.</span>}
+              </span>
+            </label>
           </div>
+          <p className="ilpo-small" style={{ margin: '8px 0 0' }}>You can pay any amount at any time{finalDue ? <>, as long as the full balance is paid by <strong>{finalDue}</strong></> : null}.</p>
         </fieldset>
 
         <fieldset className="ilpo-paystep">
@@ -157,14 +178,14 @@ export default function PayOnline({ enrollmentId, publishableKey, online, option
 
         {m.online ? (
           <>
-            <button type="button" className="ile-btn ile-btn--primary" onClick={open} disabled={stage === 'loading'} aria-busy={stage === 'loading'}>
-              {stage === 'loading' ? 'Opening secure payment…' : `Continue to payment: ${usd(total)}`}
+            <button type="button" className="ile-btn ile-btn--primary" onClick={open} disabled={stage === 'loading' || !ready} aria-busy={stage === 'loading'}>
+              {stage === 'loading' ? 'Opening secure payment…' : ready ? `Continue to payment: ${usd(total)}` : 'Enter an amount to continue'}
             </button>
             <p className="ilpo-small" style={{ margin: 0 }}>Only the payment itself ({usd(chosen.amount)}) counts toward your balance.</p>
           </>
         ) : (
           <div className="ilpo-mailto">
-            <strong>Mail a check for {usd(chosen.amount)}</strong>, payable to the <strong>Irish Life Experience</strong>, to:
+            <strong>Mail a check{ready ? ` for ${usd(chosen.amount)}` : ''}</strong>, payable to the <strong>Irish Life Experience</strong>, to:
             {mailingAddress ? <address>{mailingAddress}</address> : <p>Call 855-IRISH-LIFE or email info@irishlifeexperience.com for our mailing address.</p>}
             <p className="ilpo-small">Please write the student&apos;s name on the memo line. It shows here once the office records it.</p>
             <button type="button" className="ile-btn ile-btn--primary ile-btn--sm" onClick={() => dialog.current?.showModal()}>I&apos;ve mailed my check</button>
@@ -174,7 +195,7 @@ export default function PayOnline({ enrollmentId, publishableKey, online, option
       </>}
 
       <dialog ref={dialog} className="ilpo-dialog" aria-labelledby="check-mailed-title">
-        <CheckMailedForm enrollmentId={enrollmentId} amount={chosen.amount} onClose={() => dialog.current?.close()} />
+        <CheckMailedForm enrollmentId={enrollmentId} amount={ready ? chosen.amount : 0} onClose={() => dialog.current?.close()} />
       </dialog>
     </div>
   )

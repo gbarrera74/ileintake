@@ -2143,6 +2143,10 @@ body:has(.ilpo) .ileh-wrap:not(.is-scrolled) .ileh-bar { background: var(--ile-g
 .ilpo-choice-title { font-weight: 600; font-size: 15px; color: var(--ile-ink, #1f2a22); }
 .ilpo-choice-amt { font-family: var(--font-head); font-size: 16px; color: var(--ile-green-900); font-variant-numeric: tabular-nums; }
 .ilpo-choice-note { grid-column: 2 / -1; font-size: 13px; color: var(--ile-ink-muted); line-height: 1.45; }
+.ilpo-other-wrap { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+.ilpo-other { display: inline-flex; align-items: center; gap: 6px; margin-top: 4px; font-size: 16px; color: var(--ile-ink); }
+.ilpo-other .ilm-input { width: 140px; height: 40px; margin: 0; padding: 6px 10px; font-size: 16px; }
+.ilpo-other-err { color: #b42318; font-size: 13px; }
 .ilpo-paynow > .ile-btn { align-self: flex-start; }
 .ilpo-paynow-summary { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: baseline; padding: 12px 14px; border-radius: var(--ile-radius-sm); background: #F6FBF1; border: 1px solid #CFE6BC; font-size: 14.5px; }
 .ilpo-paynow-summary strong { font-family: var(--font-head); font-size: 18px; color: var(--ile-green-900); }
