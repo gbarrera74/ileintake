@@ -21,6 +21,7 @@ import { FIELDS, validateEdit } from '@/lib/forms/application'
 import { runReminders, sendReminderNow } from './reminders'
 import { starterCampaigns, sendCampaignNow, sendCampaignTest, runCampaigns } from './campaigns'
 import { stripeEnabled } from './stripe'
+import { sendPaymentNotice, payerName } from './paymentNotice'
 import { HISTORY, clock, medicalComplete, onlineForm, sectionsFor, validateOnline } from './online'
 import { releaseBlocks } from './release'
 import type { PaymentMethod, Profile, Donation, Campaign, CampaignAudience, CampaignTrigger } from './types'
@@ -484,19 +485,22 @@ export async function receiveCheck(fd: FormData) {
   const staff = await requireStaff()
   const id = str(fd, 'id')
   const noticeId = str(fd, 'noticeId')
-  const name = await update((d) => {
+  const got = await update((d) => {
     const e = d.enrollments.find((x) => x.id === id)
     const n = e?.checkNotices?.find((c) => c.id === noticeId)
-    if (!e || !n || n.receivedAt) return ''
+    if (!e || !n || n.receivedAt) return null
     const amount = cents(str(fd, 'amount')) || n.amount
     const date = isoDate(str(fd, 'date')) || isoToday()
     const pid = newId()
     e.payments.push({ id: pid, date, amount, method: 'check', note: n.checkNumber ? `Check #${n.checkNumber}` : 'Check (mailed by family)' })
     n.receivedAt = date
     n.paymentId = pid
-    return `${e.student.firstName} ${e.student.lastName}`
+    return { e, amount, check: n.checkNumber, from: n.reportedBy }
   })
-  if (name) await audit(staff, 'recorded mailed check', name)
+  if (got) {
+    await audit(staff, 'recorded mailed check', `${got.e.student.firstName} ${got.e.student.lastName}`)
+    await sendPaymentNotice(got.e, { amount: got.amount, how: got.check ? `Check #${got.check} (mailed)` : 'Check (mailed)', paidBy: payerName(got.e, got.from), recordedBy: staff })
+  }
   revalidatePath('/portal', 'layout')
   revalidatePath('/staff', 'layout')
   redirect(`/staff/students/${id}/#checks`)
@@ -724,9 +728,15 @@ export async function addPayment(fd: FormData) {
         method,
         note: str(fd, 'note') || undefined,
       })
-      return e ? `${e.student.firstName} ${e.student.lastName}` : undefined
+      return e
     })
-    if (who) await audit(by, 'recorded payment', who, `${money(amount)} by ${method}`)
+    if (who) {
+      await audit(by, 'recorded payment', `${who.student.firstName} ${who.student.lastName}`, `${money(amount)} by ${method}`)
+      if (method !== 'scholarship') {
+        const how = { check: 'Check', card: 'Card', transfer: 'Bank transfer', other: 'Other' }[method as string] ?? method
+        await sendPaymentNotice(who, { amount, how: `${how}${str(fd, 'note') ? ` (${str(fd, 'note')})` : ''}, entered by staff`, paidBy: who.guardians.map((g) => g.name).filter(Boolean).join(' / ') || 'The family', recordedBy: by })
+      }
+    }
   }
   revalidatePath('/portal', 'layout')
   revalidatePath('/staff', 'layout')

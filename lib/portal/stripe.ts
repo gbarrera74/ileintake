@@ -4,6 +4,7 @@ import { update, newId } from './store'
 import { audit } from './audit'
 import { sendEmail } from './email'
 import { testMode } from './testmode'
+import { sendPaymentNotice, payerName } from './paymentNotice'
 import type { Enrollment, PaymentAlert } from './types'
 
 // Online card payments through Stripe Checkout's embedded form (configured in
@@ -126,9 +127,13 @@ export async function recordCheckoutSession(sessionId: string): Promise<'recorde
       stripeSessionId: s.id,
       stripePaymentIntent: (s.payment_intent?.id as string | undefined) ?? (typeof s.payment_intent === 'string' ? s.payment_intent : undefined),
     })
-    return `${e.student.firstName} ${e.student.lastName}`
+    return e
   })
-  if (recorded) await audit('stripe', 'recorded online payment', recorded, `${usd(base)} by ${via}${fee ? ` + ${usd(fee)} card fee` : ''}`)
+  if (recorded) {
+    await audit('stripe', 'recorded online payment', `${recorded.student.firstName} ${recorded.student.lastName}`, `${usd(base)} by ${via}${fee ? ` + ${usd(fee)} card fee` : ''}`)
+    const email = (s.customer_details?.email as string | undefined) ?? (s.customer_email as string | undefined)
+    await sendPaymentNotice(recorded, { amount: base, fee, how: `Online by ${via}`, paidBy: payerName(recorded, email, s.customer_details?.name as string | undefined) })
+  }
   return 'recorded'
 }
 
