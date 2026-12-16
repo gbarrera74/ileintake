@@ -61,6 +61,32 @@ export default async function Documents({ searchParams }: { searchParams: Promis
         </ul>
       </article>
 
+      <article className="ilpo-card" id="mail">
+        <h2>Mail to the ILE office</h2>
+        <p className="ilpo-small" style={{ marginTop: 0 }}>Only two things need to be mailed. We need the originals in our hands.</p>
+        <ul className="ilpo-forms">
+          {[
+            { key: 'agreement', title: 'Participant & Parent Release, signed and notarized', body: <>Sign it online, then <Link href={`/portal/forms/release/${q}`}>print it</Link>, sign it in front of a notary public, and mail the original.</> },
+            { key: 'medicalDeposit', title: '$100 medical deposit check', body: <>A check for $100 made payable to &ldquo;Irish Life Experience&rdquo;.</> },
+          ].map((m) => {
+            const c = e.checklist.find((x) => x.key === m.key)
+            return (
+              <li key={m.key} className={c?.done ? 'is-done' : ''}>
+                <div className="ilpo-forms-head">
+                  <div><strong>{m.title}</strong> <em className="ilpo-chip ilpo-chip--due">Required</em><p>{m.body}</p></div>
+                  {c?.done ? <em className="ilpo-chip ilpo-chip--paid">Received{c.doneAt ? ` ${when(c.doneAt)}` : ''}</em> : <em className="ilpo-chip ilpo-chip--partial">Waiting for it</em>}
+                </div>
+              </li>
+            )
+          })}
+        </ul>
+        <div className="ilpo-mailto">
+          <strong>Mail to:</strong>
+          {trip.mailingAddress ? <address>{trip.mailingAddress}</address> : <p>Call 855-IRISH-LIFE or email info@irishlifeexperience.com for our mailing address.</p>}
+          <p className="ilpo-small">Paying the trip by check? Mail those to the same address, or pay online from your dashboard.</p>
+        </div>
+      </article>
+
       {trip.forms.length > 0 && <article className="ilpo-card">
         <h2>Print and return {requiredForms.length > 0 && <span className="ilpo-count-small">{doneForms}/{requiredForms.length} required</span>}</h2>
           <ol className="ilpo-forms">
@@ -119,15 +145,15 @@ export default async function Documents({ searchParams }: { searchParams: Promis
         </article>
 
         <article className="ilpo-card">
-          <h2>Photo of {name} {photo ? <em className="ilpo-chip ilpo-chip--paid">Received</em> : <em className="ilpo-chip ilpo-chip--partial">Needed</em>}</h2>
+          <h2>Current headshot of {name} {photo ? <em className="ilpo-chip ilpo-chip--paid">Received</em> : <em className="ilpo-chip ilpo-chip--partial">Needed</em>}</h2>
           <div className="ilpo-photo-row">
             <div className="ilpo-avatar ilpo-avatar--lg">
               {/* eslint-disable-next-line @next/next/no-img-element -- private file; must not pass through the public image cache */}
             {photo ? <img src={`/portal/file/${photo.id}/`} alt={`${name}`} /> : <span aria-hidden="true">{name.slice(0, 1)}</span>}
             </div>
-            <p className="ilpo-small" style={{ marginTop: 0 }}>A recent, clear head-and-shoulders photo. Staff use it to recognise {name} at the airport and on day trips.</p>
+            <p className="ilpo-small" style={{ marginTop: 0 }}>A current, clear head-and-shoulders photo. Staff use it to recognise {name} at the airport and on day trips.</p>
           </div>
-          <UploadForm enrollmentId={e.id} kind="photo" label={photo ? 'Replace photo' : 'Upload photo'} imagesOnly />
+          <UploadForm enrollmentId={e.id} kind="photo" label={photo ? 'Replace headshot' : 'Upload headshot'} imagesOnly />
         </article>
 
         <article className="ilpo-card">

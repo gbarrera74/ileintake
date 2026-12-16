@@ -978,7 +978,7 @@ export async function saveOnlineForm(_prev: OnlineFormState, fd: FormData): Prom
       answers,
       ...(form.id === 'release' && { terms: releaseBlocks(trip.departs.slice(0, 4)) }),
     } }
-    if (form.id === 'release') tick(e, 'agreement')
+    // The release's checklist item ticks when staff receive the notarized original, not when it's signed online.
     if (form.id === 'flight') {
       e.profile = { ...e.profile, inboundConnecting: answers.inConnecting, outboundConnecting: answers.outConnecting, extension: answers.extending }
       e.connectingFrom = answers.inConnecting === 'Yes'

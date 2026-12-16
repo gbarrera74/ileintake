@@ -42,7 +42,7 @@ export default function FamilyDashboard({ enrollment, trip, siblings = [], email
     { label: 'Medical form', done: medicalComplete(enrollment) },
     ...trip.forms.filter((f) => f.required).map((f) => ({ label: f.title, done: has('form', f.id) })),
     { label: 'Passport photo page', done: has('passport') },
-    { label: `Photo of ${name}`, done: has('photo') },
+    { label: `Current headshot of ${name}`, done: has('photo') },
     { label: 'Health insurance proof', done: has('insurance') },
   ]
   const docsDone = docItems.filter((d) => d.done).length

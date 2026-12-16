@@ -37,10 +37,11 @@ function steps(e: Enrollment, trip: Trip): Step[] {
         body: `${f.description ? `${f.description} ` : ''}Print the attached form, complete it, then upload a clear scan or phone photo on your dashboard under Forms & documents.`,
       }
   return [
-    { title: 'Complete your forms online', body: `On ${name}'s dashboard, open Forms & documents to sign the Participant and Parent Release and fill in the flight, passport and medical forms. There's also a short form if you'd like high school credit. Nothing to print.` },
+    { title: 'Complete your forms online', body: `On ${name}'s dashboard, open Forms & documents to sign the Participant and Parent Release and fill in the flight, passport and medical forms. There's also a short form if you'd like high school credit.` },
+    { title: 'Mail us two things', body: `1) The Participant and Parent Release: after signing it online, print it, sign it in front of a notary public, and mail the original. 2) A $100 medical deposit check made payable to "Irish Life Experience". We need both originals in our hands.`, mailTo },
     ...trip.forms.map(formStep),
     { title: 'Passport', body: `Upload a photo of ${name}'s passport photo page. It must be valid for at least six months after we return on ${longDate(trip.returns)}. If ${name} needs a passport, apply now, as it can take several weeks.` },
-    { title: `A photo of ${name}`, body: `A recent head-and-shoulders photo, so our staff can recognise ${name} at the airport.` },
+    { title: `A current headshot of ${name}`, body: `Upload a current head-and-shoulders photo, so our staff can recognise ${name} at the airport.` },
     { title: 'Health insurance', body: 'Upload proof of international health coverage (front and back of the card, or the policy letter).' },
   ]
 }
@@ -49,7 +50,7 @@ function dashboardList(student: boolean) {
   return [
     'Count down to departure and see the day-by-day itinerary',
     'Sign the release and complete your flight, passport and medical forms',
-    'Upload the passport photo page, a photo and insurance card',
+    'Upload the passport photo page, a current headshot and insurance card',
     ...(student ? [] : ['See the payment schedule and pay online (card, Klarna, Affirm or bank account) or by check']),
     'Check the packing list, flights and who to contact',
   ]

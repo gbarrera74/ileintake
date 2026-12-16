@@ -60,6 +60,7 @@ export default async function TrackerPage({ searchParams }: { searchParams: Prom
         credit: { ok: onlineDone(e, 'credit'), text: onlineDone(e, 'credit') ? dateOf(e.online?.credit?.submittedAt) : 'Optional', optional: true },
         passportScan: { ok: has('passport'), text: has('passport') ? 'In' : 'Needed' },
         photo: { ok: has('photo'), text: has('photo') ? 'In' : 'Needed' },
+        releaseMailed: { ok: Boolean(check('agreement')?.done), text: check('agreement')?.done ? dateOf(check('agreement')?.doneAt) : 'Needed' },
         insurance: { ok: has('insurance'), text: has('insurance') ? 'In' : 'Needed' },
         medDeposit: { ok: Boolean(check('medicalDeposit')?.done), text: check('medicalDeposit')?.done ? dateOf(check('medicalDeposit')?.doneAt) : 'Needed' },
       } satisfies Record<string, Cell>
@@ -71,7 +72,8 @@ export default async function TrackerPage({ searchParams }: { searchParams: Prom
         ...(forms.passport.ok ? [] : ['Passport info']),
         ...(forms.medical.ok ? [] : ['Medical form']),
         ...(forms.passportScan.ok ? [] : ['Passport scan']),
-        ...(forms.photo.ok ? [] : ['Photo']),
+        ...(forms.photo.ok ? [] : ['Headshot']),
+        ...(forms.releaseMailed.ok ? [] : ['Notarized release (mail)']),
         ...(forms.insurance.ok ? [] : ['Insurance card']),
         ...(forms.medDeposit.ok ? [] : ['$100 medical deposit']),
         ...extraForms.filter((f) => !f.done).map((f) => f.title),
@@ -142,7 +144,7 @@ export default async function TrackerPage({ searchParams }: { searchParams: Prom
                   <th rowSpan={2} className="iltr-sticky">Student</th>
                   <th colSpan={7} className="iltr-g-money">Payments</th>
                   <th colSpan={5} className="iltr-g-forms">Online forms</th>
-                  <th colSpan={4} className="iltr-g-docs">Documents &amp; deposit</th>
+                  <th colSpan={5} className="iltr-g-docs">Documents &amp; mail-ins</th>
                   <th rowSpan={2}>Still needed</th>
                 </tr>
                 <tr>
@@ -150,7 +152,7 @@ export default async function TrackerPage({ searchParams }: { searchParams: Prom
                   {COLS.map((c) => <th key={c.key}>{c.label}</th>)}
                   <th>Payments made</th>
                   <th>Release</th><th>Flight</th><th>Passport info</th><th>Medical</th><th>HS credit</th>
-                  <th>Passport scan</th><th>Photo</th><th>Insurance card</th><th>$100 medical deposit</th>
+                  <th>Passport scan</th><th>Headshot</th><th>Insurance card</th><th>Notarized release (mail)</th><th>$100 medical deposit (mail)</th>
                 </tr>
               </thead>
               <tbody>
@@ -178,7 +180,7 @@ export default async function TrackerPage({ searchParams }: { searchParams: Prom
                       {checks.map((c) => <span key={c.id} className="iltr-coming">Check mailed {short(c.mailedOn)}: {money(c.amount)}</span>)}
                     </td>
                     <Yes c={forms.release} /><Yes c={forms.flight} /><Yes c={forms.passport} /><Yes c={forms.medical} /><Yes c={forms.credit} />
-                    <Yes c={forms.passportScan} /><Yes c={forms.photo} /><Yes c={forms.insurance} /><Yes c={forms.medDeposit} />
+                    <Yes c={forms.passportScan} /><Yes c={forms.photo} /><Yes c={forms.insurance} /><Yes c={forms.releaseMailed} /><Yes c={forms.medDeposit} />
                     <td className="iltr-needed">{needed.length ? needed.join(', ') : r.balance > 0 ? <span className="iltr-none">Only the remaining balance</span> : <strong className="iltr-done">All done</strong>}</td>
                   </tr>
                 ))}
@@ -186,7 +188,7 @@ export default async function TrackerPage({ searchParams }: { searchParams: Prom
             </table>
           </div>
         ) : <p className="ilpo-muted">{rows.length ? 'No students match.' : 'No students yet.'}</p>}
-        <p className="ilpo-small" style={{ marginTop: 14 }}>The $100 medical deposit is ticked on each student&apos;s page (checklist) when it arrives. Forms and uploads tick themselves when the family sends them.</p>
+        <p className="ilpo-small" style={{ marginTop: 14 }}>The notarized release and the $100 medical deposit are ticked on each student&apos;s page (Checklist) when the originals arrive. Forms and uploads tick themselves when the family sends them.</p>
       </div>
     </section>
   )

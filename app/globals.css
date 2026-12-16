@@ -2546,3 +2546,16 @@ body:has(.ilpo) .ileh-wrap:not(.is-scrolled) .ileh-bar { background: var(--ile-g
 .ilpo-pay-edit label { font-size: 13px; }
 .ilpo-adj-list { list-style: none; margin: 12px 0 0; padding: 0; font-size: 14px; }
 .ilpo-adj-list li { display: flex; justify-content: space-between; padding: 4px 0; color: var(--ile-ink-muted); font-variant-numeric: tabular-nums; }
+
+/* Release: notarized original by mail, printable with signature and notary lines */
+.ilpo-notary { border-left: 4px solid #F3C820; }
+.ilpo-notary h2 { margin-top: 0; }
+.ilpo-notary ol { margin: 0 0 12px; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; }
+.ilpo-print-only { display: none; }
+.ilpo-sign-lines p { margin: 18px 0; }
+@media print {
+  .ileh-wrap, .ilef, .ilpo-top, .ilpo-noprint, .ilpo-testbar, .ilpo-announce, [role="status"] { display: none !important; }
+  .ilpo-print-only { display: block; }
+  .ilpo-wrap { padding: 0; }
+  .ilpo-card { border: 0; box-shadow: none; padding: 0; }
+}

@@ -8,6 +8,7 @@ import { onlineForm, passportOf, sectionsFor } from '@/lib/portal/online'
 import { releaseBlocks } from '@/lib/portal/release'
 import OnlineForm from '../OnlineForm'
 import ReleaseText from '../ReleaseText'
+import PrintButton from '../PrintButton'
 
 export const metadata: Metadata = { title: 'Forms' }
 
@@ -65,10 +66,41 @@ export default async function OnlineFormPage({ params, searchParams }: { params:
           <p>In September, after submittal of your Irish Life Experience notebook, we will send an official letter to the appropriate person at your school summarizing your participation and courses successfully completed.</p>
         </article>
       )}
-      {form.id === 'release' && <article className="ilpo-card"><ReleaseText blocks={signed?.terms ?? releaseBlocks(trip.departs.slice(0, 4))} /></article>}
+      {form.id === 'release' && (
+        <article className="ilpo-card ilpo-notary ilpo-noprint">
+          <h2>This release must be notarized and mailed</h2>
+          <ol>
+            <li>Read it together and sign it online at the bottom of this page.</li>
+            <li>Print it, then {name} and a parent or guardian sign the printed copy in front of a notary public.</li>
+            <li>Mail the signed, notarized original to the ILE office. We need the original paper copy, not a scan or photo.</li>
+          </ol>
+          <div className="ilpo-mailto">
+            <strong>Mail the original to:</strong>
+            {trip.mailingAddress ? <address>{trip.mailingAddress}</address> : <p>Call 855-IRISH-LIFE or email info@irishlifeexperience.com for our mailing address.</p>}
+          </div>
+          <p style={{ margin: '12px 0 0' }}><PrintButton /></p>
+          <p className="ilpo-small">{e.checklist.find((c) => c.key === 'agreement')?.done ? 'We have your notarized original. Thank you!' : 'It will show as received on your dashboard once the original arrives.'}</p>
+        </article>
+      )}
+      {form.id === 'release' && (
+        <article className="ilpo-card ilpo-release-print">
+          <ReleaseText blocks={signed?.terms ?? releaseBlocks(trip.departs.slice(0, 4))} />
+          <div className="ilpo-print-only ilpo-sign-lines">
+            <p>Student name: {e.student.firstName} {e.student.lastName}</p>
+            <p>Student signature: ______________________________ Date: ____________</p>
+            <p>Parent / guardian signature: ______________________________ Date: ____________</p>
+            <p>Parent / guardian signature: ______________________________ Date: ____________</p>
+            <h3>Notary</h3>
+            <p>State of ____________________ County of ____________________</p>
+            <p>Signed and sworn before me on ____________ by ________________________________</p>
+            <p>Notary public signature: ______________________________</p>
+            <p>My commission expires: ____________ &nbsp;&nbsp; (Seal)</p>
+          </div>
+        </article>
+      )}
 
       {signed ? (
-        <article className="ilpo-card">
+        <article className="ilpo-card ilpo-noprint">
           <h2>Signed <em className="ilpo-chip ilpo-chip--paid">{new Date(signed.submittedAt).toLocaleDateString('en-US', { dateStyle: 'medium', timeZone: 'America/New_York' })}</em></h2>
           <dl className="ilpo-dl">
             <dt>Student</dt><dd>{signed.answers.studentName}</dd>
@@ -79,7 +111,7 @@ export default async function OnlineFormPage({ params, searchParams }: { params:
       ) : blocked ? (
         <div className="ilpo-alert">A parent or guardian needs to sign this. Ask them to sign in with their own email, then sign it together.</div>
       ) : (
-        <fieldset disabled={preview} className="ilpo-lock"><OnlineForm enrollmentId={e.id} form={form.id} sections={sectionsFor(form.id, trip)} initial={initial} submit={form.submit} /></fieldset>
+        <fieldset disabled={preview} className="ilpo-lock ilpo-noprint"><OnlineForm enrollmentId={e.id} form={form.id} sections={sectionsFor(form.id, trip)} initial={initial} submit={form.submit} /></fieldset>
       )}
     </section>
   )

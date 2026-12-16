@@ -20,7 +20,7 @@ const LINK_MINUTES = 3 * 24 * 60
 
 export const AUDIENCES: { value: CampaignAudience; label: string }[] = [
   { value: 'all', label: 'All accepted families' },
-  { value: 'missing_docs', label: 'Families still missing any document (forms, passport, photo, insurance)' },
+  { value: 'missing_docs', label: 'Families still missing any document (forms, passport, headshot, insurance)' },
   { value: 'missing_forms', label: 'Families still missing a required ILE form' },
   { value: 'missing_passport', label: 'Families without a passport on file' },
   { value: 'missing_medical', label: 'Families who haven’t filled in medical & emergency info' },
@@ -72,7 +72,7 @@ export function missingItems(e: Enrollment, trip: Trip): string[] {
     ...trip.forms.filter((f) => f.required && !formDone(e, f)).map((f) => f.title),
   ]
   if (!has('passport')) out.push('Passport photo page')
-  if (!has('photo')) out.push(`Photo of ${e.student.firstName}`)
+  if (!has('photo')) out.push(`Current headshot of ${e.student.firstName}`)
   if (!has('insurance')) out.push('Health insurance card')
   if (!medicalComplete(e)) out.push('Medical & emergency information')
   return out

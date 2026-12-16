@@ -18,7 +18,7 @@ export function studentRow(e: Enrollment, trip: Trip, today = isoToday()) {
     ...REQUIRED_ONLINE.map((f) => ({ label: f.title, done: onlineDone(e, f.id) })),
     ...trip.forms.filter((f) => f.required).map((f) => ({ label: f.title, done: formDone(e, f) })),
     { label: 'Passport photo page', done: has('passport') },
-    { label: 'Photo', done: has('photo') },
+    { label: 'Current headshot', done: has('photo') },
     { label: 'Insurance', done: has('insurance') },
   ]
   const m = e.medical
