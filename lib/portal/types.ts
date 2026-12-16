@@ -150,6 +150,16 @@ export type CheckNotice = {
   paymentId?: string
 }
 
+/** A change to one student's price: a scholarship, discount or donation lowers it; a charge raises it. */
+export type PriceAdjustment = {
+  id: string
+  kind: 'scholarship' | 'discount' | 'donation' | 'charge'
+  label: string // shown to the family, e.g. "Rotary Club scholarship"
+  amount: number // cents, always positive; the kind says which way it goes
+  at: string // ISO time
+  by: string // staff email
+}
+
 export type Installment = { label: string; amount: number /* cents */; due: string /* YYYY-MM-DD */ }
 
 export type ChecklistItem = { key: string; label: string; done: boolean; doneAt?: string; note?: string; staffOnly?: boolean }
@@ -202,7 +212,10 @@ export type Enrollment = {
   tripId: string
   student: { firstName: string; lastName: string; email?: string }
   guardians: Guardian[]
-  price: number // cents, total program price for this student
+  price: number // cents, what this student owes in total: basePrice with adjustments applied
+  /** The program price before adjustments (missing on records with none yet: then it equals price). */
+  basePrice?: number
+  adjustments?: PriceAdjustment[]
   schedule: Installment[]
   payments: Payment[]
   checklist: ChecklistItem[]

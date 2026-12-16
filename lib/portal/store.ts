@@ -48,6 +48,29 @@ export function defaultSchedule(priceCents: number, year = PROGRAM.year): Instal
   ]
 }
 
+export const ADJUST_KINDS = { scholarship: 'Scholarship', discount: 'Discount', donation: 'Donation', charge: 'Extra charge' } as const
+export const basePriceOf = (e: Enrollment) => e.basePrice ?? e.price
+/** Signed amount of an adjustment: negative lowers the price. */
+export const adjustDelta = (a: { kind: string; amount: number }) => (a.kind === 'charge' ? a.amount : -a.amount)
+
+/** Sets price from basePrice and adjustments, then fits the payment schedule to it (see rebalanceSchedule). */
+export function applyAdjustments(e: Enrollment) {
+  e.basePrice = basePriceOf(e)
+  e.price = Math.max(0, e.basePrice + (e.adjustments ?? []).reduce((s, a) => s + adjustDelta(a), 0))
+  rebalanceSchedule(e)
+}
+
+/** Keeps the installments in order and makes them add up to the price: the last one takes up the difference, and earlier ones shrink only if the price is lower than they are. */
+export function rebalanceSchedule(e: Enrollment) {
+  if (!e.schedule.length) return
+  let left = e.price
+  e.schedule.forEach((s, i) => {
+    const last = i === e.schedule.length - 1
+    s.amount = last ? left : Math.min(s.amount, left)
+    left -= s.amount
+  })
+}
+
 export const DEPOSIT_LABEL = 'Deposit (due after acceptance)'
 export const DEPOSIT_DAYS = 7
 

@@ -7,7 +7,7 @@ import { PORTAL_ORIGIN } from '@/lib/seo/site'
 import { testMode } from './testmode'
 import { sampleEnrollments } from './sample'
 import QRCode from 'qrcode'
-import { update, read, newId, defaultSchedule, depositDueOnAcceptance, DEFAULT_CHECKLIST, isActive, syncContracts, tick, balance, money, isoToday, isGuardian } from './store'
+import { update, read, newId, defaultSchedule, depositDueOnAcceptance, applyAdjustments, ADJUST_KINDS, basePriceOf, DEFAULT_CHECKLIST, isActive, syncContracts, tick, balance, money, isoToday, isGuardian } from './store'
 import { normEmail, allowed, isAdmin, staffAccount, sessionEmail, mfaRequired, markStepUp, safeNext, familyNext, createLoginToken, consumeLoginToken, createLoginCode, consumeLoginCode, checkStaffPassword, hashPassword, MIN_PASSWORD, startSession, endSession, revokeSessions, requireStaff, requireOwner, requireFamily, isFamilyOf, createMfaToken, readMfaToken, failMfaToken, markMfaFinish, dropToken } from './session'
 import { rateHit, rateBlocked, rateClear, HOUR } from './ratelimit'
 import { checkCode, newSecret, otpauthUrl, newRecoveryCodes, hashRecovery } from './totp'
@@ -685,7 +685,8 @@ export async function saveEnrollment(fd: FormData) {
     e.guardians = parseGuardians(fd)
     e.profile = parseProfile(fd)
     e.staffNotes = str(fd, 'staffNotes') || undefined
-    e.price = cents(str(fd, 'price'))
+    // Price changes go through the Price & adjustments card (setBasePrice), which also refits the schedule.
+    if (fd.has('price')) e.price = cents(str(fd, 'price'))
     e.connectingFrom = str(fd, 'connectingFrom') || undefined
     e.roommateNotes = str(fd, 'roommateNotes') || undefined
     e.schedule = e.schedule.map((s, i) => ({
@@ -743,6 +744,91 @@ export async function addPayment(fd: FormData) {
   revalidatePath('/portal', 'layout')
   revalidatePath('/staff', 'layout')
   redirect(`/staff/students/${id}/`)
+}
+
+// ── Price & adjustments ──
+
+const back = (id: string, msg: string): never => {
+  revalidatePath('/portal', 'layout')
+  revalidatePath('/staff', 'layout')
+  redirect(`/staff/students/${id}/?price=${msg}#price`)
+}
+
+/** The program price before any scholarship, discount or charge. The last installment is refitted. */
+export async function setBasePrice(fd: FormData) {
+  const by = await requireStaff()
+  const id = str(fd, 'id')
+  const raw = str(fd, 'basePrice')
+  const amount = cents(raw)
+  if (!raw || amount <= 0 || amount > 5_000_000) back(id, 'bad')
+  const r = await update((d) => {
+    const e = d.enrollments.find((x) => x.id === id)
+    if (!e) return null
+    const before = basePriceOf(e)
+    e.basePrice = amount
+    applyAdjustments(e)
+    return { who: `${e.student.firstName} ${e.student.lastName}`, before, price: e.price }
+  })
+  if (r) await audit(by, 'changed program price', r.who, `${money(r.before)} → ${money(amount)}; now owes ${money(r.price)}`)
+  back(id, 'saved')
+}
+
+export async function addAdjustment(fd: FormData) {
+  const by = await requireStaff()
+  const id = str(fd, 'id')
+  const kind = str(fd, 'kind') as keyof typeof ADJUST_KINDS
+  const amount = cents(str(fd, 'amount'))
+  if (!(kind in ADJUST_KINDS) || amount <= 0 || amount > 5_000_000) back(id, 'bad')
+  const label = str(fd, 'label').slice(0, 120) || ADJUST_KINDS[kind]
+  const r = await update((d) => {
+    const e = d.enrollments.find((x) => x.id === id)
+    if (!e) return null
+    e.basePrice = basePriceOf(e)
+    ;(e.adjustments ??= []).push({ id: newId(), kind, label, amount, at: new Date().toISOString(), by })
+    applyAdjustments(e)
+    return { who: `${e.student.firstName} ${e.student.lastName}`, price: e.price }
+  })
+  if (r) await audit(by, 'added price adjustment', r.who, `${ADJUST_KINDS[kind]} ${kind === 'charge' ? '+' : '−'}${money(amount)} (${label}); now owes ${money(r.price)}`)
+  back(id, 'saved')
+}
+
+export async function removeAdjustment(fd: FormData) {
+  const by = await requireStaff()
+  const id = str(fd, 'id')
+  const aid = str(fd, 'adjustmentId')
+  const r = await update((d) => {
+    const e = d.enrollments.find((x) => x.id === id)
+    const a = e?.adjustments?.find((x) => x.id === aid)
+    if (!e || !a) return null
+    e.adjustments = e.adjustments!.filter((x) => x.id !== aid)
+    applyAdjustments(e)
+    return { who: `${e.student.firstName} ${e.student.lastName}`, a, price: e.price }
+  })
+  if (r) await audit(by, 'removed price adjustment', r.who, `${r.a.label} ${money(r.a.amount)}; now owes ${money(r.price)}`)
+  back(id, 'saved')
+}
+
+/** Corrects a payment staff entered (amount, date, method, note). Online and donation payments are fixed at their source. */
+export async function editPayment(fd: FormData) {
+  const by = await requireStaff()
+  const id = str(fd, 'id')
+  const pid = str(fd, 'paymentId')
+  const amount = cents(str(fd, 'amount'))
+  const method = str(fd, 'method') as PaymentMethod
+  if (amount <= 0 || !['check', 'card', 'transfer', 'scholarship', 'other'].includes(method)) back(id, 'bad')
+  const r = await update((d) => {
+    const e = d.enrollments.find((x) => x.id === id)
+    const p = e?.payments.find((x) => x.id === pid)
+    if (!e || !p || p.stripeSessionId || p.donationId) return null
+    const before = `${money(p.amount)} ${p.method} ${p.date}`
+    p.amount = amount
+    p.method = method
+    p.date = isoDate(str(fd, 'date')) || p.date
+    p.note = str(fd, 'note') || undefined
+    return { who: `${e.student.firstName} ${e.student.lastName}`, before, after: `${money(p.amount)} ${p.method} ${p.date}` }
+  })
+  if (r) await audit(by, 'edited payment', r.who, `${r.before} → ${r.after}`)
+  back(id, r ? 'payment' : 'bad')
 }
 
 export async function deletePayment(fd: FormData) {

@@ -96,10 +96,16 @@ export default function FamilyDashboard({ enrollment, trip, siblings = [], email
             <article className="ilpo-card ilpo-pay">
               <h2>Trip charges</h2>
               <div className="ilpo-pay-sum">
-                <div><span>Program price</span><strong>{money(enrollment.price)}</strong></div>
+                <div><span>{enrollment.adjustments?.length ? 'Your price' : 'Program price'}</span><strong>{money(enrollment.price)}</strong></div>
                 <div><span>Paid so far</span><strong>{money(paidCents)}</strong></div>
                 <div><span>Balance</span><strong className={due ? '' : 'is-zero'}>{money(due)}</strong></div>
               </div>
+              {(enrollment.adjustments?.length ?? 0) > 0 && (
+                <ul className="ilpo-adj-list">
+                  <li><span>Program price</span><span>{money(enrollment.basePrice ?? enrollment.price)}</span></li>
+                  {enrollment.adjustments!.map((a) => <li key={a.id}><span>{a.label}</span><span>{a.kind === 'charge' ? '+' : '−'}{money(a.amount)}</span></li>)}
+                </ul>
+              )}
               <div className="ilpo-bar" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} aria-label="Paid">
                 <span style={{ width: `${pct}%` }} />
               </div>

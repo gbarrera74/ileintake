@@ -2536,3 +2536,13 @@ body:has(.ilpo) .ileh-wrap:not(.is-scrolled) .ileh-bar { background: var(--ile-g
 .iltr-needed { white-space: normal !important; min-width: 220px; max-width: 320px; color: #9B1C1C; }
 .iltr-done { color: var(--ile-green-700); }
 .iltr tbody tr:hover td, .iltr tbody tr:hover th { filter: brightness(0.98); }
+
+/* Staff: price adjustments and payment editing */
+.ilpo-adj { margin-top: 12px; }
+.ilpo-adj summary, .ilpo-pay-edit summary { cursor: pointer; color: var(--ile-green-700); font-weight: 700; font-size: 14px; }
+.ilpo-adj[open] summary { margin-bottom: 10px; }
+.ilpo-pay-edit[open] { min-width: 220px; }
+.ilpo-pay-edit .ilpo-form { margin: 8px 0; gap: 8px; }
+.ilpo-pay-edit label { font-size: 13px; }
+.ilpo-adj-list { list-style: none; margin: 12px 0 0; padding: 0; font-size: 14px; }
+.ilpo-adj-list li { display: flex; justify-content: space-between; padding: 4px 0; color: var(--ile-ink-muted); font-variant-numeric: tabular-nums; }

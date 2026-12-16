@@ -1,24 +1,25 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { read, paidTotal, balance, money, scheduleStatus, statusOf, ageAt, checksOnTheWay, isSensitiveUpload } from '@/lib/portal/store'
+import { read, paidTotal, balance, money, scheduleStatus, statusOf, ageAt, checksOnTheWay, isSensitiveUpload, basePriceOf, adjustDelta, ADJUST_KINDS } from '@/lib/portal/store'
 import { requireStaff, stepUpOk, stepUpHref, STEPUP_MINUTES } from '@/lib/portal/session'
 import { ONLINE_FORMS, medicalComplete, applies, clock, historyYes, passportOf, sectionsFor } from '@/lib/portal/online'
 import { audit } from '@/lib/portal/audit'
 import ReleaseText from '@/app/portal/forms/ReleaseText'
 import StaffNav from '../../StaffNav'
-import { resolvePaymentAlert, saveEnrollment, addPayment, deletePayment, deleteEnrollment, staffDeleteUpload, sendWelcomeEmail, setStatus, setOriginalReceived, setRemindersPaused, remindNow, reopenRelease, receiveCheck, dismissCheck } from '@/lib/portal/actions'
+import { resolvePaymentAlert, saveEnrollment, addPayment, deletePayment, editPayment, setBasePrice, addAdjustment, removeAdjustment, deleteEnrollment, staffDeleteUpload, sendWelcomeEmail, setStatus, setOriginalReceived, setRemindersPaused, remindNow, reopenRelease, receiveCheck, dismissCheck } from '@/lib/portal/actions'
 import { testMode } from '@/lib/portal/testmode'
 import { openAlerts } from '@/lib/portal/stripe'
 
 export const metadata: Metadata = { title: 'Manage student' }
 
 const dollars = (c: number) => (c / 100).toFixed(2)
+const METHOD: Record<string, string> = { check: 'Check', card: 'Card', transfer: 'Bank transfer', scholarship: 'Scholarship / donation', other: 'Other' }
 
-export default async function ManageEnrollment({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ saved?: string; welcome?: string; status?: string; reminder?: string }> }) {
+export default async function ManageEnrollment({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ saved?: string; welcome?: string; status?: string; reminder?: string; price?: string }> }) {
   const staff = await requireStaff()
   const { id } = await params
-  const { saved, welcome, status, reminder } = await searchParams
+  const { saved, welcome, status, reminder, price: priceMsg } = await searchParams
   const data = await read()
   const e = data.enrollments.find((x) => x.id === id)
   if (!e) notFound()
@@ -174,8 +175,8 @@ export default async function ManageEnrollment({ params, searchParams }: { param
             <input type="hidden" name="p_irish" value={p.irish ?? ''} />
           </div>
 
-          <h2>Price &amp; schedule</h2>
-          <label>Program price ($)<input name="price" className="ilm-input" defaultValue={dollars(e.price)} inputMode="decimal" /></label>
+          <h2>Payment schedule</h2>
+          <p className="ilpo-small" style={{ marginTop: 0 }}>Total owed: <strong>{money(e.price)}</strong>. To change the price or give a scholarship or discount, use <a href="#price">Price &amp; adjustments</a>; the final payment updates by itself. Edit the dates or split the payments differently here.</p>
           <div className="ilpo-sched-edit">
             {e.schedule.map((s, i) => (
               <div key={i}>
@@ -196,6 +197,54 @@ export default async function ManageEnrollment({ params, searchParams }: { param
         </form>
 
         <div>
+          <div className="ilpo-card" id="price">
+            <h2>Price &amp; adjustments</h2>
+            {priceMsg === 'saved' && <div className="ilpo-success" role="status">Price updated. The final payment and the family&apos;s dashboard now match.</div>}
+            {priceMsg === 'payment' && <div className="ilpo-success" role="status">Payment updated.</div>}
+            {priceMsg === 'bad' && <div className="ilpo-alert" role="alert">That didn&apos;t look right. Check the amount and try again.</div>}
+            <table className="ilpo-table ilpo-table--tight">
+              <tbody>
+                <tr><td>Program price</td><td className="ilad-num" style={{ textAlign: 'right' }}>{money(basePriceOf(e))}</td><td /></tr>
+                {(e.adjustments ?? []).map((a) => (
+                  <tr key={a.id}>
+                    <td>{a.label}<span className="ilad-sub">{ADJUST_KINDS[a.kind]} · added {a.at.slice(0, 10)} by {a.by}</span></td>
+                    <td className="ilad-num" style={{ textAlign: 'right', color: adjustDelta(a) < 0 ? 'var(--ile-green-700)' : undefined }}>{adjustDelta(a) < 0 ? '−' : '+'}{money(a.amount)}</td>
+                    <td><form action={removeAdjustment}><input type="hidden" name="id" value={e.id} /><input type="hidden" name="adjustmentId" value={a.id} /><button className="ilpo-linkbtn" type="submit">Remove</button></form></td>
+                  </tr>
+                ))}
+                <tr><td><strong>Total this family owes</strong></td><td className="ilad-num" style={{ textAlign: 'right' }}><strong>{money(e.price)}</strong></td><td /></tr>
+              </tbody>
+            </table>
+            <details className="ilpo-adj">
+              <summary>Give a scholarship, discount or donation, or add a charge</summary>
+              <form action={addAdjustment} className="ilpo-form">
+                <input type="hidden" name="id" value={e.id} />
+                <div className="ilpo-form-grid">
+                  <label>Type
+                    <select name="kind" className="ilm-input" defaultValue="scholarship">
+                      <option value="scholarship">Scholarship (lowers the price)</option>
+                      <option value="donation">Donation (lowers the price)</option>
+                      <option value="discount">Discount (lowers the price)</option>
+                      <option value="charge">Extra charge (raises the price)</option>
+                    </select>
+                  </label>
+                  <label>Amount ($)<input name="amount" className="ilm-input" inputMode="decimal" required /></label>
+                  <label className="ilpo-span2">Description (the family sees this)<input name="label" className="ilm-input" placeholder="e.g. Rotary Club scholarship" maxLength={120} /></label>
+                </div>
+                <button type="submit" className="ile-btn ile-btn--primary ile-btn--sm">Apply to {e.student.firstName}&apos;s price</button>
+              </form>
+            </details>
+            <details className="ilpo-adj">
+              <summary>Change the program price ({money(basePriceOf(e))})</summary>
+              <form action={setBasePrice} className="ilpo-form">
+                <input type="hidden" name="id" value={e.id} />
+                <label>Program price before adjustments ($)<input name="basePrice" className="ilm-input" defaultValue={dollars(basePriceOf(e))} inputMode="decimal" required /></label>
+                <p className="ilpo-small">For example $6,050 for the early-bird rate. Scholarships and discounts above still apply.</p>
+                <button type="submit" className="ile-btn ile-btn--primary ile-btn--sm">Save price</button>
+              </form>
+            </details>
+          </div>
+
           <div className="ilpo-card">
             <h2>Payments</h2>
             <div className="ilpo-pay-sum">
@@ -211,10 +260,25 @@ export default async function ManageEnrollment({ params, searchParams }: { param
                 <tbody>
                   {e.payments.map((p) => (
                     <tr key={p.id}>
-                      <td>{p.date}</td><td>{p.method}{p.note ? ` · ${p.note}` : ''}</td><td>{money(p.amount)}</td>
+                      <td>{p.date}</td><td>{METHOD[p.method] ?? p.method}{p.note ? ` · ${p.note}` : ''}</td><td>{money(p.amount)}</td>
                       <td>
-                        {!p.stripeSessionId && !p.donationId && (
-                          <form action={deletePayment}><input type="hidden" name="id" value={e.id} /><input type="hidden" name="paymentId" value={p.id} /><button className="ilpo-linkbtn" type="submit">Remove</button></form>
+                        {p.stripeSessionId ? <span className="ilad-sub">Online</span> : p.donationId ? <span className="ilad-sub">From Donations</span> : (
+                          <details className="ilpo-pay-edit">
+                            <summary>Edit</summary>
+                            <form action={editPayment} className="ilpo-form">
+                              <input type="hidden" name="id" value={e.id} /><input type="hidden" name="paymentId" value={p.id} />
+                              <label>Amount ($)<input name="amount" className="ilm-input" defaultValue={dollars(p.amount)} inputMode="decimal" required /></label>
+                              <label>Date<input name="date" type="date" className="ilm-input" defaultValue={p.date} /></label>
+                              <label>Method
+                                <select name="method" className="ilm-input" defaultValue={p.method}>
+                                  {Object.entries(METHOD).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
+                                </select>
+                              </label>
+                              <label>Note<input name="note" className="ilm-input" defaultValue={p.note ?? ''} /></label>
+                              <button type="submit" className="ile-btn ile-btn--primary ile-btn--sm">Save payment</button>
+                            </form>
+                            <form action={deletePayment}><input type="hidden" name="id" value={e.id} /><input type="hidden" name="paymentId" value={p.id} /><button className="ilpo-linkbtn" type="submit">Remove this payment</button></form>
+                          </details>
                         )}
                       </td>
                     </tr>
@@ -268,7 +332,7 @@ export default async function ManageEnrollment({ params, searchParams }: { param
               <label>Date received<input name="date" type="date" className="ilm-input" /></label>
               <label>Method
                 <select name="method" className="ilm-input" defaultValue="check">
-                  <option value="check">Check</option><option value="transfer">Bank transfer</option><option value="card">Card (by phone)</option><option value="other">Other</option>
+                  <option value="check">Check</option><option value="transfer">Bank transfer</option><option value="card">Card (by phone)</option><option value="scholarship">Scholarship or donation money received (no payment email)</option><option value="other">Other</option>
                 </select>
               </label>
               <label>Note (e.g. check #)<input name="note" className="ilm-input" /></label>
