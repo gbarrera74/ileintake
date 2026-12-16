@@ -62,6 +62,7 @@ export default async function TrackerPage({ searchParams }: { searchParams: Prom
         photo: { ok: has('photo'), text: has('photo') ? 'In' : 'Needed' },
         releaseMailed: { ok: Boolean(check('agreement')?.done), text: check('agreement')?.done ? dateOf(check('agreement')?.doneAt) : 'Needed' },
         insurance: { ok: has('insurance'), text: has('insurance') ? 'In' : 'Needed' },
+        eta: { ok: has('eta'), text: has('eta') ? 'In' : 'Needed' },
         medDeposit: { ok: Boolean(check('medicalDeposit')?.done), text: check('medicalDeposit')?.done ? dateOf(check('medicalDeposit')?.doneAt) : 'Needed' },
       } satisfies Record<string, Cell>
       const extraForms = t.forms.filter((f) => f.required).map((f) => ({ title: f.title, done: r.docs.find((d) => d.label === f.title)?.done ?? false }))
@@ -75,6 +76,7 @@ export default async function TrackerPage({ searchParams }: { searchParams: Prom
         ...(forms.photo.ok ? [] : ['Headshot']),
         ...(forms.releaseMailed.ok ? [] : ['Notarized release (mail)']),
         ...(forms.insurance.ok ? [] : ['Insurance card']),
+        ...(forms.eta.ok ? [] : ['UK ETA']),
         ...(forms.medDeposit.ok ? [] : ['$100 medical deposit']),
         ...extraForms.filter((f) => !f.done).map((f) => f.title),
       ]
@@ -144,7 +146,7 @@ export default async function TrackerPage({ searchParams }: { searchParams: Prom
                   <th rowSpan={2} className="iltr-sticky">Student</th>
                   <th colSpan={7} className="iltr-g-money">Payments</th>
                   <th colSpan={5} className="iltr-g-forms">Online forms</th>
-                  <th colSpan={5} className="iltr-g-docs">Documents &amp; mail-ins</th>
+                  <th colSpan={6} className="iltr-g-docs">Documents &amp; mail-ins</th>
                   <th rowSpan={2}>Still needed</th>
                 </tr>
                 <tr>
@@ -152,7 +154,7 @@ export default async function TrackerPage({ searchParams }: { searchParams: Prom
                   {COLS.map((c) => <th key={c.key}>{c.label}</th>)}
                   <th>Payments made</th>
                   <th>Release</th><th>Flight</th><th>Passport info</th><th>Medical</th><th>HS credit</th>
-                  <th>Passport scan</th><th>Headshot</th><th>Insurance card</th><th>Notarized release (mail)</th><th>$100 medical deposit (mail)</th>
+                  <th>Passport scan</th><th>Headshot</th><th>Insurance card</th><th>UK ETA</th><th>Notarized release (mail)</th><th>$100 medical deposit (mail)</th>
                 </tr>
               </thead>
               <tbody>
@@ -180,7 +182,7 @@ export default async function TrackerPage({ searchParams }: { searchParams: Prom
                       {checks.map((c) => <span key={c.id} className="iltr-coming">Check mailed {short(c.mailedOn)}: {money(c.amount)}</span>)}
                     </td>
                     <Yes c={forms.release} /><Yes c={forms.flight} /><Yes c={forms.passport} /><Yes c={forms.medical} /><Yes c={forms.credit} />
-                    <Yes c={forms.passportScan} /><Yes c={forms.photo} /><Yes c={forms.insurance} /><Yes c={forms.releaseMailed} /><Yes c={forms.medDeposit} />
+                    <Yes c={forms.passportScan} /><Yes c={forms.photo} /><Yes c={forms.insurance} /><Yes c={forms.eta} /><Yes c={forms.releaseMailed} /><Yes c={forms.medDeposit} />
                     <td className="iltr-needed">{needed.length ? needed.join(', ') : r.balance > 0 ? <span className="iltr-none">Only the remaining balance</span> : <strong className="iltr-done">All done</strong>}</td>
                   </tr>
                 ))}

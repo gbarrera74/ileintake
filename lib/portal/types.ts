@@ -48,7 +48,7 @@ export type FormTemplate = {
   builtin?: string // file name in content/portal-forms/ for forms shipped with the site
 }
 
-export type UploadKind = 'form' | 'passport' | 'photo' | 'insurance' | 'other'
+export type UploadKind = 'form' | 'passport' | 'photo' | 'insurance' | 'eta' | 'other'
 
 /** A file a family uploaded. Stored privately under PORTAL_DATA_DIR/uploads/<enrollmentId>/<id>. */
 export type Upload = {

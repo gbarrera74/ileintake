@@ -71,6 +71,10 @@ export function rebalanceSchedule(e: Enrollment) {
   })
 }
 
+/** Every student needs a UK ETA, approved at least two weeks before the group departs. */
+export const ETA_URL = 'https://www.gov.uk/eta'
+export const etaDue = (trip: { departs: string }) => new Date(Date.parse(trip.departs + 'T00:00:00Z') - 14 * 86_400_000).toISOString().slice(0, 10)
+
 export const DEPOSIT_LABEL = 'Deposit (due after acceptance)'
 export const DEPOSIT_DAYS = 7
 
@@ -103,6 +107,7 @@ export const DEFAULT_CHECKLIST: Omit<ChecklistItem, 'done'>[] = [
   { key: 'photo', label: 'Current headshot uploaded' },
   { key: 'medicalDeposit', label: '$100 medical deposit check mailed' },
   { key: 'insurance', label: 'Medical insurance card received' },
+  { key: 'eta', label: 'UK Electronic Travel Authorisation (ETA) approved' },
   { key: 'reminder', label: 'Outstanding reminder sent', staffOnly: true },
 ]
 
@@ -425,7 +430,7 @@ export function syncContracts(e: Enrollment, trip: Trip) {
  * labelled "other" (we can't tell what it is). Staff need a recent authenticator check to open them.
  */
 export const isSensitiveUpload = (u: { kind: string; formId?: string }, trip: Trip) =>
-  u.kind === 'passport' || u.kind === 'insurance' || u.kind === 'other' ||
+  u.kind === 'passport' || u.kind === 'insurance' || u.kind === 'eta' || u.kind === 'other' ||
   (u.kind === 'form' && trip.forms.find((f) => f.id === u.formId)?.checklistKey === 'physician')
 
 /** Age on the day the trip departs. */

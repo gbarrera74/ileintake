@@ -74,6 +74,7 @@ export function missingItems(e: Enrollment, trip: Trip): string[] {
   if (!has('passport')) out.push('Passport photo page')
   if (!has('photo')) out.push(`Current headshot of ${e.student.firstName}`)
   if (!has('insurance')) out.push('Health insurance card')
+  if (!has('eta')) out.push('UK ETA approval (apply at gov.uk/eta)')
   if (!medicalComplete(e)) out.push('Medical & emergency information')
   return out
 }

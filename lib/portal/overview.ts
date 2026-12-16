@@ -20,6 +20,7 @@ export function studentRow(e: Enrollment, trip: Trip, today = isoToday()) {
     { label: 'Passport photo page', done: has('passport') },
     { label: 'Current headshot', done: has('photo') },
     { label: 'Insurance', done: has('insurance') },
+    { label: 'UK ETA', done: has('eta') },
   ]
   const m = e.medical
   const flag = (v?: string) => Boolean(v && !/^\s*(none|n\/a|no)\.?\s*$/i.test(v))

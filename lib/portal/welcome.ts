@@ -1,6 +1,6 @@
 import 'server-only'
 import { parts } from '@/lib/program'
-import { money } from './store'
+import { money, etaDue } from './store'
 import type { Enrollment, Trip, FormTemplate } from './types'
 
 // The acceptance & welcome email: everything a newly accepted family needs in
@@ -43,6 +43,7 @@ function steps(e: Enrollment, trip: Trip): Step[] {
     { title: 'Passport', body: `Upload a photo of ${name}'s passport photo page. It must be valid for at least six months after we return on ${longDate(trip.returns)}. If ${name} needs a passport, apply now, as it can take several weeks.` },
     { title: `A current headshot of ${name}`, body: `Upload a current head-and-shoulders photo, so our staff can recognise ${name} at the airport.` },
     { title: 'Health insurance', body: 'Upload proof of international health coverage (front and back of the card, or the policy letter).' },
+    { title: 'UK Electronic Travel Authorisation (ETA)', body: `Every U.S. traveler to the UK needs their own ETA (£20 as of December 2026). Apply at gov.uk/eta or in the official UK ETA app once ${name}'s passport is ready; approval usually takes a day but can take up to three working days. It must be approved by ${longDate(etaDue(trip))}, two weeks before departure. Upload the approval on the dashboard.` },
   ]
 }
 

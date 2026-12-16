@@ -4,7 +4,7 @@ import { loadEnrollment, qs } from '@/lib/portal/load'
 import PreviewBar from '../PreviewBar'
 import { deleteUpload } from '@/lib/portal/actions'
 import { parts } from '@/lib/program'
-import { formDone } from '@/lib/portal/store'
+import { formDone, etaDue, ETA_URL } from '@/lib/portal/store'
 import { ONLINE_FORMS, medicalComplete } from '@/lib/portal/online'
 import type { Upload, UploadKind } from '@/lib/portal/types'
 
@@ -161,6 +161,15 @@ export default async function Documents({ searchParams }: { searchParams: Promis
           <p className="ilpo-small" style={{ marginTop: 0 }}>Proof of international health coverage — the front and back of the card, or the policy letter.</p>
           <UploadForm enrollmentId={e.id} kind="insurance" label="Upload insurance proof" />
           <FileList files={all('insurance')} enrollmentId={e.id} />
+        </article>
+
+        <article className="ilpo-card ilpo-span-all" id="eta">
+          <h2>UK Electronic Travel Authorisation (ETA) {latest('eta') ? <em className="ilpo-chip ilpo-chip--paid">Received</em> : <em className="ilpo-chip ilpo-chip--partial">Needed by {when(etaDue(trip))}</em>}</h2>
+          <p className="ilpo-small" style={{ marginTop: 0 }}>The UK ETA is a digital travel permission required for visitors who do not need a visa to enter the United Kingdom, including U.S. citizens. It is not a visa, but travelers must be approved before traveling to the UK. Each traveler, including children, needs their own ETA, and it is electronically linked to their passport.</p>
+          <p className="ilpo-small">As of December 2026, the application fee is £20 per person. The ETA is generally valid for two years, or until the passport expires, whichever comes first, and allows multiple visits of up to six months each. Apply online or through the official UK ETA app; approval usually arrives by email within a day but can take up to three working days.</p>
+          <p className="ilpo-small"><strong>{name} must have an approved ETA by {when(etaDue(trip))}, two weeks before departure.</strong> Apply at <a href={ETA_URL} target="_blank" rel="noopener noreferrer">gov.uk/eta</a> (the official site; avoid look-alike sites that charge extra), then upload the approval email or a screenshot here.</p>
+          <UploadForm enrollmentId={e.id} kind="eta" label="Upload ETA approval" />
+          <FileList files={all('eta')} enrollmentId={e.id} />
         </article>
 
         <article className="ilpo-card">

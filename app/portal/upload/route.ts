@@ -9,7 +9,7 @@ import { audit } from '@/lib/portal/audit'
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
 
-const KINDS: UploadKind[] = ['form', 'passport', 'photo', 'insurance', 'other']
+const KINDS: UploadKind[] = ['form', 'passport', 'photo', 'insurance', 'eta', 'other']
 
 // Families upload completed forms, passport copies, insurance cards and a photo here.
 // A plain route (not a server action) so phone photos over 1 MB are accepted.
@@ -58,6 +58,7 @@ export async function POST(req: NextRequest) {
     if (kind === 'passport') tick('passport')
     if (kind === 'insurance') tick('insurance')
     if (kind === 'photo') tick('photo')
+    if (kind === 'eta') tick('eta')
     if (kind === 'form') syncContracts(en, d.trips.find((x) => x.id === en.tripId) ?? d.trips[0])
   })
   await audit(email, 'uploaded document', `${e.student.firstName} ${e.student.lastName}`, `${kind}: ${checked.fileName}`)

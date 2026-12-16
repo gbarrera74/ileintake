@@ -32,7 +32,7 @@ export default async function ManageEnrollment({ params, searchParams }: { param
   const uploads = e.uploads ?? []
   const photo = uploads.filter((u) => u.kind === 'photo').at(-1)
   const m = e.medical
-  const KIND: Record<string, string> = { passport: 'Passport', photo: 'Photo', insurance: 'Insurance', other: 'Other' }
+  const KIND: Record<string, string> = { passport: 'Passport', photo: 'Headshot', insurance: 'Insurance', eta: 'UK ETA', other: 'Other' }
   const label = (u: (typeof uploads)[number]) => u.kind === 'form' ? trip.forms.find((f) => f.id === u.formId)?.title ?? 'Form (removed)' : KIND[u.kind]
   const blank = { name: '', email: '', phone: '', relation: '' }
   const g = [{ ...blank, relation: 'Mother', ...e.guardians[0] }, { ...blank, relation: 'Father', ...e.guardians[1] }]

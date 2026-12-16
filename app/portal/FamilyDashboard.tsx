@@ -44,6 +44,7 @@ export default function FamilyDashboard({ enrollment, trip, siblings = [], email
     { label: 'Passport photo page', done: has('passport') },
     { label: `Current headshot of ${name}`, done: has('photo') },
     { label: 'Health insurance proof', done: has('insurance') },
+    { label: 'UK ETA approval', done: has('eta') },
   ]
   const docsDone = docItems.filter((d) => d.done).length
 

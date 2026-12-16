@@ -2559,3 +2559,4 @@ body:has(.ilpo) .ileh-wrap:not(.is-scrolled) .ileh-bar { background: var(--ile-g
   .ilpo-wrap { padding: 0; }
   .ilpo-card { border: 0; box-shadow: none; padding: 0; }
 }
+.ilpo-grid > .ilpo-span-all { grid-column: 1 / -1; }
