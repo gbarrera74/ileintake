@@ -60,7 +60,7 @@ export function buildWelcome(e: Enrollment, trip: Trip, to: WelcomeFor, link: st
   const year = trip.departs.slice(0, 4)
   const subject = to.isStudent
     ? `You're in! Welcome to the Irish Life Experience ${year}`
-    : `Congratulations! ${name} is accepted to the Irish Life Experience ${year}`
+    : `Congratulations, ${name}! Accepted to the Irish Life Experience ${year}`
   const hello = to.isStudent ? `Hi ${name},` : `Dear ${firstName(to.name) || 'ILE family'},`
   const intro = to.isStudent
     ? `Congratulations, you've been accepted to ${trip.name}! From ${longDate(trip.departs)} to ${longDate(trip.returns)} you'll be living, learning and exploring in Ireland. Your parents have the forms and payment details; your dashboard has the itinerary, packing list and countdown.`
@@ -78,7 +78,7 @@ export function buildWelcome(e: Enrollment, trip: Trip, to: WelcomeFor, link: st
 
   // ── Plain text ──
   const text = [
-    hello, '', intro, '',
+    `CONGRATULATIONS, ${name.toUpperCase()}!`, '', hello, '', intro, '',
     `OPEN ${to.isStudent ? 'YOUR' : `${name.toUpperCase()}'S`} DASHBOARD`, link, signInNote, '',
     (to.isStudent ? 'ON YOUR DASHBOARD' : `ON ${name.toUpperCase()}'S DASHBOARD`), ...dashboardList(to.isStudent).map((x) => `- ${x}`), '',
     ...(list.length ? ['WHAT WE NEED FROM YOU', ...list.flatMap((s, i) => [`${i + 1}. ${s.title}`, `   ${s.body}`, ...(s.mailTo ? [`   Mail to: ${s.mailTo.replace(/\n/g, ', ')}`] : [])]), ''] : []),
@@ -111,7 +111,7 @@ export function buildWelcome(e: Enrollment, trip: Trip, to: WelcomeFor, link: st
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;background:#ffffff;border-radius:12px;overflow:hidden;font-family:Helvetica,Arial,sans-serif;">
   <tr><td style="background:${GREEN};padding:28px 32px;">
     <div style="color:${GOLD};font-size:12px;letter-spacing:3px;font-weight:700;">IRISH LIFE EXPERIENCE ${esc(year)}</div>
-    <div style="color:#ffffff;font-size:26px;font-weight:700;line-height:1.25;margin-top:8px;">${to.isStudent ? 'You’re in!' : `${esc(name)} is accepted!`}</div>
+    <div style="color:#ffffff;font-size:26px;font-weight:700;line-height:1.25;margin-top:8px;">Congratulations, ${esc(name)}!</div>
   </td></tr>
   <tr><td style="padding:28px 32px 8px;">
     ${p(esc(hello))}
