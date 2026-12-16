@@ -37,15 +37,28 @@ export const newId = () => randomUUID().replace(/-/g, '').slice(0, 12)
 
 const dollars = (n: number) => Math.round(n * 100)
 
-/** Facts from the public site: deposit with application, $1,000 by April 1, balance by June 1. */
+/** $600 deposit once accepted (due a week after acceptance; see depositDueOnAcceptance), $1,000 by April 1, balance by June 1. */
 export function defaultSchedule(priceCents: number, year = PROGRAM.year): Installment[] {
   const deposit = dollars(600)
   const second = dollars(1000)
   return [
-    { label: 'Deposit (with application)', amount: deposit, due: `${year - 1}-12-01` },
+    { label: DEPOSIT_LABEL, amount: deposit, due: `${year - 1}-12-01` },
     { label: 'Second payment', amount: second, due: `${year}-04-01` },
     { label: 'Final balance', amount: Math.max(0, priceCents - deposit - second), due: `${year}-06-01` },
   ]
+}
+
+export const DEPOSIT_LABEL = 'Deposit (due after acceptance)'
+export const DEPOSIT_DAYS = 7
+
+/** On acceptance: the unpaid deposit falls due a week from today (never after the next installment). */
+export function depositDueOnAcceptance(e: Enrollment, today = isoToday()) {
+  const first = e.schedule[0]
+  if (!first || !/^deposit/i.test(first.label) || paidTotal(e) >= first.amount) return
+  const due = new Date(Date.parse(today + 'T00:00:00Z') + DEPOSIT_DAYS * 86_400_000).toISOString().slice(0, 10)
+  const cap = e.schedule[1]?.due
+  first.due = cap && due > cap ? cap : due
+  first.label = DEPOSIT_LABEL
 }
 
 // The same steps, in the same order, as the office's applicant spreadsheet.
@@ -176,6 +189,20 @@ function shape(data: PortalData): PortalData {
     const march = `${t.departs.slice(0, 4)}-03-01`, april = `${t.departs.slice(0, 4)}-04-01`
     for (const d of t.importantDates ?? []) if (d.date === march && d.label === '$1,000 second payment due') d.date = april
     for (const e of data.enrollments) if (e.tripId === t.id) for (const s of e.schedule) if (s.label === 'Second payment' && s.due === march) s.due = april
+  }
+  // The deposit moved from "with application" to "after acceptance" (Dec 16, 2026). Applicants get
+  // their date when accepted; families already accepted and unpaid get a week from acceptance, but
+  // no earlier than Dec 23, 2026 (a week after the change), so nobody turns past due overnight.
+  for (const e of data.enrollments) {
+    const first = e.schedule[0]
+    if (first?.label !== 'Deposit (with application)') continue
+    first.label = DEPOSIT_LABEL
+    if (statusOf(e) !== 'accepted' || paidTotal(e) >= first.amount) continue
+    const accepted = (e.review?.decision === 'approved' ? e.review.at : e.statusChangedAt ?? e.createdAt).slice(0, 10)
+    let due = new Date(Date.parse(accepted + 'T00:00:00Z') + DEPOSIT_DAYS * 86_400_000).toISOString().slice(0, 10)
+    if (due < '2026-12-23') due = '2026-12-23'
+    const cap = e.schedule[1]?.due
+    first.due = cap && due > cap ? cap : due
   }
   for (const e of data.enrollments) { e.uploads ??= []; normalizeChecklist(e) }
   return data

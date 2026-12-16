@@ -7,7 +7,7 @@ import { PORTAL_ORIGIN } from '@/lib/seo/site'
 import { testMode } from './testmode'
 import { sampleEnrollments } from './sample'
 import QRCode from 'qrcode'
-import { update, read, newId, defaultSchedule, DEFAULT_CHECKLIST, isActive, syncContracts, tick, balance, money, isoToday, isGuardian } from './store'
+import { update, read, newId, defaultSchedule, depositDueOnAcceptance, DEFAULT_CHECKLIST, isActive, syncContracts, tick, balance, money, isoToday, isGuardian } from './store'
 import { normEmail, allowed, isAdmin, staffAccount, sessionEmail, mfaRequired, markStepUp, safeNext, familyNext, createLoginToken, consumeLoginToken, createLoginCode, consumeLoginCode, checkStaffPassword, hashPassword, MIN_PASSWORD, startSession, endSession, revokeSessions, requireStaff, requireOwner, requireFamily, isFamilyOf, createMfaToken, readMfaToken, failMfaToken, markMfaFinish, dropToken } from './session'
 import { rateHit, rateBlocked, rateClear, HOUR } from './ratelimit'
 import { checkCode, newSecret, otpauthUrl, newRecoveryCodes, hashRecovery } from './totp'
@@ -561,6 +561,7 @@ export async function createEnrollment(fd: FormData) {
       status: str(fd, 'status') === 'accepted' ? 'accepted' : 'applicant',
       createdAt: new Date().toISOString(),
     })
+    if (str(fd, 'status') === 'accepted') depositDueOnAcceptance(d.enrollments[d.enrollments.length - 1])
     return id
   })
   await audit(staff, 'added student', `${str(fd, 'firstName')} ${str(fd, 'lastName')}`, `${str(fd, 'status') === 'accepted' ? 'accepted' : 'applicant'}, price ${money(price)}`)
@@ -635,6 +636,7 @@ export async function setStatus(fd: FormData) {
   const name = await update((d) => {
     const e = d.enrollments.find((x) => x.id === id)
     if (!e) return ''
+    if (status === 'accepted' && e.status === 'applicant') depositDueOnAcceptance(e)
     e.status = status
     e.statusChangedAt = new Date().toISOString()
     return `${e.student.firstName} ${e.student.lastName}`
@@ -1066,6 +1068,7 @@ export async function approveApplication(fd: FormData) {
   const name = await update((d) => {
     const e = d.enrollments.find((x) => x.id === id)
     if (!e) return ''
+    if (e.status !== 'accepted') depositDueOnAcceptance(e)
     e.status = 'accepted'
     e.statusChangedAt = new Date().toISOString()
     e.review = { decision: 'approved', at: new Date().toISOString(), by: staff }

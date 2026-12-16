@@ -2506,3 +2506,33 @@ body:has(.ilpo) .ileh-wrap:not(.is-scrolled) .ileh-bar { background: var(--ile-g
 /* Staff preview of family pages: a plain wrapper that can switch every input off. */
 .ilpo-lock { border: 0; margin: 0; padding: 0; min-width: 0; }
 .ilpo-lock:disabled { opacity: 0.85; }
+
+/* Staff tracker: one spreadsheet-style row per student */
+.ilpo-wrap--wide { max-width: 1600px; }
+.iltr-wrap { overflow: auto; max-height: 75vh; border: 1px solid var(--ile-line); border-radius: var(--ile-radius-sm); }
+.iltr { border-collapse: separate; border-spacing: 0; font-size: 13px; min-width: 100%; }
+.iltr th, .iltr td { padding: 8px 10px; border-bottom: 1px solid var(--ile-line); border-right: 1px solid #EFEFEA; text-align: left; vertical-align: top; white-space: nowrap; background: #fff; }
+.iltr thead th { position: sticky; top: 0; z-index: 2; background: #F7F8F3; font-family: var(--font-head); font-size: 11.5px; letter-spacing: 0.3px; color: var(--ile-green-900); }
+.iltr thead tr:nth-child(2) th { top: 33px; }
+.iltr-groups th { text-transform: uppercase; letter-spacing: 1px; text-align: center; }
+.iltr .iltr-g-money { background: #EEF7E6; }
+.iltr .iltr-g-forms { background: #EAF1F8; }
+.iltr .iltr-g-docs { background: #F8F1E6; }
+.iltr .iltr-sticky { position: sticky; left: 0; z-index: 1; box-shadow: 1px 0 0 var(--ile-line); }
+.iltr thead .iltr-sticky { z-index: 3; }
+.iltr-name { min-width: 180px; font-weight: 400; }
+.iltr-name a { font-family: var(--font-head); font-weight: 700; color: var(--ile-green-900); text-decoration: none; }
+.iltr-name a:hover { text-decoration: underline; }
+.iltr-name span { display: block; font-size: 12px; color: var(--ile-ink-muted); margin-top: 2px; white-space: normal; }
+.iltr-num { font-variant-numeric: tabular-nums; text-align: right; }
+.iltr td.is-ok { color: var(--ile-green-700); background: #F4FAEE; }
+.iltr td.is-need { color: #9B1C1C; background: #FFF6F6; }
+.iltr td.is-late { color: #9B1C1C; background: #FDECEC; font-weight: 700; }
+.iltr td.is-part { color: #7A5B00; background: #FDF8E4; }
+.iltr td.is-opt { color: var(--ile-ink-muted); }
+.iltr-pays span { display: block; font-variant-numeric: tabular-nums; }
+.iltr-pays .iltr-coming { color: #7A5B00; }
+.iltr-none { color: var(--ile-ink-muted); }
+.iltr-needed { white-space: normal !important; min-width: 220px; max-width: 320px; color: #9B1C1C; }
+.iltr-done { color: var(--ile-green-700); }
+.iltr tbody tr:hover td, .iltr tbody tr:hover th { filter: brightness(0.98); }
