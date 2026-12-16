@@ -1,7 +1,8 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { loadEnrollment } from '@/lib/portal/load'
+import { loadEnrollment, qs } from '@/lib/portal/load'
+import PreviewBar from '../../PreviewBar'
 import { daysUntil, isGuardian, isoToday } from '@/lib/portal/store'
 import { onlineForm, passportOf, sectionsFor } from '@/lib/portal/online'
 import { releaseBlocks } from '@/lib/portal/release'
@@ -10,15 +11,15 @@ import ReleaseText from '../ReleaseText'
 
 export const metadata: Metadata = { title: 'Forms' }
 
-export default async function OnlineFormPage({ params, searchParams }: { params: Promise<{ form: string }>; searchParams: Promise<{ s?: string; saved?: string }> }) {
+export default async function OnlineFormPage({ params, searchParams }: { params: Promise<{ form: string }>; searchParams: Promise<{ s?: string; saved?: string; preview?: string }> }) {
   const form = onlineForm((await params).form)
   if (!form) notFound()
-  const { s, saved } = await searchParams
-  const { e, trip, email } = await loadEnrollment(s, `/portal/forms/${form.id}/`)
+  const { s, saved, preview: pv } = await searchParams
+  const { e, trip, email, preview } = await loadEnrollment(s, `/portal/forms/${form.id}/`, pv)
   const name = e.student.firstName
   const done = e.online?.[form.id]
   const guardian = isGuardian(e, email)
-  const blocked = form.guardianOnly && !guardian
+  const blocked = form.guardianOnly && !guardian && !preview
   const signed = form.id === 'release' ? done : undefined
   const passport = passportOf(e)
   const passportShort = form.id === 'passport' && done && daysUntil(passport.expiry, trip.returns) < 183
@@ -30,7 +31,8 @@ export default async function OnlineFormPage({ params, searchParams }: { params:
 
   return (
     <section className="ilpo-wrap">
-      <div className="ilpo-top"><span><Link href={`/portal/documents/?s=${e.id}`}>← Back to {name}&apos;s forms</Link></span></div>
+      {preview && <PreviewBar id={e.id} />}
+      <div className="ilpo-top"><span><Link href={`/portal/documents/${qs(e.id, preview)}`}>← Back to {name}&apos;s forms</Link></span></div>
       <h1 className="ilpo-h1">{form.title}</h1>
       <p className="ilpo-muted">{{
         release: `For ${name} and a parent or guardian. Please read it all together, then sign at the bottom of the page.`,
@@ -49,7 +51,7 @@ export default async function OnlineFormPage({ params, searchParams }: { params:
       )}
       {form.id === 'passport' && (
         <article className="ilpo-card">
-          <p style={{ margin: 0 }}>The passport must be valid for at least six months after the return date. Please also upload a photo of the passport’s photo page under <Link href={`/portal/documents/?s=${e.id}`}>Forms &amp; documents</Link>.</p>
+          <p style={{ margin: 0 }}>The passport must be valid for at least six months after the return date. Please also upload a photo of the passport’s photo page under <Link href={`/portal/documents/${qs(e.id, preview)}`}>Forms &amp; documents</Link>.</p>
           {passportShort && <p className="ilpo-alert">This passport expires less than six months after the trip ends. Please renew it before departure.</p>}
         </article>
       )}
@@ -77,7 +79,7 @@ export default async function OnlineFormPage({ params, searchParams }: { params:
       ) : blocked ? (
         <div className="ilpo-alert">A parent or guardian needs to sign this. Ask them to sign in with their own email, then sign it together.</div>
       ) : (
-        <OnlineForm enrollmentId={e.id} form={form.id} sections={sectionsFor(form.id, trip)} initial={initial} submit={form.submit} />
+        <fieldset disabled={preview} className="ilpo-lock"><OnlineForm enrollmentId={e.id} form={form.id} sections={sectionsFor(form.id, trip)} initial={initial} submit={form.submit} /></fieldset>
       )}
     </section>
   )

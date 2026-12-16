@@ -4,6 +4,7 @@ import { read, DEFAULT_CHECKLIST, FORM_CHECKLIST_KEYS } from '@/lib/portal/store
 
 const CHECK_LABEL: Record<string, string> = Object.fromEntries(DEFAULT_CHECKLIST.map((c) => [c.key, c.label]))
 import { requireStaff } from '@/lib/portal/session'
+import { ONLINE_FORMS } from '@/lib/portal/online'
 import { saveTrip, deleteForm } from '@/lib/portal/actions'
 import { reminderSettings } from '@/lib/portal/reminders'
 import StaffNav from '../StaffNav'
@@ -24,6 +25,23 @@ export default async function EditTrip({ searchParams }: { searchParams: Promise
       <h1 className="ilpo-h1">Trip details</h1>
       <p className="ilpo-muted">Everything here appears on every family&apos;s dashboard for this trip.</p>
       {saved && <div className="ilpo-success">Saved — every family dashboard is updated.</div>}
+
+      <section className="ilpo-card" id="online-forms">
+        <h2>Online forms</h2>
+        <p className="ilpo-small" style={{ marginTop: 0 }}>Families fill these in and sign them in the portal after they log in, under <strong>Forms &amp; documents</strong>. Nothing to upload: they&apos;re built in. Each family&apos;s answers are on their student page under <strong>Online forms</strong> and <strong>Medical</strong>. The old links in the acceptance email open these too.</p>
+        <table className="ilpo-table ilpo-table--tight">
+          <tbody>
+            {[...ONLINE_FORMS.map((f) => ({ id: f.id, title: f.title, short: f.short, required: f.required, href: `/portal/forms/${f.id}/?preview=1` })),
+              { id: 'medical', title: 'Medical form', short: 'Health history, medications, insurance and emergency contacts. A parent signs it.', required: true, href: '/portal/medical/?preview=1' }].map((f) => (
+              <tr key={f.id}>
+                <td><strong>{f.title}</strong><br /><span className="ilpo-small">{f.short}</span></td>
+                <td>{f.required ? 'Required' : 'Optional'}</td>
+                <td><Link href={f.href} className="ile-btn ile-btn--ghost ile-btn--sm">See it as families do</Link></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </section>
 
       <section className="ilpo-card ilpo-form" id="forms">
         <h2>Blank ILE forms</h2>

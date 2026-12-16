@@ -143,9 +143,9 @@ export default function FamilyDashboard({ enrollment, trip, siblings = [], email
                 </li>
               ))}
             </ul>
-            {!preview && <div className="ilpo-docs-actions">
-              <Link href={`/portal/documents/?s=${enrollment.id}`} className="ile-btn ile-btn--primary ile-btn--sm">Complete forms &amp; documents</Link>
-            </div>}
+            <div className="ilpo-docs-actions">
+              <Link href={`/portal/documents/?s=${enrollment.id}${preview ? '&preview=1' : ''}`} className="ile-btn ile-btn--primary ile-btn--sm">{preview ? 'See the forms (read-only)' : <>Complete forms &amp; documents</>}</Link>
+            </div>
           </article>
           <article className="ilpo-card">
             <h2>Flights</h2>

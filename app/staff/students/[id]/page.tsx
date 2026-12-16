@@ -3,7 +3,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { read, paidTotal, balance, money, scheduleStatus, statusOf, ageAt, checksOnTheWay, isSensitiveUpload } from '@/lib/portal/store'
 import { requireStaff, stepUpOk, stepUpHref, STEPUP_MINUTES } from '@/lib/portal/session'
-import { ONLINE_FORMS, applies, clock, historyYes, passportOf, sectionsFor } from '@/lib/portal/online'
+import { ONLINE_FORMS, medicalComplete, applies, clock, historyYes, passportOf, sectionsFor } from '@/lib/portal/online'
 import { audit } from '@/lib/portal/audit'
 import ReleaseText from '@/app/portal/forms/ReleaseText'
 import StaffNav from '../../StaffNav'
@@ -59,6 +59,10 @@ export default async function ManageEnrollment({ params, searchParams }: { param
         <Link href={`/staff/students/${e.id}/preview/`} className="ile-btn ile-btn--ghost ile-btn--sm">View as family</Link>
       </div>
       <h1 className="ilpo-h1">{e.student.firstName} {e.student.lastName}</h1>
+      <p className="ilpo-small" style={{ marginTop: -6 }}>
+        Online forms: <strong>{ONLINE_FORMS.filter((f) => f.required && e.online?.[f.id]).length + (medicalComplete(e) ? 1 : 0)} of {ONLINE_FORMS.filter((f) => f.required).length + 1}</strong> required done{e.online?.credit ? ', plus high school credit' : ''}.
+        {' '}<a href="#online-forms">See their answers</a>
+      </p>
       {openAlerts(e).map((a) => (
         <div key={a.id} className="ilpo-alert" role="alert">
           <strong>{a.kind === 'failed' ? 'Bank payment failed' : a.kind === 'refund' ? 'Refund' : 'Card dispute'} · {when(a.at)}</strong> {a.note}

@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { loadEnrollment } from '@/lib/portal/load'
+import { loadEnrollment, qs } from '@/lib/portal/load'
+import PreviewBar from '../PreviewBar'
 import { deleteUpload } from '@/lib/portal/actions'
 import { parts } from '@/lib/program'
 import { formDone } from '@/lib/portal/store'
@@ -12,9 +13,10 @@ export const metadata: Metadata = { title: 'Forms & Documents' }
 const when = (iso: string) => { const p = parts(iso.slice(0, 10)); return `${p.month.slice(0, 3)} ${p.day}, ${p.year}` }
 const ACCEPT = 'application/pdf,image/jpeg,image/png,image/heic,image/heif,image/webp,.heic'
 
-export default async function Documents({ searchParams }: { searchParams: Promise<{ s?: string; ok?: string; err?: string }> }) {
-  const { s, ok, err } = await searchParams
-  const { e, trip } = await loadEnrollment(s, '/portal/documents/')
+export default async function Documents({ searchParams }: { searchParams: Promise<{ s?: string; ok?: string; err?: string; preview?: string }> }) {
+  const { s, ok, err, preview: pv } = await searchParams
+  const { e, trip, preview } = await loadEnrollment(s, '/portal/documents/', pv)
+  const q = qs(e.id, preview)
   const uploads = e.uploads ?? []
   const latest = (kind: UploadKind, formId?: string) => uploads.filter((u) => u.kind === kind && (!formId || u.formId === formId)).at(-1)
   const all = (kind: UploadKind, formId?: string) => uploads.filter((u) => u.kind === kind && (!formId || u.formId === formId))
@@ -24,14 +26,16 @@ export default async function Documents({ searchParams }: { searchParams: Promis
   const doneForms = requiredForms.filter((f) => formDone(e, f)).length
 
   const online = [
-    ...ONLINE_FORMS.map((f) => ({ ...f, href: `/portal/forms/${f.id}/?s=${e.id}`, done: Boolean(e.online?.[f.id]), at: e.online?.[f.id]?.submittedAt })),
-    { id: 'medical', title: 'Medical form', short: 'Health history, medications, insurance and emergency contacts. A parent signs it.', required: true, href: `/portal/medical/?s=${e.id}`, done: medicalComplete(e), at: e.medical?.updatedAt },
+    ...ONLINE_FORMS.map((f) => ({ ...f, href: `/portal/forms/${f.id}/${q}`, done: Boolean(e.online?.[f.id]), at: e.online?.[f.id]?.submittedAt })),
+    { id: 'medical', title: 'Medical form', short: 'Health history, medications, insurance and emergency contacts. A parent signs it.', required: true, href: `/portal/medical/${q}`, done: medicalComplete(e), at: e.medical?.updatedAt },
   ].sort((a, b) => Number(b.required) - Number(a.required))
   const onlineTodo = online.filter((f) => f.required)
 
   return (
     <section className="ilpo-wrap">
-      <div className="ilpo-top"><span><Link href={`/portal/?s=${e.id}`}>← Back to {name}&apos;s dashboard</Link></span></div>
+      {preview && <PreviewBar id={e.id} />}
+      {!preview && <div className="ilpo-top"><span><Link href={`/portal/?s=${e.id}`}>← Back to {name}&apos;s dashboard</Link></span></div>}
+      <fieldset disabled={preview} className="ilpo-lock">
       <h1 className="ilpo-h1">Forms &amp; documents</h1>
       <p className="ilpo-muted">Everything ILE needs from you before {name} travels. Files are private: only {name}&apos;s family and the ILE office can see them. PDFs or photos, up to 10 MB each — a clear phone photo is fine.</p>
       {ok && <div className="ilpo-success" role="status">{ok}</div>}
@@ -109,7 +113,7 @@ export default async function Documents({ searchParams }: { searchParams: Promis
       <div className="ilpo-grid">
         <article className="ilpo-card">
           <h2>Passport {latest('passport') ? <em className="ilpo-chip ilpo-chip--paid">Received</em> : <em className="ilpo-chip ilpo-chip--partial">Needed</em>}</h2>
-          <p className="ilpo-small" style={{ marginTop: 0 }}>Upload a clear photo of the photo page. The passport must be valid for at least six months after the return date. Enter the passport details on the <Link href={`/portal/forms/passport/?s=${e.id}`}>passport form</Link>.</p>
+          <p className="ilpo-small" style={{ marginTop: 0 }}>Upload a clear photo of the photo page. The passport must be valid for at least six months after the return date. Enter the passport details on the <Link href={`/portal/forms/passport/${q}`}>passport form</Link>.</p>
           <UploadForm enrollmentId={e.id} kind="passport" label="Upload passport photo page" />
           <FileList files={all('passport')} enrollmentId={e.id} />
         </article>
@@ -140,6 +144,7 @@ export default async function Documents({ searchParams }: { searchParams: Promis
           <FileList files={all('other')} enrollmentId={e.id} />
         </article>
       </div>
+      </fieldset>
     </section>
   )
 }

@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { loadEnrollment } from '@/lib/portal/load'
+import { loadEnrollment, qs } from '@/lib/portal/load'
+import PreviewBar from '../PreviewBar'
 import { saveMedical } from '@/lib/portal/actions'
 import { isGuardian } from '@/lib/portal/store'
 import { HISTORY } from '@/lib/portal/online'
@@ -10,9 +11,9 @@ import Counseling from './Counseling'
 
 export const metadata: Metadata = { title: 'Medical Form' }
 
-export default async function MedicalPage({ searchParams }: { searchParams: Promise<{ s?: string; saved?: string; incomplete?: string }> }) {
-  const { s, saved, incomplete } = await searchParams
-  const { e, trip, email } = await loadEnrollment(s, '/portal/medical/')
+export default async function MedicalPage({ searchParams }: { searchParams: Promise<{ s?: string; saved?: string; incomplete?: string; preview?: string }> }) {
+  const { s, saved, incomplete, preview: pv } = await searchParams
+  const { e, trip, email, preview } = await loadEnrollment(s, '/portal/medical/', pv)
   const m = e.medical
   const name = e.student.firstName
   const em = [m?.emergency[0] ?? { name: '', relation: '', phone: '' }, m?.emergency[1] ?? { name: '', relation: '', phone: '' }]
@@ -22,7 +23,8 @@ export default async function MedicalPage({ searchParams }: { searchParams: Prom
 
   return (
     <section className="ilpo-wrap">
-      <div className="ilpo-top"><span><Link href={`/portal/documents/?s=${e.id}`}>← Back to {name}&apos;s forms</Link></span></div>
+      {preview && <PreviewBar id={e.id} />}
+      <div className="ilpo-top"><span><Link href={`/portal/documents/${qs(e.id, preview)}`}>← Back to {name}&apos;s forms</Link></span></div>
       <h1 className="ilpo-h1">Medical form</h1>
       <p className="ilpo-muted">Required for every student. Please complete it by {due}. It&apos;s private to {name}&apos;s family and the ILE staff, and you can update it any time before departure.</p>
       {saved && <div className="ilpo-success" role="status">Saved. Thank you! The ILE team can now see the latest information.</div>}
@@ -33,15 +35,15 @@ export default async function MedicalPage({ searchParams }: { searchParams: Prom
       <article className="ilpo-card ilpo-release">
         <h3>Please note</h3>
         <p className="ilpo-release-li">Every item in every section must be completed. Write “None” or “N/A” for anything that doesn&apos;t apply. Any item or section that is not completed will require written or telephone follow-up and a follow-up fee.</p>
-        <p className="ilpo-release-li">Please upload both sides of the insurance card that covers {name} under <Link href={`/portal/documents/?s=${e.id}`}>Forms &amp; documents</Link>.</p>
+        <p className="ilpo-release-li">Please upload both sides of the insurance card that covers {name} under <Link href={`/portal/documents/${qs(e.id, preview)}`}>Forms &amp; documents</Link>.</p>
         <p className="ilpo-release-li">Please supply the Irish Life Experience with a $100 medical deposit, preferably by check.</p>
         <p className="ilpo-release-li">The physical examination must take place within twelve months of the Irish Life Experience start date.</p>
         <p className="ilpo-release-li">Your place on the Irish Life Experience is confirmed when we receive all forms. This medical form is a particularly important way to ensure a safe and enjoyable experience for you.</p>
         <p>If your child is or has been on any medication, including for ADD/ADHD, they must continue to take it while on the Irish Life Experience. The Irish Life Experience staff will also collect and distribute all medication to students during the program to ensure that students are taking their medication on time and with the proper dosage.</p>
       </article>
 
-      {!isGuardian(e, email) ? <div className="ilpo-alert">A parent or guardian needs to complete and sign this form. Ask them to sign in with their own email.</div> : (
-      <form action={saveMedical} className="ilpo-form">
+      {!preview && !isGuardian(e, email) ? <div className="ilpo-alert">A parent or guardian needs to complete and sign this form. Ask them to sign in with their own email.</div> : (
+      <form action={saveMedical} className="ilpo-form"><fieldset disabled={preview} className="ilpo-lock">
         <input type="hidden" name="id" value={e.id} />
 
         <fieldset className="ilpo-card ilpo-fieldset">
@@ -115,7 +117,7 @@ export default async function MedicalPage({ searchParams }: { searchParams: Prom
         </fieldset>
 
         <button type="submit" className="ile-btn ile-btn--primary">Sign and save medical form</button>
-      </form>
+      </fieldset></form>
       )}
     </section>
   )

@@ -2502,3 +2502,7 @@ body:has(.ilpo) .ileh-wrap:not(.is-scrolled) .ileh-bar { background: var(--ile-g
 .ilpo-online .ilpo-online { margin-top: 10px; }
 .ilpo-online .ilpo-online-head { color: var(--ile-green-900); font-size: 14px; margin-top: 14px; }
 .ilpo-release a, .ilpo-card p a { color: var(--ile-green-700); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+
+/* Staff preview of family pages: a plain wrapper that can switch every input off. */
+.ilpo-lock { border: 0; margin: 0; padding: 0; min-width: 0; }
+.ilpo-lock:disabled { opacity: 0.85; }
