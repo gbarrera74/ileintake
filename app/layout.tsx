@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import './globals.css'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
-import { Quicksand, Open_Sans, Dancing_Script } from 'next/font/google'
+import { Quicksand, Open_Sans, Permanent_Marker } from 'next/font/google'
 import CookieBanner from '@/components/CookieBanner'
 import TrackingScripts from '@/components/TrackingScripts'
 import JsonLd from '@/lib/seo/JsonLd'
@@ -14,7 +14,7 @@ import { SITE_URL, IS_PRODUCTION } from '@/lib/seo/site'
 // late font swap holding back the first paint of the hero headline.
 const fontHead = Quicksand({ subsets: ['latin'], variable: '--ff-head', display: 'swap' })
 const fontBody = Open_Sans({ subsets: ['latin'], style: ['normal', 'italic'], variable: '--ff-body', display: 'swap' })
-const fontScript = Dancing_Script({ subsets: ['latin'], variable: '--ff-script', display: 'swap' })
+const fontScript = Permanent_Marker({ subsets: ['latin'], weight: '400', variable: '--ff-script', display: 'swap' })
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

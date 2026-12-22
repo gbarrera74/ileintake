@@ -1,7 +1,7 @@
 /* Fonts are loaded via <link rel="preconnect"> + non-blocking stylesheet in
    app/layout.tsx + components/GoogleFonts.tsx (NOT @import — @import chains
    after this file parses and is render-blocking).
-   Brand: Quicksand (headings) · Open Sans (body) · Dancing Script (accents). */
+   Brand: Quicksand (headings) · Open Sans (body) · Permanent Marker (accents). */
 
 /* ─────────────────────────────────────────────
    RESET
@@ -45,7 +45,7 @@ a { text-decoration: none; color: inherit; }
   /* Type */
   --font-head:   var(--ff-head), 'Quicksand', ui-rounded, 'Segoe UI', sans-serif;
   --font-body:   var(--ff-body), 'Open Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --font-script: var(--ff-script), 'Dancing Script', 'Segoe Script', cursive;
+  --font-script: var(--ff-script), 'Segoe Script', cursive;
 
   /* System */
   --ile-max:    1220px;
