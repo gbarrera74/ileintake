@@ -7,4 +7,4 @@ export const appMetadata: Metadata = {
   manifest: '/portal.webmanifest',
   appleWebApp: { capable: true, title: 'ILE Portal', statusBarStyle: 'default' },
 }
-export const appViewport: Viewport = { themeColor: '#16401F' }
+export const appViewport: Viewport = { themeColor: '#07583D' }

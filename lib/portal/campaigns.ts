@@ -121,9 +121,9 @@ export function render(c: Campaign, e: Enrollment, trip: Trip, to: { name: strin
   const html = `<!doctype html><html><body style="margin:0;padding:0;background:#eef2ec;">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#eef2ec;padding:24px 12px;"><tr><td align="center">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:580px;background:#fff;border-radius:12px;overflow:hidden;font-family:Helvetica,Arial,sans-serif;">
-  <tr><td style="background:#16401F;padding:20px 28px;"><div style="color:#F3C820;font-size:12px;letter-spacing:3px;font-weight:700;">IRISH LIFE EXPERIENCE</div><div style="color:#fff;font-size:21px;font-weight:700;margin-top:6px;">${esc(subject)}</div></td></tr>
+  <tr><td style="background:#07583D;padding:20px 28px;"><div style="color:#92D557;font-size:12px;letter-spacing:3px;font-weight:700;">IRISH LIFE EXPERIENCE</div><div style="color:#fff;font-size:21px;font-weight:700;margin-top:6px;">${esc(subject)}</div></td></tr>
   <tr><td style="padding:26px 28px 8px;">${paras}
-    <div style="margin:18px 0 8px;"><a href="${esc(link)}" style="display:inline-block;background:#F3C820;color:#16401F;font-weight:700;font-size:16px;text-decoration:none;padding:13px 24px;border-radius:999px;">Open ${esc(to.isStudent ? 'your' : `${e.student.firstName}’s`)} dashboard</a></div>
+    <div style="margin:18px 0 8px;"><a href="${esc(link)}" style="display:inline-block;background:#07583D;color:#fff;font-weight:700;font-size:16px;text-decoration:none;padding:13px 24px;border-radius:999px;">Open ${esc(to.isStudent ? 'your' : `${e.student.firstName}’s`)} dashboard</a></div>
     <p style="margin:0 0 22px;font-size:12.5px;color:#5b675e;">The button signs you in and works once within 3 days. Questions? Reply to this email or call 855-IRISH-LIFE.</p>
   </td></tr>
 </table></td></tr></table></body></html>`

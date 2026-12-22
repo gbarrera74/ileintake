@@ -64,12 +64,12 @@ export function buildReminder(r: { e: Enrollment; label: string; due: string; re
   const html = `<!doctype html><html><body style="margin:0;padding:0;background:#eef2ec;">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#eef2ec;padding:24px 12px;"><tr><td align="center">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#fff;border-radius:12px;overflow:hidden;font-family:Helvetica,Arial,sans-serif;">
-  <tr><td style="background:#16401F;padding:22px 28px;"><div style="color:#F3C820;font-size:12px;letter-spacing:3px;font-weight:700;">PAYMENT REMINDER</div>
+  <tr><td style="background:#07583D;padding:22px 28px;"><div style="color:#92D557;font-size:12px;letter-spacing:3px;font-weight:700;">PAYMENT REMINDER</div>
     <div style="color:#fff;font-size:24px;font-weight:700;margin-top:6px;">${esc(money(r.remaining))} due ${esc(r.days <= 1 ? when : longDate(r.due))}</div></td></tr>
   <tr><td style="padding:26px 28px 6px;">
     ${p(esc(hello))}${p(esc(intro))}
     ${card ? p(esc(card), 'font-size:14px;') : ''}${p(esc(check), 'font-size:14px;')}
-    <div style="margin:20px 0 8px;"><a href="${esc(link)}" style="display:inline-block;background:#F3C820;color:#16401F;font-weight:700;font-size:16px;text-decoration:none;padding:13px 24px;border-radius:999px;">Open ${esc(name)}’s dashboard</a></div>
+    <div style="margin:20px 0 8px;"><a href="${esc(link)}" style="display:inline-block;background:#07583D;color:#fff;font-weight:700;font-size:16px;text-decoration:none;padding:13px 24px;border-radius:999px;">Open ${esc(name)}’s dashboard</a></div>
     ${p('The button signs you in and works once within 3 days. After that, sign in at portal.irishlifeexperience.com.', 'font-size:12.5px;color:#5b675e;')}
     ${p(esc(done), 'font-size:14px;color:#5b675e;margin-top:18px;')}
     ${p('Questions? Reply to this email or call <strong>855-IRISH-LIFE</strong>.')}${p('— The ILE Team', 'margin-bottom:24px;')}
