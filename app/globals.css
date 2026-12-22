@@ -17,26 +17,30 @@ a { text-decoration: none; color: inherit; }
    DESIGN TOKENS
 ───────────────────────────────────────────── */
 :root {
-  /* Brand greens (preserve ILE identity) */
-  --ile-green:       #74B843;  /* primary brand green */
-  --ile-green-600:   #5C9E32;  /* slightly deeper for solid fills */
-  --ile-green-700:   #477C2A;  /* hover / depth */
-  --ile-green-900:   #16401F;  /* deep forest — dark sections */
-  --ile-forest:      #0C2812;  /* darkest — footer */
+  /* Brand palette (irishlifeexperience.com) */
+  --ile-green:       #70C52E;  /* Lively Green — primary */
+  --ile-green-600:   #5CA820;  /* deeper Lively Green — solid-fill hover */
+  --ile-green-700:   #3F8C16;  /* deep Lively Green — hover / depth */
+  --ile-green-900:   #07583D;  /* Forest Green — dark sections & headings */
+  --ile-forest:      #124B79;  /* Deep Blue — darkest / footer */
 
-  /* Warm accents */
-  --ile-gold:        #F3C820;
-  --ile-gold-soft:   #F8DB6B;
-  --ile-coral:       #E4978E;
-  --ile-teal:        #1E3A43;
+  /* Palette accents */
+  --ile-gold:        #70C52E;  /* Lively Green — accent (was gold) */
+  --ile-gold-soft:   #92D557;  /* lighter Lively Green */
+  --ile-sage:        #AADD85;  /* soft Lively Green tint */
+  --ile-sea:         #11A9A5;  /* Sea Green */
+  --ile-sky:         #11A9A5;  /* Sea Green (alias) */
+  --ile-coral:       #124B79;  /* Deep Blue — secondary accent */
+  --ile-teal:        #B02B8B;  /* Purple Haze */
+  --ile-lavender:    #B9A3D0;  /* Soft Heather Lavender */
 
   /* Neutrals */
-  --ile-cream:       #F8F4ED;  /* page background */
-  --ile-cream-deep:  #EFE7D8;  /* alt section background */
+  --ile-cream:       #F5EFE3;  /* page background */
+  --ile-cream-deep:  #E7DBC4;  /* alt section background */
   --ile-white:       #FFFFFF;
-  --ile-ink:         #1C2A18;  /* body text on light */
+  --ile-ink:         #07583D;  /* body text — Forest Green */
   --ile-ink-muted:   #57624F;  /* secondary text */
-  --ile-line:        #E2DACB;  /* hairlines on cream */
+  --ile-line:        #E6DECE;  /* hairlines on cream */
 
   /* Type */
   --font-head:   var(--ff-head), 'Quicksand', ui-rounded, 'Segoe UI', sans-serif;
@@ -1744,7 +1748,7 @@ select.ilm-input { appearance: none; -webkit-appearance: none; cursor: pointer;
 @media (min-width: 900px) {
   .ilp-hero--split .ilp-hero-img { left: 40% !important; width: 60% !important; }
   .ilp-hero--split::after {
-    background: linear-gradient(90deg, #0c2812 0%, rgba(12,40,18,0.97) 40%, rgba(12,40,18,0.45) 52%, rgba(12,40,18,0.08) 68%, rgba(12,40,18,0) 100%);
+    background: linear-gradient(90deg, #07583D 0%, rgba(7,88,61,0.97) 40%, rgba(7,88,61,0.45) 52%, rgba(7,88,61,0.08) 68%, rgba(7,88,61,0) 100%);
   }
 }
 
@@ -2139,7 +2143,7 @@ body:has(.ilpo) .ileh-wrap:not(.is-scrolled) .ileh-bar { background: var(--ile-g
 .ilpo-choice { display: grid; grid-template-columns: auto 1fr auto; column-gap: 12px; row-gap: 2px; align-items: center; padding: 12px 14px; border: 1.5px solid var(--ile-line); border-radius: var(--ile-radius-sm); background: #fff; cursor: pointer; transition: border-color .15s, background .15s; }
 .ilpo-choice:hover { border-color: #b9d6a2; }
 .ilpo-choice.is-on { border-color: var(--ile-green); background: #F6FBF1; box-shadow: 0 0 0 1px var(--ile-green) inset; }
-.ilpo-choice input { margin: 0; accent-color: var(--ile-green-700, #477C2A); width: 18px; height: 18px; }
+.ilpo-choice input { margin: 0; accent-color: var(--ile-green-700, #3F8C16); width: 18px; height: 18px; }
 .ilpo-choice-title { font-weight: 600; font-size: 15px; color: var(--ile-ink, #1f2a22); }
 .ilpo-choice-amt { font-family: var(--font-head); font-size: 16px; color: var(--ile-green-900); font-variant-numeric: tabular-nums; }
 .ilpo-choice-note { grid-column: 2 / -1; font-size: 13px; color: var(--ile-ink-muted); line-height: 1.45; }
@@ -2548,7 +2552,7 @@ body:has(.ilpo) .ileh-wrap:not(.is-scrolled) .ileh-bar { background: var(--ile-g
 .ilpo-adj-list li { display: flex; justify-content: space-between; padding: 4px 0; color: var(--ile-ink-muted); font-variant-numeric: tabular-nums; }
 
 /* Release: notarized original by mail, printable with signature and notary lines */
-.ilpo-notary { border-left: 4px solid #F3C820; }
+.ilpo-notary { border-left: 4px solid var(--ile-sea); }
 .ilpo-notary h2 { margin-top: 0; }
 .ilpo-notary ol { margin: 0 0 12px; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; }
 .ilpo-print-only { display: none; }

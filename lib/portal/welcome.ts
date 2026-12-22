@@ -14,9 +14,9 @@ const longDate = (iso: string) => { const p = parts(iso); return `${p.month} ${p
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 const firstName = (full: string) => full.trim().split(/\s+/)[0] ?? ''
 
-const GREEN = '#16401F'
-const LEAF = '#74B843'
-const GOLD = '#F3C820'
+const GREEN = '#07583D'
+const LEAF = '#70C52E'
+const GOLD = '#92D557'
 const INK = '#1f2a22'
 const MUTED = '#5b675e'
 
@@ -118,7 +118,7 @@ export function buildWelcome(e: Enrollment, trip: Trip, to: WelcomeFor, link: st
   <tr><td style="padding:28px 32px 8px;">
     ${p(esc(hello))}
     ${p(esc(intro))}
-    <div style="margin:22px 0 8px;"><a href="${esc(link)}" style="display:inline-block;background:${GOLD};color:${GREEN};font-weight:700;font-size:16px;text-decoration:none;padding:14px 26px;border-radius:999px;">Open ${to.isStudent ? 'your' : `${esc(name)}’s`} dashboard</a></div>
+    <div style="margin:22px 0 8px;"><a href="${esc(link)}" style="display:inline-block;background:${GREEN};color:#fff;font-weight:700;font-size:16px;text-decoration:none;padding:14px 26px;border-radius:999px;">Open ${to.isStudent ? 'your' : `${esc(name)}’s`} dashboard</a></div>
     ${p(esc(signInNote), `font-size:13px;color:${MUTED};`)}
     ${h2(to.isStudent ? 'On your dashboard' : `On ${name}’s dashboard`)}<ul style="margin:0 0 4px;padding-left:18px;font-size:14px;line-height:1.7;color:${INK};">${dashboardList(to.isStudent).map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
     ${list.length ? `${h2('What we need from you')}<table role="presentation" width="100%" cellpadding="0" cellspacing="0">${stepsHtml}</table>` : ''}
