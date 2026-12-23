@@ -11,10 +11,10 @@ import LoginForm from '@/app/portal/login/LoginForm'
 // headline and sign-in card, with a small countdown to the group flight in the corner.
 
 const SLIDES = [
-  { src: '/images/tours-cliffs-of-moher.jpg', caption: 'Cliffs of Moher, County Clare', pos: '50% 50%' },
-  { src: '/images/programs-hero-muckross-hd.jpg', caption: 'Muckross House, Killarney', pos: '50% 25%' },
-  { src: '/images/accom-kylemore-abbey.jpg', caption: 'Kylemore Abbey, Connemara', pos: '50% 45%' },
-  { src: '/images/faq-hero-beach-walk.jpg', caption: 'A walk on the beach', pos: '50% 60%' },
+  { src: '/images/login-students-harbour.webp', caption: 'ILE students on the Irish coast', pos: '50% 0%' },
+  { src: '/images/login-cliffs-of-moher.webp', caption: 'Cliffs of Moher, County Clare', pos: '50% 50%' },
+  { src: '/images/login-galway-long-walk.webp', caption: 'The Long Walk, Galway', pos: '50% 50%' },
+  { src: '/images/login-group-dingle.jpg', caption: 'The group on the Dingle Peninsula', pos: '50% 55%' },
 ]
 const SLIDE_MS = 7000
 
@@ -43,15 +43,15 @@ export default function LoginScene({ initial, expired, saved, next }: { initial:
       <div className="ilsc-in">
         <span className="ilsc-eyebrow">Céad míle fáilte</span>
         {staff
-          ? <h1>Welcome back, <em>team.</em></h1>
-          : <h1>Your Irish summer <em>starts here.</em></h1>}
+          ? <h1>Welcome Back, <em>Team.</em></h1>
+          : <h1>Your Irish Summer <em>Starts Here.</em></h1>}
 
         <div className="ilsc-card ilpo-login-card--door">
-          <h2>{staff ? 'Staff log in' : 'Family log in'}</h2>
+          <h2>{staff ? 'Staff Log In' : 'Family Log In'}</h2>
           {expired && <p className="ilpo-alert">That sign-in link has expired or was already used. {staff ? 'Sign in below instead.' : 'Request a code below instead.'}</p>}
           {saved && staff && <p className="ilpo-success" role="status">Password saved. Sign in below.</p>}
           <LoginForm staff={staff} onStaff={setStaff} next={next} />
-          {!staff && <p className="ilpo-small">Use the email on your application. Parents, guardians and enrolled students can each sign in with their own. Not enrolled yet? <Link href="/apply/">Start your application</Link>.</p>}
+          {!staff && <p className="ilpo-small">Use the e-mail on your application. Enrolled students, guardians, and parents can each sign in with their own. Not enrolled yet? <Link href="/apply/">Start your application</Link>.</p>}
         </div>
 
         <p className="ilsc-count"><span aria-hidden="true">✈</span> <ProgramCountdown departs={PROGRAM.departs} fallback={`Summer ${PROGRAM.year}`} /></p>

@@ -27,7 +27,7 @@ export default async function ManageEnrollment({ params, searchParams }: { param
   const verified = await stepUpOk()
   const here = stepUpHref(`/staff/students/${e.id}/`)
   await audit(staff, 'opened student record', who)
-  if (verified && (e.medical || e.online?.passport)) await audit(staff, 'viewed medical & passport details', who)
+  if (verified && (e.medical || e.online?.passport)) await audit(staff, 'viewed medical and passport details', who)
   const trip = data.trips.find((t) => t.id === e.tripId) ?? data.trips[0]
   const uploads = e.uploads ?? []
   const photo = uploads.filter((u) => u.kind === 'photo').at(-1)
@@ -70,7 +70,7 @@ export default async function ManageEnrollment({ params, searchParams }: { param
           <form action={resolvePaymentAlert} style={{ marginTop: 8 }}><input type="hidden" name="id" value={e.id} /><input type="hidden" name="alertId" value={a.id} /><button type="submit" className="ile-btn ile-btn--ghost ile-btn--sm">Mark handled</button></form>
         </div>
       ))}
-      {saved && <div className="ilpo-success">Saved — the family dashboard is updated.</div>}
+      {saved && <div className="ilpo-success">Saved-the family dashboard is updated.</div>}
       {welcome && WELCOME[welcome] && <div className={welcome === 'error' || welcome === 'none' ? 'ilpo-alert' : 'ilpo-success'} role="status">{WELCOME[welcome]}</div>}
       {status && <div className="ilpo-success" role="status">{status === 'withdrawn' ? 'Marked as withdrawn. The family can no longer sign in; their records are kept.' : status === 'accepted-new' ? `${e.student.firstName} is accepted. The family can now sign in.` : 'Restored to accepted. The family can sign in again.'}</div>}
 
@@ -80,7 +80,7 @@ export default async function ManageEnrollment({ params, searchParams }: { param
             <h2 style={{ margin: 0 }}>Status: {withdrawn ? <em className="ilpo-chip ilpo-chip--overdue">Withdrawn</em> : applicant ? <em className="ilpo-chip ilpo-chip--due">Applicant</em> : <em className="ilpo-chip ilpo-chip--paid">Accepted</em>}</h2>
             <p className="ilpo-small" style={{ margin: '6px 0 0' }}>
               {withdrawn
-                ? `Withdrawn${e.statusChangedAt ? ` ${when(e.statusChangedAt)}` : ''}. The family can't sign in; records, payments and files are kept.`
+                ? `Withdrawn${e.statusChangedAt ? ` ${when(e.statusChangedAt)}` : ''}. The family can't sign in; records, payments, and files are kept.`
                 : applicant ? 'Tracking their application. The family can’t sign in until you accept them.'
                 : 'The family can sign in to their dashboard.'}
               {st === 'accepted' && (e.welcomeSentAt ? ` Welcome email sent ${when(e.welcomeSentAt)}.` : ' Welcome email not sent yet.')}
@@ -143,7 +143,7 @@ export default async function ManageEnrollment({ params, searchParams }: { param
             <label className="ilpo-span2">Lives with<input name="p_livesWith" className="ilm-input" defaultValue={p.livesWith ?? ''} placeholder="Both, Mother, Father…" /></label>
           </div>
 
-          <h2>Parents &amp; guardians</h2>
+          <h2>Parents and Guardians</h2>
           <div className="ilpo-form-grid">
             {g.map((x, i) => (
               <div key={i} className="ilpo-guardian ilpo-span2">
@@ -160,7 +160,7 @@ export default async function ManageEnrollment({ params, searchParams }: { param
             {([['inboundConnecting', 'Inbound connecting flight'], ['outboundConnecting', 'Outbound connecting flight'], ['extension', 'Extension in Ireland'], ['canBike', 'Can ride a bike?']] as const).map(([k, label]) => (
               <label key={k}>{label}
                 <select name={`p_${k}`} className="ilm-input" defaultValue={p[k] ?? ''}>
-                  <option value="">—</option><option>Yes</option><option>No</option>
+                  <option value="">-</option><option>Yes</option><option>No</option>
                 </select>
               </label>
             ))}
@@ -175,8 +175,8 @@ export default async function ManageEnrollment({ params, searchParams }: { param
             <input type="hidden" name="p_irish" value={p.irish ?? ''} />
           </div>
 
-          <h2>Payment schedule</h2>
-          <p className="ilpo-small" style={{ marginTop: 0 }}>Total owed: <strong>{money(e.price)}</strong>. To change the price or give a scholarship or discount, use <a href="#price">Price &amp; adjustments</a>; the final payment updates by itself. Edit the dates or split the payments differently here.</p>
+          <h2>Payment Schedule</h2>
+          <p className="ilpo-small" style={{ marginTop: 0 }}>Total owed: <strong>{money(e.price)}</strong>. To change the price or give a scholarship or discount, use <a href="#price">Price and Adjustments</a>; the final payment updates by itself. Edit the dates or split the payments differently here.</p>
           <div className="ilpo-sched-edit">
             {e.schedule.map((s, i) => (
               <div key={i}>
@@ -198,7 +198,7 @@ export default async function ManageEnrollment({ params, searchParams }: { param
 
         <div>
           <div className="ilpo-card" id="price">
-            <h2>Price &amp; adjustments</h2>
+            <h2>Price and Adjustments</h2>
             {priceMsg === 'saved' && <div className="ilpo-success" role="status">Price updated. The final payment and the family&apos;s dashboard now match.</div>}
             {priceMsg === 'payment' && <div className="ilpo-success" role="status">Payment updated.</div>}
             {priceMsg === 'bad' && <div className="ilpo-alert" role="alert">That didn&apos;t look right. Check the amount and try again.</div>}
@@ -290,18 +290,18 @@ export default async function ManageEnrollment({ params, searchParams }: { param
 
           {checksOnTheWay(e).length > 0 && (
             <div className="ilpo-card ilpo-checks-card" id="checks">
-              <h2>Checks on the way</h2>
+              <h2>Checks on the Way</h2>
               <p className="ilpo-small" style={{ marginTop: 0 }}>The family says these are in the mail. When one arrives, record it here and it&apos;s added to their payments.</p>
               {checksOnTheWay(e).map((c) => (
                 <div key={c.id} className="ilpo-check-row">
                   <div><strong>{money(c.amount)}</strong> mailed {c.mailedOn}{c.checkNumber ? ` · check #${c.checkNumber}` : ''}<span className="ilad-sub">Reported by {c.reportedBy} on {c.reportedAt.slice(0, 10)}{c.note ? ` · “${c.note}”` : ''}</span></div>
                   <form action={receiveCheck} className="ilpo-check-receive">
                     <input type="hidden" name="id" value={e.id} /><input type="hidden" name="noticeId" value={c.id} />
-                    <label className="ilpo-sr" htmlFor={`amt-${c.id}`}>Amount received</label>
+                    <label className="ilpo-sr" htmlFor={`amt-${c.id}`}>Amount Received</label>
                     <input id={`amt-${c.id}`} name="amount" className="ilm-input" defaultValue={(c.amount / 100).toFixed(2)} inputMode="decimal" />
-                    <label className="ilpo-sr" htmlFor={`date-${c.id}`}>Date received</label>
+                    <label className="ilpo-sr" htmlFor={`date-${c.id}`}>Date Received</label>
                     <input id={`date-${c.id}`} name="date" type="date" className="ilm-input" defaultValue={new Date().toISOString().slice(0, 10)} />
-                    <button type="submit" className="ile-btn ile-btn--primary ile-btn--sm">Record as received</button>
+                    <button type="submit" className="ile-btn ile-btn--primary ile-btn--sm">Record as Received</button>
                   </form>
                   <form action={dismissCheck}><input type="hidden" name="id" value={e.id} /><input type="hidden" name="noticeId" value={c.id} /><button type="submit" className="ilpo-linkbtn">Remove</button></form>
                 </div>
@@ -311,7 +311,7 @@ export default async function ManageEnrollment({ params, searchParams }: { param
 
           {st === 'accepted' && balance(e) > 0 && (
             <div className="ilpo-card" id="reminders">
-              <h2>Payment reminders</h2>
+              <h2>Payment Reminders</h2>
               {reminder && <div className={reminder === 'error' ? 'ilpo-alert' : 'ilpo-success'} role="status">{reminder === 'sent' ? 'Reminder sent.' : reminder === 'test' ? 'Test site: reminder recorded, not emailed.' : reminder === 'error' ? 'The reminder could not be sent. Please try again.' : 'Nothing to remind about.'}</div>}
               <p className="ilpo-small" style={{ marginTop: 0 }}>
                 {e.remindersPaused ? 'Automatic reminders are paused for this family.' : 'Parents get automatic reminders before each payment is due.'}
@@ -326,13 +326,13 @@ export default async function ManageEnrollment({ params, searchParams }: { param
 
           <form action={addPayment} className="ilpo-card ilpo-form">
             <input type="hidden" name="id" value={e.id} />
-            <h2>Record a payment</h2>
+            <h2>Record a Payment</h2>
             <div className="ilpo-form-grid">
               <label>Amount ($)<input name="amount" className="ilm-input" inputMode="decimal" required /></label>
-              <label>Date received<input name="date" type="date" className="ilm-input" /></label>
+              <label>Date Received<input name="date" type="date" className="ilm-input" /></label>
               <label>Method
                 <select name="method" className="ilm-input" defaultValue="check">
-                  <option value="check">Check</option><option value="transfer">Bank transfer</option><option value="card">Card (by phone)</option><option value="scholarship">Scholarship or donation money received (no payment email)</option><option value="other">Other</option>
+                  <option value="check">Check</option><option value="transfer">Bank transfer</option><option value="card">Card (by phone)</option><option value="scholarship">Scholarship or donation money received (No payment e-mail)</option><option value="other">Other</option>
                 </select>
               </label>
               <label>Note (e.g. check #)<input name="note" className="ilm-input" /></label>
@@ -341,18 +341,18 @@ export default async function ManageEnrollment({ params, searchParams }: { param
           </form>
 
           <div className="ilpo-card">
-            <h2>Medical form</h2>
+            <h2>Medical Form</h2>
             {!verified ? (
               <p className="ilpo-muted">Medical details and passport information are locked. <Link href={here}>Confirm with your authenticator</Link> to open them for {STEPUP_MINUTES} minutes.</p>
             ) : m ? (
               <dl className="ilpo-dl">
-                <dt>Allergies</dt><dd>{m.allergies || '—'}</dd>
-                <dt>Medications</dt><dd className="ilpo-pre">{m.medications || '—'}</dd>
-                <dt>Conditions</dt><dd>{historyYes(m).length > 0 && <strong>{historyYes(m).join(', ')}<br /></strong>}{m.conditions || (historyYes(m).length ? '' : '—')}</dd>
-                <dt>Dietary</dt><dd>{m.dietary || '—'}</dd>
-                <dt>Doctor</dt><dd>{[m.doctorName, m.doctorPhone].filter(Boolean).join(' · ') || '—'}</dd>
-                <dt>Insurance</dt><dd>{[m.insuranceProvider, m.insurancePolicy, m.full?.insurancePhone, m.full && `Covers overseas: ${m.full.overseasCover}`].filter(Boolean).join(' · ') || '—'}</dd>
-                <dt>Emergency contacts</dt><dd>{m.emergency.map((c) => `${c.name}${c.relation ? ` (${c.relation})` : ''} ${c.phone}`).join(' · ') || '—'}</dd>
+                <dt>Allergies</dt><dd>{m.allergies || '-'}</dd>
+                <dt>Medications</dt><dd className="ilpo-pre">{m.medications || '-'}</dd>
+                <dt>Conditions</dt><dd>{historyYes(m).length > 0 && <strong>{historyYes(m).join(', ')}<br /></strong>}{m.conditions || (historyYes(m).length ? '' : '-')}</dd>
+                <dt>Dietary</dt><dd>{m.dietary || '-'}</dd>
+                <dt>Doctor</dt><dd>{[m.doctorName, m.doctorPhone].filter(Boolean).join(' · ') || '-'}</dd>
+                <dt>Insurance</dt><dd>{[m.insuranceProvider, m.insurancePolicy, m.full?.insurancePhone, m.full && `Covers overseas: ${m.full.overseasCover}`].filter(Boolean).join(' · ') || '-'}</dd>
+                <dt>Emergency contacts</dt><dd>{m.emergency.map((c) => `${c.name}${c.relation ? ` (${c.relation})` : ''} ${c.phone}`).join(' · ') || '-'}</dd>
                 {m.full && <>
                   <dt>Tetanus immunization</dt><dd>{m.full.tetanus}</dd>
                   <dt>Counseling</dt><dd>Past two years: {m.full.counselingPast} · Current: {m.full.counselingNow}{[m.full.counselingReason, m.full.counselingHowLong, m.full.counselorName, m.full.counselorClinic, m.full.counselorPhone, m.full.counselorRelease && `Release of information arranged: ${m.full.counselorRelease}`].filter(Boolean).map((x) => ` · ${x}`)}</dd>
@@ -366,7 +366,7 @@ export default async function ManageEnrollment({ params, searchParams }: { param
           </div>
 
           <div className="ilpo-card" id="online-forms">
-            <h2>Online forms</h2>
+            <h2>Online Forms</h2>
             {ONLINE_FORMS.map((f) => {
               const got = e.online?.[f.id]
               return (
@@ -397,7 +397,7 @@ export default async function ManageEnrollment({ params, searchParams }: { param
 
           {mailForms.length > 0 && (
             <div className="ilpo-card" id="documents">
-              <h2>Originals by mail</h2>
+              <h2>Originals by Mail</h2>
               <p className="ilpo-small" style={{ marginTop: 0 }}>Tick each one when the signed original arrives. The family&apos;s dashboard shows it as received.</p>
               <ul className="ilpo-originals">
                 {mailForms.map((f) => {
@@ -410,8 +410,8 @@ export default async function ManageEnrollment({ params, searchParams }: { param
                         <input type="hidden" name="id" value={e.id} />
                         <input type="hidden" name="formId" value={f.id} />
                         <input type="hidden" name="received" value={got ? '0' : '1'} />
-                        {!got && <input type="date" name="date" className="ilm-input" aria-label="Date received" defaultValue={new Date().toISOString().slice(0, 10)} />}
-                        <button type="submit" className={got ? 'ilpo-linkbtn' : 'ile-btn ile-btn--primary ile-btn--sm'}>{got ? 'Undo' : 'Mark received'}</button>
+                        {!got && <input type="date" name="date" className="ilm-input" aria-label="Date Received" defaultValue={new Date().toISOString().slice(0, 10)} />}
+                        <button type="submit" className={got ? 'ilpo-linkbtn' : 'ile-btn ile-btn--primary ile-btn--sm'}>{got ? 'Undo' : 'Mark Received'}</button>
                       </form>
                     </li>
                   )
@@ -446,10 +446,10 @@ export default async function ManageEnrollment({ params, searchParams }: { param
 
           <form action={deleteEnrollment} className="ilpo-card ilpo-form ilpo-danger">
             <input type="hidden" name="id" value={e.id} />
-            <h2>Remove student</h2>
+            <h2>Remove Student</h2>
             <p className="ilpo-small">Permanently removes this student and their payment records from the dashboard. Type DELETE to confirm.</p>
             <input name="confirm" className="ilm-input" placeholder="DELETE" aria-label="Type DELETE to confirm" />
-            <button type="submit" className="ile-btn ile-btn--ghost">Remove student</button>
+            <button type="submit" className="ile-btn ile-btn--ghost">Remove Student</button>
           </form>
         </div>
       </div>

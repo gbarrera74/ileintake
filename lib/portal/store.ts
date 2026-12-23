@@ -43,8 +43,8 @@ export function defaultSchedule(priceCents: number, year = PROGRAM.year): Instal
   const second = dollars(1000)
   return [
     { label: DEPOSIT_LABEL, amount: deposit, due: `${year - 1}-12-01` },
-    { label: 'Second payment', amount: second, due: `${year}-04-01` },
-    { label: 'Final balance', amount: Math.max(0, priceCents - deposit - second), due: `${year}-06-01` },
+    { label: 'Second Payment', amount: second, due: `${year}-04-01` },
+    { label: 'Final Balance', amount: Math.max(0, priceCents - deposit - second), due: `${year}-06-01` },
   ]
 }
 
@@ -75,7 +75,7 @@ export function rebalanceSchedule(e: Enrollment) {
 export const ETA_URL = 'https://www.gov.uk/eta'
 export const etaDue = (trip: { departs: string }) => new Date(Date.parse(trip.departs + 'T00:00:00Z') - 14 * 86_400_000).toISOString().slice(0, 10)
 
-export const DEPOSIT_LABEL = 'Deposit (due after acceptance)'
+export const DEPOSIT_LABEL = 'Deposit (Due After Acceptance)'
 export const DEPOSIT_DAYS = 7
 
 /** On acceptance: the unpaid deposit falls due a week from today (never after the next installment). */
@@ -91,24 +91,24 @@ export function depositDueOnAcceptance(e: Enrollment, today = isoToday()) {
 // The same steps, in the same order, as the office's applicant spreadsheet.
 // Uploads, medical info and returned forms tick their own items.
 export const DEFAULT_CHECKLIST: Omit<ChecklistItem, 'done'>[] = [
-  { key: 'application', label: 'Student application received' },
-  { key: 'parentApp', label: 'Parent application received' },
-  { key: 'teacherRec', label: 'Teacher recommendation received' },
-  { key: 'counselorRec', label: 'Counselor recommendation received' },
-  { key: 'transcript', label: 'Transcript received' },
-  { key: 'acceptance', label: 'Acceptance packet sent' },
-  { key: 'handbook', label: 'Handbook sent' },
-  { key: 'flight', label: 'Flight information received' },
-  { key: 'medical', label: 'Medical information received' },
-  { key: 'agreement', label: 'Participant & parent release signed, notarized and mailed' },
-  { key: 'passport', label: 'Passport received' },
-  { key: 'permission', label: 'Permission to travel received' },
-  { key: 'physician', label: "Physician's forms received" },
-  { key: 'photo', label: 'Current headshot uploaded' },
-  { key: 'medicalDeposit', label: '$100 medical deposit check mailed' },
-  { key: 'insurance', label: 'Medical insurance card received' },
-  { key: 'eta', label: 'UK Electronic Travel Authorisation (ETA) approved' },
-  { key: 'reminder', label: 'Outstanding reminder sent', staffOnly: true },
+  { key: 'application', label: 'Student Application Received' },
+  { key: 'parentApp', label: 'Parent Application Received' },
+  { key: 'teacherRec', label: 'Teacher Recommendation Received' },
+  { key: 'counselorRec', label: 'Counselor Recommendation Received' },
+  { key: 'transcript', label: 'Transcript Received' },
+  { key: 'acceptance', label: 'Acceptance Portal Received' },
+  { key: 'flight', label: 'Flight Information Received' },
+  { key: 'medical', label: 'Medical Information Received' },
+  { key: 'agreement', label: 'Participant and Parent Release Received' },
+  { key: 'passport', label: 'Passport Information Received' },
+  { key: 'permission', label: 'Permission to Travel Signed, Notarized, and Mailed' },
+  { key: 'physician', label: "Physician's Forms Uploaded" },
+  { key: 'photo', label: 'Current Headshot Uploaded and Mailed' },
+  { key: 'medicalDeposit', label: '$100 Medical Deposit Check Mailed' },
+  { key: 'insurance', label: 'Medical Insurance Card Uploaded' },
+  { key: 'eta', label: 'UK Electronic Travel Authorization (ETA) Approved' },
+  { key: 'travelApp', label: 'Travel App Received (Typically about three weeks prior to departure)' },
+  { key: 'reminder', label: 'Outstanding Reminder Sent', staffOnly: true },
 ]
 
 /** Checklist items a returned blank form can tick (chosen when staff add the form). */
@@ -138,8 +138,8 @@ export function tick(e: Enrollment, key: string, date = new Date().toISOString()
 // The 2027 group flights, and the placeholders a trip set up before they were booked still shows.
 // Staff can edit the text on the Trip page; only an untouched placeholder is replaced (see shape).
 const GROUP_FLIGHTS = {
-  out: 'Aer Lingus EI 136, Monday, June 28. Leaves Boston Logan (BOS) at 9:15 PM and lands in Dublin (DUB) at 8:25 AM on Tuesday, June 29. Meeting time at Logan will be posted here.',
-  home: 'Aer Lingus EI 135, Friday, July 23. Leaves Shannon (SNN) at 1:45 PM and lands at Boston Logan (BOS) at 3:40 PM. All times are local.',
+  out: 'Aer Lingus (EI) 136, Monday, June 28. Leaves Boston Logan (BOS) at 9:15 PM and lands in Dublin (DUB) at 8:25 AM on Tuesday, June 29. Meeting time at Logan will be posted here.',
+  home: 'Aer Lingus (EI) 135, Friday, July 23. Leaves Shannon (SNN) at 1:45 PM and lands at Boston Logan (BOS) at 3:40 PM. All times are local.',
 }
 const OLD_OUT = 'Group flight from Boston Logan (BOS). Flight number and meeting time will be posted here.'
 const OLD_HOME = 'Group flight back to Boston Logan (BOS). Arrival time will be posted here.'
@@ -153,33 +153,33 @@ function seedTrip(): Trip {
     outboundFlight: GROUP_FLIGHTS.out,
     returnFlight: GROUP_FLIGHTS.home,
     itinerary: [
-      { date: PROGRAM.departs, base: 'In the air', title: 'Depart Boston Logan', details: 'Meet the ILE team at the airport and fly together overnight to Ireland.' },
-      { date: PROGRAM.departs, base: 'Waterford', title: 'Waterford — first home base', details: 'Draft itinerary: staff will replace these entries with the day-by-day plan.' },
+      { date: PROGRAM.departs, base: 'In the air', title: 'Depart Boston, Massachusetts', details: '' },
+      { date: PROGRAM.departs, base: 'Waterford', title: 'Waterford', details: '' },
       { date: PROGRAM.departs, base: 'Dublin', title: 'Dublin', details: '' },
       { date: PROGRAM.departs, base: 'Killarney', title: 'Killarney', details: '' },
       { date: PROGRAM.departs, base: 'Galway', title: 'Galway', details: '' },
-      { date: PROGRAM.returns, base: 'Home', title: 'Fly home to Boston', details: '' },
+      { date: PROGRAM.returns, base: 'Shannon', title: 'Depart Shannon, Ireland', details: '' },
     ],
     packing: [
-      'Passport (plus a photocopy packed separately)',
+      'Passport (Plus a photocopy packed separately)',
       'Rain jacket and waterproof shoes',
-      'Layers: sweaters or fleeces for cool evenings',
+      'Layers: Sweaters or fleeces for cool evenings',
       'Comfortable walking shoes',
-      'Athletic clothes for workshops (hurling, Gaelic football, dance)',
-      'Phone, charger and a UK/Ireland plug adapter (Type G)',
-      'Spending money — $500–$700 recommended',
+      'Athletic clothes for workshops (Hurling, Gaelic football, dance)',
+      'Phone, charger, and a UK/Ireland plug adapter (Type G)',
+      'Spending money-$500-$700 recommended',
       'Any medications, in original packaging',
     ],
     contacts: [
-      { name: 'ILE Office', role: 'Questions about payments, forms and the trip', phone: '855-474-7454', email: 'info@irishlifeexperience.com' },
+      { name: 'ILE Office', role: 'Questions about payments, forms, and the trip', phone: '855-474-7454', email: 'info@irishlifeexperience.com' },
     ],
     importantDates: [
-      { date: `${PROGRAM.year}-01-01`, label: 'Pay in full by today for the early-bird rate' },
-      { date: `${PROGRAM.year}-04-01`, label: '$1,000 second payment due' },
-      { date: `${PROGRAM.year}-04-01`, label: 'Final application deadline' },
-      { date: `${PROGRAM.year}-06-01`, label: 'Final balance due' },
-      { date: PROGRAM.departs, label: 'Departure from Boston Logan' },
-      { date: PROGRAM.returns, label: 'Return to Boston Logan' },
+      { date: `${PROGRAM.year}-01-01`, label: 'Pay in Full by Today for the Early-Bird Rate' },
+      { date: `${PROGRAM.year}-04-01`, label: '$1,000 Second Payment Due' },
+      { date: `${PROGRAM.year}-04-01`, label: 'Final Application Deadline' },
+      { date: `${PROGRAM.year}-06-01`, label: 'Final Balance Due' },
+      { date: PROGRAM.departs, label: 'Departure from Boston, Massachusetts' },
+      { date: PROGRAM.returns, label: 'Return to Boston, Massachusetts' },
     ],
     announcements: '',
     forms: [],
@@ -215,7 +215,7 @@ function shape(data: PortalData): PortalData {
     if (t.secondPaymentApril) continue
     t.secondPaymentApril = true
     const march = `${t.departs.slice(0, 4)}-03-01`, april = `${t.departs.slice(0, 4)}-04-01`
-    for (const d of t.importantDates ?? []) if (d.date === march && d.label === '$1,000 second payment due') d.date = april
+    for (const d of t.importantDates ?? []) if (d.date === march && d.label === '$1,000 Second Payment Due') d.date = april
     for (const e of data.enrollments) if (e.tripId === t.id) for (const s of e.schedule) if (s.label === 'Second payment' && s.due === march) s.due = april
   }
   // The deposit moved from "with application" to "after acceptance" (Dec 16, 2026). Applicants get

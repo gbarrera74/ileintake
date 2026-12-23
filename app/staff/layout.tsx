@@ -15,7 +15,7 @@ export const dynamic = 'force-dynamic'
 export default function StaffLayout({ children }: { children: React.ReactNode }) {
   return (
     <main className="ilpo ilpo--staff">
-      {testMode() && <div className="ilpo-testbar">TEST SITE — sample data only. Nothing here is real or live.</div>}
+      {testMode() && <div className="ilpo-testbar">TEST SITE-sample data only. Nothing here is real or live.</div>}
       <InstallApp />
       {children}
     </main>

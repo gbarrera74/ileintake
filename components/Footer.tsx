@@ -1,7 +1,7 @@
 import Link from 'next/link'
-import { PROGRAM } from '@/lib/program'
 import Image from 'next/image'
 import { SITE } from '@/lib/seo/schemas'
+import FooterCta from './FooterCta'
 
 function IconPin() {
   return (
@@ -34,25 +34,14 @@ function IconInstagram() {
 export default function Footer() {
   return (
     <footer className="ilef">
-      <div className="ilef-cta-band">
-        <span className="ile-script">Céad Míle Fáilte</span>
-        <h2>The Adventure of a Lifetime Awaits</h2>
-        <p>A hundred thousand welcomes to Ireland. Join us next summer for 25 unforgettable days of culture, friendship, and discovery.</p>
-        <div className="ilef-cta-dates">
-          <span>✦</span> Trip Dates: {PROGRAM.label}
-        </div>
-        <div className="ilef-cta-actions">
-          <Link href="/apply/#application" className="ile-btn ile-btn--gold">Apply Now</Link>
-          <Link href="/contact/" className="ile-btn ile-btn--outline-light">Speak With Our Team</Link>
-        </div>
-      </div>
+      <FooterCta />
 
       <div className="ilef-main">
         <div className="ilef-brand-col">
           <Image className="ilef-logo" src="/images/ile-logo.png" alt="Irish Life Experience" width={320} height={134} />
           <p className="ilef-about">
             A summer study-abroad program introducing North American high school students to the
-            magic, heritage, and warmth of Irish life — across Waterford, Dublin, Killarney, and Galway.
+            magic, heritage, and warmth of Irish life-across Waterford, Dublin, Killarney, and Galway.
           </p>
           <div className="ilef-contact">
             <span><IconPin /> {SITE.address.street}, {SITE.address.city}, {SITE.address.region} {SITE.address.postalCode}</span>
@@ -73,7 +62,7 @@ export default function Footer() {
             <Link href="/parents/">For Parents</Link>
             <Link href="/alumni/">Alumni</Link>
             <Link href="/blog/">Blog</Link>
-            <Link href="/gallery/">Gallery</Link>
+            <Link href="/gallery/">Memory Wall</Link>
           </div>
         </div>
 
@@ -91,7 +80,7 @@ export default function Footer() {
         <div className="ilef-col">
           <h4>Ready to Begin?</h4>
           <p className="ilef-about" style={{ marginBottom: 18 }}>
-            Spots fill quickly each year. Apply today or reach out with any questions — we&apos;d love to hear from you.
+            Spots fill quickly each year. Apply today or reach out with any questions-we&apos;d love to hear from you.
           </p>
           <Link href="/apply/#application" className="ile-btn ile-btn--primary">Start Your Application</Link>
         </div>

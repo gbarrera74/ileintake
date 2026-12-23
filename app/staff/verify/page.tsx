@@ -15,7 +15,7 @@ export default async function VerifyPage({ searchParams }: { searchParams: Promi
     <section className="ilpo-wrap">
       <StaffNav active="students" email={email} />
       <div className="ilpo-card ilpo-form" style={{ maxWidth: 460 }}>
-        <h1 className="ilpo-h1">Confirm it&apos;s you</h1>
+        <h1 className="ilpo-h1">Confirm It&apos;s You</h1>
         <p className="ilpo-muted">Medical details, passport scans and insurance cards are extra private. Enter the 6-digit code from your authenticator app to open them. Once you have, they stay open for {STEPUP_MINUTES} minutes.</p>
         <StepUpForm next={next} />
       </div>

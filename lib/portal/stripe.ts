@@ -81,7 +81,7 @@ export async function createCheckout(opts: {
       'line_items[0][quantity]': '1',
       'line_items[0][price_data][currency]': 'usd',
       'line_items[0][price_data][unit_amount]': String(opts.amountCents),
-      'line_items[0][price_data][product_data][name]': `Irish Life Experience — payment for ${opts.studentName}`,
+      'line_items[0][price_data][product_data][name]': `Irish Life Experience-payment for ${opts.studentName}`,
       ...feeLine,
       ...methods,
       'metadata[enrollmentId]': opts.enrollmentId,

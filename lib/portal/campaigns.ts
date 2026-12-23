@@ -23,7 +23,7 @@ export const AUDIENCES: { value: CampaignAudience; label: string }[] = [
   { value: 'missing_docs', label: 'Families still missing any document (forms, passport, headshot, insurance)' },
   { value: 'missing_forms', label: 'Families still missing a required ILE form' },
   { value: 'missing_passport', label: 'Families without a passport on file' },
-  { value: 'missing_medical', label: 'Families who haven’t filled in medical & emergency info' },
+  { value: 'missing_medical', label: 'Families who haven’t filled in medical and emergency info' },
   { value: 'balance_owing', label: 'Families with a balance owing' },
   { value: 'paid_in_full', label: 'Families paid in full' },
 ]
@@ -75,7 +75,7 @@ export function missingItems(e: Enrollment, trip: Trip): string[] {
   if (!has('photo')) out.push(`Current headshot of ${e.student.firstName}`)
   if (!has('insurance')) out.push('Health insurance card')
   if (!has('eta')) out.push('UK ETA approval (apply at gov.uk/eta)')
-  if (!medicalComplete(e)) out.push('Medical & emergency information')
+  if (!medicalComplete(e)) out.push('Medical and emergency information')
   return out
 }
 
@@ -84,7 +84,7 @@ export function inAudience(c: Campaign, e: Enrollment, trip: Trip) {
   const has = (k: string) => (e.uploads ?? []).some((u) => u.kind === k)
   switch (c.audience) {
     case 'all': return true
-    case 'missing_docs': return missingItems(e, trip).some((m) => m !== 'Medical & emergency information')
+    case 'missing_docs': return missingItems(e, trip).some((m) => m !== 'Medical and emergency information')
     case 'missing_forms': return REQUIRED_ONLINE.some((f) => !onlineDone(e, f.id)) || trip.forms.some((f) => f.required && !formDone(e, f))
     case 'missing_passport': return !has('passport')
     case 'missing_medical': return !medicalComplete(e)
@@ -208,20 +208,20 @@ export function starterCampaigns(): Campaign[] {
     mk('Passport check (120 days before departure)', { type: 'beforeDeparture', days: 120 }, 'missing_passport',
       'Passport check for {{student_first}}',
       'Dear {{parent_first}},\n\nWe leave for Ireland in {{days_to_go}} days, and we don’t have a copy of {{student_first}}’s passport yet. Passports must be valid for at least six months after we return on {{return_date}}, and new ones can take several weeks, so please check it now.\n\nOnce you have it, upload a photo of the photo page on {{student_first}}’s dashboard.\n\nThe ILE Team'),
-    mk('Medical & emergency info (60 days before departure)', { type: 'beforeDeparture', days: 60 }, 'missing_medical',
-      'Please add {{student_first}}’s medical & emergency details',
-      'Dear {{parent_first}},\n\nTo take good care of {{student_first}} in Ireland we need their allergies, medications, dietary needs, doctor and emergency contacts. It takes about five minutes on the dashboard’s Medical & travel page.\n\nThank you!\nThe ILE Team'),
+    mk('Medical and emergency info (60 days before departure)', { type: 'beforeDeparture', days: 60 }, 'missing_medical',
+      'Please add {{student_first}}’s medical and emergency details',
+      'Dear {{parent_first}},\n\nTo take good care of {{student_first}} in Ireland we need their allergies, dietary needs, doctor, emergency contacts, and medications. It takes about five minutes on the dashboard’s Medical and travel page.\n\nThank you!\nThe ILE Team'),
     mk('Documents deadline (45 days before departure)', { type: 'beforeDeparture', days: 45 }, 'missing_docs',
       'Final reminder: documents for {{student_first}}',
       'Dear {{parent_first}},\n\nWe’re {{days_to_go}} days from departure and still need:\n\n{{missing_items}}\n\nPlease upload these from {{student_first}}’s dashboard as soon as you can, or call us at 855-IRISH-LIFE if anything is holding you up.\n\nThe ILE Team'),
-    mk('Handbook & packing (June 1)', { type: 'date', date: `${new Date().getFullYear() + (new Date().getMonth() >= 6 ? 1 : 0)}-06-01` }, 'paid_in_full',
+    mk('Handbook and packing (June 1)', { type: 'date', date: `${new Date().getFullYear() + (new Date().getMonth() >= 6 ? 1 : 0)}-06-01` }, 'paid_in_full',
       'Your ILE handbook and packing list',
-      'Dear {{parent_first}},\n\nThe big day is getting close! {{student_first}}’s handbook, packing list and flight details are now on the dashboard. Please read the handbook together and start packing: a rain jacket and comfortable walking shoes top the list.\n\nThe ILE Team', true),
+      'Dear {{parent_first}},\n\nThe big day is getting close! {{student_first}}’s flight details, handbook, and packing list are now on the dashboard. Please read the handbook together and start packing: a rain jacket and comfortable walking shoes top the list.\n\nThe ILE Team', true),
     mk('One week to go', { type: 'beforeDeparture', days: 7 }, 'all',
       'One week until Ireland!',
       'Dear {{parent_first}},\n\nJust one week until we fly to Ireland on {{departure_date}}! Please double-check the packing list, flight details and meeting time on {{student_first}}’s dashboard, and make sure the passport is packed.\n\nSee you at Logan!\nThe ILE Team', true),
     mk('Welcome home (3 days after return)', { type: 'afterReturn', days: 3 }, 'all',
       'Welcome home, and thank you!',
-      'Dear {{parent_first}},\n\nWelcome home! Thank you for sharing {{student_first}} with us this summer. We’d love to hear how it went: just reply to this email with any thoughts, photos or stories.\n\nSláinte,\nThe ILE Team'),
+      'Dear {{parent_first}},\n\nWelcome home! Thank you for sharing {{student_first}} with us this summer. We’d love to hear how it went: just reply to this e-mail with any photos, stories, or thoughts.\n\nGo raibh maith agat,\nThe ILE Team'),
   ]
 }

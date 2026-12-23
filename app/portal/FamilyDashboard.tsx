@@ -12,7 +12,7 @@ import type { Enrollment, Trip } from '@/lib/portal/types'
 
 const fmt = (iso: string) => { const p = parts(iso); return `${p.month} ${p.day}, ${p.year}` }
 const fmtShort = (iso: string) => { const p = parts(iso); return `${p.weekday.slice(0, 3)}, ${p.month.slice(0, 3)} ${p.day}` }
-const STATE_LABEL = { paid: 'Paid', partial: 'Part paid', due: 'Upcoming', overdue: 'Past due' } as const
+const STATE_LABEL = { paid: 'Paid', partial: 'Part Paid', due: 'Upcoming', overdue: 'Past Due' } as const
 
 export default function FamilyDashboard({ enrollment, trip, siblings = [], email = '', preview = false, justPaid = false }: {
   enrollment: Enrollment
@@ -39,18 +39,18 @@ export default function FamilyDashboard({ enrollment, trip, siblings = [], email
   const has = (kind: string, formId?: string) => uploads.some((u) => u.kind === kind && (!formId || u.formId === formId))
   const docItems = [
     ...REQUIRED_ONLINE.map((f) => ({ label: f.title, done: onlineDone(enrollment, f.id) })),
-    { label: 'Medical form', done: medicalComplete(enrollment) },
+    { label: 'Medical Form', done: medicalComplete(enrollment) },
     ...trip.forms.filter((f) => f.required).map((f) => ({ label: f.title, done: has('form', f.id) })),
-    { label: 'Passport photo page', done: has('passport') },
-    { label: `Current headshot of ${name}`, done: has('photo') },
-    { label: 'Health insurance proof', done: has('insurance') },
-    { label: 'UK ETA approval', done: has('eta') },
-  ]
+    { label: 'Passport Photo Page', done: has('passport') },
+    { label: `Current Headshot of ${name}`, done: has('photo') },
+    { label: 'Health Insurance Proof', done: has('insurance') },
+    { label: 'UK ETA Approval', done: has('eta') },
+  ].sort((a, b) => a.label.localeCompare(b.label))
   const docsDone = docItems.filter((d) => d.done).length
 
   let countdown: React.ReactNode
-  if (toGo > 1) countdown = <><strong>{toGo}</strong><span>days until departure</span></>
-  else if (toGo === 1) countdown = <><strong>1</strong><span>day — you fly tomorrow!</span></>
+  if (toGo > 1) countdown = <><strong>{toGo}</strong><span>Days Until Departure</span></>
+  else if (toGo === 1) countdown = <><strong>1</strong><span>day-you fly tomorrow!</span></>
   else if (toGo === 0) countdown = <><strong>Today</strong><span>is departure day!</span></>
   else if (daysUntil(trip.returns, today) >= 0) countdown = <><strong>Day {1 - toGo}</strong><span>in Ireland</span></>
   else countdown = <><strong>Fáilte abhaile</strong><span>Welcome home!</span></>
@@ -71,9 +71,9 @@ export default function FamilyDashboard({ enrollment, trip, siblings = [], email
         </nav>
       )}
 
-      {trip.announcements && <div className="ilpo-announce" role="note"><strong>Update from the ILE team:</strong> {trip.announcements}</div>}
-      {justPaid === 'recorded' && <div className="ilpo-success">Thank you — your payment went through and is shown below. A receipt is on its way from Stripe.</div>}
-      {justPaid === 'processing' && <div className="ilpo-success">Thank you — your bank payment is on its way. Bank transfers take a few business days to clear; it will show here as soon as it does.</div>}
+      {trip.announcements && <div className="ilpo-announce" role="note"><strong>Update from the ILE Team:</strong> {trip.announcements}</div>}
+      {justPaid === 'recorded' && <div className="ilpo-success">Thank you-your payment went through and is shown below. A receipt is on its way from Stripe.</div>}
+      {justPaid === 'processing' && <div className="ilpo-success">Thank you-your bank payment is on its way. Bank transfers take a few business days to clear; it will show here as soon as it does.</div>}
 
       <header className="ilpo-hero">
         <div className="ilpo-hero-id">
@@ -83,27 +83,41 @@ export default function FamilyDashboard({ enrollment, trip, siblings = [], email
           </Link>
         <div>
           <span className="ilpo-hero-kicker">{trip.name}</span>
-          <h1>{name}&apos;s Irish summer</h1>
-          <p>{fmt(trip.departs)} – {fmt(trip.returns)} · Waterford · Dublin · Killarney · Galway</p>
+          <h1>{name}&apos;s Irish Summer</h1>
+          <p>{fmt(trip.departs)}-{fmt(trip.returns)} · Waterford · Dublin · Killarney · Galway</p>
         </div>
         </div>
         <div className="ilpo-count">{countdown}</div>
       </header>
 
       {/* Two independent columns, so a tall card on one side never leaves a gap on the other. */}
+      <article className="ilpo-card ilpo-byg">
+        <h2>Before You Go <span className="ilpo-count-small">{doneCount}/{checklist.length}</span></h2>
+        <ul className="ilpo-check ilpo-check--cols">
+          {checklist.map((c) => (
+            <li key={c.key} className={c.done ? 'is-done' : ''}>
+              <span className="ilpo-tick" aria-hidden="true">{c.done ? '✓' : ''}</span>
+              <span>{c.label}{c.done && c.doneAt ? <em> · Received {fmtShort(c.doneAt)}</em> : null}</span>
+              <span className="ilpo-sr">{c.done ? 'done' : 'to do'}</span>
+            </li>
+          ))}
+        </ul>
+        <p className="ilpo-small">Questions about a form? E-mail info@irishlifeexperience.com.</p>
+      </article>
+
       <div className="ilpo-grid ilpo-cols">
         <div className="ilpo-col">
           {showMoney && (
             <article className="ilpo-card ilpo-pay">
-              <h2>Trip charges</h2>
+              <h2>Trip Charges</h2>
               <div className="ilpo-pay-sum">
-                <div><span>{enrollment.adjustments?.length ? 'Your price' : 'Program price'}</span><strong>{money(enrollment.price)}</strong></div>
-                <div><span>Paid so far</span><strong>{money(paidCents)}</strong></div>
+                <div><span>{enrollment.adjustments?.length ? 'Your Price' : 'Program Price'}</span><strong>{money(enrollment.price)}</strong></div>
+                <div><span>Paid So Far</span><strong>{money(paidCents)}</strong></div>
                 <div><span>Balance</span><strong className={due ? '' : 'is-zero'}>{money(due)}</strong></div>
               </div>
               {(enrollment.adjustments?.length ?? 0) > 0 && (
                 <ul className="ilpo-adj-list">
-                  <li><span>Program price</span><span>{money(enrollment.basePrice ?? enrollment.price)}</span></li>
+                  <li><span>Program Price</span><span>{money(enrollment.basePrice ?? enrollment.price)}</span></li>
                   {enrollment.adjustments!.map((a) => <li key={a.id}><span>{a.label}</span><span>{a.kind === 'charge' ? '+' : '−'}{money(a.amount)}</span></li>)}
                 </ul>
               )}
@@ -123,10 +137,10 @@ export default function FamilyDashboard({ enrollment, trip, siblings = [], email
               </ul>
               {enrollment.payments.length > 0 && (
                 <details className="ilpo-history">
-                  <summary>Payment history ({enrollment.payments.length})</summary>
+                  <summary>Payment History ({enrollment.payments.length})</summary>
                   <ul>
                     {[...enrollment.payments].sort((a, b) => b.date.localeCompare(a.date)).map((p) => (
-                      <li key={p.id}><span>{fmt(p.date)}</span><span>{p.method === 'card' ? 'Card' : p.method === 'check' ? 'Check' : p.method === 'transfer' ? 'Bank transfer' : p.method === 'scholarship' ? 'Scholarship' : 'Payment'}{p.note ? ` · ${p.note}` : ''}</span><strong>{money(p.amount)}</strong></li>
+                      <li key={p.id}><span>{fmt(p.date)}</span><span>{p.method === 'card' ? 'Card' : p.method === 'check' ? 'Check' : p.method === 'transfer' ? 'Bank Transfer' : p.method === 'scholarship' ? 'Scholarship' : 'Payment'}{p.note ? ` · ${p.note}` : ''}</span><strong>{money(p.amount)}</strong></li>
                     ))}
                   </ul>
                 </details>
@@ -140,7 +154,7 @@ export default function FamilyDashboard({ enrollment, trip, siblings = [], email
             </article>
           )}
           <article className="ilpo-card ilpo-docs">
-            <h2>Forms &amp; documents <span className="ilpo-count-small">{docsDone}/{docItems.length}</span></h2>
+            <h2>Forms and Documents <span className="ilpo-count-small">{docsDone}/{docItems.length}</span></h2>
             <ul className="ilpo-check">
               {docItems.map((d) => (
                 <li key={d.label} className={d.done ? 'is-done' : ''}>
@@ -151,51 +165,11 @@ export default function FamilyDashboard({ enrollment, trip, siblings = [], email
               ))}
             </ul>
             <div className="ilpo-docs-actions">
-              <Link href={`/portal/documents/?s=${enrollment.id}${preview ? '&preview=1' : ''}`} className="ile-btn ile-btn--primary ile-btn--sm">{preview ? 'See the forms (read-only)' : <>Complete forms &amp; documents</>}</Link>
+              <Link href={`/portal/documents/?s=${enrollment.id}${preview ? '&preview=1' : ''}`} className="ile-btn ile-btn--primary ile-btn--sm">{preview ? 'See the Forms (Read-Only)' : <>Complete Forms and Documents</>}</Link>
             </div>
           </article>
           <article className="ilpo-card">
-            <h2>Flights</h2>
-            <dl className="ilpo-dl">
-              <dt>Outbound · {fmtShort(trip.departs)}</dt><dd>{trip.outboundFlight}</dd>
-              <dt>Return · {fmtShort(trip.returns)}</dt><dd>{trip.returnFlight}</dd>
-              {enrollment.connectingFrom && <><dt>{name}&apos;s connection</dt><dd>{enrollment.connectingFrom}. ILE counselors meet connecting students after security at Logan.</dd></>}
-            </dl>
-            {enrollment.roommateNotes && <><h3 className="ilpo-h3">Notes for {name}</h3><p className="ilpo-note">{enrollment.roommateNotes}</p></>}
-          </article>
-        </div>
-        <div className="ilpo-col">
-          {showMoney && due > 0 && !preview && (
-            <article className="ilpo-card ilpo-paycard" id="make-a-payment">
-              <h2>Make a payment</h2>
-              <PayOnline
-                enrollmentId={enrollment.id}
-                publishableKey={publishableKey()}
-                online={stripeEnabled()}
-                mailingAddress={trip.mailingAddress}
-                finalDue={sched.length ? fmt(sched[sched.length - 1].due) : undefined}
-                options={[
-                  ...(nextDue && nextDue.remaining < due ? [{ value: 'next' as const, label: `Next payment (${nextDue.label}, due ${fmt(nextDue.due)})`, amount: nextDue.remaining }] : []),
-                  { value: 'balance' as const, label: 'Pay the full balance', amount: due },
-                ]}
-              />
-            </article>
-          )}
-          <article className="ilpo-card">
-            <h2>Before you go <span className="ilpo-count-small">{doneCount}/{checklist.length}</span></h2>
-            <ul className="ilpo-check">
-              {checklist.map((c) => (
-                <li key={c.key} className={c.done ? 'is-done' : ''}>
-                  <span className="ilpo-tick" aria-hidden="true">{c.done ? '✓' : ''}</span>
-                  <span>{c.label}{c.done && c.doneAt ? <em> · received {fmtShort(c.doneAt)}</em> : null}</span>
-                  <span className="ilpo-sr">{c.done ? 'done' : 'to do'}</span>
-                </li>
-              ))}
-            </ul>
-            <p className="ilpo-small">Questions about a form? Email info@irishlifeexperience.com.</p>
-          </article>
-          <article className="ilpo-card">
-            <h2>Coming up</h2>
+            <h2>Coming Up</h2>
             {upcomingDates.length ? (
               <ul className="ilpo-dates">
                 {upcomingDates.map((d) => (
@@ -205,44 +179,65 @@ export default function FamilyDashboard({ enrollment, trip, siblings = [], email
             ) : <p className="ilpo-muted">No upcoming dates.</p>}
           </article>
         </div>
+        <div className="ilpo-col">
+          {showMoney && due > 0 && !preview && (
+            <article className="ilpo-card ilpo-paycard" id="make-a-payment">
+              <h2>Make a Payment</h2>
+              <PayOnline
+                enrollmentId={enrollment.id}
+                publishableKey={publishableKey()}
+                online={stripeEnabled()}
+                mailingAddress={trip.mailingAddress}
+                finalDue={sched.length ? fmt(sched[sched.length - 1].due) : undefined}
+                options={[
+                  ...(nextDue && nextDue.remaining < due ? [{ value: 'next' as const, label: `Next Payment (${nextDue.label}, due ${fmt(nextDue.due)})`, amount: nextDue.remaining }] : []),
+                  { value: 'balance' as const, label: 'Pay the Full Balance', amount: due },
+                ]}
+              />
+            </article>
+          )}
+          <article className="ilpo-card">
+            <h2>Flights</h2>
+            <dl className="ilpo-dl">
+              <dt>Outbound · {fmtShort(trip.departs)}</dt><dd>{trip.outboundFlight}</dd>
+              <dt>Return · {fmtShort(trip.returns)}</dt><dd>{trip.returnFlight}</dd>
+              {enrollment.connectingFrom && <><dt>{name}&apos;s connection</dt><dd>{enrollment.connectingFrom}. ILE counselors meet connecting students after security at Logan.</dd></>}
+            </dl>
+            {enrollment.roommateNotes && <><h3 className="ilpo-h3">Notes for {name}</h3><p className="ilpo-note">{enrollment.roommateNotes}</p></>}
+          </article>
+          <article className="ilpo-card ilpo-itin">
+            <h2>Itinerary</h2>
+            <ol className="ilpo-timeline">
+              {trip.itinerary.map((d, i) => (
+                <li key={i}>
+                  <time dateTime={d.date}>{fmtShort(d.date)}</time>
+                  <div>
+                    <span className="ilpo-base">{d.base}</span>
+                    <strong>{d.title}</strong>
+                    {d.details && <p>{d.details}</p>}
+                  </div>
+                </li>
+              ))}
+            </ol>
+            <p className="ilpo-small">Plans can shift with weather and tour availability. About three weeks before departure, each student receives a detailed Travel App with their full day-to-day itinerary.</p>
+          </article>
+        </div>
       </div>
 
-      <article className="ilpo-card ilpo-itin">
-        <h2>Itinerary</h2>
-        <ol className="ilpo-timeline">
-          {trip.itinerary.map((d, i) => (
-            <li key={i}>
-              <time dateTime={d.date}>{fmtShort(d.date)}</time>
-              <div>
-                <span className="ilpo-base">{d.base}</span>
-                <strong>{d.title}</strong>
-                {d.details && <p>{d.details}</p>}
-              </div>
+      <article className="ilpo-card ilpo-contact">
+        <span className="ile-script">Go raibh maith agaibh!</span>
+        <h2>We&apos;re Here to Help</h2>
+        <p className="ilpo-contact-intro">Questions about forms, packing, payments, or anything at all? Give us a shout-we&apos;d love to hear from you, and no question is too small.</p>
+        <ul className="ilpo-contacts">
+          {trip.contacts.map((c) => (
+            <li key={c.name}>
+              <strong>{c.name}</strong><span>{c.role}</span>
+              {c.phone && <a href={`tel:${c.phone.replace(/[^\d+]/g, '')}`}>{c.phone}</a>}
+              {c.email && <a href={`mailto:${c.email}`}>{c.email}</a>}
             </li>
           ))}
-        </ol>
-        <p className="ilpo-small">Plans can shift with weather and tour availability — this page always shows the latest version.</p>
+        </ul>
       </article>
-
-      <div className="ilpo-grid ilpo-grid--2">
-        <article className="ilpo-card">
-          <h2>Packing list</h2>
-          <ul className="ilpo-list">{trip.packing.map((p) => <li key={p}>{p}</li>)}</ul>
-          <p className="ilpo-small">More answers in the <Link href="/parents/faq/">Parent FAQ</Link>.</p>
-        </article>
-        <article className="ilpo-card">
-          <h2>Who to contact</h2>
-          <ul className="ilpo-contacts">
-            {trip.contacts.map((c) => (
-              <li key={c.name}>
-                <strong>{c.name}</strong><span>{c.role}</span>
-                {c.phone && <a href={`tel:${c.phone.replace(/[^\d+]/g, '')}`}>{c.phone}</a>}
-                {c.email && <a href={`mailto:${c.email}`}>{c.email}</a>}
-              </li>
-            ))}
-          </ul>
-        </article>
-      </div>
     </section>
   )
 }
@@ -252,8 +247,8 @@ export function Topbar({ email }: { email: string }) {
     <div className="ilpo-top">
       <span>Signed in as <strong>{email}</strong></span>
       <div className="ilpo-top-actions">
-        <form action={signOut}><button type="submit" className="ile-btn ile-btn--ghost ile-btn--sm">Sign out</button></form>
-        <form action={signOutEverywhere}><button type="submit" className="ilpo-linkbtn" title="Ends your sign-in on every phone and computer">Sign out everywhere</button></form>
+        <form action={signOut}><button type="submit" className="ile-btn ile-btn--ghost ile-btn--sm">Sign Out</button></form>
+        <form action={signOutEverywhere}><button type="submit" className="ilpo-linkbtn" title="Ends your sign-in on every phone and computer">Sign Out Everywhere</button></form>
       </div>
     </div>
   )

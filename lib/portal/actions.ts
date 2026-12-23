@@ -220,12 +220,12 @@ export async function staffStepUp(_prev: LoginState, fd: FormData): Promise<Logi
   const second = await checkSecondFactor(email, str(fd, 'code'))
   if (!second.ok) {
     await rateHit(`mfa:${email}`, 10, HOUR)
-    await audit(email, 'failed authenticator check for medical & passport records', undefined, ip)
+    await audit(email, 'failed authenticator check for medical and passport records', undefined, ip)
     return { status: 'error', message: 'That code didn’t work. Check the code in your app and try again.' }
   }
   await rateClear(`mfa:${email}`)
   await markStepUp()
-  await audit(email, 'authenticator check passed for medical & passport records', undefined, second.recovery ? 'used a recovery code' : undefined)
+  await audit(email, 'authenticator check passed for medical and passport records', undefined, second.recovery ? 'used a recovery code' : undefined)
   redirect(next)
 }
 
@@ -927,6 +927,12 @@ export async function saveMedical(fd: FormData) {
       full: {
         insurancePhone: str(fd, 'insurancePhone'),
         overseasCover: yesNo('overseasCover'),
+        bloodType: str(fd, 'bloodType'),
+        height: str(fd, 'height'),
+        weight: str(fd, 'weight'),
+        immunizationsCurrent: yesNo('immunizationsCurrent'),
+        canSwim: str(fd, 'canSwim'),
+        canBike: str(fd, 'canBike'),
         history,
         tetanus: isoDate(str(fd, 'tetanus')),
         counselingPast: yesNo('counselingPast'),
@@ -970,7 +976,7 @@ export async function saveOnlineForm(_prev: OnlineFormState, fd: FormData): Prom
     if (form.id === 'release' && e.online?.release) return { error: 'This release has already been signed.' }
     const trip = d.trips.find((t) => t.id === e.tripId) ?? d.trips[0]
     const { answers, problem } = validateOnline(sectionsFor(form.id, trip), (k) => str(fd, k))
-    if (problem) return { error: `Please check “${problem}”.` }
+    if (problem) return { error: `Please check “${problem}.”` }
 
     e.online = { ...e.online, [form.id]: {
       submittedAt: new Date().toISOString(),
@@ -978,7 +984,8 @@ export async function saveOnlineForm(_prev: OnlineFormState, fd: FormData): Prom
       answers,
       ...(form.id === 'release' && { terms: releaseBlocks(trip.departs.slice(0, 4)) }),
     } }
-    // The release's checklist item ticks when staff receive the notarized original, not when it's signed online.
+    // Signing the release online completes it: no original to mail in.
+    if (form.id === 'release') tick(e, 'agreement')
     if (form.id === 'flight') {
       e.profile = { ...e.profile, inboundConnecting: answers.inConnecting, outboundConnecting: answers.outConnecting, extension: answers.extending }
       e.connectingFrom = answers.inConnecting === 'Yes'
@@ -1083,7 +1090,7 @@ export async function saveCampaign(fd: FormData) {
   const now = new Date().toISOString()
   const fields = {
     name: str(fd, 'name') || 'Untitled email', enabled: fd.get('enabled') === 'on', trigger, audience,
-    includeStudents: fd.get('includeStudents') === 'on', subject: str(fd, 'subject') || 'A note from the ILE team', body: String(fd.get('body') ?? '').trim(), updatedAt: now,
+    includeStudents: fd.get('includeStudents') === 'on', subject: str(fd, 'subject') || 'A note from the ILE Team', body: String(fd.get('body') ?? '').trim(), updatedAt: now,
   }
   const saved = await update((d) => {
     d.campaigns ??= []
@@ -1354,7 +1361,7 @@ export async function confirmImport(fd: FormData) {
 export async function cancelImport() {
   const by = await requireStaff()
   await update((d) => { d.pendingImport = undefined })
-  await audit(by, 'cancelled spreadsheet import')
+  await audit(by, 'canceled spreadsheet import')
   redirect('/staff/import/')
 }
 

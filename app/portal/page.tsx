@@ -28,7 +28,7 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
         <Topbar email={email} />
         <div className="ilpo-card ilpo-empty">
           <h1>Welcome!</h1>
-          <p>We couldn&apos;t find an enrollment for <strong>{email}</strong> yet. If you&apos;ve just been accepted, the ILE team will connect your account shortly — or call 855-IRISH-LIFE.</p>
+          <p>We couldn&apos;t find an enrollment for <strong>{email}</strong> yet. If you&apos;ve just been accepted, the ILE Team will connect your account shortly-or call 855-IRISH-LIFE.</p>
         </div>
       </section>
     )

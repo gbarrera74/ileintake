@@ -85,6 +85,12 @@ export type Medical = {
 export type MedicalFull = {
   insurancePhone: string
   overseasCover: string // Yes / No
+  bloodType?: string
+  height?: string
+  weight?: string
+  immunizationsCurrent?: string // Yes / No
+  canSwim?: string // Yes / No
+  canBike?: string // Yes / No
   history: Record<string, string> // every condition on the form → Yes / No
   tetanus: string // YYYY-MM-DD
   counselingPast: string // Yes / No: in the past two years

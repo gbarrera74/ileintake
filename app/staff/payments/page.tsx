@@ -40,7 +40,7 @@ export default async function PaymentsPage({ searchParams }: { searchParams: Pro
         <div className="ilad-head-actions">
           {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- file download; Link would prefetch it */}
           <a href="/staff/export/payments/" className="ile-btn ile-btn--ghost ile-btn--sm">Download payments (CSV)</a>
-          <Link href="/staff/reminders/" className="ile-btn ile-btn--ghost ile-btn--sm">Payment reminders</Link>
+          <Link href="/staff/reminders/" className="ile-btn ile-btn--ghost ile-btn--sm">Payment Reminders</Link>
           {owner && <form action={sendTestPaymentEmail}><button type="submit" className="ile-btn ile-btn--ghost ile-btn--sm">Send test payment email</button></form>}
         </div>
       </header>
@@ -50,12 +50,12 @@ export default async function PaymentsPage({ searchParams }: { searchParams: Pro
 
       {data.enrollments.some((e) => (e.checkNotices ?? []).some((c) => !c.receivedAt)) && (
         <article className="ilpo-card" style={{ marginBottom: 22 }}>
-          <h2>Checks on the way</h2>
+          <h2>Checks on the Way</h2>
           <table className="ilpo-table ilpo-table--tight">
             <thead><tr><th>Mailed</th><th>Student</th><th>Amount</th><th>Check #</th><th></th></tr></thead>
             <tbody>
               {data.enrollments.flatMap((e) => (e.checkNotices ?? []).filter((c) => !c.receivedAt).map((c) => ({ e, c }))).sort((a, b) => a.c.mailedOn.localeCompare(b.c.mailedOn)).map(({ e, c }) => (
-                <tr key={c.id}><td>{c.mailedOn}</td><td>{e.student.firstName} {e.student.lastName}</td><td>{money(c.amount)}</td><td>{c.checkNumber ?? '—'}</td><td><Link href={`/staff/students/${e.id}/#checks`}>Record when it arrives</Link></td></tr>
+                <tr key={c.id}><td>{c.mailedOn}</td><td>{e.student.firstName} {e.student.lastName}</td><td>{money(c.amount)}</td><td>{c.checkNumber ?? '-'}</td><td><Link href={`/staff/students/${e.id}/#checks`}>Record when it arrives</Link></td></tr>
               ))}
             </tbody>
           </table>
@@ -64,15 +64,15 @@ export default async function PaymentsPage({ searchParams }: { searchParams: Pro
 
       <div className="ilpo-grid">
         <article className="ilpo-card">
-          <h2>By method</h2>
+          <h2>By Method</h2>
           <ul className="ilad-split">
             {Object.entries(byMethod).sort((a, b) => b[1] - a[1]).map(([k, v]) => <li key={k}><span>{METHOD[k] ?? k}</span><strong>{money(v)}</strong></li>)}
             {!ledger.length && <li><span className="ilpo-muted">No payments yet.</span></li>}
           </ul>
-          {fees > 0 && <p className="ilpo-small">Plus {money(fees)} in 3% card fees (not counted toward balances).</p>}
+          {fees > 0 && <p className="ilpo-small">Plus {money(fees)} in 3% card fees (Not counted toward balances).</p>}
         </article>
         <article className="ilpo-card">
-          <h2>By month</h2>
+          <h2>By Month</h2>
           {months.length ? (
             <ul className="ilad-bars">
               {months.map((k) => {
@@ -85,7 +85,7 @@ export default async function PaymentsPage({ searchParams }: { searchParams: Pro
       </div>
 
       <article className="ilpo-card">
-        <h2>Still to come <span className="ilpo-count-small">{upcoming.length}</span></h2>
+        <h2>Still to Come <span className="ilpo-count-small">{upcoming.length}</span></h2>
         {upcoming.length ? (
           <div className="ilad-table-wrap">
             <table className="ilpo-table">
@@ -110,7 +110,7 @@ export default async function PaymentsPage({ searchParams }: { searchParams: Pro
       </article>
 
       <article className="ilpo-card">
-        <h2>Payments received <span className="ilpo-count-small">{ledger.length}</span></h2>
+        <h2>Payments Received <span className="ilpo-count-small">{ledger.length}</span></h2>
         {ledger.length ? (
           <div className="ilad-table-wrap">
             <table className="ilpo-table">

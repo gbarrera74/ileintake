@@ -15,7 +15,7 @@ export const dynamic = 'force-dynamic'
 export default function PortalLayout({ children }: { children: React.ReactNode }) {
   return (
     <main className="ilpo">
-      {testMode() && <div className="ilpo-testbar">TEST SITE — sample data only. Nothing here is real or live.</div>}
+      {testMode() && <div className="ilpo-testbar">TEST SITE-sample data only. Nothing here is real or live.</div>}
       <InstallApp />
       {children}
     </main>

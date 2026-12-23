@@ -1,11 +1,11 @@
-// The upcoming program — change these each year and every banner, footer,
+// The upcoming program-change these each year and every banner, footer,
 // and countdown on the site follows.
 export const PROGRAM = {
   year: 2027,
   departs: '2027-06-28', // group flight from Boston Logan (BOS)
   returns: '2027-07-23',
-  /** Shown as written, e.g. "June 28 – July 23, 2027". */
-  label: 'June 28 – July 23, 2027',
+  /** Shown as written, e.g. "June 28-July 23, 2027". */
+  label: 'June 28-July 23, 2027',
   days: 25,
 } as const
 

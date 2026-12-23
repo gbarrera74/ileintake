@@ -18,7 +18,7 @@ export default async function ImportPage({ searchParams }: { searchParams: Promi
   return (
     <section className="ilpo-wrap">
       <StaffNav active="import" email={email} />
-      <h1 className="ilpo-h1">Import from spreadsheet</h1>
+      <h1 className="ilpo-h1">Import From Spreadsheet</h1>
       <p className="ilpo-muted">Upload the applicant spreadsheet (like <em>ILE Applicants 2026</em>) to add everyone at once instead of typing them in. Columns are matched by their heading, so the order doesn&apos;t matter.</p>
       {err && <div className="ilpo-alert" role="alert">{err}</div>}
       {done && <div className="ilpo-success" role="status">Imported {done} {done === '1' ? 'student' : 'students'}{dons && dons !== '0' ? ` and ${dons} donations` : ''}. <Link href="/staff/">See the students</Link>.</div>}
@@ -26,7 +26,7 @@ export default async function ImportPage({ searchParams }: { searchParams: Promi
       {p ? (
         <>
           <div className="ilpo-card">
-            <h2>Check before importing: {p.fileName}</h2>
+            <h2>Check Before Importing: {p.fileName}</h2>
             <p className="ilpo-small" style={{ marginTop: 0 }}>Nothing has been saved yet. No emails are sent by importing; send welcome emails from each student&apos;s page when you&apos;re ready.</p>
             <div className="ilad-stats ilad-stats--3">
               <div><span>Students</span><strong>{p.enrollments.length}</strong><em>{['applicant', 'accepted', 'withdrawn'].map((s) => { const n = p.enrollments.filter((e) => e.status === s).length; return n ? `${n} ${STATUS[s].toLowerCase()}` : '' }).filter(Boolean).join(' · ')}</em></div>
@@ -51,7 +51,7 @@ export default async function ImportPage({ searchParams }: { searchParams: Promi
                       <tr key={e.id}>
                         <td><strong>{e.student.lastName}, {e.student.firstName}</strong><span className="ilad-sub">{[e.profile?.program, e.profile?.grade && `Grade ${e.profile.grade}`, e.profile?.state].filter(Boolean).join(' · ')}</span></td>
                         <td>{STATUS[e.status ?? 'accepted']}</td>
-                        <td><span className="ilad-sub">{e.guardians.map((g) => `${g.name}${g.email ? ` · ${g.email}` : ''}`).join(', ') || '—'}</span></td>
+                        <td><span className="ilad-sub">{e.guardians.map((g) => `${g.name}${g.email ? ` · ${g.email}` : ''}`).join(', ') || '-'}</span></td>
                         <td>{e.checklist.filter((c) => c.done).length}/{e.checklist.length}</td>
                         <td>{money(paidTotal(e))}</td>
                         <td><span className="ilad-sub ilpo-pre">{e.staffNotes ?? ''}</span></td>
@@ -88,7 +88,7 @@ export default async function ImportPage({ searchParams }: { searchParams: Promi
             <label>Program price ($)<input name="price" className="ilm-input" defaultValue="6550" inputMode="decimal" /></label>
           </div>
           <ul className="ilpo-small ilpo-bullets">
-            <li><strong>Applicants tab:</strong> each row becomes a student, with their profile, parents, checklist ticks (dates kept) and any payments.</li>
+            <li><strong>Applicants tab:</strong> each row becomes a student, with any payments, checklist ticks (dates kept), parents, and their profile.</li>
             <li><strong>Canceled tab:</strong> imported as withdrawn.</li>
             <li><strong>Donations tab:</strong> added to Donations.</li>
             <li>Students already in the dashboard (same name) are skipped, so it&apos;s safe to upload again.</li>

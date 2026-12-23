@@ -15,7 +15,7 @@ function subscribe(onChange: () => void) {
 const granted = () => localStorage.getItem('ile-consent-v1') === 'granted'
 
 // Loads GA4 / Google Ads / Meta Pixel only AFTER the visitor has granted
-// consent (via CookieBanner). Ships nothing at all when no IDs are set —
+// consent (via CookieBanner). Ships nothing at all when no IDs are set-
 // so on staging/local you just see zero third-party requests.
 export default function TrackingScripts() {
   // Server snapshot is false, so nothing ships in the HTML until the client confirms consent.

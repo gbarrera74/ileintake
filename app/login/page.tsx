@@ -22,7 +22,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
   if (as === 'staff' && await sessionEmail('staff')) redirect('/staff/')
   return (
     <main className="ilpo ilpo--scene">
-      {testMode() && <div className="ilpo-testbar">TEST SITE — sample data only. Nothing here is real or live.</div>}
+      {testMode() && <div className="ilpo-testbar">TEST SITE-sample data only. Nothing here is real or live.</div>}
       <LoginScene initial={as === 'staff' ? 'staff' : 'family'} expired={!!expired} saved={!!saved} next={familyNext(next)} />
     </main>
   )

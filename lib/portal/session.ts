@@ -9,10 +9,10 @@ import { testMode } from './testmode'
 import type { Enrollment, PortalData, StaffAccount } from './types'
 
 // Sign-in for two completely separate areas:
-//   family — /portal/  parents, guardians and students on an accepted enrollment.
+//   family-/portal/  parents, guardians and students on an accepted enrollment.
 //            No password: a 6-digit code is emailed (15 minutes, 5 tries, newest
 //            code only). Emails we send families can also carry a one-time link.
-//   staff  — /staff/   email and password, then a code from an authenticator app.
+//   staff-/staff/   email and password, then a code from an authenticator app.
 //            Only emails in PORTAL_ADMINS or added on Staff logins can create a
 //            password, through a one-time emailed link.
 //

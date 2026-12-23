@@ -62,5 +62,5 @@ export async function POST(req: NextRequest) {
     if (kind === 'form') syncContracts(en, d.trips.find((x) => x.id === en.tripId) ?? d.trips[0])
   })
   await audit(email, 'uploaded document', `${e.student.firstName} ${e.student.lastName}`, `${kind}: ${checked.fileName}`)
-  return back('Uploaded — thank you!', true)
+  return back('Uploaded-thank you!', true)
 }
