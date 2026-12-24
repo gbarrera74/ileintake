@@ -4,7 +4,7 @@ import { createCipheriv, createDecipheriv, randomBytes, createHash } from 'crypt
 // Encryption at rest for everything the family dashboard stores: the data file
 // (payments, medical details) and every uploaded document (passports, photos).
 // AES-256-GCM with a random IV per write. The key lives in PORTAL_ENCRYPTION_KEY,
-// which is kept apart from PORTAL_DATA_DIR — so a copy of the data folder or a
+// which is kept apart from PORTAL_DATA_DIR-so a copy of the data folder or a
 // backup is unreadable without it.
 //
 // Generate a key once with:  openssl rand -base64 32

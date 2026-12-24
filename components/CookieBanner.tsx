@@ -37,7 +37,7 @@ export default function CookieBanner() {
     <div className="ile-cookie" role="dialog" aria-live="polite" aria-label="Cookie consent">
       <div className="ile-cookie-body">
         <p>
-          We use cookies to see how the site is used — analytics load only if you accept.{' '}
+          We use cookies to see how the site is used-analytics load only if you accept.{' '}
           <Link href="/privacy-policy/">Privacy policy</Link>
         </p>
         <div className="ile-cookie-actions">

@@ -40,7 +40,7 @@ const NAV: NavItem[] = [
       { label: 'Meet the Team', href: '/meet-the-team/' },
       { label: 'Testimonials', href: '/testimonials/' },
       { label: 'Alumni', href: '/alumni/' },
-      { label: 'Gallery', href: '/gallery/' },
+      { label: 'Memory Wall', href: '/gallery/' },
     ],
   },
   { label: 'Blog', href: '/blog/' },
@@ -92,7 +92,7 @@ export default function Header() {
     <header className={`ileh-wrap${scrolled ? ' is-scrolled' : ''}${mobileOpen ? ' is-menu-open' : ''}`}>
       <div className="ileh-bar">
         <div className="ileh-inner">
-          <Link href="/" className="ileh-logo" aria-label="Irish Life Experience — home">
+          <Link href="/" className="ileh-logo" aria-label="Irish Life Experience-home">
             <Image src="/images/ile-logo.png" alt="Irish Life Experience" width={316} height={132} priority />
           </Link>
 

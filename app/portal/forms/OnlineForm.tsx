@@ -37,6 +37,10 @@ export default function OnlineForm({ enrollmentId, form, sections, initial, subm
                   ))}
                 </span>
               </div>
+            ) : f.type === 'textarea' ? (
+              <label key={f.name} className={f.wide ? 'ilpo-span2' : undefined}>{f.label}{!f.optional && ' *'}
+                <textarea name={f.name} className="ilm-input" required={!f.optional} maxLength={500} rows={3} defaultValue={initial[f.name] ?? ''} />
+              </label>
             ) : (
               <label key={f.name} className={f.wide ? 'ilpo-span2' : undefined}>{f.label}{!f.optional && ' *'}
                 <input name={f.name} type={f.type} className="ilm-input" required={!f.optional} maxLength={200} defaultValue={initial[f.name] ?? ''} />

@@ -41,7 +41,7 @@ export default async function EditEmail({ params, searchParams }: { params: Prom
       <div className="ilpo-grid">
         <form action={saveCampaign} className="ilpo-card ilpo-form">
           {!isNew && <input type="hidden" name="id" value={c.id} />}
-          <h2>Email</h2>
+          <h2>E-mail</h2>
           <label>Name (for staff)<input name="name" className="ilm-input" required defaultValue={c.name} placeholder="e.g. Passport check" /></label>
           <label className="ilpo-consent"><input type="checkbox" name="enabled" defaultChecked={c.enabled} /> <span><strong>Switched on</strong>: send automatically when it&apos;s due</span></label>
 
@@ -72,7 +72,7 @@ export default async function EditEmail({ params, searchParams }: { params: Prom
           <h2>Message</h2>
           <label>Subject<input name="subject" className="ilm-input" required defaultValue={c.subject} /></label>
           <label>Body<textarea name="body" className="ilm-input" rows={12} defaultValue={c.body} /></label>
-          <details className="ilpo-small"><summary>Personalise with these</summary><ul className="ilpo-bullets">{MERGE_FIELDS.map(([k, v]) => <li key={k}><code>{k}</code>: {v}</li>)}</ul></details>
+          <details className="ilpo-small"><summary>Personalize with these</summary><ul className="ilpo-bullets">{MERGE_FIELDS.map(([k, v]) => <li key={k}><code>{k}</code>: {v}</li>)}</ul></details>
           <p className="ilpo-small" style={{ margin: 0 }}>Every email ends with the family&apos;s own &ldquo;Open dashboard&rdquo; sign-in button.</p>
           <button type="submit" className="ile-btn ile-btn--primary">{isNew ? 'Create email' : 'Save changes'}</button>
         </form>
@@ -99,7 +99,7 @@ export default async function EditEmail({ params, searchParams }: { params: Prom
           )}
           {sentList.length > 0 && (
             <div className="ilpo-card">
-              <h2>Sent to</h2>
+              <h2>Sent To</h2>
               <ul className="ilpo-files">{sentList.map((x) => <li key={x.e!.id}><Link href={`/staff/students/${x.e!.id}/`}>{x.e!.student.firstName} {x.e!.student.lastName}</Link><span>{x.at.slice(0, 10)}</span></li>)}</ul>
             </div>
           )}

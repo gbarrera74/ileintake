@@ -4,7 +4,7 @@ import { useActionState, useRef, useState } from 'react'
 import { reportCheckMailed, type CheckNoticeState } from '@/lib/portal/actions'
 
 // "Make a payment" on the family dashboard. Step 1: how much. Step 2: how to pay
-// (credit/debit card with a 3% fee; Klarna, Affirm or U.S. bank account with no fee;
+// (credit/debit card with a 3% fee; Klarna, Affirm or US bank account with no fee;
 // or a check by mail). Online methods open Stripe's embedded checkout form
 // (configured in Checkout Studio) right here, offering only the method chosen.
 // Stripe.js must load from js.stripe.com (PCI), never bundled.
@@ -23,10 +23,10 @@ const appearance = {
   variables: {
     borderRadius: '4px',
     colorBackground: '#ffffff',
-    colorDanger: '#df1b41',
-    colorPrimary: '#0570de',
-    colorSuccess: '#00c853',
-    colorText: '#30313d',
+    colorDanger: '#b33a1a',
+    colorPrimary: '#07583d',
+    colorSuccess: '#3f8c16',
+    colorText: '#07583d',
     fontFamily: 'default',
     fontSizeBase: '16px',
     spacingUnit: '4px',
@@ -52,11 +52,11 @@ const MIN_OTHER = 5000 // $50; keep in step with app/portal/pay/session/route.ts
 type Method = 'card' | 'klarna' | 'affirm' | 'us_bank_account' | 'check'
 
 const METHODS: { value: Method; title: string; note: string; fee: boolean; online: boolean }[] = [
-  { value: 'card', title: 'Credit or debit card', note: 'Visa, Mastercard, Amex, Discover, Apple Pay or Google Pay. Adds a 3% card processing fee.', fee: true, online: true },
+  { value: 'card', title: 'Credit or Debit Card', note: 'Visa, Mastercard, Amex, Discover, Apple Pay, or Google Pay. Adds a 3% card processing fee.', fee: true, online: true },
   { value: 'klarna', title: 'Klarna', note: 'Pay now or over time with Klarna. No fee from ILE.', fee: false, online: true },
   { value: 'affirm', title: 'Affirm', note: 'Monthly payments with Affirm. No fee from ILE.', fee: false, online: true },
-  { value: 'us_bank_account', title: 'U.S. bank account (ACH)', note: 'Pay straight from your checking or savings account. No fee. Takes a few business days to clear.', fee: false, online: true },
-  { value: 'check', title: 'Check by mail', note: 'No fee. Made payable to the Irish Life Experience.', fee: false, online: false },
+  { value: 'us_bank_account', title: 'US Bank Account (ACH)', note: 'Pay straight from your checking or savings account. No fee. Takes a few business days to clear.', fee: false, online: true },
+  { value: 'check', title: 'Check by Mail', note: 'No fee. Made payable to the Irish Life Experience.', fee: false, online: false },
 ]
 
 export default function PayOnline({ enrollmentId, publishableKey, online, options, mailingAddress, finalDue }: {
@@ -79,7 +79,7 @@ export default function PayOnline({ enrollmentId, publishableKey, online, option
   const [error, setError] = useState('')
   const started = useRef(false)
   const dialog = useRef<HTMLDialogElement>(null)
-  const chosen = amount === 'other' ? { value: 'other' as const, label: 'Another amount', amount: otherOk ? otherCents : 0 } : options.find((o) => o.value === amount) ?? options[0]
+  const chosen = amount === 'other' ? { value: 'other' as const, label: 'Another Amount', amount: otherOk ? otherCents : 0 } : options.find((o) => o.value === amount) ?? options[0]
   const ready = amount !== 'other' || otherOk
   const m = METHODS.find((x) => x.value === method)!
   const total = chosen.amount + (m.fee ? cardFee(chosen.amount) : 0)
@@ -133,7 +133,7 @@ export default function PayOnline({ enrollmentId, publishableKey, online, option
       )}
       {/* Always in the page (hidden until ready) so Stripe can mount into it. */}
       <div id="checkout-form" hidden={stage !== 'form'} />
-      {stage === 'form' && <p className="ilpo-small">Secure payment by Stripe. Payment details go straight to Stripe and are never stored by ILE. <button type="button" className="ilpo-linkbtn" onClick={() => window.location.reload()}>Choose a different way to pay</button></p>}
+      {stage === 'form' && <p className="ilpo-small">Secure payment by Stripe. Payment details go straight to Stripe and are never stored by ILE. <button type="button" className="ilpo-linkbtn" onClick={() => window.location.reload()}>Choose a Different Way to Pay</button></p>}
 
       {stage !== 'form' && <>
         <fieldset className="ilpo-paystep">
@@ -188,7 +188,7 @@ export default function PayOnline({ enrollmentId, publishableKey, online, option
             <strong>Mail a check{ready ? ` for ${usd(chosen.amount)}` : ''}</strong>, payable to the <strong>Irish Life Experience</strong>, to:
             {mailingAddress ? <address>{mailingAddress}</address> : <p>Call 855-IRISH-LIFE or email info@irishlifeexperience.com for our mailing address.</p>}
             <p className="ilpo-small">Please write the student&apos;s name on the memo line. It shows here once the office records it.</p>
-            <button type="button" className="ile-btn ile-btn--primary ile-btn--sm" onClick={() => dialog.current?.showModal()}>I&apos;ve mailed my check</button>
+            <button type="button" className="ile-btn ile-btn--primary ile-btn--sm" onClick={() => dialog.current?.showModal()}>I&apos;ve Mailed My Check</button>
           </div>
         )}
         {error && <p className="ilm-form-error" role="alert">{error}</p>}
@@ -222,12 +222,12 @@ function CheckMailedForm({ enrollmentId, amount, onClose }: { enrollmentId: stri
       <div className="ilpo-form-grid">
         <label>Amount of the check ($)<input name="amount" className="ilm-input" inputMode="decimal" required defaultValue={(amount / 100).toFixed(2)} /></label>
         <label>Date you mailed it<input name="mailedOn" type="date" className="ilm-input" required defaultValue={iso} max={iso} /></label>
-        <label>Check number (optional)<input name="checkNumber" className="ilm-input" maxLength={30} /></label>
-        <label>Note (optional)<input name="note" className="ilm-input" maxLength={300} placeholder="e.g. Covers the second payment" /></label>
+        <label>Check number (Optional)<input name="checkNumber" className="ilm-input" maxLength={30} /></label>
+        <label>Note (Optional)<input name="note" className="ilm-input" maxLength={300} placeholder="e.g. Covers the second payment" /></label>
       </div>
       {state.status === 'error' && <p className="ilm-form-error" role="alert">{state.message}</p>}
       <div className="ilad-head-actions">
-        <button type="submit" className="ile-btn ile-btn--primary" disabled={pending} aria-busy={pending}>{pending ? 'Sending…' : 'Send to the ILE office'}</button>
+        <button type="submit" className="ile-btn ile-btn--primary" disabled={pending} aria-busy={pending}>{pending ? 'Sending…' : 'Send to the ILE Office'}</button>
         <button type="button" className="ile-btn ile-btn--ghost" onClick={onClose}>Cancel</button>
       </div>
     </form>

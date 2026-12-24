@@ -39,7 +39,7 @@ a { text-decoration: none; color: inherit; }
   --ile-cream-deep:  #E7DBC4;  /* alt section background */
   --ile-white:       #FFFFFF;
   --ile-ink:         #07583D;  /* body text — Forest Green */
-  --ile-ink-muted:   #57624F;  /* secondary text */
+  --ile-ink-muted:   rgba(7,88,61,0.68);   /* secondary text - muted Forest Green */
   --ile-line:        #E6DECE;  /* hairlines on cream */
 
   /* Type */
@@ -53,7 +53,7 @@ a { text-decoration: none; color: inherit; }
   --ile-radius: 20px;
   --ile-radius-sm: 12px;
   --ile-shadow:    0 18px 48px -20px rgba(22, 64, 31, 0.30);
-  --ile-shadow-lg: 0 40px 90px -32px rgba(12, 40, 18, 0.45);
+  --ile-shadow-lg: 0 40px 90px -32px rgba(7,88,61, 0.45);
   --ile-header-h: 84px;
 }
 
@@ -117,32 +117,24 @@ p { margin: 0; }
 .ile-eyebrow {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  font-family: var(--font-head);
-  font-size: 13px;
+  font-family: var(--font-script);
+  font-size: clamp(25px, 3.2vw, 36px);
   font-weight: 700;
-  letter-spacing: 2.5px;
-  text-transform: uppercase;
-  color: var(--ile-green-700);
+  line-height: 1.05;
+  color: var(--ile-green);
 }
 .ile-section--forest .ile-eyebrow { color: var(--ile-gold-soft); }
-.ile-eyebrow::before {
-  content: '';
-  width: 22px;
-  height: 2px;
-  border-radius: 2px;
-  background: var(--ile-gold);
-}
 
 .ile-script {
   font-family: var(--font-script);
   font-weight: 700;
+  font-size: clamp(25px, 3.2vw, 36px);
   color: var(--ile-green-700);
-  line-height: 1;
+  line-height: 1.05;
 }
 
 .ile-h2 {
-  font-size: clamp(30px, 4vw, 46px);
+  font-size: clamp(28px, 3.5vw, 40px);
   margin: 10px 0 0;
 }
 .ile-lead {
@@ -422,26 +414,32 @@ p { margin: 0; }
    FOOTER  (ilef-)
 ───────────────────────────────────────────── */
 .ilef {
-  background: var(--ile-forest);
+  background: var(--ile-green-900);
   color: rgba(255,255,255,0.74);
   font-family: var(--font-body);
 }
 .ilef-cta-band {
   background:
-    radial-gradient(900px 400px at 15% 0%, rgba(243,200,32,0.16), transparent 60%),
-    var(--ile-green-900);
+    linear-gradient(rgba(8,38,58,0.26), rgba(8,38,58,0.32)),
+    url('/images/footer-cta-cliffs.webp') center 88% / cover no-repeat;
   text-align: center;
-  padding: 72px 28px;
+  padding: 104px 28px;
 }
 .ilef-cta-band .ile-script { color: var(--ile-gold-soft); font-size: 30px; }
 .ilef-cta-band h2 { color: #fff; font-size: clamp(28px, 4vw, 42px); margin: 6px 0 10px; }
 .ilef-cta-band p { color: rgba(255,255,255,0.8); max-width: 52ch; margin: 0 auto 26px; }
+.ilef-cta-dates { text-shadow: 0 2px 10px rgba(0,0,0,0.55), 0 1px 2px rgba(0,0,0,0.5); }
 .ilef-cta-dates {
-  display: inline-flex; align-items: center; gap: 10px;
-  font-family: var(--font-head); font-weight: 700; color: var(--ile-gold);
-  border: 1.5px dashed rgba(243,200,32,0.5); border-radius: 999px;
-  padding: 8px 20px; margin-bottom: 26px; font-size: 14.5px;
+  display: inline-flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: center;
+  font-family: var(--font-head); color: var(--ile-gold-soft);
+  padding: 0; margin-bottom: 26px;
+  font-size: clamp(15px, 1.9vw, 18px);
 }
+.ilef-dates-label {
+  font-weight: 700; text-transform: uppercase; letter-spacing: 1.2px;
+  font-size: 0.74em; color: var(--ile-gold-soft);
+}
+.ilef-dates-value { font-weight: 800; letter-spacing: 0.2px; }
 .ilef-cta-actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
 
 .ilef-main {
@@ -984,7 +982,7 @@ select.ilm-input { appearance: none; -webkit-appearance: none; cursor: pointer;
 .ilp-infocard ul { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 13px; }
 .ilp-infocard li { position: relative; padding-left: 30px; font-size: 15px; line-height: 1.6; color: var(--ile-ink); }
 .ilp-check li::before { content: ''; position: absolute; left: 0; top: 2px; width: 19px; height: 19px; border-radius: 50%; background: var(--ile-green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='11' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='2 6 5 9 10 3'/%3E%3C/svg%3E") center/11px no-repeat; }
-.ilp-cross li::before { content: ''; position: absolute; left: 0; top: 2px; width: 19px; height: 19px; border-radius: 50%; background: #C9722E url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' fill='none' stroke='white' stroke-width='3' stroke-linecap='round'%3E%3Cline x1='2' y1='2' x2='8' y2='8'/%3E%3Cline x1='8' y1='2' x2='2' y2='8'/%3E%3C/svg%3E") center/10px no-repeat; }
+.ilp-cross li::before { content: ''; position: absolute; left: 0; top: 2px; width: 19px; height: 19px; border-radius: 50%; background: #124B79 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' fill='none' stroke='white' stroke-width='3' stroke-linecap='round'%3E%3Cline x1='2' y1='2' x2='8' y2='8'/%3E%3Cline x1='8' y1='2' x2='2' y2='8'/%3E%3C/svg%3E") center/10px no-repeat; }
 
 /* ── Pricing card ── */
 .ilp-pricing { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; max-width: 820px; margin: 0 auto; }
@@ -2096,13 +2094,19 @@ body:has(.ilpo) .ileh-wrap:not(.is-scrolled) .ileh-bar { background: var(--ile-g
 
 .ilpo-hero {
   border-radius: var(--ile-radius); padding: 18px 26px; color: #fff; display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap;
-  background: radial-gradient(600px 300px at 100% 0%, rgba(248,219,107,0.25), transparent 60%), linear-gradient(150deg, var(--ile-green-700), var(--ile-green-900));
+  background:
+    radial-gradient(520px 280px at 100% 0%, rgba(17,169,165,0.42), transparent 62%),
+    radial-gradient(540px 320px at 0% 100%, rgba(176,43,139,0.28), transparent 60%),
+    linear-gradient(135deg, var(--ile-green-600), var(--ile-green-900) 48%, var(--ile-forest));
   box-shadow: var(--ile-shadow);
 }
 .ilpo-hero-kicker { font-family: var(--font-head); font-weight: 700; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--ile-gold-soft); }
+/* The dashboard hero kicker (the trip name) in the script font. Scoped to the hero
+   so the staff nav's kicker keeps its plain uppercase style. */
+.ilpo-hero .ilpo-hero-kicker { font-family: var(--font-script); font-weight: 400; font-size: 19px; letter-spacing: 0.4px; text-transform: none; }
 .ilpo-hero h1 { color: #fff; font-size: clamp(22px, 2.4vw, 30px); margin: 2px 0; }
 .ilpo-hero p { color: rgba(255,255,255,0.85); font-size: 14px; margin: 0; }
-.ilpo-count { text-align: center; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); border-radius: var(--ile-radius); padding: 8px 18px; min-width: 130px; }
+.ilpo-count { text-align: center; background: rgba(185,163,208,0.26); border: 1px solid rgba(185,163,208,0.55); border-radius: var(--ile-radius); padding: 8px 18px; min-width: 130px; }
 .ilpo-count strong { display: block; font-family: var(--font-head); font-size: 32px; line-height: 1; color: var(--ile-gold); }
 .ilpo-count span { display: block; margin-top: 3px; font-family: var(--font-head); font-weight: 700; font-size: 12px; letter-spacing: 0.5px; color: rgba(255,255,255,0.85); }
 
@@ -2123,7 +2127,7 @@ body:has(.ilpo) .ileh-wrap:not(.is-scrolled) .ileh-bar { background: var(--ile-g
 .ilpo-chip { font-style: normal; font-family: var(--font-head); font-weight: 700; font-size: 11.5px; padding: 3px 10px; border-radius: 999px; white-space: nowrap; margin-left: 6px; }
 .ilpo-chip--paid { background: #EEF7E6; color: var(--ile-green-700); }
 .ilpo-chip--due { background: #F1F1EC; color: var(--ile-ink-muted); }
-.ilpo-chip--partial { background: #FDF6D8; color: #7A5B00; }
+.ilpo-chip--partial { background: #E7EEF5; color: var(--ile-coral); }   /* Pending/waiting: Deep Blue (on-palette) */
 .ilpo-chip--overdue { background: #FDECEC; color: #9B1C1C; }
 /* "I've mailed my check" pop-up */
 .ilpo-dialog { border: 0; border-radius: var(--ile-radius); padding: 0; width: min(560px, calc(100vw - 32px)); box-shadow: 0 30px 80px -20px rgba(12,40,18,0.45); }
@@ -2168,6 +2172,11 @@ body:has(.ilpo) .ileh-wrap:not(.is-scrolled) .ileh-bar { background: var(--ile-g
 
 .ilpo-count-small { font-size: 13px; font-weight: 700; color: var(--ile-green-700); background: #EEF7E6; border-radius: 999px; padding: 3px 10px; }
 .ilpo-check { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 9px; }
+/* Full-width "Before You Go" checklist: flow the items into two columns so the card
+   is wide and short instead of one tall column. Items never split across a column. */
+.ilpo-check--cols { display: block; column-count: 2; column-gap: 44px; }
+.ilpo-check--cols li { break-inside: avoid; margin-bottom: 9px; }
+@media (max-width: 640px) { .ilpo-check--cols { column-count: 1; } }
 .ilpo-check li { display: flex; align-items: flex-start; gap: 10px; font-size: 14.5px; color: var(--ile-ink); position: relative; }
 .ilpo-check li em { font-style: normal; font-size: 12.5px; color: var(--ile-ink-muted); }
 .ilpo-tick { flex-shrink: 0; width: 22px; height: 22px; border-radius: 50%; border: 2px solid #CFD8C8; display: inline-flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; color: #fff; }
@@ -2177,6 +2186,7 @@ body:has(.ilpo) .ileh-wrap:not(.is-scrolled) .ileh-bar { background: var(--ile-g
 .ilpo-dl { display: grid; gap: 4px 0; margin: 0; }
 .ilpo-dl dt { font-family: var(--font-head); font-weight: 700; font-size: 13px; color: var(--ile-green-700); margin-top: 8px; }
 .ilpo-dl dd { margin: 0; font-size: 14.5px; line-height: 1.6; color: var(--ile-ink); }
+.ilpo-dl--form dd { font-size: 15px; }   /* Form detail lists (Group Flights, signed summary) match the 15px form body */
 .ilpo-note { font-size: 14.5px; line-height: 1.6; background: var(--ile-cream); border-radius: var(--ile-radius-sm); padding: 10px 14px; margin-top: 6px; }
 
 .ilpo-dates { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
@@ -2279,8 +2289,8 @@ body:has(.ilpo) .ileh-wrap:not(.is-scrolled) .ileh-bar { background: var(--ile-g
 .ilpo-forms > li { border: 1px solid var(--ile-line); border-radius: var(--ile-radius-sm); padding: 16px 18px; background: var(--ile-cream); }
 .ilpo-forms > li.is-done { background: #F6FBF1; border-color: #CFE6BC; }
 .ilpo-forms-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
-.ilpo-forms-head strong { font-size: 15.5px; color: var(--ile-green-900); }
-.ilpo-forms-head p { font-size: 13.5px; color: var(--ile-ink-muted); margin: 4px 0 0; }
+.ilpo-forms-head strong { font-size: 15px; color: var(--ile-green-900); }
+.ilpo-forms-head p { font-size: 13px; color: var(--ile-ink-muted); margin: 4px 0 0; }
 .ilpo-steps { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin-top: 12px; }
 .ilpo-upload { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-top: 10px; }
 .ilpo-steps .ilpo-upload { margin-top: 0; }
@@ -2309,7 +2319,7 @@ body:has(.ilpo) .ileh-wrap:not(.is-scrolled) .ileh-bar { background: var(--ile-g
 .ilpo-fieldset { border: 1px solid var(--ile-line); margin: 0; display: flex; flex-direction: column; gap: 14px; }
 .ilpo-fieldset legend { font-family: var(--font-head); font-weight: 700; font-size: 19px; color: var(--ile-green-900); padding: 0 6px; }
 .ilpo-form-grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.ilpo-form .ilpo-consent { flex-direction: row; align-items: flex-start; gap: 10px; font-family: var(--font-body); font-weight: 400; font-size: 14.5px; line-height: 1.55; }
+.ilpo-form .ilpo-consent { flex-direction: row; align-items: flex-start; gap: 10px; font-family: var(--font-body); font-weight: 400; font-size: 15px; line-height: 1.55; }
 .ilpo-consent input { margin-top: 4px; }
 .ilpo-pre { white-space: pre-line; }
 @media (max-width: 900px) { .ilpo-form-grid--3 { grid-template-columns: 1fr; } }
@@ -2426,12 +2436,12 @@ body:has(.ilpo) .ileh-wrap:not(.is-scrolled) .ileh-bar { background: var(--ile-g
 .ilpo--scene .ilpo-testbar { margin-top: var(--ile-header-h); margin-bottom: calc(-1 * var(--ile-header-h)); position: relative; top: 0; }
 .ilsc { position: relative; isolation: isolate; overflow: hidden; display: flex; align-items: center; min-height: 100vh; min-height: 100svh; padding: calc(var(--ile-header-h) + 32px) 0 72px; color: #fff; }
 .ilsc-photos { position: absolute; inset: 0; z-index: -2; background: var(--ile-green-900); }
-.ilsc-photos img { opacity: 0; transition: opacity 1.8s ease; transform: scale(1.03); animation: ilsc-drift 28s ease-in-out infinite alternate; }
+.ilsc-photos img { opacity: 0; object-fit: cover; transform-origin: center top; transition: opacity 1.8s ease; transform: scale(1.03); animation: ilsc-drift 28s ease-in-out infinite alternate; }
 .ilsc-photos img.is-on { opacity: 1; }
 @keyframes ilsc-drift { to { transform: scale(1.1); } }
 .ilsc::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(ellipse 70% 85% at 50% 45%, rgba(14, 44, 21, 0.62), rgba(14, 44, 21, 0.2) 75%), linear-gradient(to top, rgba(14, 44, 21, 0.5), transparent 28%); }
 .ilsc-in { width: 100%; max-width: 980px; margin: 0 auto; padding: 0 20px; display: flex; flex-direction: column; align-items: center; text-align: center; }
-.ilsc-eyebrow { font-family: var(--font-head); font-weight: 700; font-size: 14px; letter-spacing: 3px; text-transform: uppercase; color: var(--ile-gold-soft); text-shadow: 0 1px 8px rgba(0, 0, 0, 0.5); }
+.ilsc-eyebrow { font-family: var(--font-script); font-weight: 700; font-size: clamp(25px, 3.2vw, 36px); line-height: 1.05; color: var(--ile-gold-soft); text-shadow: 0 1px 8px rgba(0, 0, 0, 0.5); }
 .ilsc-in h1 { margin: 10px 0 22px; color: #fff; font-size: clamp(32px, 4.6vw, 58px); line-height: 1.08; letter-spacing: -0.015em; text-shadow: 0 2px 24px rgba(0, 0, 0, 0.45); }
 .ilsc-in h1 em { font-style: normal; color: var(--ile-gold); }
 
@@ -2457,7 +2467,7 @@ body:has(.ilpo) .ileh-wrap:not(.is-scrolled) .ileh-bar { background: var(--ile-g
 @media (max-width: 760px) {
   .ilsc { padding: calc(var(--ile-header-h) + 20px) 0 32px; align-items: flex-start; }
   .ilsc-in { padding: 0 16px; }
-  .ilsc-eyebrow { font-size: 12.5px; }
+  .ilsc-eyebrow { font-size: 25px; }
   .ilsc-in h1 { margin: 6px 0 16px; font-size: 32px; }
   .ilsc-in h1 em { display: block; }
   .ilsc-card { padding: 24px 22px 44px; border-radius: 22px; }
@@ -2488,7 +2498,7 @@ body:has(.ilpo) .ileh-wrap:not(.is-scrolled) .ileh-bar { background: var(--ile-g
 .ilpo-recovery code { font-size: 15px; font-weight: 700; letter-spacing: 1px; }
 
 /* Portal: online forms, release text and the medical form */
-.ilpo-yn { display: flex; align-items: center; justify-content: space-between; gap: 8px 16px; font-size: 14.5px; line-height: 1.5; color: var(--ile-ink); }
+.ilpo-yn { display: flex; align-items: center; justify-content: space-between; gap: 8px 16px; font-size: 15px; line-height: 1.5; color: var(--ile-ink); }
 .ilpo-yn-opts { display: flex; gap: 14px; flex-shrink: 0; }
 .ilpo-form .ilpo-yn-opts label { flex-direction: row; align-items: center; gap: 6px; font-size: 14px; cursor: pointer; }
 .ilpo-yn-opts input { width: 17px; height: 17px; accent-color: var(--ile-green-700); }
@@ -2497,7 +2507,7 @@ body:has(.ilpo) .ileh-wrap:not(.is-scrolled) .ileh-bar { background: var(--ile-g
 @media (max-width: 720px) { .ilpo-history-grid { grid-template-columns: 1fr; } .ilpo-span2.ilpo-yn { flex-direction: column; align-items: flex-start; } }
 .ilpo-release h3 { font-size: 16px; color: var(--ile-green-900); margin: 22px 0 6px; }
 .ilpo-release h3:first-child { margin-top: 0; }
-.ilpo-release p { font-size: 14.5px; line-height: 1.7; color: var(--ile-ink); margin: 0 0 10px; }
+.ilpo-release p { font-size: 15px; line-height: 1.7; color: var(--ile-ink); margin: 0 0 10px; }
 .ilpo-release p:last-child { margin-bottom: 0; }
 .ilpo-release .ilpo-release-li { position: relative; padding-left: 18px; margin-bottom: 6px; }
 .ilpo-release .ilpo-release-li::before { content: '•'; position: absolute; left: 4px; color: var(--ile-green-700); }
@@ -2564,3 +2574,72 @@ body:has(.ilpo) .ileh-wrap:not(.is-scrolled) .ileh-bar { background: var(--ile-g
   .ilpo-card { border: 0; box-shadow: none; padding: 0; }
 }
 .ilpo-grid > .ilpo-span-all { grid-column: 1 / -1; }
+
+/* Brand palette carried through the family dashboard: each card's top accent AND
+   its heading rotate through the ILE palette (Forest/Lively Green, Sea Green,
+   Deep Blue, Purple Haze, Soft Heather Lavender) for a more colorful dashboard. */
+.ilpo-card { border-top-width: 3px; border-top-color: var(--ile-green); }
+.ilpo-card:nth-of-type(5n+2) { border-top-color: var(--ile-sea); }                 /* Sea Green */
+.ilpo-card:nth-of-type(5n+2) h2 { color: var(--ile-sea); }
+.ilpo-card:nth-of-type(5n+3) { border-top-color: var(--ile-coral); }               /* Deep Blue */
+.ilpo-card:nth-of-type(5n+3) h2 { color: var(--ile-coral); }
+.ilpo-card:nth-of-type(5n+4) { border-top-color: var(--ile-teal); }                /* Purple Haze */
+.ilpo-card:nth-of-type(5n+4) h2 { color: var(--ile-teal); }
+.ilpo-card:nth-of-type(5n+5) { border-top-color: var(--ile-lavender); }            /* Soft Heather Lavender (heading stays Forest Green for contrast) */
+
+/* Form sections (border AND title) rotate through the palette, but offset by one so
+   they CONTINUE the sequence after each form's leading info card (always Lively Green)
+   with no two greens in a row: Sea Green, Deep Blue, Purple Haze, Lavender, then back
+   to Lively Green. These override the generic .ilpo-card rotation above for fieldsets
+   only. Lavender and green steps keep a Forest Green title for contrast. */
+.ilpo-fieldset:nth-of-type(5n+1) { border-top-color: var(--ile-sea); }              /* Sea Green */
+.ilpo-fieldset:nth-of-type(5n+1) > legend { color: var(--ile-sea); }
+.ilpo-fieldset:nth-of-type(5n+2) { border-top-color: var(--ile-coral); }            /* Deep Blue */
+.ilpo-fieldset:nth-of-type(5n+2) > legend { color: var(--ile-coral); }
+.ilpo-fieldset:nth-of-type(5n+3) { border-top-color: var(--ile-teal); }             /* Purple Haze */
+.ilpo-fieldset:nth-of-type(5n+3) > legend { color: var(--ile-teal); }
+.ilpo-fieldset:nth-of-type(5n+4) { border-top-color: var(--ile-lavender); }         /* Soft Heather Lavender */
+.ilpo-fieldset:nth-of-type(5n+5) { border-top-color: var(--ile-green); }            /* Lively Green */
+
+/* Two-column dashboard: nth-of-type restarts inside each column, so the top card of
+   both columns would otherwise be Lively Green. Offset the right column by two steps
+   (start at Deep Blue) so a left card and the right card beside it are never the same
+   color, at any row and whether or not the money cards are shown. */
+.ilpo-cols > .ilpo-col:last-child > .ilpo-card:nth-of-type(5n+1) { border-top-color: var(--ile-coral); }     /* Deep Blue */
+.ilpo-cols > .ilpo-col:last-child > .ilpo-card:nth-of-type(5n+1) h2 { color: var(--ile-coral); }
+.ilpo-cols > .ilpo-col:last-child > .ilpo-card:nth-of-type(5n+2) { border-top-color: var(--ile-teal); }      /* Purple Haze */
+.ilpo-cols > .ilpo-col:last-child > .ilpo-card:nth-of-type(5n+2) h2 { color: var(--ile-teal); }
+.ilpo-cols > .ilpo-col:last-child > .ilpo-card:nth-of-type(5n+3) { border-top-color: var(--ile-lavender); }  /* Lavender (heading stays Forest Green) */
+.ilpo-cols > .ilpo-col:last-child > .ilpo-card:nth-of-type(5n+3) h2 { color: var(--ile-green-900); }
+.ilpo-cols > .ilpo-col:last-child > .ilpo-card:nth-of-type(5n+4) { border-top-color: var(--ile-green); }     /* Lively Green (heading stays Forest Green) */
+.ilpo-cols > .ilpo-col:last-child > .ilpo-card:nth-of-type(5n+4) h2 { color: var(--ile-green-900); }
+.ilpo-cols > .ilpo-col:last-child > .ilpo-card:nth-of-type(5n+5) { border-top-color: var(--ile-sea); }       /* Sea Green */
+.ilpo-cols > .ilpo-col:last-child > .ilpo-card:nth-of-type(5n+5) h2 { color: var(--ile-sea); }
+
+/* Full-width "Before You Go" leads the content, so give it Sea Green rather than the
+   default Lively Green, which would otherwise stack on the green Forms and Documents card below it. */
+.ilpo-byg { border-top-color: var(--ile-sea); }
+.ilpo-byg h2 { color: var(--ile-sea); }
+
+/* Staff stat numbers rotate the same accents; the Past-due card keeps its red. */
+.ilad-stats > div:nth-child(2) strong { color: var(--ile-sea); }
+.ilad-stats > div:nth-child(4) strong { color: var(--ile-coral); }
+.ilad-stats > div:nth-child(5) strong { color: var(--ile-teal); }
+.ilad-stats > div:nth-child(6) strong { color: var(--ile-green-900); }
+
+/* The family dashboard "Who to Contact" section, made warm and playful. */
+.ilpo-contact {
+  text-align: center;
+  background:
+    linear-gradient(rgba(255,255,255,0.82), rgba(255,255,255,0.86)),
+    url('/images/contact-passport-stamps.webp') center / cover no-repeat;
+  border-top-color: var(--ile-lavender);
+}
+.ilpo-contact .ile-script { display: block; font-size: clamp(26px, 3vw, 34px); color: var(--ile-teal); line-height: 1; margin-bottom: 2px; }
+.ilpo-contact h2 { justify-content: center; color: var(--ile-green-900); }
+.ilpo-contact-intro { max-width: 54ch; margin: 6px auto 20px; color: var(--ile-ink-muted); font-size: 15px; line-height: 1.65; }
+.ilpo-contact .ilpo-contacts { align-items: center; text-align: center; }
+.ilpo-contact .ilpo-contacts li { align-items: center; }
+
+/* Form page titles in the script (penmanship) font. */
+.ilpo-h1--script { font-family: var(--font-script); font-weight: 400; letter-spacing: 0.3px; color: var(--ile-green); }

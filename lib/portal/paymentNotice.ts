@@ -4,7 +4,7 @@ import { sendEmail } from './email'
 import { balance, money } from './store'
 import type { Enrollment } from './types'
 
-// "A payment was made" email to the ILE team, sent whenever money is recorded on a student:
+// "A payment was made" email to the ILE Team, sent whenever money is recorded on a student:
 // an online payment (card, bank account, Klarna, Affirm), a mailed check marked received,
 // or a payment staff enter by hand. Set PAYMENT_NOTICE_TO on the server (comma-separated)
 // to change who gets it without a code change.

@@ -56,10 +56,10 @@ export function buildReminder(r: { e: Enrollment; label: string; due: string; re
   const hello = `Dear ${to.name.trim().split(/\s+/)[0] || 'ILE family'},`
   const intro = `A friendly reminder that ${name}'s ${r.label.toLowerCase()} of ${money(r.remaining)} for ${trip.name} is due ${when}${r.days > 1 ? '' : ` (${longDate(r.due)})`}.`
   const address = trip.mailingAddress?.trim()
-  const card = stripeEnabled() ? `Pay from your dashboard with Klarna, Affirm or your U.S. bank account (no fee), or by credit or debit card (${money(r.remaining)} plus a 3% card processing fee of ${money(cardFee(r.remaining))}).` : ''
+  const card = stripeEnabled() ? `Pay from your dashboard with Klarna, Affirm, or your US bank account (No fee), or by credit or debit card (${money(r.remaining)} plus a 3% card processing fee of ${money(cardFee(r.remaining))}).` : ''
   const check = `Or mail a check payable to "Irish Life Experience"${address ? ` to ${address.split('\n').map((l) => l.trim()).filter(Boolean).join(', ')}` : ' (call 855-IRISH-LIFE for our mailing address)'}; checks have no fee.`
-  const done = "Already sent it? Thank you, and please ignore this email; checks can take a few days to reach us."
-  const text = [hello, '', intro, '', card, check, '', `Open ${name}'s dashboard: ${link}`, '(The link signs you in and works once within 3 days. After that, sign in at portal.irishlifeexperience.com.)', '', done, '', 'Questions? Reply to this email or call 855-IRISH-LIFE.', '', '— The ILE Team'].filter((l, i, a) => l || a[i - 1]).join('\n')
+  const done = "Already sent it? Thank you, and please ignore this e-mail; checks can take a few days to reach us."
+  const text = [hello, '', intro, '', card, check, '', `Open ${name}'s dashboard: ${link}`, '(The link signs you in and works once within 3 days. After that, sign in at portal.irishlifeexperience.com.)', '', done, '', 'Questions? Reply to this e-mail or call 855-IRISH-LIFE.', '', '-The ILE Team'].filter((l, i, a) => l || a[i - 1]).join('\n')
   const p = (t: string, st = '') => `<p style="margin:0 0 12px;font-size:15px;line-height:1.6;color:#1f2a22;${st}">${t}</p>`
   const html = `<!doctype html><html><body style="margin:0;padding:0;background:#eef2ec;">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#eef2ec;padding:24px 12px;"><tr><td align="center">
@@ -72,7 +72,7 @@ export function buildReminder(r: { e: Enrollment; label: string; due: string; re
     <div style="margin:20px 0 8px;"><a href="${esc(link)}" style="display:inline-block;background:#07583D;color:#fff;font-weight:700;font-size:16px;text-decoration:none;padding:13px 24px;border-radius:999px;">Open ${esc(name)}’s dashboard</a></div>
     ${p('The button signs you in and works once within 3 days. After that, sign in at portal.irishlifeexperience.com.', 'font-size:12.5px;color:#5b675e;')}
     ${p(esc(done), 'font-size:14px;color:#5b675e;margin-top:18px;')}
-    ${p('Questions? Reply to this email or call <strong>855-IRISH-LIFE</strong>.')}${p('— The ILE Team', 'margin-bottom:24px;')}
+    ${p('Questions? Reply to this e-mail or call <strong>855-IRISH-LIFE</strong>.')}${p('-The ILE Team', 'margin-bottom:24px;')}
   </td></tr>
 </table></td></tr></table></body></html>`
   return { subject, text, html }

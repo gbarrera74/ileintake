@@ -34,7 +34,7 @@ export default async function WelcomePreview({ params, searchParams }: { params:
           </Link>
         )}
       </div>
-      <h1 className="ilpo-h1">Welcome email preview</h1>
+      <h1 className="ilpo-h1">Welcome E-mail Preview</h1>
       <p className="ilpo-muted"><strong>To:</strong> {who.email} · <strong>Subject:</strong> {msg.subject}</p>
       {!who.isStudent && trip.forms.length > 0 && <p className="ilpo-small">Attached: {trip.forms.map((f) => f.fileName).join(', ')}</p>}
       <iframe title="Welcome email" srcDoc={msg.html} className="ilpo-email-frame" sandbox="" />

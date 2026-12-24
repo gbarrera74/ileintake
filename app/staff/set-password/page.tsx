@@ -13,8 +13,8 @@ export default async function SetPasswordPage({ searchParams }: { searchParams: 
   return (
     <section className="ilpo-login">
       <div className="ilpo-login-card">
-        <span className="ile-eyebrow">ILE staff dashboard</span>
-        <h1>Set your password</h1>
+        <span className="ile-eyebrow">ILE Staff dashboard</span>
+        <h1>Set Your Password</h1>
         {good
           ? <SetPasswordForm token={t} min={MIN_PASSWORD} />
           : <p className="ilpo-alert">This link has expired or was already used. <Link href="/login/?as=staff">Go to staff sign-in</Link> and choose &ldquo;First time, or forgot your password?&rdquo; for a new one.</p>}

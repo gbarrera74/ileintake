@@ -17,8 +17,8 @@ export function studentRow(e: Enrollment, trip: Trip, today = isoToday()) {
   const docs = [
     ...REQUIRED_ONLINE.map((f) => ({ label: f.title, done: onlineDone(e, f.id) })),
     ...trip.forms.filter((f) => f.required).map((f) => ({ label: f.title, done: formDone(e, f) })),
-    { label: 'Passport photo page', done: has('passport') },
-    { label: 'Current headshot', done: has('photo') },
+    { label: 'Passport Photo Page', done: has('passport') },
+    { label: 'Current Headshot', done: has('photo') },
     { label: 'Insurance', done: has('insurance') },
     { label: 'UK ETA', done: has('eta') },
   ]
@@ -42,7 +42,7 @@ export function studentRow(e: Enrollment, trip: Trip, today = isoToday()) {
     isOverdue: overdue.length > 0,
     docs,
     docsDone: docs.filter((d) => d.done).length,
-    docsMissing: docs.filter((d) => !d.done).map((d) => d.label),
+    docsMissing: docs.filter((d) => !d.done).map((d) => d.label).sort((a, b) => a.localeCompare(b)),
     medicalDone: medicalComplete(e),
     medicalAlerts: [flag(m?.allergies) && 'Allergies', flag(m?.medications) && 'Medication', flag(conditionsText(m)) && 'Condition'].filter(Boolean) as string[],
     passportShort,
@@ -55,12 +55,12 @@ export function studentRow(e: Enrollment, trip: Trip, today = isoToday()) {
 export const FILTERS = [
   { key: 'all', label: 'Accepted' },
   { key: 'applicants', label: 'Applicants' },
-  { key: 'overdue', label: 'Past due' },
-  { key: 'owing', label: 'Balance owing' },
-  { key: 'paid', label: 'Paid in full' },
-  { key: 'docs', label: 'Missing documents' },
-  { key: 'medical', label: 'Missing medical info' },
-  { key: 'alerts', label: 'Medical alerts' },
+  { key: 'overdue', label: 'Past Due' },
+  { key: 'owing', label: 'Balance Owing' },
+  { key: 'paid', label: 'Paid in Full' },
+  { key: 'docs', label: 'Missing Documents' },
+  { key: 'medical', label: 'Missing Medical Info' },
+  { key: 'alerts', label: 'Medical Alerts' },
   { key: 'withdrawn', label: 'Withdrawn' },
 ] as const
 

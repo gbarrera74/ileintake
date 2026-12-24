@@ -45,7 +45,7 @@ export default async function Reminders({ searchParams }: { searchParams: Promis
       <StaffNav active="payments" email={email} />
       <header className="ilad-head">
         <div>
-          <h1 className="ilpo-h1">Payment reminders</h1>
+          <h1 className="ilpo-h1">Payment Reminders</h1>
           <p className="ilpo-muted">
             {set.enabled
               ? <>Parents get an email {set.daysBefore.map((d) => d === 0 ? 'on the due date' : d === 1 ? 'the day before' : `${d} days before`).join(' and ')} each payment is due, unless it&apos;s already paid. Students never get them.</>
@@ -62,7 +62,7 @@ export default async function Reminders({ searchParams }: { searchParams: Promis
 
       <div className="ilpo-grid ilpo-grid--2">
         <article className="ilpo-card">
-          <h2>Coming up (next 30 days)</h2>
+          <h2>Coming Up (Next 30 Days)</h2>
           {upcoming.length ? (
             <table className="ilpo-table ilpo-table--tight">
               <thead><tr><th>Goes out</th><th>Student</th><th>Payment</th><th>Due</th></tr></thead>
@@ -82,7 +82,7 @@ export default async function Reminders({ searchParams }: { searchParams: Promis
         </article>
 
         <article className="ilpo-card">
-          <h2>Recently sent</h2>
+          <h2>Recently Sent</h2>
           {sent.length ? (
             <table className="ilpo-table ilpo-table--tight">
               <tbody>
@@ -101,7 +101,7 @@ export default async function Reminders({ searchParams }: { searchParams: Promis
 
       {preview && (
         <div className="ilpo-card">
-          <h2>What parents receive</h2>
+          <h2>What Parents Receive</h2>
           <p className="ilpo-small" style={{ marginTop: 0 }}><strong>Subject:</strong> {preview.subject}</p>
           <iframe title="Reminder email" srcDoc={preview.html} className="ilpo-email-frame" style={{ height: 720 }} sandbox="" />
         </div>

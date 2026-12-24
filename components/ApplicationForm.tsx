@@ -323,7 +323,7 @@ export default function ApplicationForm() {
         {savedAt ? <>✓ Progress saved on this device. You can close this page and finish later.</> : <>Your progress saves automatically on this device, so you can finish later.</>}
         {' '}On a shared computer? <button type="button" onClick={startOver}>Clear my answers</button>
       </p>
-      <p className="ilm-form-note">Your application goes straight to the ILE team. We respect your privacy — your information is never shared or sold.</p>
+      <p className="ilm-form-note">Your application goes straight to the ILE Team. We respect your privacy — your information is never shared or sold.</p>
     </form>
   )
 }

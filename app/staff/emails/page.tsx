@@ -34,7 +34,7 @@ export default async function Emails({ searchParams }: { searchParams: Promise<{
   const table = (rows: Campaign[]) => (
     <div className="ilad-table-wrap">
       <table className="ilpo-table ilad-table">
-        <thead><tr><th>Email</th><th>When</th><th>Who</th><th>Sent</th><th><span className="ilpo-sr">On/off</span></th></tr></thead>
+        <thead><tr><th>E-mail</th><th>When</th><th>Who</th><th>Sent</th><th><span className="ilpo-sr">On/off</span></th></tr></thead>
         <tbody>
           {rows.map((c) => (
             <tr key={c.id}>
@@ -59,7 +59,7 @@ export default async function Emails({ searchParams }: { searchParams: Promise<{
       <StaffNav active="emails" email={email} />
       <header className="ilad-head">
         <div>
-          <h1 className="ilpo-h1">Scheduled emails</h1>
+          <h1 className="ilpo-h1">Scheduled E-mails</h1>
           <p className="ilpo-muted">Emails that go to accepted families automatically on the right day: deadlines, check-ins and countdowns. Each family gets each email once, with their own sign-in button. Payment reminders are set up separately under <Link href="/staff/reminders/">Payments → Payment reminders</Link>.</p>
         </div>
         <div className="ilad-head-actions">
@@ -73,13 +73,13 @@ export default async function Emails({ searchParams }: { searchParams: Promise<{
 
       {!list.length && (
         <div className="ilpo-card">
-          <h2>Get started</h2>
+          <h2>Get Started</h2>
           <p className="ilpo-muted">Add a ready-made set for ILE&apos;s usual deadlines (forms check-in, passport check, medical info, documents deadline, handbook, one week to go, welcome home). They&apos;re added switched off so you can review the wording first.</p>
           <form action={addStarterCampaigns}><button type="submit" className="ile-btn ile-btn--primary">Add the starter emails</button></form>
         </div>
       )}
       {upcoming.length > 0 && <div className="ilpo-card"><h2>On <span className="ilpo-count-small">{upcoming.length}</span></h2>{table(upcoming)}</div>}
-      {off.length > 0 && <div className="ilpo-card"><h2>Off / drafts <span className="ilpo-count-small">{off.length}</span></h2>{table(off)}</div>}
+      {off.length > 0 && <div className="ilpo-card"><h2>Off/Drafts <span className="ilpo-count-small">{off.length}</span></h2>{table(off)}</div>}
     </section>
   )
 }

@@ -8,7 +8,7 @@ import { formDone, etaDue, ETA_URL } from '@/lib/portal/store'
 import { ONLINE_FORMS, medicalComplete } from '@/lib/portal/online'
 import type { Upload, UploadKind } from '@/lib/portal/types'
 
-export const metadata: Metadata = { title: 'Forms & Documents' }
+export const metadata: Metadata = { title: 'Forms and Documents' }
 
 const when = (iso: string) => { const p = parts(iso.slice(0, 10)); return `${p.month.slice(0, 3)} ${p.day}, ${p.year}` }
 const ACCEPT = 'application/pdf,image/jpeg,image/png,image/heic,image/heif,image/webp,.heic'
@@ -27,8 +27,8 @@ export default async function Documents({ searchParams }: { searchParams: Promis
 
   const online = [
     ...ONLINE_FORMS.map((f) => ({ ...f, href: `/portal/forms/${f.id}/${q}`, done: Boolean(e.online?.[f.id]), at: e.online?.[f.id]?.submittedAt })),
-    { id: 'medical', title: 'Medical form', short: 'Health history, medications, insurance and emergency contacts. A parent signs it.', required: true, href: `/portal/medical/${q}`, done: medicalComplete(e), at: e.medical?.updatedAt },
-  ].sort((a, b) => Number(b.required) - Number(a.required))
+    { id: 'medical', title: 'Medical Form', short: 'Emergency contacts, health history, insurance, and medications. A parent signs it.', required: true, href: `/portal/medical/${q}`, done: medicalComplete(e), at: e.medical?.updatedAt },
+  ].sort((a, b) => a.title.localeCompare(b.title))
   const onlineTodo = online.filter((f) => f.required)
 
   return (
@@ -36,13 +36,13 @@ export default async function Documents({ searchParams }: { searchParams: Promis
       {preview && <PreviewBar id={e.id} />}
       {!preview && <div className="ilpo-top"><span><Link href={`/portal/?s=${e.id}`}>← Back to {name}&apos;s dashboard</Link></span></div>}
       <fieldset disabled={preview} className="ilpo-lock">
-      <h1 className="ilpo-h1">Forms &amp; documents</h1>
-      <p className="ilpo-muted">Everything ILE needs from you before {name} travels. Files are private: only {name}&apos;s family and the ILE office can see them. PDFs or photos, up to 10 MB each — a clear phone photo is fine.</p>
+      <h1 className="ilpo-h1 ilpo-h1--script">Forms and Documents</h1>
+      <p className="ilpo-muted">Everything ILE needs from you before {name} travels. It&apos;s private: Only {name}&apos;s family and the ILE Team can see it. PDFs or photos, up to 10 MB each-a clear phone photo is fine.</p>
       {ok && <div className="ilpo-success" role="status">{ok}</div>}
       {err && <div className="ilpo-alert" role="alert">{err}</div>}
 
       <article className="ilpo-card">
-        <h2>Complete online <span className="ilpo-count-small">{onlineTodo.filter((f) => f.done).length}/{onlineTodo.length} required</span></h2>
+        <h2>Complete Online <span className="ilpo-count-small">{onlineTodo.filter((f) => f.done).length}/{onlineTodo.length} required</span></h2>
         <ul className="ilpo-forms">
           {online.map((f) => (
             <li key={f.href} className={f.done ? 'is-done' : ''}>
@@ -54,7 +54,7 @@ export default async function Documents({ searchParams }: { searchParams: Promis
                 {f.done ? <em className="ilpo-chip ilpo-chip--paid">{f.id === 'release' ? 'Signed' : 'Received'} {when(f.at!)}</em> : f.required ? <em className="ilpo-chip ilpo-chip--partial">Needed</em> : null}
               </div>
               <div className="ilpo-steps">
-                <Link href={f.href} className={`ile-btn ile-btn--sm ${f.done ? 'ile-btn--ghost' : 'ile-btn--primary'}`}>{f.done ? (f.id === 'release' ? 'View signed copy' : 'View or update') : f.id === 'release' ? 'Read and sign' : 'Fill in'}</Link>
+                <Link href={f.href} className={`ile-btn ile-btn--sm ${f.done ? 'ile-btn--ghost' : 'ile-btn--primary'}`}>{f.done ? (f.id === 'release' ? 'View Signed Copy' : 'View or Update') : f.id === 'release' ? 'Read and Sign' : 'Fill In'}</Link>
               </div>
             </li>
           ))}
@@ -62,19 +62,18 @@ export default async function Documents({ searchParams }: { searchParams: Promis
       </article>
 
       <article className="ilpo-card" id="mail">
-        <h2>Mail to the ILE office</h2>
-        <p className="ilpo-small" style={{ marginTop: 0 }}>Only two things need to be mailed. We need the originals in our hands.</p>
+        <h2>Mail to the ILE Office</h2>
+        <p className="ilpo-small" style={{ marginTop: 0 }}>The $100 medical deposit check is mailed to us. We need the original in our hands.</p>
         <ul className="ilpo-forms">
           {[
-            { key: 'agreement', title: 'Participant & Parent Release, signed and notarized', body: <>Sign it online, then <Link href={`/portal/forms/release/${q}`}>print it</Link>, sign it in front of a notary public, and mail the original.</> },
-            { key: 'medicalDeposit', title: '$100 medical deposit check', body: <>A check for $100 made payable to &ldquo;Irish Life Experience&rdquo;.</> },
+            { key: 'medicalDeposit', title: '$100 Medical Deposit Check', body: <>A check for $100 made payable to &ldquo;Irish Life Experience.&rdquo;</> },
           ].map((m) => {
             const c = e.checklist.find((x) => x.key === m.key)
             return (
               <li key={m.key} className={c?.done ? 'is-done' : ''}>
                 <div className="ilpo-forms-head">
                   <div><strong>{m.title}</strong> <em className="ilpo-chip ilpo-chip--due">Required</em><p>{m.body}</p></div>
-                  {c?.done ? <em className="ilpo-chip ilpo-chip--paid">Received{c.doneAt ? ` ${when(c.doneAt)}` : ''}</em> : <em className="ilpo-chip ilpo-chip--partial">Waiting for it</em>}
+                  {c?.done ? <em className="ilpo-chip ilpo-chip--paid">Received{c.doneAt ? ` ${when(c.doneAt)}` : ''}</em> : <em className="ilpo-chip ilpo-chip--partial">Waiting for It</em>}
                 </div>
               </li>
             )
@@ -82,13 +81,13 @@ export default async function Documents({ searchParams }: { searchParams: Promis
         </ul>
         <div className="ilpo-mailto">
           <strong>Mail to:</strong>
-          {trip.mailingAddress ? <address>{trip.mailingAddress}</address> : <p>Call 855-IRISH-LIFE or email info@irishlifeexperience.com for our mailing address.</p>}
+          {trip.mailingAddress ? <address>{trip.mailingAddress}</address> : <p>Call 855-IRISH-LIFE or e-mail info@irishlifeexperience.com for our mailing address.</p>}
           <p className="ilpo-small">Paying the trip by check? Mail those to the same address, or pay online from your dashboard.</p>
         </div>
       </article>
 
       {trip.forms.length > 0 && <article className="ilpo-card">
-        <h2>Print and return {requiredForms.length > 0 && <span className="ilpo-count-small">{doneForms}/{requiredForms.length} required</span>}</h2>
+        <h2>Print and Return {requiredForms.length > 0 && <span className="ilpo-count-small">{doneForms}/{requiredForms.length} required</span>}</h2>
           <ol className="ilpo-forms">
             {trip.forms.map((f) => {
               if (f.returnBy === 'mail') {
@@ -97,19 +96,19 @@ export default async function Documents({ searchParams }: { searchParams: Promis
                   <li key={f.id} className={got ? 'is-done' : ''}>
                     <div className="ilpo-forms-head">
                       <div>
-                        <strong>{f.title}</strong> <em className="ilpo-chip ilpo-chip--due">{f.required ? 'Required' : 'Optional'}</em> <em className="ilpo-chip ilpo-chip--due">Original by mail</em>
+                        <strong>{f.title}</strong> <em className="ilpo-chip ilpo-chip--due">{f.required ? 'Required' : 'Optional'}</em> <em className="ilpo-chip ilpo-chip--due">Original by Mail</em>
                         {f.description && <p>{f.description}</p>}
                       </div>
-                      {got ? <em className="ilpo-chip ilpo-chip--paid">Original received {when(got)}</em> : <em className="ilpo-chip ilpo-chip--partial">Waiting for the original</em>}
+                      {got ? <em className="ilpo-chip ilpo-chip--paid">Original Received {when(got)}</em> : <em className="ilpo-chip ilpo-chip--partial">Waiting for the Original</em>}
                     </div>
                     <div className="ilpo-steps">
-                      <a href={`/portal/form/${f.id}/`} className="ile-btn ile-btn--ghost ile-btn--sm">1. Download blank form</a>
+                      <a href={`/portal/form/${f.id}/`} className="ile-btn ile-btn--ghost ile-btn--sm">1. Download Blank Form</a>
                       <span className="ilpo-step-note">2. {f.notarize ? 'Sign it in front of a notary public' : 'Sign it'}</span>
                       <span className="ilpo-step-note">3. Mail the original to the ILE office</span>
                     </div>
                     <div className="ilpo-mailto">
                       <strong>Mail the original to:</strong>
-                      {trip.mailingAddress ? <address>{trip.mailingAddress}</address> : <p>Call 855-IRISH-LIFE or email info@irishlifeexperience.com for our mailing address.</p>}
+                      {trip.mailingAddress ? <address>{trip.mailingAddress}</address> : <p>Call 855-IRISH-LIFE or e-mail info@irishlifeexperience.com for our mailing address.</p>}
                       <p className="ilpo-small">We need the original paper copy, not a scan or photo. It will show as received here once it arrives.</p>
                     </div>
                   </li>
@@ -126,8 +125,8 @@ export default async function Documents({ searchParams }: { searchParams: Promis
                     {done ? <em className="ilpo-chip ilpo-chip--paid">Received {when(done.uploadedAt)}</em> : <em className="ilpo-chip ilpo-chip--partial">Needed</em>}
                   </div>
                   <div className="ilpo-steps">
-                    <a href={`/portal/form/${f.id}/`} className="ile-btn ile-btn--ghost ile-btn--sm">1. Download blank form</a>
-                    <UploadForm enrollmentId={e.id} kind="form" formId={f.id} label={done ? '2. Upload a new version' : '2. Upload completed form'} />
+                    <a href={`/portal/form/${f.id}/`} className="ile-btn ile-btn--ghost ile-btn--sm">1. Download Blank Form</a>
+                    <UploadForm enrollmentId={e.id} kind="form" formId={f.id} label={done ? '2. Upload a New Version' : '2. Upload Completed Form'} />
                   </div>
                   <FileList files={all('form', f.id)} enrollmentId={e.id} />
                 </li>
@@ -140,42 +139,42 @@ export default async function Documents({ searchParams }: { searchParams: Promis
         <article className="ilpo-card">
           <h2>Passport {latest('passport') ? <em className="ilpo-chip ilpo-chip--paid">Received</em> : <em className="ilpo-chip ilpo-chip--partial">Needed</em>}</h2>
           <p className="ilpo-small" style={{ marginTop: 0 }}>Upload a clear photo of the photo page. The passport must be valid for at least six months after the return date. Enter the passport details on the <Link href={`/portal/forms/passport/${q}`}>passport form</Link>.</p>
-          <UploadForm enrollmentId={e.id} kind="passport" label="Upload passport photo page" />
+          <UploadForm enrollmentId={e.id} kind="passport" label="Upload Passport Photo Page" />
           <FileList files={all('passport')} enrollmentId={e.id} />
         </article>
 
         <article className="ilpo-card">
-          <h2>Current headshot of {name} {photo ? <em className="ilpo-chip ilpo-chip--paid">Received</em> : <em className="ilpo-chip ilpo-chip--partial">Needed</em>}</h2>
+          <h2>Current Headshot of {name} {photo ? <em className="ilpo-chip ilpo-chip--paid">Received</em> : <em className="ilpo-chip ilpo-chip--partial">Needed</em>}</h2>
           <div className="ilpo-photo-row">
             <div className="ilpo-avatar ilpo-avatar--lg">
               {/* eslint-disable-next-line @next/next/no-img-element -- private file; must not pass through the public image cache */}
             {photo ? <img src={`/portal/file/${photo.id}/`} alt={`${name}`} /> : <span aria-hidden="true">{name.slice(0, 1)}</span>}
             </div>
-            <p className="ilpo-small" style={{ marginTop: 0 }}>A current, clear head-and-shoulders photo. Staff use it to recognise {name} at the airport and on day trips.</p>
+            <p className="ilpo-small" style={{ marginTop: 0 }}>A current, clear head-and-shoulders photo. Staff use it to recognize {name} at the airport and on day trips.</p>
           </div>
-          <UploadForm enrollmentId={e.id} kind="photo" label={photo ? 'Replace headshot' : 'Upload headshot'} imagesOnly />
+          <UploadForm enrollmentId={e.id} kind="photo" label={photo ? 'Replace Headshot' : 'Upload Headshot'} imagesOnly />
         </article>
 
         <article className="ilpo-card">
-          <h2>Health insurance card {latest('insurance') ? <em className="ilpo-chip ilpo-chip--paid">Received</em> : <em className="ilpo-chip ilpo-chip--partial">Needed</em>}</h2>
-          <p className="ilpo-small" style={{ marginTop: 0 }}>Proof of international health coverage — the front and back of the card, or the policy letter.</p>
-          <UploadForm enrollmentId={e.id} kind="insurance" label="Upload insurance proof" />
+          <h2>Health Insurance Card {latest('insurance') ? <em className="ilpo-chip ilpo-chip--paid">Received</em> : <em className="ilpo-chip ilpo-chip--partial">Needed</em>}</h2>
+          <p className="ilpo-small" style={{ marginTop: 0 }}>Proof of international health coverage-the front and back of the card, or the policy letter.</p>
+          <UploadForm enrollmentId={e.id} kind="insurance" label="Upload Insurance Proof" />
           <FileList files={all('insurance')} enrollmentId={e.id} />
         </article>
 
         <article className="ilpo-card ilpo-span-all" id="eta">
-          <h2>UK Electronic Travel Authorisation (ETA) {latest('eta') ? <em className="ilpo-chip ilpo-chip--paid">Received</em> : <em className="ilpo-chip ilpo-chip--partial">Needed by {when(etaDue(trip))}</em>}</h2>
-          <p className="ilpo-small" style={{ marginTop: 0 }}>The UK ETA is a digital travel permission required for visitors who do not need a visa to enter the United Kingdom, including U.S. citizens. It is not a visa, but travelers must be approved before traveling to the UK. Each traveler, including children, needs their own ETA, and it is electronically linked to their passport.</p>
-          <p className="ilpo-small">As of December 2026, the application fee is £20 per person. The ETA is generally valid for two years, or until the passport expires, whichever comes first, and allows multiple visits of up to six months each. Apply online or through the official UK ETA app; approval usually arrives by email within a day but can take up to three working days.</p>
-          <p className="ilpo-small"><strong>{name} must have an approved ETA by {when(etaDue(trip))}, two weeks before departure.</strong> Apply at <a href={ETA_URL} target="_blank" rel="noopener noreferrer">gov.uk/eta</a> (the official site; avoid look-alike sites that charge extra), then upload the approval email or a screenshot here.</p>
-          <UploadForm enrollmentId={e.id} kind="eta" label="Upload ETA approval" />
+          <h2>UK Electronic Travel Authorization (ETA) {latest('eta') ? <em className="ilpo-chip ilpo-chip--paid">Received</em> : <em className="ilpo-chip ilpo-chip--partial">Needed by {when(etaDue(trip))}</em>}</h2>
+          <p className="ilpo-small" style={{ marginTop: 0 }}>The UK ETA is a digital travel permission required for visitors who do not need a visa to enter the United Kingdom, including US citizens. It is not a visa, but travelers must be approved before traveling to the UK. Each traveler, including children, needs their own ETA, and it is electronically linked to their passport.</p>
+          <p className="ilpo-small">As of December 2026, the application fee is £20 per person. The ETA is generally valid for two years, or until the passport expires, whichever comes first, and allows multiple visits of up to six months each. Apply online or through the official UK ETA app; approval usually arrives by e-mail within a day but can take up to three working days.</p>
+          <p className="ilpo-small"><strong>{name} must have an approved ETA by {when(etaDue(trip))}, two weeks before departure.</strong> Apply at <a href={ETA_URL} target="_blank" rel="noopener noreferrer">gov.uk/eta</a> (the official site; avoid look-alike sites that charge extra), then upload the approval e-mail or a screenshot here.</p>
+          <UploadForm enrollmentId={e.id} kind="eta" label="Upload ETA Approval" />
           <FileList files={all('eta')} enrollmentId={e.id} />
         </article>
 
         <article className="ilpo-card">
-          <h2>Anything else</h2>
+          <h2>Anything Else</h2>
           <p className="ilpo-small" style={{ marginTop: 0 }}>Doctor&apos;s notes, prescriptions, or anything the office asked for.</p>
-          <UploadForm enrollmentId={e.id} kind="other" label="Upload a file" />
+          <UploadForm enrollmentId={e.id} kind="other" label="Upload a File" />
           <FileList files={all('other')} enrollmentId={e.id} />
         </article>
       </div>

@@ -10,7 +10,7 @@ import { audit } from './audit'
 // PORTAL_DATA_DIR (outside the public web folder) and are only ever served by
 // /portal/file/<id>/, which checks the visitor is allowed to see them.
 
-export const MAX_BYTES = 10 * 1024 * 1024 // 10 MB — a phone photo or scanned PDF
+export const MAX_BYTES = 10 * 1024 * 1024 // 10 MB-a phone photo or scanned PDF
 
 /** One student's uploads together: enough for forms, passport, photo and insurance, not a way to fill the disk. */
 export const MAX_UPLOADS_PER_STUDENT = 40

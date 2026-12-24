@@ -22,17 +22,17 @@ export default async function EditTrip({ searchParams }: { searchParams: Promise
   return (
     <section className="ilpo-wrap">
       <StaffNav active="trip" email={email} />
-      <h1 className="ilpo-h1">Trip details</h1>
+      <h1 className="ilpo-h1">Trip Details</h1>
       <p className="ilpo-muted">Everything here appears on every family&apos;s dashboard for this trip.</p>
-      {saved && <div className="ilpo-success">Saved — every family dashboard is updated.</div>}
+      {saved && <div className="ilpo-success">Saved-every family dashboard is updated.</div>}
 
       <section className="ilpo-card" id="online-forms">
-        <h2>Online forms</h2>
-        <p className="ilpo-small" style={{ marginTop: 0 }}>Families fill these in and sign them in the portal after they log in, under <strong>Forms &amp; documents</strong>. Nothing to upload: they&apos;re built in. Each family&apos;s answers are on their student page under <strong>Online forms</strong> and <strong>Medical</strong>. The old links in the acceptance email open these too.</p>
+        <h2>Online Forms</h2>
+        <p className="ilpo-small" style={{ marginTop: 0 }}>Families fill these in and sign them in the portal after they log in, under <strong>Forms and Documents</strong>. Nothing to upload: they&apos;re built in. Each family&apos;s answers are on their student page under <strong>Online Forms</strong> and <strong>Medical</strong>. The old links in the acceptance e-mail open these too.</p>
         <table className="ilpo-table ilpo-table--tight">
           <tbody>
             {[...ONLINE_FORMS.map((f) => ({ id: f.id, title: f.title, short: f.short, required: f.required, href: `/portal/forms/${f.id}/?preview=1` })),
-              { id: 'medical', title: 'Medical form', short: 'Health history, medications, insurance and emergency contacts. A parent signs it.', required: true, href: '/portal/medical/?preview=1' }].map((f) => (
+              { id: 'medical', title: 'Medical form', short: 'Emergency contacts, health history, insurance, and medications. A parent signs it.', required: true, href: '/portal/medical/?preview=1' }].map((f) => (
               <tr key={f.id}>
                 <td><strong>{f.title}</strong><br /><span className="ilpo-small">{f.short}</span></td>
                 <td>{f.required ? 'Required' : 'Optional'}</td>
@@ -44,9 +44,9 @@ export default async function EditTrip({ searchParams }: { searchParams: Promise
       </section>
 
       <section className="ilpo-card ilpo-form" id="forms">
-        <h2>Blank ILE forms</h2>
-        <p className="ilpo-small" style={{ marginTop: 0 }}>Families download these from their dashboard (and get them attached to their welcome email). Most are filled in and uploaded back; forms we need the <em>original</em> of, like the notarized parent release, are mailed to the office instead and you tick them off when they arrive. When a form comes back, the checklist item you link it to (e.g. &ldquo;Physician&apos;s forms received&rdquo;) ticks itself.</p>
-        {formOk && <div className="ilpo-success">Form added — families can download it now.</div>}
+        <h2>Blank ILE Forms</h2>
+        <p className="ilpo-small" style={{ marginTop: 0 }}>Families download these from their dashboard (and get them attached to their welcome e-mail). Most are filled in and uploaded back; forms we need the <em>original</em> of, like the notarized permission to travel, are mailed to the office instead and you tick them off when they arrive. When a form comes back, the checklist item you link it to (e.g. &ldquo;Physician&apos;s forms received&rdquo;) ticks itself.</p>
+        {formOk && <div className="ilpo-success">Form added-families can download it now.</div>}
         {formErr && <div className="ilpo-alert">{formErr}</div>}
         {t.forms.length > 0 && (
           <table className="ilpo-table ilpo-table--tight">
@@ -64,14 +64,14 @@ export default async function EditTrip({ searchParams }: { searchParams: Promise
         )}
         <form action="/staff/form-upload/" method="post" encType="multipart/form-data" className="ilpo-form">
           <div className="ilpo-form-grid">
-            <label>Form title<input name="title" className="ilm-input" required placeholder="e.g. Medical Consent & Release" /></label>
-            <label>Blank form (PDF)<input name="file" type="file" required accept="application/pdf,image/jpeg,image/png" /></label>
-            <label className="ilpo-span2">Short instructions (optional)<input name="description" className="ilm-input" placeholder="e.g. To be completed and signed by your child's doctor" /></label>
-            <label className="ilpo-span2">How families return it
+            <label>Form Title<input name="title" className="ilm-input" required placeholder="e.g. Medical Consent and Release" /></label>
+            <label>Blank Form (PDF)<input name="file" type="file" required accept="application/pdf,image/jpeg,image/png" /></label>
+            <label className="ilpo-span2">Short Instructions (Optional)<input name="description" className="ilm-input" placeholder="e.g. To be completed and signed by your child's doctor" /></label>
+            <label className="ilpo-span2">How Families Return It
               <select name="returnBy" className="ilm-input" defaultValue="upload">
                 <option value="upload">Fill in and upload to the dashboard</option>
                 <option value="mail-notarized">Sign in front of a notary and mail us the original</option>
-                <option value="mail">Sign and mail us the original (no notary)</option>
+                <option value="mail">Sign and mail us the original (No notary)</option>
               </select>
             </label>
             <label className="ilpo-span2">When it&apos;s back, tick this checklist item
@@ -88,35 +88,35 @@ export default async function EditTrip({ searchParams }: { searchParams: Promise
 
       <form action={saveTrip} className="ilpo-card ilpo-form">
         <div className="ilpo-form-grid">
-          <label className="ilpo-span2">Trip name<input name="name" className="ilm-input" defaultValue={t.name} /></label>
+          <label className="ilpo-span2">Trip Name<input name="name" className="ilm-input" defaultValue={t.name} /></label>
           <label>Departs<input name="departs" type="date" className="ilm-input" defaultValue={t.departs} /></label>
           <label>Returns<input name="returns" type="date" className="ilm-input" defaultValue={t.returns} /></label>
           <fieldset className="ilpo-span2 ilpo-reminders" id="reminders">
-            <legend>Payment reminder emails</legend>
-            <label className="ilpo-consent"><input type="checkbox" name="remindersEnabled" defaultChecked={reminderSettings(t).enabled} /> <span>Email parents before each payment is due (skipped if it&apos;s already paid)</span></label>
-            <label>Days before the due date (comma-separated)<input name="reminderDays" className="ilm-input" defaultValue={reminderSettings(t).daysBefore.join(', ')} placeholder="10, 7, 3" /></label>
-            <p className="ilpo-small" style={{ margin: 0 }}>&ldquo;10, 7, 3&rdquo; = one 10 days before, one a week before and one 3 days before. <Link href="/staff/reminders/">See upcoming and sent reminders</Link>.</p>
+            <legend>Payment Reminder E-mails</legend>
+            <label className="ilpo-consent"><input type="checkbox" name="remindersEnabled" defaultChecked={reminderSettings(t).enabled} /> <span>E-mail parents before each payment is due (skipped if it&apos;s already paid)</span></label>
+            <label>Days Before the Due Date (Comma-separated)<input name="reminderDays" className="ilm-input" defaultValue={reminderSettings(t).daysBefore.join(', ')} placeholder="10, 7, 3" /></label>
+            <p className="ilpo-small" style={{ margin: 0 }}>&ldquo;10, 7, 3&rdquo; = one 10 days before, one a week before, and one 3 days before. <Link href="/staff/reminders/">See upcoming and sent reminders</Link>.</p>
           </fieldset>
-          <label className="ilpo-span2">Office mailing address (for checks and original forms; shown on dashboards and in the welcome email)<textarea name="mailingAddress" className="ilm-input" rows={3} defaultValue={t.mailingAddress ?? ''} placeholder={'Irish Life Experience\nStreet address\nCity, State ZIP'} /></label>
-          <label className="ilpo-span2">Announcement banner (shown at the top of every dashboard; leave blank for none)<textarea name="announcements" className="ilm-input" rows={2} defaultValue={t.announcements} /></label>
-          <label className="ilpo-span2">Outbound flight<textarea name="outboundFlight" className="ilm-input" rows={2} defaultValue={t.outboundFlight} /></label>
-          <label className="ilpo-span2">Return flight<textarea name="returnFlight" className="ilm-input" rows={2} defaultValue={t.returnFlight} /></label>
+          <label className="ilpo-span2">Office Mailing Address (For checks and original forms; shown on dashboards and in the welcome e-mail)<textarea name="mailingAddress" className="ilm-input" rows={3} defaultValue={t.mailingAddress ?? ''} placeholder={'Irish Life Experience\nStreet address\nCity, State ZIP'} /></label>
+          <label className="ilpo-span2">Announcement Banner (Shown at the top of every dashboard; leave blank for none)<textarea name="announcements" className="ilm-input" rows={2} defaultValue={t.announcements} /></label>
+          <label className="ilpo-span2">Outbound Flight<textarea name="outboundFlight" className="ilm-input" rows={2} defaultValue={t.outboundFlight} /></label>
+          <label className="ilpo-span2">Return Flight<textarea name="returnFlight" className="ilm-input" rows={2} defaultValue={t.returnFlight} /></label>
         </div>
 
         <h2>Itinerary</h2>
-        <p className="ilpo-small">One line per entry: <code>date | home base | title | details</code> — e.g. <code>2027-06-30 | Waterford | Waterford Crystal | Morning class, then a factory tour.</code></p>
+        <p className="ilpo-small">One line per entry: <code>date | home base | title | details</code>-e.g. <code>2027-06-30 | Waterford | Waterford Crystal | Morning class, then a factory tour.</code></p>
         <textarea name="itinerary" className="ilm-input ilpo-mono" rows={16} defaultValue={itinerary} />
 
-        <h2>Packing list</h2>
+        <h2>Packing List</h2>
         <p className="ilpo-small">One item per line.</p>
         <textarea name="packing" className="ilm-input ilpo-mono" rows={8} defaultValue={t.packing.join('\n')} />
 
-        <h2>Important dates</h2>
+        <h2>Important Dates</h2>
         <p className="ilpo-small">One per line: <code>date | label</code></p>
         <textarea name="importantDates" className="ilm-input ilpo-mono" rows={7} defaultValue={dates} />
 
         <h2>Contacts</h2>
-        <p className="ilpo-small">One per line: <code>name | role | phone | email</code></p>
+        <p className="ilpo-small">One per line: <code>name | role | phone | e-mail</code></p>
         <textarea name="contacts" className="ilm-input ilpo-mono" rows={4} defaultValue={contacts} />
 
         <button type="submit" className="ile-btn ile-btn--primary">Save trip</button>

@@ -24,7 +24,7 @@ export default async function Donations({ searchParams }: { searchParams: Promis
       <StaffNav active="donations" email={email} />
       <header className="ilad-head">
         <div>
-          <h1 className="ilpo-h1">Donations &amp; scholarships</h1>
+          <h1 className="ilpo-h1">Donations and Scholarships</h1>
           <p className="ilpo-muted">Gifts from societies, divisions and individuals. Apply one to a student and it shows on their account as a scholarship payment.</p>
         </div>
         <div className="ilad-head-actions">
@@ -49,10 +49,10 @@ export default async function Donations({ searchParams }: { searchParams: Promis
                 {list.map((d) => (
                   <tr key={d.id}>
                     <td>{d.date}</td>
-                    <td><strong>{d.organization || [d.firstName, d.lastName].filter(Boolean).join(' ') || '—'}</strong>{d.organization && (d.firstName || d.lastName) ? <span className="ilad-sub">{[d.firstName, d.lastName].filter(Boolean).join(' ')}</span> : null}{d.note && <span className="ilad-sub">{d.note}</span>}</td>
-                    <td><span className="ilad-sub">{[d.email, d.phone, d.address].filter(Boolean).join(' · ') || '—'}</span></td>
+                    <td><strong>{d.organization || [d.firstName, d.lastName].filter(Boolean).join(' ') || '-'}</strong>{d.organization && (d.firstName || d.lastName) ? <span className="ilad-sub">{[d.firstName, d.lastName].filter(Boolean).join(' ')}</span> : null}{d.note && <span className="ilad-sub">{d.note}</span>}</td>
+                    <td><span className="ilad-sub">{[d.email, d.phone, d.address].filter(Boolean).join(' · ') || '-'}</span></td>
                     <td><strong className="ilad-num">{money(d.amount)}</strong></td>
-                    <td>{d.enrollmentId ? <Link href={`/staff/students/${d.enrollmentId}/`}>{nameOf(d.enrollmentId) || 'Removed student'}</Link> : <span className="ilpo-muted">—</span>}</td>
+                    <td>{d.enrollmentId ? <Link href={`/staff/students/${d.enrollmentId}/`}>{nameOf(d.enrollmentId) || 'Removed student'}</Link> : <span className="ilpo-muted">-</span>}</td>
                     <td className="ilpo-table-actions">
                       <Link href={`/staff/donations/?edit=${d.id}#donation-form`}>Edit</Link>
                       <form action={deleteDonation}><input type="hidden" name="id" value={d.id} /><button type="submit" className="ilpo-linkbtn">Remove</button></form>
@@ -77,20 +77,20 @@ function DonationForm({ d, students }: { d?: Donation; students: { id: string; n
       {d && <input type="hidden" name="id" value={d.id} />}
       <div className="ilpo-form-grid">
         <label className="ilpo-span2">Organization / program (e.g. Ancient Order of Hibernians, J.F.K. Division)<input name="organization" className="ilm-input" defaultValue={d?.organization ?? ''} /></label>
-        <label>Contact first name<input name="firstName" className="ilm-input" defaultValue={d?.firstName ?? ''} /></label>
-        <label>Contact last name<input name="lastName" className="ilm-input" defaultValue={d?.lastName ?? ''} /></label>
-        <label>Email<input name="email" type="email" className="ilm-input" defaultValue={d?.email ?? ''} /></label>
+        <label>Contact First Name<input name="firstName" className="ilm-input" defaultValue={d?.firstName ?? ''} /></label>
+        <label>Contact Last Name<input name="lastName" className="ilm-input" defaultValue={d?.lastName ?? ''} /></label>
+        <label>E-mail<input name="email" type="email" className="ilm-input" defaultValue={d?.email ?? ''} /></label>
         <label>Phone<input name="phone" className="ilm-input" defaultValue={d?.phone ?? ''} /></label>
         <label className="ilpo-span2">Address<input name="address" className="ilm-input" defaultValue={d?.address ?? ''} /></label>
         <label>Amount ($)<input name="amount" className="ilm-input" inputMode="decimal" required defaultValue={d ? (d.amount / 100).toFixed(2) : ''} /></label>
-        <label>Date received<input name="date" type="date" className="ilm-input" defaultValue={d?.date ?? ''} /></label>
-        <label className="ilpo-span2">Apply to a student (optional; shows on their account as a scholarship payment)
+        <label>Date Received<input name="date" type="date" className="ilm-input" defaultValue={d?.date ?? ''} /></label>
+        <label className="ilpo-span2">Apply to a Student (Optional; shows on their account as a scholarship payment)
           <select name="enrollmentId" className="ilm-input" defaultValue={d?.enrollmentId ?? ''}>
             <option value="">Not applied to a student</option>
             {students.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}
           </select>
         </label>
-        <label className="ilpo-span2">Note (optional)<input name="note" className="ilm-input" defaultValue={d?.note ?? ''} placeholder="e.g. AOH scholarship candidate" /></label>
+        <label className="ilpo-span2">Note (Optional)<input name="note" className="ilm-input" defaultValue={d?.note ?? ''} placeholder="e.g. AOH scholarship candidate" /></label>
       </div>
       <div className="ilad-head-actions">
         <button type="submit" className="ile-btn ile-btn--primary">{d ? 'Save changes' : 'Add donation'}</button>
