@@ -47,9 +47,9 @@ export default async function ManageEnrollment({ params, searchParams }: { param
   const when = (iso: string) => new Date(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
   const WELCOME: Record<string, string> = {
     sent: `Welcome email sent to ${recipients.join(', ')}.`,
-    test: 'Test site: no email was sent. Use "Preview welcome email" to see exactly what the family would get.',
+    test: 'Test site: No email was sent. Use "Preview welcome email" to see exactly what the family would get.',
     error: 'The welcome email could not be sent. Please try again in a moment.',
-    none: 'No welcome email sent: add a parent email first (and make sure the student is accepted).',
+    none: 'No welcome email sent: Add a parent email first (and make sure the student is accepted).',
   }
 
   return (
@@ -312,7 +312,7 @@ export default async function ManageEnrollment({ params, searchParams }: { param
           {st === 'accepted' && balance(e) > 0 && (
             <div className="ilpo-card" id="reminders">
               <h2>Payment Reminders</h2>
-              {reminder && <div className={reminder === 'error' ? 'ilpo-alert' : 'ilpo-success'} role="status">{reminder === 'sent' ? 'Reminder sent.' : reminder === 'test' ? 'Test site: reminder recorded, not emailed.' : reminder === 'error' ? 'The reminder could not be sent. Please try again.' : 'Nothing to remind about.'}</div>}
+              {reminder && <div className={reminder === 'error' ? 'ilpo-alert' : 'ilpo-success'} role="status">{reminder === 'sent' ? 'Reminder sent.' : reminder === 'test' ? 'Test site: Reminder recorded, not emailed.' : reminder === 'error' ? 'The reminder could not be sent. Please try again.' : 'Nothing to remind about.'}</div>}
               <p className="ilpo-small" style={{ marginTop: 0 }}>
                 {e.remindersPaused ? 'Automatic reminders are paused for this family.' : 'Parents get automatic reminders before each payment is due.'}
                 {Object.keys(e.remindersSent ?? {}).length > 0 && <> Last sent {Object.values(e.remindersSent!).sort().at(-1)!.slice(0, 10)}.</>}

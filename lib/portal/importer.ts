@@ -119,7 +119,7 @@ export function importWorkbook(sheets: Sheet[], o: ImportOptions) {
         const item = checklist.find((x) => x.key === k)!
         item.done = true
         item.doneAt = excelDate(v) ?? item.doneAt
-        // "Yes/ADHD and sleepwalking/…" carries medical detail; keep it for staff, not in a checkbox.
+        // "Yes/ADHD and sleepwalking/…" carries medical detail; keep it for Staff, not in a checkbox.
         if (k === 'medical' && v.includes('/')) notes.push(`Medical (from spreadsheet): ${v.split('/').slice(1).join(' / ')}`)
       })
       const appDate = excelDate(col(r, 'studentapplicationreceived'))

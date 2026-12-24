@@ -157,7 +157,7 @@ export function verifyWebhook(payload: string, header: string | null): boolean {
 //
 // A payment that comes back to the family must not stay on the ledger as money received.
 // Refunds and lost disputes are recorded as negative payments (so the balance owing goes back up),
-// and every one of these also raises an alert for staff on the student's page and the dashboard.
+// and every one of these also raises an alert for Staff on the student's page and the dashboard.
 
 type StripeEvent = { id: string; type: string; data: { object: Record<string, any> } } // eslint-disable-line @typescript-eslint/no-explicit-any
 
@@ -178,7 +178,7 @@ async function notifyOffice(subject: string, lines: string[]) {
 }
 
 /**
- * Notes the event on the student: an alert for staff and, for money that went back, a negative payment.
+ * Notes the event on the student: an alert for Staff and, for money that went back, a negative payment.
  * `give` is how much of the Stripe amount to take off the ledger (the card fee never counted toward the balance).
  * Safe to call twice for the same event.
  */
@@ -202,7 +202,7 @@ async function recordReturn(enrollmentId: string, alert: PaymentAlert, ledger?: 
   })
   if (!fresh) return
   await audit('stripe', `payment ${alert.kind}`, who, alert.note)
-  await notifyOffice(`Payment ${alert.kind}: ${who}`, [alert.note, '', 'Review it in the staff dashboard under the student, then mark it handled.'])
+  await notifyOffice(`Payment ${alert.kind}: ${who}`, [alert.note, '', 'Review it in the Staff dashboard under the student, then mark it handled.'])
 }
 
 export async function handleStripeEvent(ev: StripeEvent): Promise<void> {

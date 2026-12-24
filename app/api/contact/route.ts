@@ -6,8 +6,8 @@ import { IS_PRODUCTION } from '@/lib/seo/site'
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
 
-// Contact-page messages are emailed to the team through SendGrid (the same
-// account /api/apply uses), with reply-to set to the sender so the team can
+// Contact-page messages are emailed to the Team through SendGrid (the same
+// account /api/apply uses), with reply-to set to the sender so the Team can
 // just hit Reply, and the sender is added to HubSpot as a contact. Each
 // message is also appended to a log file as a backup.
 //
@@ -146,7 +146,7 @@ export async function POST(req: NextRequest) {
   const result = { email: outcome(mail), hubspot: outcome(hs) }
   console.error('[contact]', JSON.stringify({ ts: record.ts, ...result }))
 
-  // If the message reached the team by either route, it's delivered. Otherwise
+  // If the message reached the Team by either route, it's delivered. Otherwise
   // tell the visitor so they can email us directly.
   if (result.email === 'sent' || result.hubspot === 'sent') return NextResponse.json({ ok: true })
   const notConfigured = result.email === 'not-configured' && result.hubspot === 'not-configured'

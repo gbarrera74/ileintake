@@ -307,7 +307,7 @@ export type PortalData = {
   staff?: StaffAccount[]
   donations?: Donation[]
   campaigns?: Campaign[]
-  /** A spreadsheet upload waiting for staff to confirm. */
+  /** A spreadsheet upload waiting for Staff to confirm. */
   pendingImport?: PendingImport
 }
 

@@ -33,7 +33,7 @@ const QUICK = [
   },
   {
     q: 'How do you keep students safe?',
-    a: 'Teachers, coordinators, and counselors supervise students for the whole program, with a staff member on duty at all times and a typical student-to-staff ratio of 7:1. Every night ends with a bed check at 10:45 PM.',
+    a: 'Coordinators, counselors, and teachers supervise students for the whole program, with a Staff member on duty at all times and a typical student-to-Staff ratio of 7:1. Every night ends with a bed check at 10:45 PM.',
     href: '/parents/', link: 'For parents',
   },
   {

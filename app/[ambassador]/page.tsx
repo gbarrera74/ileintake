@@ -74,7 +74,7 @@ export default async function AmbassadorPage({ params }: Props) {
           <h2 className="ile-h2 ile-center">More Alumni Ambassadors</h2>
           <AmbassadorGrid items={others} />
           <div className="ile-center" style={{ marginTop: 36 }}>
-            <Link href="/alumni/#ambassadors" className="ile-btn ile-btn--ghost">Meet all our ambassadors</Link>
+            <Link href="/alumni/#ambassadors" className="ile-btn ile-btn--ghost">Meet All Our Ambassadors</Link>
           </div>
         </div>
       </section>

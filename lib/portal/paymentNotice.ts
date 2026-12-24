@@ -36,7 +36,7 @@ export async function sendPaymentNotice(e: Enrollment, p: {
   const student = `${e.student.firstName} ${e.student.lastName}`
   const total = p.amount + (p.fee ?? 0)
   const lines = [
-    ...(p.test ? ['THIS IS A TEST. No payment was made and nothing was recorded. This is what the team gets when a real payment comes in.', ''] : []),
+    ...(p.test ? ['THIS IS A TEST. No payment was made and nothing was recorded. This is what the Team gets when a real payment comes in.', ''] : []),
     `A payment was made for ${student}.`,
     '',
     `Paid by: ${p.paidBy}`,
@@ -46,7 +46,7 @@ export async function sendPaymentNotice(e: Enrollment, p: {
     ...(p.recordedBy ? [`Recorded by: ${p.recordedBy}`] : []),
     `Balance still owed: ${money(balance(e))}`,
     '',
-    p.test ? `Staff dashboard: ${PORTAL_ORIGIN}/staff/payments/` : `See the student in the staff dashboard: ${PORTAL_ORIGIN}/staff/students/${e.id}/`,
+    p.test ? `Staff dashboard: ${PORTAL_ORIGIN}/staff/payments/` : `See the student in the Staff dashboard: ${PORTAL_ORIGIN}/staff/students/${e.id}/`,
   ]
   const subject = `${p.test ? 'TEST: ' : ''}Payment received: ${money(total)} for ${student}`
   // One email each, so nobody sees a failure for someone else's address; never let this break the payment.

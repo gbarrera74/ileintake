@@ -45,7 +45,7 @@ export default async function ImportPage({ searchParams }: { searchParams: Promi
               <h2>Students</h2>
               <div className="ilad-table-wrap">
                 <table className="ilpo-table ilad-table">
-                  <thead><tr><th>Student</th><th>Status</th><th>Parents</th><th>Checklist</th><th>Paid</th><th>Notes for staff</th></tr></thead>
+                  <thead><tr><th>Student</th><th>Status</th><th>Parents</th><th>Checklist</th><th>Paid</th><th>Notes for Staff</th></tr></thead>
                   <tbody>
                     {p.enrollments.map((e) => (
                       <tr key={e.id}>

@@ -78,7 +78,7 @@ export async function allowed(scope: Scope, email: string) {
   return data.enrollments.some((e) => isFamilyOf(email, e))
 }
 
-// ── One-time tokens: emailed sign-in links, staff password links, half-finished staff sign-ins ──
+// ── One-time tokens: emailed sign-in links, Staff password links, half-finished staff sign-ins ──
 
 /** Creates a one-time token and returns the raw value (only its hash is stored). */
 export async function createLoginToken(scope: TokenScope, email: string, minutes = LINK_MINUTES, meta?: Record<string, unknown>) {
@@ -293,7 +293,7 @@ export async function markStepUp() {
   if (id) await exec("UPDATE sessions SET mfa_at = ? WHERE id = ? AND scope = 'staff'", [Date.now(), id])
 }
 
-/** Only ever send people back to somewhere inside the staff area (or a document), never off-site. */
+/** Only ever send people back to somewhere inside the Staff area (or a document), never off-site. */
 export function safeNext(next: string | undefined | null, fallback = '/staff/') {
   const n = String(next ?? '')
   return /^\/(staff|portal\/file)\//.test(n) && !n.includes('//') && !n.includes('\\') && !/[\r\n]/.test(n) ? n : fallback
@@ -317,7 +317,7 @@ export async function requireFamily(next?: string) {
   return email
 }
 
-/** For staff pages: the signed-in staff email, or a redirect to the staff sign-in page. */
+/** For staff pages: the signed-in staff email, or a redirect to the Staff sign-in page. */
 export async function requireStaff() {
   const email = await sessionEmail('staff')
   if (!email) redirect(LOGIN_PATH.staff)

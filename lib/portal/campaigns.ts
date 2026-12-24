@@ -183,7 +183,7 @@ export async function sendCampaignNow(id: string, origin: string, by: string) {
   return { sent, failed }
 }
 
-/** Sends one copy to a staff member to check how it looks. */
+/** Sends one copy to a Staff member to check how it looks. */
 export async function sendCampaignTest(id: string, to: string, origin: string) {
   const data = await read()
   const trip = data.trips[0]
@@ -212,16 +212,16 @@ export function starterCampaigns(): Campaign[] {
       'Please add {{student_first}}’s medical and emergency details',
       'Dear {{parent_first}},\n\nTo take good care of {{student_first}} in Ireland we need their allergies, dietary needs, doctor, emergency contacts, and medications. It takes about five minutes on the dashboard’s Medical and travel page.\n\nThank you!\nThe ILE Team'),
     mk('Documents deadline (45 days before departure)', { type: 'beforeDeparture', days: 45 }, 'missing_docs',
-      'Final reminder: documents for {{student_first}}',
+      'Final reminder: Documents for {{student_first}}',
       'Dear {{parent_first}},\n\nWe’re {{days_to_go}} days from departure and still need:\n\n{{missing_items}}\n\nPlease upload these from {{student_first}}’s dashboard as soon as you can, or call us at 855-IRISH-LIFE if anything is holding you up.\n\nThe ILE Team'),
     mk('Handbook and packing (June 1)', { type: 'date', date: `${new Date().getFullYear() + (new Date().getMonth() >= 6 ? 1 : 0)}-06-01` }, 'paid_in_full',
       'Your ILE handbook and packing list',
-      'Dear {{parent_first}},\n\nThe big day is getting close! {{student_first}}’s flight details, handbook, and packing list are now on the dashboard. Please read the handbook together and start packing: a rain jacket and comfortable walking shoes top the list.\n\nThe ILE Team', true),
+      'Dear {{parent_first}},\n\nThe big day is getting close! {{student_first}}’s flight details, handbook, and packing list are now on the dashboard. Please read the handbook together and start packing: A rain jacket and comfortable walking shoes top the list.\n\nThe ILE Team', true),
     mk('One week to go', { type: 'beforeDeparture', days: 7 }, 'all',
       'One week until Ireland!',
       'Dear {{parent_first}},\n\nJust one week until we fly to Ireland on {{departure_date}}! Please double-check the packing list, flight details and meeting time on {{student_first}}’s dashboard, and make sure the passport is packed.\n\nSee you at Logan!\nThe ILE Team', true),
     mk('Welcome home (3 days after return)', { type: 'afterReturn', days: 3 }, 'all',
       'Welcome home, and thank you!',
-      'Dear {{parent_first}},\n\nWelcome home! Thank you for sharing {{student_first}} with us this summer. We’d love to hear how it went: just reply to this e-mail with any photos, stories, or thoughts.\n\nGo raibh maith agat,\nThe ILE Team'),
+      'Dear {{parent_first}},\n\nWelcome home! Thank you for sharing {{student_first}} with us this summer. We’d love to hear how it went: Just reply to this e-mail with any photos, stories, or thoughts.\n\nGo raibh maith agat,\nThe ILE Team'),
   ]
 }

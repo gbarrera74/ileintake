@@ -18,7 +18,7 @@ const csv = (rows: (string | number | undefined)[][]) =>
   }).join(',')).join('\r\n')
 
 // Staff-only spreadsheet downloads: students (money + status), payments, and the
-// travel roster (emergency contacts and medical alerts for staff on the trip).
+// travel roster (emergency contacts and medical alerts for Staff on the trip).
 export async function GET(req: NextRequest, { params }: { params: Promise<{ kind: string }> }) {
   const email = await sessionEmail('staff')
   if (!email) return new NextResponse('Not found', { status: 404 })

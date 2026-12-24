@@ -72,7 +72,7 @@ export async function requestCode(_prev: CodeState, fd: FormData): Promise<CodeS
   const code = await createLoginCode(email)
   await audit(email, 'sign-in code requested', undefined, ip)
   // Test site only: show the code on screen so testers don't need email set up.
-  if (testMode()) return { ...sent, message: 'Test site: no email is sent. Your code is below.', testCode: code }
+  if (testMode()) return { ...sent, message: 'Test site: No email is sent. Your code is below.', testCode: code }
 
   try {
     await sendLoginCode(email, code)
@@ -181,7 +181,7 @@ export async function staffFinishSignIn(_prev: LoginState, fd: FormData): Promis
 }
 
 /**
- * Checks a typed authenticator code (or an unused recovery code) for this staff member, and uses it up so it
+ * Checks a typed authenticator code (or an unused recovery code) for this Staff member, and uses it up so it
  * can't be replayed. Shared by sign-in and by the check before medical and passport records open.
  */
 async function checkSecondFactor(email: string, typed: string): Promise<{ ok: boolean; recovery: boolean }> {
@@ -294,13 +294,13 @@ export async function requestStaffPasswordLink(_prev: PasswordLinkState, fd: For
   if (await rateHit(`pwl:${email}:${ip}`, 5) || await rateHit(`pwl:${email}`, 10, HOUR) || await rateHit(`pwli:${ip}`, 20)) return { status: 'error', message: 'Too many requests. Please wait a few minutes and try again.' }
   const sent: PasswordLinkState = { status: 'sent', message: `If ${email} is a staff account, a link to set your password is on its way.` }
   if (!(await allowed('staff', email))) return sent
-  await audit(email, 'requested staff password link', undefined, ip)
+  await audit(email, 'requested Staff password link', undefined, ip)
   const link = await staffPasswordLink(email, PASSWORD_LINK_MINUTES)
-  if (testMode()) return { status: 'sent', message: 'Test site: no email is sent. Use the button below.', testLink: link }
+  if (testMode()) return { status: 'sent', message: 'Test site: No email is sent. Use the button below.', testLink: link }
   try {
     await sendStaffPasswordEmail(email, link, { invite: false })
   } catch (e) {
-    console.error('[portal] staff password email failed', (e as Error).message)
+    console.error('[portal] Staff password email failed', (e as Error).message)
     return { status: 'error', message: 'We couldn’t send the email just now. Please try again.' }
   }
   return sent
@@ -312,7 +312,7 @@ export async function setStaffPassword(_prev: LoginState, fd: FormData): Promise
   if (password.length < MIN_PASSWORD) return { status: 'error', message: `Please use at least ${MIN_PASSWORD} characters.` }
   if (password !== String(fd.get('confirm') ?? '')) return { status: 'error', message: 'Those two passwords don’t match.' }
   const email = await consumeLoginToken('staff-setup', str(fd, 't'))
-  if (!email || !(await allowed('staff', email))) return { status: 'error', message: 'This link has expired or was already used. Request a new one on the staff login page.' }
+  if (!email || !(await allowed('staff', email))) return { status: 'error', message: 'This link has expired or was already used. Request a new one on the Staff login page.' }
   const passwordHash = await hashPassword(password)
   const now = Date.now()
   await update((d) => {
@@ -323,7 +323,7 @@ export async function setStaffPassword(_prev: LoginState, fd: FormData): Promise
     a.passwordChangedAt = now
   })
   await revokeSessions(email, 'staff') // a new password signs out every older session
-  await audit(email, 'set staff password')
+  await audit(email, 'set Staff password')
   if (!mfaRequired()) { await startSession('staff', email); redirect('/staff/') }
   redirect('/login/?as=staff&saved=1')
 }
@@ -359,7 +359,7 @@ export async function sendStaffLink(fd: FormData) {
   const by = await requireOwner()
   const email = normEmail(str(fd, 'email'))
   if (!(await allowed('staff', email))) teamNote({ err: 'That person no longer has a staff login.' })
-  await audit(by, 'sent staff password link', email)
+  await audit(by, 'sent Staff password link', email)
   teamNote(await inviteStaff(email, by))
 }
 
@@ -737,7 +737,7 @@ export async function addPayment(fd: FormData) {
       await audit(by, 'recorded payment', `${who.student.firstName} ${who.student.lastName}`, `${money(amount)} by ${method}`)
       if (method !== 'scholarship') {
         const how = { check: 'Check', card: 'Card', transfer: 'Bank transfer', other: 'Other' }[method as string] ?? method
-        await sendPaymentNotice(who, { amount, how: `${how}${str(fd, 'note') ? ` (${str(fd, 'note')})` : ''}, entered by staff`, paidBy: who.guardians.map((g) => g.name).filter(Boolean).join(' / ') || 'The family', recordedBy: by })
+        await sendPaymentNotice(who, { amount, how: `${how}${str(fd, 'note') ? ` (${str(fd, 'note')})` : ''}, entered by Staff`, paidBy: who.guardians.map((g) => g.name).filter(Boolean).join(' / ') || 'The family', recordedBy: by })
       }
     }
   }

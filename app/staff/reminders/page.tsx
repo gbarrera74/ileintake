@@ -58,7 +58,7 @@ export default async function Reminders({ searchParams }: { searchParams: Promis
         </div>
       </header>
       {ran !== undefined && <div className={failed && failed !== '0' ? 'ilpo-alert' : 'ilpo-success'} role="status">{off ? 'Reminders are turned off.' : `${ran} reminder${ran === '1' ? '' : 's'} ${testMode() ? 'recorded (test site: not emailed)' : 'sent'}.${failed && failed !== '0' ? ` ${failed} could not be sent; they'll be tried again next time.` : ''}`}</div>}
-      {testMode() && <p className="ilpo-small">Test site: reminders are recorded here but never emailed.</p>}
+      {testMode() && <p className="ilpo-small">Test site: Reminders are recorded here but never emailed.</p>}
 
       <div className="ilpo-grid ilpo-grid--2">
         <article className="ilpo-card">
@@ -90,7 +90,7 @@ export default async function Reminders({ searchParams }: { searchParams: Promis
                   <tr key={`${x.e.id}${x.at}`}>
                     <td>{x.at.slice(0, 10)}</td>
                     <td><Link href={`/staff/students/${x.e.id}/`}>{x.e.student.firstName} {x.e.student.lastName}</Link></td>
-                    <td>{x.label}<span className="ilad-sub">due {x.due}{x.manual ? ' · sent by staff' : ''}</span></td>
+                    <td>{x.label}<span className="ilad-sub">due {x.due}{x.manual ? ' · sent by Staff' : ''}</span></td>
                   </tr>
                 ))}
               </tbody>

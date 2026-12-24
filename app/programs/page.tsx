@@ -36,7 +36,7 @@ const CLASSES = [
   'Irish Literature', 'Irish Studies', 'Dance', 'Drama',
 ]
 const CITIES = [
-  { n: '01', city: 'Waterford', d: "Ireland's oldest city — your first home, a short walk from the city centre." },
+  { n: '01', city: 'Waterford', d: "Ireland's oldest city — your first home, a short walk from the city center." },
   { n: '02', city: 'Dublin', d: 'The vibrant capital — Croke Park, museums, and cobbled streets.' },
   { n: '03', city: 'Killarney', d: 'Inside Killarney National Park — gateway to Dingle and the Ring of Kerry.' },
   { n: '04', city: 'Galway', d: 'The cultural heart of the west — and the Gaeltacht of the Aran Islands.' },
@@ -47,8 +47,8 @@ const CITIES = [
 const DAY = [
   { when: 'Morning', t: 'Classes', d: 'Gaelic, Irish History, Irish-American History, Literature, Irish Studies, Dance, or Drama — taught by teachers who know the country first-hand.' },
   { when: 'Workshops', t: 'Hands-On Culture', d: 'Every student completes at least three workshops — from hurling and Gaelic football to Celtic crafts, baking, and traditional music.' },
-  { when: 'Afternoon', t: 'Tours & Excursions', d: 'Out into Ireland: castles and cliffs, museums and matches, ancient sites and seaside towns.' },
-  { when: 'Evening', t: 'Free Time & Curfew', d: 'Dinner together, then free time with friends. Students are in their rooms by 10:45 PM, with lights out at 11:00 PM.' },
+  { when: 'Afternoon', t: 'Tours and Excursions', d: 'Out into Ireland: Castles and cliffs, museums and matches, ancient sites and seaside towns.' },
+  { when: 'Evening', t: 'Free Time and Curfew', d: 'Dinner together, then free time with friends. Students are in their rooms by 10:45 PM, with lights out at 11:00 PM.' },
 ]
 
 export default function ProgramsPage() {
@@ -78,7 +78,7 @@ export default function ProgramsPage() {
             <div className="ilp-split-body">
               <span className="ile-eyebrow">Why Ireland</span>
               <h2>A Land That Stays With You</h2>
-              <p>Our Irish Life Experience team has a deep affinity with Ireland, and we&apos;ve crafted the ultimate itinerary to make each student&apos;s journey not only unique — but unforgettable.</p>
+              <p>Our Irish Life Experience Team has a deep affinity with Ireland, and we&apos;ve crafted the ultimate itinerary to make each student&apos;s journey not only unique — but unforgettable.</p>
               <p>Breathtaking landscapes and famously friendly, welcoming people leave everyone wanting to return for more <em>craic</em>. Over 25 days, students don&apos;t just visit Ireland — they live it.</p>
               <Link href="/apply/#application" className="ile-btn ile-btn--primary">Apply Now {ARROW}</Link>
             </div>

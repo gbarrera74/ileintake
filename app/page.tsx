@@ -38,12 +38,12 @@ const TRACKS = [
   { kicker: 'The Program', t: 'Be Inspired to Travel', d: 'Discover what makes our 25-day Irish summer so unforgettable.', href: '/programs/', img: '/images/photo-8282.jpg' },
   { kicker: 'Students', t: 'Create Lifelong Memories', d: 'See what awaits — the classes, the tours, and the friends.', href: '/students/', img: '/images/photo-1979.jpg' },
   { kicker: 'Parents', t: 'Book with Confidence', d: 'Safety, accommodations, and answers to every question.', href: '/parents/', img: '/images/photo-3301.jpg' },
-  { kicker: 'Alumni', t: 'Connect & Give Back', d: 'Stay in touch and help the next generation discover Ireland.', href: '/alumni/', img: '/images/photo-2063.jpg' },
+  { kicker: 'Alumni', t: 'Connect and Give Back', d: 'Stay in touch and help the next generation discover Ireland.', href: '/alumni/', img: '/images/photo-2063.jpg' },
 ]
 
 const CITIES = [
-  { n: '01', city: 'Waterford', tag: "Ireland's Oldest City", d: 'Settle in at the Newtown School, a short walk from the historic city centre, and begin your immersion into Irish history and language.' },
-  { n: '02', city: 'Dublin', tag: 'The Vibrant Capital', d: "Live at the King's Hospital and explore the capital — from a live match at Croke Park to the cobbled streets of the city centre." },
+  { n: '01', city: 'Waterford', tag: "Ireland's Oldest City", d: 'Settle in at the Newtown School, a short walk from the historic city center, and begin your immersion into Irish history and language.' },
+  { n: '02', city: 'Dublin', tag: 'The Vibrant Capital', d: "Live at the King's Hospital and explore the capital — from a live match at Croke Park to the cobbled streets of the city center." },
   { n: '03', city: 'Killarney', tag: 'Gateway to Kerry', d: 'Stay at the Gleneagle Apartments inside Killarney National Park — a stone’s throw from the Lakes, Muckross House, and Torc Waterfall.' },
   { n: '04', city: 'Galway', tag: 'Cultural Heart of the West', d: 'Stay near Eyre Square and venture to the Aran Islands to practice your Gaelic with native speakers.' },
 ]
@@ -213,7 +213,7 @@ export default function Home() {
           <div className="ile-center">
             <span className="ile-eyebrow">From the Blog</span>
             <h2 className="ile-h2">Our Latest News</h2>
-            <p className="ile-lead">Meet the team, follow this summer&apos;s adventures, and get a feel for the ILE family.</p>
+            <p className="ile-lead">Meet the Team, follow this summer&apos;s adventures, and get a feel for the ILE family.</p>
           </div>
           <div className="ilm-blog-grid">
             {POSTS.map((p) => (

@@ -117,6 +117,6 @@ export async function sendReminderNow(e: Enrollment, trip: Trip, origin: string,
   const r = { e, label: s.label, due: s.due, remaining: s.remaining, days: daysUntil(s.due) }
   if (!(await deliver(r, trip, origin))) return 'error'
   await update((d) => { const x = d.enrollments.find((y) => y.id === e.id); if (x) x.remindersSent = { ...x.remindersSent, [`${s.due}|${s.label}|manual-${isoToday()}`]: new Date().toISOString() } })
-  await audit(by, testMode() ? 'payment reminder (test, not emailed)' : 'sent payment reminder', `${e.student.firstName} ${e.student.lastName}`, `${s.label} ${money(s.remaining)} due ${s.due} (sent by staff)`)
+  await audit(by, testMode() ? 'payment reminder (test, not emailed)' : 'sent payment reminder', `${e.student.firstName} ${e.student.lastName}`, `${s.label} ${money(s.remaining)} due ${s.due} (sent by Staff)`)
   return testMode() ? 'test' : 'sent'
 }

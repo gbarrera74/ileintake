@@ -123,13 +123,13 @@ p { margin: 0; }
   line-height: 1.05;
   color: var(--ile-green);
 }
-.ile-section--forest .ile-eyebrow { color: var(--ile-gold-soft); }
+.ile-section--forest .ile-eyebrow { color: var(--ile-green); }
 
 .ile-script {
   font-family: var(--font-script);
   font-weight: 700;
   font-size: clamp(25px, 3.2vw, 36px);
-  color: var(--ile-green-700);
+  color: var(--ile-green);
   line-height: 1.05;
 }
 
@@ -425,7 +425,7 @@ p { margin: 0; }
   text-align: center;
   padding: 104px 28px;
 }
-.ilef-cta-band .ile-script { color: var(--ile-gold-soft); font-size: 30px; }
+.ilef-cta-band .ile-script { color: var(--ile-green); font-size: clamp(25px, 3.2vw, 36px); }
 .ilef-cta-band h2 { color: #fff; font-size: clamp(28px, 4vw, 42px); margin: 6px 0 10px; }
 .ilef-cta-band p { color: rgba(255,255,255,0.8); max-width: 52ch; margin: 0 auto 26px; }
 .ilef-cta-dates { text-shadow: 0 2px 10px rgba(0,0,0,0.55), 0 1px 2px rgba(0,0,0,0.5); }
@@ -540,7 +540,7 @@ p { margin: 0; }
   width: 100%;
 }
 .ilm-hero-content { max-width: 640px; padding-top: 40px; }
-.ilm-hero .ile-script { color: var(--ile-gold-soft); font-size: clamp(28px, 4vw, 40px); display: block; margin-bottom: 6px; }
+.ilm-hero .ile-script { color: var(--ile-green); font-size: clamp(25px, 3.2vw, 36px); display: block; margin-bottom: 6px; }
 .ilm-hero h1 {
   color: #fff;
   font-size: clamp(40px, 6.4vw, 76px);
@@ -745,7 +745,7 @@ p { margin: 0; }
 
 /* ── Lead form ── */
 .ilm-lead-grid { display: grid; grid-template-columns: 1fr 1.05fr; gap: 56px; align-items: center; }
-.ilm-lead-body .ile-script { font-size: clamp(34px, 4vw, 48px); color: var(--ile-gold-soft); }
+.ilm-lead-body .ile-script { font-size: clamp(25px, 3.2vw, 36px); color: var(--ile-green); }
 .ilm-lead-body h2 { color: #fff; font-size: clamp(28px, 3.4vw, 40px); margin: 6px 0 16px; }
 .ilm-lead-body p { color: rgba(255,255,255,0.82); font-size: 16.5px; line-height: 1.8; margin-bottom: 26px; }
 .ilm-lead-contact { display: flex; flex-direction: column; gap: 14px; }
@@ -923,7 +923,7 @@ select.ilm-input { appearance: none; -webkit-appearance: none; cursor: pointer;
   padding: calc(var(--ile-header-h) + 12px) 28px 64px;
   text-align: center;
 }
-.ilp-hero .ile-eyebrow { color: var(--ile-gold-soft); justify-content: center; }
+.ilp-hero .ile-eyebrow { color: var(--ile-green); justify-content: center; }
 .ilp-hero h1 {
   color: #fff; margin: 8px 0 0;
   font-size: clamp(34px, 5.2vw, 60px); line-height: 1.05; letter-spacing: -0.02em;
@@ -1542,7 +1542,7 @@ select.ilm-input { appearance: none; -webkit-appearance: none; cursor: pointer;
 /* About: President's welcome */
 .ila-sign { margin-top: 24px; display: inline-flex; align-items: center; gap: 14px; text-align: left; }
 .ila-sign img { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; background: var(--ile-cream-deep); }
-.ila-sign-name { display: block; font-family: var(--font-script, var(--font-head)); font-size: 28px; color: var(--ile-green-900); line-height: 1.1; }
+.ila-sign-name { display: block; font-family: var(--font-script, var(--font-head)); font-size: 28px; color: var(--ile-green); line-height: 1.1; }
 .ila-sign-role { display: block; font-family: var(--font-head); font-size: 12px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--ile-ink-muted); margin-top: 4px; }
 
 /* Travel partners */
@@ -2441,7 +2441,7 @@ body:has(.ilpo) .ileh-wrap:not(.is-scrolled) .ileh-bar { background: var(--ile-g
 @keyframes ilsc-drift { to { transform: scale(1.1); } }
 .ilsc::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(ellipse 70% 85% at 50% 45%, rgba(14, 44, 21, 0.62), rgba(14, 44, 21, 0.2) 75%), linear-gradient(to top, rgba(14, 44, 21, 0.5), transparent 28%); }
 .ilsc-in { width: 100%; max-width: 980px; margin: 0 auto; padding: 0 20px; display: flex; flex-direction: column; align-items: center; text-align: center; }
-.ilsc-eyebrow { font-family: var(--font-script); font-weight: 700; font-size: clamp(25px, 3.2vw, 36px); line-height: 1.05; color: var(--ile-gold-soft); text-shadow: 0 1px 8px rgba(0, 0, 0, 0.5); }
+.ilsc-eyebrow { font-family: var(--font-script); font-weight: 700; font-size: clamp(25px, 3.2vw, 36px); line-height: 1.05; color: var(--ile-green); text-shadow: 0 1px 8px rgba(0, 0, 0, 0.5); }
 .ilsc-in h1 { margin: 10px 0 22px; color: #fff; font-size: clamp(32px, 4.6vw, 58px); line-height: 1.08; letter-spacing: -0.015em; text-shadow: 0 2px 24px rgba(0, 0, 0, 0.45); }
 .ilsc-in h1 em { font-style: normal; color: var(--ile-gold); }
 

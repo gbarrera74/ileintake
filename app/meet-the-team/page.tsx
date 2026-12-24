@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 const TEAM = [
   {
     name: 'Taryn Harrison',
-    role: 'President & Founder',
+    role: 'President and Founder',
     where: 'Polson, Montana',
     photo: '/images/team-taryn-harrison.png',
     bio: 'Hailing from Polson, Montana, Taryn was bitten by the travel bug at an early age. At sixteen, she had the opportunity to participate in a summer study-abroad program in Ireland. After graduating from college, Taryn served as a Peace Corps volunteer in Kyrgyzstan. Before being evacuated after 9/11, she worked in a small Muslim village teaching English to 5–11 graders. Upon returning to the States, she decided she needed a change of pace and moved to Ireland for a year, where she immersed herself in the tiny town of Camlough, County Armagh. Since her return to the States, Taryn has traveled to 28 different countries and has been taking high school students to Ireland for over 25 years. She has dedicated her life to sharing her knowledge and love for Ireland with young adults, combining education, travel, and fun. In her spare time she loves spending time with family and friends, hiking, running, singing, skiing, traveling, and cheering for Gonzaga basketball.',
@@ -46,7 +46,7 @@ export default function TeamPage() {
       <PageHero
         eyebrow="About Us"
         title={<>Meet the <em>Team</em></>}
-        subtitle="With nearly 150 years of combined experience leading students around the world, our team has the knowledge and the know-how to make every summer unforgettable."
+        subtitle="With nearly 150 years of combined experience leading students around the world, our Team has the knowledge and the know-how to make every summer unforgettable."
         breadcrumb={[{ label: 'About Us', href: '/about-us/' }, { label: 'Meet the Team' }]}
       />
       <section className="ile-section ile-section--cream">

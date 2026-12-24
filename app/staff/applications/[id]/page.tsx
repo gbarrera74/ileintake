@@ -33,8 +33,8 @@ export default async function ApplicationPage({ params, searchParams }: { params
       <p className="ilpo-muted">{[p.grade && `Grade ${p.grade}`, age !== undefined && `Age ${age} at departure`, p.sex, p.school, [p.city, p.state].filter(Boolean).join(', ')].filter(Boolean).join(' · ')} · Applied {new Date(e.application.submittedAt).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}{e.application.editedAt && ` · Edited by ${e.application.editedBy} on ${e.application.editedAt.slice(0, 10)}`}</p>
 
       {q.edited && <div className="ilpo-success" role="status">{q.edited === '0' ? 'Nothing was changed.' : 'Saved. The application and the student record are both updated.'}</div>}
-      {q.approved && <div className="ilpo-success" role="status">Approved. {e.student.firstName}&apos;s family can now sign in. {q.welcome === 'sent' ? `The congratulations email went to ${recipients}.` : q.welcome === 'test' ? 'Test site: the congratulations email was not sent (preview it from the student record).' : q.welcome === 'skipped' ? 'No email was sent; send it from the student record when you’re ready.' : 'The congratulations email could not be sent; try again from the student record.'}</div>}
-      {q.declined && <div className="ilpo-success" role="status">Marked as not accepted. {q.emailed === 'yes' ? 'A kind note was emailed to the family.' : q.emailed === 'test' ? 'Test site: no email was sent.' : 'No email was sent.'}</div>}
+      {q.approved && <div className="ilpo-success" role="status">Approved. {e.student.firstName}&apos;s family can now sign in. {q.welcome === 'sent' ? `The congratulations email went to ${recipients}.` : q.welcome === 'test' ? 'Test site: The congratulations email was not sent (preview it from the student record).' : q.welcome === 'skipped' ? 'No email was sent; send it from the student record when you’re ready.' : 'The congratulations email could not be sent; try again from the student record.'}</div>}
+      {q.declined && <div className="ilpo-success" role="status">Marked as not accepted. {q.emailed === 'yes' ? 'A kind note was emailed to the family.' : q.emailed === 'test' ? 'Test site: No email was sent.' : 'No email was sent.'}</div>}
 
       <div className="ilpo-card ilpo-decision">
         {st === 'applicant' ? (
@@ -53,7 +53,7 @@ export default async function ApplicationPage({ params, searchParams }: { params
                 <label className="ilpo-small"><input type="checkbox" name="sendEmail" /> Send a kind &ldquo;not this year&rdquo; email to the family</label>
               </form>
             </div>
-            {testMode() && <p className="ilpo-small" style={{ marginBottom: 0 }}>Test site: no emails are sent.</p>}
+            {testMode() && <p className="ilpo-small" style={{ marginBottom: 0 }}>Test site: No emails are sent.</p>}
           </>
         ) : (
           <div className="ilpo-status-main">

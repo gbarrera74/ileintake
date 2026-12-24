@@ -14,13 +14,13 @@ const FORM = '#application'
 
 const STEPS = [
   { t: 'Complete the Application', d: 'Both the student and a parent/guardian fill out the application, including short essay responses about your motivation, interests, and what you hope to experience in Ireland.' },
-  { t: 'Submit Recommendations & Transcript', d: 'Provide written recommendations from at least one teacher and one counselor, along with a current school transcript.' },
+  { t: 'Submit Recommendations and Transcript', d: 'Provide written recommendations from at least one teacher and one counselor, along with a current school transcript.' },
   { t: 'Reserve Your Spot', d: 'Submit a $600 deposit with your application ($100 is non-refundable if not accepted) to hold your place.' },
-  { t: 'Hear Back Within 14 Days', d: 'Our team reviews each completed application and notifies you of the decision — typically within two weeks.' },
+  { t: 'Hear Back Within 14 Days', d: 'Our Team reviews each completed application and notifies you of the decision — typically within two weeks.' },
   { t: 'Confirm Your Place', d: 'Once accepted, an additional $1,000 is due by March 1, with the balance due by June 1. Early-bird payment before January 1 locks in the lower rate.' },
 ]
 const NEED = [
-  'Completed student & parent application',
+  'Completed student and parent application',
   'One teacher recommendation',
   'One counselor recommendation',
   'A current school transcript',

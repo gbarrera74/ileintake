@@ -3,11 +3,11 @@ import { update, newId, defaultSchedule, DEFAULT_CHECKLIST } from './store'
 import { normEmail } from './session'
 import type { Enrollment, Guardian, Profile } from './types'
 
-// Applications submitted on the website (/apply) land in the staff dashboard's
+// Applications submitted on the website (/apply) land in the Staff dashboard's
 // Applications tab as applicants: tracked, but unable to sign in until staff
 // approve them. Everything the dashboard can use is read from the form (name,
 // birthdate, gender, grade, school, address, phones, parents, T-shirt size…);
-// the full application is kept with the record for staff to read.
+// the full application is kept with the record for Staff to read.
 
 const DEFAULT_PRICE = 655000
 

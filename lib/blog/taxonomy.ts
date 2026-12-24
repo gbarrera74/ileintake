@@ -26,7 +26,7 @@ export const TOPICS: Term[] = [
   {
     slug: 'meet-the-team',
     label: 'Meet the Team',
-    description: 'Introductions to the teachers, counselors, and staff who make each ILE summer happen.',
+    description: 'Introductions to the counselors, Staff, and teachers who make each ILE summer happen.',
     image: '/images/ile-newtown-school.jpg',
   },
   {
@@ -43,7 +43,7 @@ export const TOPICS: Term[] = [
   },
   {
     slug: 'gifts-heritage',
-    label: 'Gifts & Heritage',
+    label: 'Gifts and Heritage',
     description: 'Irish heritage trips, gift ideas with an Irish flair, Christmas traditions, festive recipes, and limericks.',
     image: '/images/ile-waterford-crystal.jpg',
   },
@@ -112,7 +112,7 @@ export const DESTINATIONS: Destination[] = [
   { slug: 'dublin-city', label: 'Dublin City', county: 'dublin', description: 'The streets, squares, and landmarks of the capital.' },
   { slug: 'croke-park', label: 'Croke Park', county: 'dublin', description: 'Live GAA matches and the museum at the home of Gaelic games.', image: '/images/ile-croke-park.jpg' },
   { slug: 'guinness-storehouse', label: 'Guinness Storehouse', county: 'dublin', description: 'St. James’s Gate and the view from the Gravity Bar.' },
-  { slug: 'trinity-book-of-kells', label: 'Trinity College & the Book of Kells', county: 'dublin', description: 'The illuminated manuscript and the Long Room library.' },
+  { slug: 'trinity-book-of-kells', label: 'Trinity College and the Book of Kells', county: 'dublin', description: 'The illuminated manuscript and the Long Room library.' },
   { slug: 'kilmainham-gaol', label: 'Kilmainham Gaol', county: 'dublin', description: 'Where the leaders of the 1916 Rising were held.' },
   { slug: 'howth', label: 'Howth', county: 'dublin', description: 'The cliff walk and harbour village on Dublin Bay.' },
   { slug: 'epic-museum', label: 'EPIC The Irish Emigration Museum', county: 'dublin', description: 'Twenty interactive galleries on the Irish abroad.' },
@@ -132,12 +132,12 @@ export const DESTINATIONS: Destination[] = [
   { slug: 'kylemore-abbey', label: 'Kylemore Abbey', county: 'galway', description: 'The fairytale abbey on its Connemara lake.', image: '/images/ile-kylemore-abbey-group.jpg' },
   // Clare
   { slug: 'cliffs-of-moher', label: 'Cliffs of Moher', county: 'clare', description: 'Sea cliffs rising more than 700 feet above the Atlantic.', image: '/images/ile-cliffs-of-moher-group.jpg' },
-  { slug: 'the-burren', label: 'The Burren', county: 'clare', description: 'Aillwee Caves, the Birds of Prey centre, and Poulnabrone Dolmen.', image: '/images/ile-poulnabrone-group.jpg' },
-  { slug: 'bunratty', label: 'Bunratty Castle & Folk Park', county: 'clare', description: 'A medieval castle and a 19th-century village.' },
+  { slug: 'the-burren', label: 'The Burren', county: 'clare', description: 'Aillwee Caves, the Birds of Prey center, and Poulnabrone Dolmen.', image: '/images/ile-poulnabrone-group.jpg' },
+  { slug: 'bunratty', label: 'Bunratty Castle and Folk Park', county: 'clare', description: 'A medieval castle and a 19th-century village.' },
   { slug: 'doolin', label: 'Doolin', county: 'clare', description: 'The traditional music village on the Clare coast.' },
   // Cork
   { slug: 'blarney-castle', label: 'Blarney Castle', county: 'cork', description: 'Kissing the Blarney Stone for the gift of the gab.', image: '/images/ile-blarney-castle-group.jpg' },
-  { slug: 'kinsale', label: 'Kinsale & Charles Fort', county: 'cork', description: 'The harbour town and its star-shaped fortress.' },
+  { slug: 'kinsale', label: 'Kinsale and Charles Fort', county: 'cork', description: 'The harbour town and its star-shaped fortress.' },
   { slug: 'cobh', label: 'Cobh', county: 'cork', description: 'The Titanic’s last port of call.' },
   { slug: 'cork-city', label: 'Cork City', county: 'cork', description: 'The Rebel City and the English Market.' },
   // Kilkenny, Tipperary, Wicklow, Meath, Wexford, Sligo
@@ -148,12 +148,12 @@ export const DESTINATIONS: Destination[] = [
   { slug: 'wicklow-mountains', label: 'Wicklow Mountains', county: 'wicklow', description: 'Powerscourt and the Wicklow uplands.' },
   { slug: 'newgrange', label: 'Newgrange', county: 'meath', description: 'The Neolithic passage tomb in the Boyne Valley.' },
   { slug: 'irish-national-heritage-park', label: 'Irish National Heritage Park', county: 'wexford', description: '9,000 years of Irish history at Ferrycarrig.' },
-  { slug: 'sligo', label: 'Sligo & Yeats Country', county: 'sligo', description: 'Drumcliff, Benbulben, and W.B. Yeats’s grave.' },
-  // Antrim & Derry
+  { slug: 'sligo', label: 'Sligo and Yeats Country', county: 'sligo', description: 'Drumcliff, Benbulben, and W.B. Yeats’s grave.' },
+  // Antrim and Derry
   { slug: 'giants-causeway', label: 'Giant’s Causeway', county: 'antrim', description: '40,000 basalt columns on the North Atlantic coast.', image: '/images/ile-giants-causeway-group.jpg' },
   { slug: 'carrick-a-rede', label: 'Carrick-a-Rede Rope Bridge', county: 'antrim', description: 'The rope bridge to Carrickarede Island.' },
   { slug: 'dunluce-castle', label: 'Dunluce Castle', county: 'antrim', description: 'Clifftop castle ruins on the Causeway Coast.', image: '/images/ile-dunluce-castle-group.jpg' },
-  { slug: 'belfast', label: 'Belfast & Titanic Belfast', county: 'antrim', description: 'Titanic Belfast, built where the ship was designed and launched.' },
+  { slug: 'belfast', label: 'Belfast and Titanic Belfast', county: 'antrim', description: 'Titanic Belfast, built where the ship was designed and launched.' },
   { slug: 'derry', label: 'Derry', county: 'derry', description: 'The city walls and the Bogside.' },
 ]
 

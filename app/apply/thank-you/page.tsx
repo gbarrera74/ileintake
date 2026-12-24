@@ -15,8 +15,8 @@ export const metadata: Metadata = {
 }
 
 const STEPS = [
-  { ico: I.inbox, t: 'We Review Your Application', d: 'Our team reads every application personally and will reach out within a few days.' },
-  { ico: I.doc, t: 'Recommendations & Transcript', d: 'We contact your teacher and counselor for their recommendations. You send a current school transcript.' },
+  { ico: I.inbox, t: 'We Review Your Application', d: 'Our Team reads every application personally and will reach out within a few days.' },
+  { ico: I.doc, t: 'Recommendations and Transcript', d: 'We contact your teacher and counselor for their recommendations. You send a current school transcript.' },
   { ico: I.card, t: 'Reserve Your Spot', d: 'A $600 deposit holds your place ($100 is non-refundable if not accepted). We’ll send the details.' },
   { ico: I.plane, t: 'Hear Back Within 14 Days', d: 'Once your file is complete, you’ll have our decision in about two weeks.' },
 ]
@@ -29,7 +29,7 @@ const TODO = [
 ]
 
 const EXPLORE = [
-  { kicker: 'The Program', t: '25 Days Across Ireland', d: 'Waterford, Dublin, Killarney & Galway — see the whole journey.', href: '/programs/', img: '/images/photo-8282.jpg' },
+  { kicker: 'The Program', t: '25 Days Across Ireland', d: 'Waterford, Dublin, Killarney and Galway — see the whole journey.', href: '/programs/', img: '/images/photo-8282.jpg' },
   { kicker: 'Parents', t: 'Answers for Families', d: 'Safety, supervision, accommodations and travel, explained.', href: '/parents/faq/', img: '/images/photo-3301.jpg' },
   { kicker: 'Testimonials', t: 'Hear It From Our Alumni', d: 'Students and parents on the summer that changed everything.', href: '/testimonials/', img: '/images/photo-1979.jpg' },
 ]
@@ -45,7 +45,7 @@ export default function ApplicationThankYouPage() {
           <span className="ile-script ilt-script">Go raibh maith agat!</span>
           <ThankYouGreeting variant="application" />
           <p className="ilp-hero-sub">
-            Your application is safely with the ILE team. That was the biggest step — the rest is quick,
+            Your application is safely with the ILE Team. That was the biggest step — the rest is quick,
             and we&apos;ll guide you through each part of it.
           </p>
         </div>

@@ -44,7 +44,7 @@ export default async function Emails({ searchParams }: { searchParams: Promise<{
               <td>{Object.keys(c.sent).length}</td>
               <td>
                 <form action={toggleCampaign}><input type="hidden" name="id" value={c.id} /><input type="hidden" name="back" value="/staff/emails/" />
-                  <button type="submit" className={`ilpo-toggle${c.enabled ? ' is-on' : ''}`} aria-pressed={c.enabled} title={c.enabled ? 'On: click to switch off' : 'Off: click to switch on'}><span />{c.enabled ? 'On' : 'Off'}</button>
+                  <button type="submit" className={`ilpo-toggle${c.enabled ? ' is-on' : ''}`} aria-pressed={c.enabled} title={c.enabled ? 'On: click to switch off' : 'Off: Click to switch on'}><span />{c.enabled ? 'On' : 'Off'}</button>
                 </form>
               </td>
             </tr>

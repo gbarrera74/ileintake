@@ -36,13 +36,13 @@ export default async function EditEmail({ params, searchParams }: { params: Prom
       {!isNew && <p className="ilpo-muted">{describeTrigger(c.trigger)}{c.trigger.type !== 'afterAcceptance' ? ` · ${sendDate(c, trip)}` : ''} · {c.enabled ? 'On' : 'Off'} · sent to {sentList.length} {sentList.length === 1 ? 'family' : 'families'} so far</p>}
       {q.saved && <div className="ilpo-success" role="status">Saved.{c.enabled ? '' : ' It’s switched off: tick “Switched on” to start sending.'}</div>}
       {q.sentNow !== undefined && <div className="ilpo-success" role="status">{q.sentNow} {testMode() ? 'recorded (test site: not emailed)' : 'sent'}.{q.failed && q.failed !== '0' ? ` ${q.failed} failed.` : ''}</div>}
-      {q.test && <div className="ilpo-success" role="status">{q.test === 'sent' ? `A test copy went to ${staff}.` : q.test === 'test' ? 'Test site: no email was sent; see the preview below.' : 'Add an accepted student first to send a test.'}</div>}
+      {q.test && <div className="ilpo-success" role="status">{q.test === 'sent' ? `A test copy went to ${staff}.` : q.test === 'test' ? 'Test site: No email was sent; see the preview below.' : 'Add an accepted student first to send a test.'}</div>}
 
       <div className="ilpo-grid">
         <form action={saveCampaign} className="ilpo-card ilpo-form">
           {!isNew && <input type="hidden" name="id" value={c.id} />}
           <h2>E-mail</h2>
-          <label>Name (for staff)<input name="name" className="ilm-input" required defaultValue={c.name} placeholder="e.g. Passport check" /></label>
+          <label>Name (for Staff)<input name="name" className="ilm-input" required defaultValue={c.name} placeholder="e.g. Passport check" /></label>
           <label className="ilpo-consent"><input type="checkbox" name="enabled" defaultChecked={c.enabled} /> <span><strong>Switched on</strong>: send automatically when it&apos;s due</span></label>
 
           <h2>When</h2>

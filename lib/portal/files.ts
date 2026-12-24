@@ -96,7 +96,7 @@ export async function saveForm(id: string, buf: Buffer) {
   await writeFile(formPath(id), encrypt(buf), { mode: 0o600 })
 }
 export const readForm = async (id: string) => decrypt(await readFile(formPath(id)))
-/** Blank form bytes: shipped with the site (content/portal-forms) or uploaded by staff. */
+/** Blank form bytes: shipped with the site (content/portal-forms) or uploaded by Staff. */
 export const readFormFile = (f: { id: string; builtin?: string }) =>
   f.builtin ? readFile(join(process.cwd(), 'content', 'portal-forms', f.builtin.replace(/[^\w.\- ]/g, ''))) : readForm(f.id)
 export const removeForm = (id: string) => unlink(formPath(id)).catch(() => undefined)
