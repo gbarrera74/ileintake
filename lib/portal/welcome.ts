@@ -41,7 +41,7 @@ function whatWeNeed(e: Enrollment, trip: Trip) {
       body: `${f.description ? `${f.description} ` : ''}Print the attached form, complete it, then upload a clear scan or phone photo on your dashboard under Forms and Documents.`,
     })),
     { title: 'Passport', body: `Upload a photo of ${name}'s passport photo page. It must be valid for at least six months after we return on ${longDate(trip.returns)}. If ${name} needs a passport, apply now, as it can take several weeks.` },
-    { title: 'A Current Headshot', body: `Upload a current head-and-shoulders photo of ${name} on the dashboard, and include a printed copy in the envelope below. It helps our staff recognize ${name} at the airport.` },
+    { title: 'A Current Headshot', body: `Upload a current head-and-shoulders photo of ${name} on the dashboard, and include a printed copy in the envelope below. It helps our Staff recognize ${name} at the airport.` },
     { title: 'Health Insurance', body: 'Upload proof of international health coverage (Front and back of the card, or the policy letter).' },
     { title: 'UK Electronic Travel Authorization (ETA)', body: `Every US traveler to the UK needs their own ETA (£20 as of December 2026). Apply at gov.uk/eta or in the official UK ETA app once ${name}'s passport is ready; approval usually takes a day but can take up to three working days. It must be approved by ${longDate(etaDue(trip))}, two weeks before departure. Upload the approval on the dashboard.` },
   ]

@@ -16,13 +16,13 @@ export const metadata: Metadata = {
 }
 
 const STEPS = [
-  { ico: I.inbox, t: 'We’ve Got Your Request', d: 'Your details are safely with our team — no need to send anything else.' },
+  { ico: I.inbox, t: 'We’ve Got Your Request', d: 'Your details are safely with our Team — no need to send anything else.' },
   { ico: I.chat, t: 'A Real Person Reaches Out', d: 'Within 1–2 business days we’ll call or email to answer your questions.' },
   { ico: I.guide, t: 'Get the Full Picture', d: 'Program dates, pricing, the itinerary, and what’s included — all of it.' },
 ]
 
 const EXPLORE = [
-  { kicker: 'The Program', t: '25 Days Across Ireland', d: 'Waterford, Dublin, Killarney & Galway — see the whole journey.', href: '/programs/', img: '/images/photo-8282.jpg' },
+  { kicker: 'The Program', t: '25 Days Across Ireland', d: 'Waterford, Dublin, Killarney and Galway — see the whole journey.', href: '/programs/', img: '/images/photo-8282.jpg' },
   { kicker: 'Parents', t: 'Answers for Families', d: 'Safety, supervision, accommodations and travel, explained.', href: '/parents/faq/', img: '/images/photo-3301.jpg' },
   { kicker: 'Testimonials', t: 'Hear It From Our Alumni', d: 'Students and parents on the summer that changed everything.', href: '/testimonials/', img: '/images/photo-1979.jpg' },
 ]
@@ -38,7 +38,7 @@ export default function ThankYouPage() {
           <span className="ile-script ilt-script">Go raibh maith agat!</span>
           <ThankYouGreeting />
           <p className="ilp-hero-sub">
-            Your request is on its way to our team. Keep an eye on your inbox and phone — we&apos;ll be in touch
+            Your request is on its way to our Team. Keep an eye on your inbox and phone — we&apos;ll be in touch
             within 1–2 business days with everything you need to know about the Irish summer of a lifetime.
           </p>
         </div>

@@ -16,7 +16,7 @@ const LINKS = [
   { href: '/staff/activity/', label: 'Access Log', key: 'activity' },
 ] as const
 
-/** Top bar for every staff page. */
+/** Top bar for every Staff page. */
 export default async function StaffNav({ active, email }: { active: (typeof LINKS)[number]['key']; email: string }) {
   const owner = isOwner(await read(), email)
   return (

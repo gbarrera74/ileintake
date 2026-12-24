@@ -16,13 +16,13 @@ export default function BlogToolbar({ active, activeCounty, query = '' }: { acti
         <button type="submit" className="ile-btn ile-btn--primary">Search</button>
       </form>
       <nav className="ilb-chips" aria-label="Blog topics">
-        <Link href="/blog/" className={`ilb-chip${!active && !activeCounty ? ' is-active' : ''}`}>All stories</Link>
+        <Link href="/blog/" className={`ilb-chip${!active && !activeCounty ? ' is-active' : ''}`}>All Stories</Link>
         {TOPICS.map((t) => (
           <Link key={t.slug} href={`/blog/topic/${t.slug}/`} className={`ilb-chip${active === t.slug ? ' is-active' : ''}`}>{t.label}</Link>
         ))}
       </nav>
       <nav className="ilb-chips ilb-chips--counties" aria-label="Blog counties">
-        <Link href="/blog/counties/" className="ilb-chips-label">By county</Link>
+        <Link href="/blog/counties/" className="ilb-chips-label">By County</Link>
         {COUNTIES.filter((c) => counties.includes(c.slug)).map((c) => (
           <Link key={c.slug} href={`/blog/county/${c.slug}/`} className={`ilb-chip ilb-chip--place${activeCounty === c.slug ? ' is-active' : ''}`} aria-current={activeCounty === c.slug ? 'page' : undefined}>{c.short}</Link>
         ))}

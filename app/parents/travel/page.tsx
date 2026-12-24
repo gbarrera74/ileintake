@@ -10,15 +10,15 @@ export const metadata: Metadata = {
 }
 
 const STEPS = [
-  { t: 'Group Flight from Logan (BOS)', d: 'Students fly round-trip together from Boston’s Logan Airport to Ireland, accompanied by ILE staff the entire way.' },
+  { t: 'Group Flight from Logan (BOS)', d: 'Students fly round-trip together from Boston’s Logan Airport to Ireland, accompanied by ILE Staff the entire way.' },
   { t: 'Connecting Students Are Met', d: 'Students with connecting flights into Logan are met after security by ILE counselors, escorted to the Aer Lingus terminal, and helped through check-in — and assisted again on the return.' },
-  { t: 'Arrival & Transfers in Ireland', d: 'All ground transportation in Ireland is included. From the airport to each city and every tour, students travel together as a group.' },
+  { t: 'Arrival and Transfers in Ireland', d: 'All ground transportation in Ireland is included. From the airport to each city and every tour, students travel together as a group.' },
   { t: 'The Return Home', d: 'Staff accompany students back through the airport on the return, reuniting them with connecting flights or family.' },
 ]
 const BRING = [
   'A valid passport',
   'Proof of valid international health insurance',
-  'A signed Participant & Parent Release',
+  'A signed Participant and Parent Release',
   '$500–$700 in recommended spending money',
   'A debit/credit card (with your bank notified of travel)',
 ]
@@ -56,7 +56,7 @@ export default function TravelPage() {
       <PageHero
         eyebrow="For Parents"
         title={<>Getting There, <em>Together</em></>}
-        subtitle="From the moment students leave Logan Airport to the day they return, they travel as a supervised group — with staff at every step."
+        subtitle="From the moment students leave Logan Airport to the day they return, they travel as a supervised group — with Staff at every step."
         image="/images/ile-logan-airport-group.jpg"
         breadcrumb={[{ label: 'For Parents', href: '/parents/' }, { label: 'Travel' }]}
       />

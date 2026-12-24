@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   alternates: { canonical: '/parents/' },
   title: 'For Parents',
   description:
-    'Safety, accommodations, travel, and answers for parents. The Irish Life Experience pairs a fully chaperoned program with experienced staff so your student can explore Ireland with confidence.',
+    'Safety, accommodations, travel, and answers for parents. The Irish Life Experience pairs a fully chaperoned program with experienced Staff so your student can explore Ireland with confidence.',
 }
 
 const ARROW = <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><line x1="5" y1="12" x2="19" y2="12" /><polyline points="12 5 19 12 12 19" /></svg>
@@ -15,12 +15,12 @@ const ARROW = <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke
 const AREAS = [
   { kicker: 'Where They Stay', t: 'Accommodations', d: 'Safe, supervised boarding-school and apartment housing in each city.', href: '/parents/accommodations/' },
   { kicker: 'Your Questions', t: 'FAQ', d: 'Spending money, phones, laundry, medical, curfews — answered.', href: '/parents/faq/' },
-  { kicker: 'Getting There', t: 'Travel', d: 'Group flights from Logan (BOS) with staff accompanying students.', href: '/parents/travel/' },
+  { kicker: 'Getting There', t: 'Travel', d: 'Group flights from Logan (BOS) with Staff accompanying students.', href: '/parents/travel/' },
 ]
 const SAFETY = [
   'Staff on duty at all times',
-  'All staff trained in CPR and First Aid',
-  'A maintained student-to-staff ratio of 7:1',
+  'All Staff trained in CPR and First Aid',
+  'A maintained student-to-Staff ratio of 7:1',
   'Doctors are close to every lodging location',
   'Emergency numbers available to parents',
   'Clear guidelines and curfews for every student',
@@ -32,7 +32,7 @@ export default function ParentsPage() {
       <PageHero
         eyebrow="For Parents"
         title={<>Book with <em>Confidence</em></>}
-        subtitle="A fully chaperoned program, experienced staff who were once students themselves, and a track record since 1998 of bringing students home happier and more capable."
+        subtitle="A fully chaperoned program, experienced Staff who were once students themselves, and a track record since 1998 of bringing students home happier and more capable."
         image="/images/parents-hero-burren-group.jpg"
         lightOverlay
         className="ilpa-hero"
@@ -63,7 +63,7 @@ export default function ParentsPage() {
             <div className="ilp-split-body">
               <span className="ile-eyebrow">Safety First</span>
               <h2>Their Safety Is Our Foundation</h2>
-              <p>From the moment students leave Logan Airport, they&apos;re in the care of a dedicated team. Our safety practices are built to give parents real peace of mind.</p>
+              <p>From the moment students leave Logan Airport, they&apos;re in the care of a dedicated Team. Our safety practices are built to give parents real peace of mind.</p>
               <ul className="ilp-prose" style={{ listStyle: 'none', padding: 0, display: 'flex', flexDirection: 'column', gap: 12, marginTop: 8 }}>
                 {SAFETY.map((s) => <li key={s} style={{ position: 'relative', paddingLeft: 32, fontSize: 16, lineHeight: 1.6, color: 'var(--ile-ink)' }}><span style={{ position: 'absolute', left: 0, top: 2, width: 20, height: 20, borderRadius: '50%', background: 'var(--ile-green)', display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="#fff" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12" /></svg></span>{s}</li>)}
               </ul>
@@ -80,7 +80,7 @@ export default function ParentsPage() {
         <div className="ile-container">
           <span className="ile-eyebrow">Dream, Discover &amp; Travel</span>
           <h2 className="ile-h2">One All-Inclusive Price</h2>
-          <p className="ile-lead">Airfare from Logan, 24 nights of accommodation with room and board, tuition, transportation, tours, and a full team of teachers and counselors — all covered.</p>
+          <p className="ile-lead">Airfare from Logan, 24 nights of accommodation with room and board, tuition, transportation, tours, and a full Team of teachers and counselors — all covered.</p>
           <div style={{ marginTop: 30, display: 'flex', gap: 14, justifyContent: 'center', flexWrap: 'wrap' }}>
             <Link href="/programs/" className="ile-btn ile-btn--primary">See What&apos;s Included {ARROW}</Link>
             <Link href="/parents/faq/" className="ile-btn ile-btn--ghost">Read the FAQ</Link>

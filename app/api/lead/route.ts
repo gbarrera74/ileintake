@@ -85,14 +85,14 @@ async function emailGuide(to: string, firstName: string): Promise<string> {
           value: [
             `Hi ${firstName},`,
             '',
-            `Thanks for your interest in the Irish Life Experience. Your ${PARENT_GUIDE.title} is attached: dates, pricing, a sample day, our safety protocols and how to apply.`,
+            `Thanks for your interest in the Irish Life Experience. Your ${PARENT_GUIDE.title} is attached: Dates, pricing, a sample day, our safety protocols and how to apply.`,
             '',
             `You can also download it here: https://irishlifeexperience.com${PARENT_GUIDE.path}`,
             '',
             'Questions? Just reply to this email and a real person will answer.',
             '',
             'Go raibh maith agat,',
-            'The Irish Life Experience team',
+            'The Irish Life Experience Team',
           ].join('\n'),
         }],
         attachments: [{ content: pdf.toString('base64'), filename: PARENT_GUIDE.filename, type: 'application/pdf', disposition: 'attachment' }],
@@ -131,7 +131,7 @@ export async function POST(req: NextRequest) {
   const year = str(body.programYear, 20); if (year) lead.program_year = year
   const message = str(body.message, 800); if (message) lead.message = message
   const source = str(body.source, 40) ?? 'lead-form'
-  // Tell the team in HubSpot that this lead came for the guide.
+  // Tell the Team in HubSpot that this lead came for the guide.
   if (source === PARENT_GUIDE.source) lead.message = [`Requested the ${PARENT_GUIDE.title}.`, message].filter(Boolean).join('\n\n')
 
   const record = {

@@ -5,8 +5,8 @@ const CHECK = <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke
 
 export const TRUST_POINTS = [
   'Trusted by families since 1998',
-  '7:1 student-to-staff ratio',
-  'Staff trained in CPR & First Aid',
+  '7:1 student-to-Staff ratio',
+  'Staff trained in CPR and First Aid',
   'All-inclusive, airfare to activities',
 ]
 

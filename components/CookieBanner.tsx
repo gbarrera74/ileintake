@@ -38,7 +38,7 @@ export default function CookieBanner() {
       <div className="ile-cookie-body">
         <p>
           We use cookies to see how the site is used-analytics load only if you accept.{' '}
-          <Link href="/privacy-policy/">Privacy policy</Link>
+          <Link href="/privacy-policy/">Privacy Policy</Link>
         </p>
         <div className="ile-cookie-actions">
           <button type="button" className="ile-btn ile-btn--ghost ile-btn--sm" onClick={() => decide('denied')}>Decline</button>

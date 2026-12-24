@@ -16,13 +16,13 @@ const GROUPS = [
     items: ['Gaelic Football', 'Hurling', 'Advanced Irish Dance'],
   },
   {
-    title: 'Music & Dance',
+    title: 'Music and Dance',
     blurb: 'Learn to read simple music and play well-known Irish tunes on the tin whistle. By the end of the session the whole group plays a song together. Then join a traditional Irish music session.',
     items: ['Irish Music Session', 'Tin Whistle'],
   },
   {
-    title: 'Food & Baking',
-    blurb: 'Bake the staples of an Irish kitchen: soda bread, scones, and boxty, the traditional Irish potato pancake.',
+    title: 'Food and Baking',
+    blurb: 'Bake the staples of an Irish kitchen: Soda bread, scones, and boxty, the traditional Irish potato pancake.',
     items: ['Soda Bread', 'Scones', 'Boxty'],
   },
   {
@@ -31,7 +31,7 @@ const GROUPS = [
     items: ['Celtic Cards', 'Celtic Frames', 'County T-Shirts', "St. Brigid's Cross"],
   },
   {
-    title: 'Culture & Walking Tours',
+    title: 'Culture and Walking Tours',
     blurb: "Walk the streets of Dublin and Waterford's Viking Triangle, and learn the history of the Troubles, the conflict in Northern Ireland that shaped modern Ireland.",
     items: ['Dublin Walking Tour', 'Waterford Walking Tour', 'The Troubles'],
   },

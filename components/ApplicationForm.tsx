@@ -6,9 +6,9 @@ import { SECTIONS, FIELDS, type Field } from '@/lib/forms/application'
 import { logFormError } from '@/lib/forms/logger'
 import { APPLY_NAME_KEY } from '@/components/ThankYouGreeting'
 
-// On the live site, POSTs to the staff dashboard's /api/apply at
+// On the live site, POSTs to the Staff dashboard's /api/apply at
 // portal.irishlifeexperience.com (a separate app), which saves the application to
-// its Applications tab, emails the team a link to review it and sends the contact
+// its Applications tab, emails the Team a link to review it and sends the contact
 // details to HubSpot. If the dashboard can't be reached, it falls back to this
 // site's /api/apply, which emails the full application instead. Local and test
 // sites post to their own /api/apply. Field definitions live in lib/forms/application.ts.
@@ -257,7 +257,7 @@ export default function ApplicationForm() {
       {restoredAt && (
         <div className="ilf-resume" role="status">
           <span><strong>Welcome back!</strong> We saved your answers from {formatWhen(restoredAt)}. Pick up right where you left off.</span>
-          <button type="button" onClick={startOver}>Start over</button>
+          <button type="button" onClick={startOver}>Start Over</button>
         </div>
       )}
 
@@ -321,7 +321,7 @@ export default function ApplicationForm() {
       <input type="text" name="ile_trap" tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ position: 'absolute', left: '-9999px', width: 1, height: 1, opacity: 0 }} />
       <p className="ilm-form-note ilf-save-note">
         {savedAt ? <>✓ Progress saved on this device. You can close this page and finish later.</> : <>Your progress saves automatically on this device, so you can finish later.</>}
-        {' '}On a shared computer? <button type="button" onClick={startOver}>Clear my answers</button>
+        {' '}On a shared computer? <button type="button" onClick={startOver}>Clear My Answers</button>
       </p>
       <p className="ilm-form-note">Your application goes straight to the ILE Team. We respect your privacy — your information is never shared or sold.</p>
     </form>

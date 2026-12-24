@@ -1,6 +1,6 @@
 // The forms families complete on the portal itself, rebuilt from ILE's old website:
 // the signed release, flights, passport and high school credit. (Medical has its own
-// page, app/portal/medical.) Shared by the form, its save action and the staff pages.
+// page, app/portal/medical.) Shared by the form, its save action and the Staff pages.
 import type { Enrollment, Medical, OnlineFormId, Trip } from './types'
 import { parts } from '@/lib/program'
 
@@ -169,7 +169,7 @@ export const HISTORY = [
 
 export const historyYes = (m?: Medical) => HISTORY.filter((h) => m?.full?.history[h] === 'Yes')
 
-/** Conditions for staff lists: the items answered Yes, then the family's own explanation. */
+/** Conditions for Staff lists: the items answered Yes, then the family's own explanation. */
 export const conditionsText = (m?: Medical) => [historyYes(m).join(', '), m?.conditions].filter(Boolean).join('. ')
 
 /** The whole medical form is filled in and signed. */

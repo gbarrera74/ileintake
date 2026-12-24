@@ -52,7 +52,7 @@ export default async function Applications({ searchParams }: { searchParams: Pro
       <h1 className="ilpo-h1">Applications</h1>
       {err && <div className="ilpo-alert" role="alert">{err}</div>}
       {deleted && <div className="ilpo-success" role="status">Deleted {deleted}.</div>}
-      <p className="ilpo-muted">Every application submitted on the website lands here, and staff get an e-mail with a link. Approving one turns on the family&apos;s dashboard and sends the congratulations e-mail with their next steps.</p>
+      <p className="ilpo-muted">Every application submitted on the website lands here, and Staff get an e-mail with a link. Approving one turns on the family&apos;s dashboard and sends the congratulations e-mail with their next steps.</p>
 
       <div className="ilpo-card">
         <h2>Waiting for a Decision <span className="ilpo-count-small">{waiting.length}</span></h2>

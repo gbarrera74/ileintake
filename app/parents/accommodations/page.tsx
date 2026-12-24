@@ -12,23 +12,23 @@ export const metadata: Metadata = {
 const PLACES = [
   {
     city: 'Waterford', name: 'Newtown School',
-    d: 'Students are assigned to rooms sleeping up to five, with shared bathrooms — all within a 15-minute walk of Waterford’s city centre.',
-    amen: ['Football fields & basketball courts (indoor + outdoor)', 'Lecture hall with movie screenings', 'Pool with designated swim times', '15-minute walk to the city centre'],
+    d: 'Students are assigned to rooms sleeping up to five, with shared bathrooms — all within a 15-minute walk of Waterford’s city center.',
+    amen: ['Football fields and basketball courts (indoor + outdoor)', 'Lecture hall with movie screenings', 'Pool with designated swim times', '15-minute walk to the city center'],
   },
   {
     city: 'Dublin', name: "King's Hospital",
     d: 'Regarded as one of Ireland’s leading boarding schools, offering exceptionally comfortable, healthy, and welcoming facilities. Rooms are typically self-contained with two to six beds and ensuite bathrooms.',
-    amen: ['Ensuite rooms (2–6 beds)', 'Football fields, basketball court & gym', 'Student lounges & pool (designated times)', '~15-minute drive to Dublin city centre'],
+    amen: ['Ensuite rooms (2–6 beds)', 'Football fields, basketball court and gym', 'Student lounges and pool (designated times)', '~15-minute drive to Dublin city center'],
   },
   {
     city: 'Killarney', name: 'Gleneagle Apartments',
     d: 'A ten-minute walk outside the town of Killarney, nestled in Killarney National Park — a stone’s throw from the Killarney Lakes, Muckross House, Ross Castle, and Torc Waterfall.',
-    amen: ['Two-bedroom apartments (twin & quad rooms)', 'Inside Killarney National Park', 'Near the Lakes, Muckross House & Ross Castle', 'Springboard for Dingle & the Ring of Kerry'],
+    amen: ['Two-bedroom apartments (twin and quad rooms)', 'Inside Killarney National Park', 'Near the Lakes, Muckross House and Ross Castle', 'Springboard for Dingle and the Ring of Kerry'],
   },
   {
     city: 'Galway', name: 'Gort na Coiribe',
-    d: 'In the centre of Galway, a short distance from the popular Eyre Square — apartments and townhouses in a safe, comfortable residential setting, used as student housing for the National University during term.',
-    amen: ['Apartments & townhouses (2–6 bedrooms)', 'Single & twin rooms', 'Central Galway, near Eyre Square', 'Safe, comfortable residential setting'],
+    d: 'In the center of Galway, a short distance from the popular Eyre Square — apartments and townhouses in a safe, comfortable residential setting, used as student housing for the National University during term.',
+    amen: ['Apartments and townhouses (2–6 bedrooms)', 'Single and twin rooms', 'Central Galway, near Eyre Square', 'Safe, comfortable residential setting'],
   },
 ]
 

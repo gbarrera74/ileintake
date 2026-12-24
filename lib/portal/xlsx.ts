@@ -1,7 +1,7 @@
 import 'server-only'
 import { inflateRawSync } from 'zlib'
 
-// Just enough of a spreadsheet reader for the staff import: the cell text of
+// Just enough of a spreadsheet reader for the Staff import: the cell text of
 // every sheet in an .xlsx workbook (or a .csv file). No formulas, styles or
 // formatting, and no third-party package to install on the server.
 

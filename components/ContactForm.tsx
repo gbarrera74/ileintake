@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import { logFormError } from '@/lib/forms/logger'
 
-// POSTs to /api/contact, which emails the team and sends the contact to HubSpot.
+// POSTs to /api/contact, which emails the Team and sends the contact to HubSpot.
 export default function ContactForm() {
   const [sent, setSent] = useState(false)
   const [busy, setBusy] = useState(false)

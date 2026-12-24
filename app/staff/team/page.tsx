@@ -21,10 +21,10 @@ export default async function TeamPage({ searchParams }: { searchParams: Promise
     <section className="ilpo-wrap">
       <StaffNav active="team" email={email} />
       <h1 className="ilpo-h1">Staff Logins</h1>
-      <p className="ilpo-muted">Only people listed here can get into the staff dashboard, which holds students&apos; medical details and passports. Add someone and they&apos;ll get an e-mail to create their own password. Nobody can sign themselves up.</p>
+      <p className="ilpo-muted">Only people listed here can get into the Staff dashboard, which holds students&apos; medical details and passports. Add someone and they&apos;ll get an e-mail to create their own password. Nobody can sign themselves up.</p>
       {err && <div className="ilpo-alert" role="alert">{err}</div>}
       {done && <div className="ilpo-success" role="status">{done}</div>}
-      {testLink && testMode() && <div className="ilpo-success" role="status">Test site: no e-mail is sent. <a href={testLink}>Open the create-password link</a> (sign out first to try it as them).</div>}
+      {testLink && testMode() && <div className="ilpo-success" role="status">Test site: No e-mail is sent. <a href={testLink}>Open the create-password link</a> (sign out first to try it as them).</div>}
 
       <div className="ilpo-card">
         <h2>Who Has Access</h2>

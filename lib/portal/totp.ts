@@ -1,7 +1,7 @@
 import 'server-only'
 import { createHmac, randomBytes, createHash, timingSafeEqual } from 'crypto'
 
-// Authenticator-app codes for staff sign-in (RFC 6238: SHA-1, 6 digits, 30-second steps).
+// Authenticator-app codes for Staff sign-in (RFC 6238: SHA-1, 6 digits, 30-second steps).
 // Works with Google Authenticator, Microsoft Authenticator, 1Password, Authy and the like.
 
 const ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567'

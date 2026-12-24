@@ -7,7 +7,7 @@ export const revalidate = 3600 // scheduled posts appear on their date
 export const metadata: Metadata = {
   title: 'Blog — Stories From Every ILE Summer',
   description:
-    'Nearly two decades of stories from the Irish Life Experience — daily summer diaries, alumni advice, Irish culture, and introductions to the team. Search by topic, place, or year.',
+    'Nearly two decades of stories from the Irish Life Experience — daily summer diaries, alumni advice, Irish culture, and introductions to the Team. Search by topic, place, or year.',
   alternates: { canonical: '/blog/', types: { 'application/rss+xml': '/blog/feed.xml' } },
 }
 

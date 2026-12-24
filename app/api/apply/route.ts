@@ -6,9 +6,9 @@ import { saveApplication } from '@/lib/portal/intake'
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
 
-// Each application is saved to the staff dashboard (Applications tab) as an
+// Each application is saved to the Staff dashboard (Applications tab) as an
 // applicant, in the portal's encrypted data store, where staff approve it or not.
-// It's also emailed to the team through SendGrid with a link to review it, and the
+// It's also emailed to the Team through SendGrid with a link to review it, and the
 // student's contact details go to HubSpot. Nothing is written anywhere else.
 //
 // Server environment:
@@ -66,7 +66,7 @@ function rateLimited(ip: string) {
 
 function emailText(a: Answers, reviewUrl?: string): string {
   const out: string[] = [`ILE application — ${a.firstName} ${a.lastName}`, `Submitted ${new Date().toISOString()}`]
-  if (reviewUrl) out.push('', `Review it and approve (or not) in the staff dashboard: ${reviewUrl}`)
+  if (reviewUrl) out.push('', `Review it and approve (or not) in the Staff dashboard: ${reviewUrl}`)
   for (const s of SECTIONS) {
     out.push('', `== ${s.title.toUpperCase()} ==`)
     for (const f of s.fields) {
@@ -168,7 +168,7 @@ async function handle(req: NextRequest): Promise<NextResponse> {
   const v = validate(body)
   if (!v.ok) return NextResponse.json({ error: 'invalid-fields', invalid: v.invalid }, { status: 400 })
 
-  // Save to the staff dashboard first, so the email can link straight to it.
+  // Save to the Staff dashboard first, so the email can link straight to it.
   let reviewUrl: string | undefined
   let saved = false
   try {

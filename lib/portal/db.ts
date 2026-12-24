@@ -62,7 +62,7 @@ const MIGRATIONS: string[][] = [
        updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
        PRIMARY KEY (kind, id)
      ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci`,
-    // Emailed sign-in links, staff password links and the half-finished staff sign-in (password done, code pending).
+    // Emailed sign-in links, Staff password links and the half-finished staff sign-in (password done, code pending).
     `CREATE TABLE auth_tokens (
        hash CHAR(64) NOT NULL PRIMARY KEY,
        email VARCHAR(254) NOT NULL,

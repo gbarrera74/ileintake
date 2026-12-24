@@ -9,7 +9,7 @@ import type { Enrollment } from './types'
  *
  *  Staff preview (?preview=1 with a staff session): the same pages, read-only, so staff can see exactly
  *  what families see. The student is shown BLANK (no answers, medical, passport or uploads), so the
- *  preview never shows private details; families' answers stay on the staff student page. */
+ *  preview never shows private details; families' answers stay on the Staff student page. */
 export async function loadEnrollment(s?: string, next?: string, preview?: string) {
   if (preview === '1') {
     const staff = await sessionEmail('staff')

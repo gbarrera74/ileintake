@@ -97,7 +97,7 @@ export default function AboutPage() {
         <div className="ile-container">
           <span className="ile-eyebrow">The People Behind It</span>
           <h2 className="ile-h2">Nearly 150 Years of Combined Experience</h2>
-          <p className="ile-lead">Our team has the knowledge and the &ldquo;know-how&rdquo; to make every student&apos;s experience unforgettable — and most of us were once students on this very program.</p>
+          <p className="ile-lead">Our Team has the knowledge and the &ldquo;know-how&rdquo; to make every student&apos;s experience unforgettable — and most of us were once students on this very program.</p>
           <div style={{ marginTop: 28 }}>
             <Link href="/meet-the-team/" className="ile-btn ile-btn--primary">Meet the Team {ARROW}</Link>
           </div>

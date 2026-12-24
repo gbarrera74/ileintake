@@ -134,7 +134,7 @@ function StaffForm({ onBack }: { onBack: () => void }) {
     }
     return (
       <form action={askLink} className="ilpo-login-form">
-        <p className="ilpo-staffnote">Create or reset your staff password. We&apos;ll e-mail you a link.</p>
+        <p className="ilpo-staffnote">Create or reset your Staff password. We&apos;ll e-mail you a link.</p>
         <label htmlFor="ilpo-email">Staff E-mail</label>
         <input id="ilpo-email" name="email" type="email" className="ilm-input" required autoComplete="email" placeholder="you@irishlifeexperience.com" />
         <button type="submit" className="ile-btn ile-btn--primary" disabled={asking} aria-busy={asking}>{asking ? 'Sending…' : 'E-mail Me a Link'}</button>

@@ -2,7 +2,7 @@ import 'server-only'
 import net from 'net'
 import { inflateSync } from 'zlib'
 
-// Safety check for every file a family or staff member uploads, run after the type check in files.ts
+// Safety check for every file a family or Staff member uploads, run after the type check in files.ts
 // and before anything is saved.
 //
 // 1. Built-in checks (always on, no setup): the EICAR test file, scripts hidden in photos, and PDFs

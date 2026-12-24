@@ -14,9 +14,9 @@ export const metadata: Metadata = {
 const ARROW = <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><line x1="5" y1="12" x2="19" y2="12" /><polyline points="12 5 19 12 12 19" /></svg>
 
 const WAYS = [
-  { t: 'Alumni Ambassadors', d: 'Prospective families can connect with our Ambassadors — past students who answer first-hand questions about life on the program.', href: '#ambassadors', cta: 'Meet our ambassadors' },
-  { t: 'Reconnect with Friends', d: 'Lost touch with friends from your summer? Over the years, many groups have set up their own Instagram and Facebook pages. If you can’t find yours, reach out and our team will help.', href: '/contact/', cta: 'Get in touch' },
-  { t: 'Alumni Stories', d: 'From published authors to those who built a life in Ireland, our alumni carry their experience into everything they do.', href: '#stories', cta: 'Read alumni stories' },
+  { t: 'Alumni Ambassadors', d: 'Prospective families can connect with our Ambassadors — past students who answer first-hand questions about life on the program.', href: '#ambassadors', cta: 'Meet Our Ambassadors' },
+  { t: 'Reconnect with Friends', d: 'Lost touch with friends from your summer? Over the years, many groups have set up their own Instagram and Facebook pages. If you can’t find yours, reach out and our Team will help.', href: '/contact/', cta: 'Get in Touch' },
+  { t: 'Alumni Stories', d: 'From published authors to those who built a life in Ireland, our alumni carry their experience into everything they do.', href: '#stories', cta: 'Read Alumni Stories' },
 ]
 
 // Restored from the old /alumni/ page, in the alumni's own words.
@@ -30,7 +30,7 @@ const STORIES = [
     t: 'A New Book from an Alumna Author',
     lead: 'Elevation and Beyond, by Marcy Gannon (Irish Life Experience / Irish Way alumna, 1993), is the true story of the birth of an unreasonable devotion to a rock band.',
     more: 'It is one fan’s voyage through life within the context of that devotion, following an arcing, sometimes looping, path from self-centered isolation to connection and integration. It begins in an Irish Catholic family in the eighties, where the author first hears U2 on her older siblings’ vinyl. After a traumatic brain injury in adolescence, the only light through the depression that followed was Bono singing alone at a darkened bar in the 1992 video for “One.” From there, the chase begins — from a teenage bedroom wallpapered with U2 to seeing them live again, and again, and again. Available on Amazon.',
-    href: '/blog/hot-off-the-press-from-alumna-author/', cta: 'Read the announcement',
+    href: '/blog/hot-off-the-press-from-alumna-author/', cta: 'Read the Announcement',
   },
   {
     t: 'Irish Dance Journals',

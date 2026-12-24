@@ -120,7 +120,7 @@ export function programCourse(): Record<string, unknown> {
     offers: [
       {
         '@type': 'Offer',
-        name: 'Early-bird tuition (apply & pay before Jan 1)',
+        name: 'Early-bird tuition (apply and pay before Jan 1)',
         price: '6050',
         priceCurrency: 'USD',
         availability: 'https://schema.org/InStock',
