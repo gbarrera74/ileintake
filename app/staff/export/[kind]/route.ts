@@ -25,7 +25,7 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ kind
   const { kind } = await params
   // The travel roster and the applicant spreadsheet carry medical details and passport names.
   if ((kind === 'roster' || kind === 'tracker') && !(await stepUpOk())) {
-    await audit(email, 'export held back: authenticator check needed', undefined, kind)
+    await audit(email, 'export held back: Authenticator check needed', undefined, kind)
     return NextResponse.redirect(portalUrl(stepUpHref(req.nextUrl.pathname), req.url), 303)
   }
   const data = await read()
@@ -34,7 +34,7 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ kind
 
   let table: (string | number | undefined)[][]
   if (kind === 'students') {
-    table = [['Status', 'Last name', 'First name', 'Guardian 1', 'Guardian 1 email', 'Guardian 2', 'Guardian 2 email', 'Student email', 'Price', 'Paid', 'Balance', 'Past due', 'Next due date', 'Next amount', 'Documents', 'Missing documents', 'Medical info', 'Checklist'],
+    table = [['Status', 'Last name', 'First name', 'Guardian 1', 'Guardian 1 e-mail', 'Guardian 2', 'Guardian 2 e-mail', 'Student e-mail', 'Price', 'Paid', 'Balance', 'Past due', 'Next due date', 'Next amount', 'Documents', 'Missing documents', 'Medical info', 'Checklist'],
       ...rows.map((r) => [({ applicant: 'Applicant', accepted: 'Accepted', withdrawn: 'Withdrawn', declined: 'Not accepted' } as const)[r.status], r.e.student.lastName, r.e.student.firstName, r.guardians[0]?.name, r.guardians[0]?.email, r.guardians[1]?.name, r.guardians[1]?.email, r.e.student.email,
         usd(r.price), usd(r.paid), usd(r.balance), usd(r.overdueAmount), r.next?.due, r.next ? usd(r.next.remaining) : '', `${r.docsDone}/${r.docs.length}`, r.docsMissing.join('; '), r.medicalDone ? 'Yes' : 'No', `${r.checklistDone}/${r.checklistTotal}`])]
   } else if (kind === 'tracker') {

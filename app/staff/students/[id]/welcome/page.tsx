@@ -7,7 +7,7 @@ import { stripeEnabled } from '@/lib/portal/stripe'
 import { buildWelcome } from '@/lib/portal/welcome'
 import StaffNav from '../../../StaffNav'
 
-export const metadata: Metadata = { title: 'Welcome email preview' }
+export const metadata: Metadata = { title: 'Welcome e-mail preview' }
 
 // Shows staff exactly what the acceptance & welcome email will look like for this family.
 export default async function WelcomePreview({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ to?: string }> }) {
@@ -37,7 +37,7 @@ export default async function WelcomePreview({ params, searchParams }: { params:
       <h1 className="ilpo-h1">Welcome E-mail Preview</h1>
       <p className="ilpo-muted"><strong>To:</strong> {who.email} · <strong>Subject:</strong> {msg.subject}</p>
       {!who.isStudent && trip.forms.length > 0 && <p className="ilpo-small">Attached: {trip.forms.map((f) => f.fileName).join(', ')}</p>}
-      <iframe title="Welcome email" srcDoc={msg.html} className="ilpo-email-frame" sandbox="" />
+      <iframe title="Welcome e-mail" srcDoc={msg.html} className="ilpo-email-frame" sandbox="" />
     </section>
   )
 }

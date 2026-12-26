@@ -105,7 +105,7 @@ export default async function TrackerPage({ searchParams }: { searchParams: Prom
       <header className="ilad-head">
         <div>
           <h1 className="ilpo-h1">Tracker</h1>
-          <p className="ilpo-muted">Every student on one page: what they&apos;ve paid, which forms are in, and what&apos;s still needed. It updates by itself as families pay and fill in forms.</p>
+          <p className="ilpo-muted">Every student on one page: What they&apos;ve paid, which forms are in, and what&apos;s still needed. It updates by itself as families pay and fill in forms.</p>
         </div>
         <div className="ilad-head-actions">
           {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- file download; Link would prefetch it */}

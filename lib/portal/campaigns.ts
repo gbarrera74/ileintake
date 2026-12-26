@@ -152,7 +152,7 @@ async function deliver(c: Campaign, e: Enrollment, trip: Trip, origin: string) {
 }
 
 /** The daily run: every enabled email that's due today goes to its families, once each. */
-export async function runCampaigns(origin: string, by = 'scheduled emails') {
+export async function runCampaigns(origin: string, by = 'scheduled e-mails') {
   const data = await read()
   const trip = data.trips[0]
   let sent = 0, failed = 0

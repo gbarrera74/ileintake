@@ -28,7 +28,7 @@ export default async function EditTrip({ searchParams }: { searchParams: Promise
 
       <section className="ilpo-card" id="online-forms">
         <h2>Online Forms</h2>
-        <p className="ilpo-small" style={{ marginTop: 0 }}>Families fill these in and sign them in the portal after they log in, under <strong>Forms and Documents</strong>. Nothing to upload: they&apos;re built in. Each family&apos;s answers are on their student page under <strong>Online Forms</strong> and <strong>Medical</strong>. The old links in the acceptance e-mail open these too.</p>
+        <p className="ilpo-small" style={{ marginTop: 0 }}>Families fill these in and sign them in the portal after they log in, under <strong>Forms and Documents</strong>. Nothing to upload: They&apos;re built in. Each family&apos;s answers are on their student page under <strong>Online Forms</strong> and <strong>Medical</strong>. The old links in the acceptance e-mail open these too.</p>
         <table className="ilpo-table ilpo-table--tight">
           <tbody>
             {[...ONLINE_FORMS.map((f) => ({ id: f.id, title: f.title, short: f.short, required: f.required, href: `/portal/forms/${f.id}/?preview=1` })),

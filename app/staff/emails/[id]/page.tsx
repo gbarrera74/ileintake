@@ -9,7 +9,7 @@ import { testMode } from '@/lib/portal/testmode'
 import StaffNav from '../../StaffNav'
 import type { Campaign } from '@/lib/portal/types'
 
-export const metadata: Metadata = { title: 'Scheduled email' }
+export const metadata: Metadata = { title: 'Scheduled e-mail' }
 
 export default async function EditEmail({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ saved?: string; sentNow?: string; failed?: string; test?: string }> }) {
   const staff = await requireStaff()
@@ -31,12 +31,12 @@ export default async function EditEmail({ params, searchParams }: { params: Prom
   return (
     <section className="ilpo-wrap">
       <StaffNav active="emails" email={staff} />
-      <div className="ilpo-top"><span><Link href="/staff/emails/">← All scheduled emails</Link></span></div>
-      <h1 className="ilpo-h1">{isNew ? 'New scheduled email' : c.name}</h1>
+      <div className="ilpo-top"><span><Link href="/staff/emails/">← All scheduled e-mails</Link></span></div>
+      <h1 className="ilpo-h1">{isNew ? 'New scheduled e-mail' : c.name}</h1>
       {!isNew && <p className="ilpo-muted">{describeTrigger(c.trigger)}{c.trigger.type !== 'afterAcceptance' ? ` · ${sendDate(c, trip)}` : ''} · {c.enabled ? 'On' : 'Off'} · sent to {sentList.length} {sentList.length === 1 ? 'family' : 'families'} so far</p>}
       {q.saved && <div className="ilpo-success" role="status">Saved.{c.enabled ? '' : ' It’s switched off: tick “Switched on” to start sending.'}</div>}
-      {q.sentNow !== undefined && <div className="ilpo-success" role="status">{q.sentNow} {testMode() ? 'recorded (test site: not emailed)' : 'sent'}.{q.failed && q.failed !== '0' ? ` ${q.failed} failed.` : ''}</div>}
-      {q.test && <div className="ilpo-success" role="status">{q.test === 'sent' ? `A test copy went to ${staff}.` : q.test === 'test' ? 'Test site: No email was sent; see the preview below.' : 'Add an accepted student first to send a test.'}</div>}
+      {q.sentNow !== undefined && <div className="ilpo-success" role="status">{q.sentNow} {testMode() ? 'recorded (Test site: Not e-mailed)' : 'sent'}.{q.failed && q.failed !== '0' ? ` ${q.failed} failed.` : ''}</div>}
+      {q.test && <div className="ilpo-success" role="status">{q.test === 'sent' ? `A test copy went to ${staff}.` : q.test === 'test' ? 'Test site: No e-mail was sent; see the preview below.' : 'Add an accepted student first to send a test.'}</div>}
 
       <div className="ilpo-grid">
         <form action={saveCampaign} className="ilpo-card ilpo-form">
@@ -66,15 +66,15 @@ export default async function EditEmail({ params, searchParams }: { params: Prom
               {AUDIENCES.map((a) => <option key={a.value} value={a.value}>{a.label}</option>)}
             </select>
           </label>
-          <label className="ilpo-consent"><input type="checkbox" name="includeStudents" defaultChecked={c.includeStudents} /> <span>Also send to students who have their own email (never use this for money matters)</span></label>
+          <label className="ilpo-consent"><input type="checkbox" name="includeStudents" defaultChecked={c.includeStudents} /> <span>Also send to students who have their own e-mail (Never use this for money matters)</span></label>
           <p className="ilpo-small" style={{ margin: 0 }}>Parents always get it. Only accepted families, never applicants or withdrawn. Who matches is checked on the day it sends.</p>
 
           <h2>Message</h2>
           <label>Subject<input name="subject" className="ilm-input" required defaultValue={c.subject} /></label>
           <label>Body<textarea name="body" className="ilm-input" rows={12} defaultValue={c.body} /></label>
           <details className="ilpo-small"><summary>Personalize with these</summary><ul className="ilpo-bullets">{MERGE_FIELDS.map(([k, v]) => <li key={k}><code>{k}</code>: {v}</li>)}</ul></details>
-          <p className="ilpo-small" style={{ margin: 0 }}>Every email ends with the family&apos;s own &ldquo;Open dashboard&rdquo; sign-in button.</p>
-          <button type="submit" className="ile-btn ile-btn--primary">{isNew ? 'Create email' : 'Save changes'}</button>
+          <p className="ilpo-small" style={{ margin: 0 }}>Every e-mail ends with the family&apos;s own &ldquo;Open dashboard&rdquo; sign-in button.</p>
+          <button type="submit" className="ile-btn ile-btn--primary">{isNew ? 'Create e-mail' : 'Save changes'}</button>
         </form>
 
         <div className="ilpo-col">
@@ -87,14 +87,14 @@ export default async function EditEmail({ params, searchParams }: { params: Prom
                 <form action={campaignSendTest}><input type="hidden" name="id" value={c.id} /><button type="submit" className="ile-btn ile-btn--ghost ile-btn--sm">Send a test to me</button></form>
                 <form action={campaignSendNow}><input type="hidden" name="id" value={c.id} /><button type="submit" className="ile-btn ile-btn--ghost ile-btn--sm" disabled={!willGetNow}>Send now to {willGetNow}</button></form>
               </div>
-              <form action={deleteCampaign} style={{ marginTop: 12 }}><input type="hidden" name="id" value={c.id} /><button type="submit" className="ilpo-linkbtn">Delete this email</button></form>
+              <form action={deleteCampaign} style={{ marginTop: 12 }}><input type="hidden" name="id" value={c.id} /><button type="submit" className="ilpo-linkbtn">Delete this e-mail</button></form>
             </div>
           )}
           {preview && (
             <div className="ilpo-card">
               <h2>Preview</h2>
               <p className="ilpo-small" style={{ marginTop: 0 }}>As {sample!.student.firstName} {sample!.student.lastName}&apos;s family would see it. <strong>Subject:</strong> {preview.subject}</p>
-              <iframe title="Email preview" srcDoc={preview.html} className="ilpo-email-frame" style={{ height: 620 }} sandbox="" />
+              <iframe title="E-mail preview" srcDoc={preview.html} className="ilpo-email-frame" style={{ height: 620 }} sandbox="" />
             </div>
           )}
           {sentList.length > 0 && (

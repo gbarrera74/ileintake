@@ -22,13 +22,13 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ id: 
   const familyOwner = family && e && isFamilyOf(family, e) ? family : null
   const email = familyOwner ?? staff
   if (!e || !u || !email) {
-    if (e && u) await audit(family ?? staff ?? 'unknown', 'document access refused', `${e.student.firstName} ${e.student.lastName}`, `${u.kind}: not this family's student`)
+    if (e && u) await audit(family ?? staff ?? 'unknown', 'document access refused', `${e.student.firstName} ${e.student.lastName}`, `${u.kind}: Not this family's student`)
     return new NextResponse('Not found', { status: 404 })
   }
   if (!familyOwner) {
     const trip = data.trips.find((t) => t.id === e.tripId) ?? data.trips[0]
     if (isSensitiveUpload(u, trip) && !(await stepUpOk())) {
-      await audit(email, 'document held back: authenticator check needed', `${e.student.firstName} ${e.student.lastName}`, u.kind)
+      await audit(email, 'document held back: Authenticator check needed', `${e.student.firstName} ${e.student.lastName}`, u.kind)
       return NextResponse.redirect(portalUrl(stepUpHref(`${req.nextUrl.pathname}${req.nextUrl.search}`), req.url), 303)
     }
   }

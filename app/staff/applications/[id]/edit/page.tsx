@@ -21,7 +21,7 @@ export default async function EditApplicationPage({ params }: { params: Promise<
       <StaffNav active="applications" email={staff} />
       <div className="ilpo-top"><span><Link href={`/staff/applications/${e.id}/`}>← Back to application</Link></span></div>
       <h1 className="ilpo-h1">Edit {e.student.firstName} {e.student.lastName}&apos;s application</h1>
-      <p className="ilpo-muted">Fix anything that was entered wrong. Changes are saved to the application and the student record. No email is sent to the family.</p>
+      <p className="ilpo-muted">Fix anything that was entered wrong. Changes are saved to the application and the student record. No e-mail is sent to the family.</p>
       <EditApplicationForm id={e.id} answers={e.application.answers} />
     </section>
   )
