@@ -10,6 +10,10 @@ export type ItineraryDay = {
 
 export type Contact = { name: string; role: string; phone?: string; email?: string }
 
+// Souvenir guide shown to families. A flat list: an entry with `group` is a
+// category heading; an entry with `name` (and optional `price`) is an item.
+export type SouvenirEntry = { group?: string; name?: string; price?: string }
+
 export type Trip = {
   id: string
   name: string // e.g. "Irish Life Experience 2027"
@@ -21,6 +25,7 @@ export type Trip = {
   packing: string[]
   contacts: Contact[]
   importantDates: { date: string; label: string }[]
+  souvenirs?: SouvenirEntry[] // optional guide: what to bring home and rough prices
   announcements: string // shown at the top of every dashboard on this trip (blank = none)
   forms: FormTemplate[] // blank ILE forms families download, fill in and upload back
   hiddenForms?: string[] // ids of built-in forms staff have removed

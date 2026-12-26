@@ -2204,6 +2204,14 @@ body:has(.ilpo) .ileh-wrap:not(.is-scrolled) .ileh-bar { background: var(--ile-g
 .ilpo-base { display: inline-block; font-family: var(--font-head); font-weight: 700; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--ile-green-900); background: #F1F7EA; border: 1px solid #D5E8C2; border-radius: 999px; padding: 2px 10px; margin-bottom: 4px; }
 .ilpo-timeline strong { display: block; font-size: 16px; color: var(--ile-ink); }
 .ilpo-timeline p { font-size: 14.5px; line-height: 1.6; color: var(--ile-ink-muted); margin-top: 2px; }
+.ilpo-souv { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 36px; margin-top: 8px; }
+.ilpo-souv-group { break-inside: avoid; margin-bottom: 8px; }
+.ilpo-souv-h { font-family: var(--font-head); font-weight: 700; font-size: 11.5px; letter-spacing: 1.3px; text-transform: uppercase; color: var(--ile-green-900); margin: 10px 0 4px; }
+.ilpo-souv-group ul { list-style: none; margin: 0; padding: 0; }
+.ilpo-souv-group li { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; padding: 5px 0; border-bottom: 1px solid #EEF2E8; font-size: 14.5px; }
+.ilpo-souv-group li span { color: var(--ile-ink); }
+.ilpo-souv-group li strong { font-family: var(--font-head); color: var(--ile-green-700); white-space: nowrap; }
+@media (max-width: 640px) { .ilpo-souv { grid-template-columns: 1fr; } }
 
 .ilpo-list { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; font-size: 14.5px; color: var(--ile-ink); }
 .ilpo-contacts { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
