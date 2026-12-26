@@ -36,7 +36,7 @@ export default async function EditTrip({ searchParams }: { searchParams: Promise
               <tr key={f.id}>
                 <td><strong>{f.title}</strong><br /><span className="ilpo-small">{f.short}</span></td>
                 <td>{f.required ? 'Required' : 'Optional'}</td>
-                <td><Link href={f.href} className="ile-btn ile-btn--ghost ile-btn--sm">See it as families do</Link></td>
+                <td><Link href={f.href} className="ile-btn ile-btn--ghost ile-btn--sm">See It as Families Do</Link></td>
               </tr>
             ))}
           </tbody>
@@ -82,7 +82,7 @@ export default async function EditTrip({ searchParams }: { searchParams: Promise
             </label>
           </div>
           <label className="ilpo-consent"><input type="checkbox" name="required" defaultChecked /> <span>Required for every student</span></label>
-          <button type="submit" className="ile-btn ile-btn--primary">Add form</button>
+          <button type="submit" className="ile-btn ile-btn--primary">Add Form</button>
         </form>
       </section>
 
@@ -119,7 +119,7 @@ export default async function EditTrip({ searchParams }: { searchParams: Promise
         <p className="ilpo-small">One per line: <code>name | role | phone | e-mail</code></p>
         <textarea name="contacts" className="ilm-input ilpo-mono" rows={4} defaultValue={contacts} />
 
-        <button type="submit" className="ile-btn ile-btn--primary">Save trip</button>
+        <button type="submit" className="ile-btn ile-btn--primary">Save Trip</button>
       </form>
     </section>
   )

@@ -24,7 +24,7 @@ export default async function TeamPage({ searchParams }: { searchParams: Promise
       <p className="ilpo-muted">Only people listed here can get into the Staff dashboard, which holds students&apos; medical details and passports. Add someone and they&apos;ll get an e-mail to create their own password. Nobody can sign themselves up.</p>
       {err && <div className="ilpo-alert" role="alert">{err}</div>}
       {done && <div className="ilpo-success" role="status">{done}</div>}
-      {testLink && testMode() && <div className="ilpo-success" role="status">Test site: No e-mail is sent. <a href={testLink}>Open the create-password link</a> (sign out first to try it as them).</div>}
+      {testLink && testMode() && <div className="ilpo-success" role="status">Test site: No e-mail is sent. <a href={testLink}>Open the Create-Password Link</a> (sign out first to try it as them).</div>}
 
       <div className="ilpo-card">
         <h2>Who Has Access</h2>
@@ -42,8 +42,8 @@ export default async function TeamPage({ searchParams }: { searchParams: Promise
                   <td>{a && !serverOwner ? <>{day(a.addedAt)}<span className="ilad-sub">by {a.addedBy}</span></> : '-'}</td>
                   <td>
                     <div className="ilad-head-actions">
-                      <form action={sendStaffLink}><input type="hidden" name="email" value={e} /><button type="submit" className="ile-btn ile-btn--ghost ile-btn--sm">Send password link</button></form>
-                      {a?.totpSecret && <form action={resetStaffMfa}><input type="hidden" name="email" value={e} /><button type="submit" className="ilpo-linkbtn" title="Use if they lost their phone and recovery codes">Reset authenticator</button></form>}
+                      <form action={sendStaffLink}><input type="hidden" name="email" value={e} /><button type="submit" className="ile-btn ile-btn--ghost ile-btn--sm">Send Password Link</button></form>
+                      {a?.totpSecret && <form action={resetStaffMfa}><input type="hidden" name="email" value={e} /><button type="submit" className="ilpo-linkbtn" title="Use if they lost their phone and recovery codes">Reset Authenticator</button></form>}
                       {a && !serverOwner && e !== email && <form action={setStaffRole}><input type="hidden" name="email" value={e} /><input type="hidden" name="role" value={owner ? 'staff' : 'owner'} /><button type="submit" className="ilpo-linkbtn">{owner ? 'Make regular staff' : 'Make owner'}</button></form>}
                       {!serverOwner && e !== email && <form action={removeStaff}><input type="hidden" name="email" value={e} /><button type="submit" className="ilpo-linkbtn">Remove</button></form>}
                     </div>
@@ -61,7 +61,7 @@ export default async function TeamPage({ searchParams }: { searchParams: Promise
           <label>Name<input name="name" className="ilm-input" autoComplete="off" /></label>
           <label>E-mail<input name="email" type="email" className="ilm-input" required autoComplete="off" /></label>
         </div>
-        <button type="submit" className="ile-btn ile-btn--primary">Add and e-mail them</button>
+        <button type="submit" className="ile-btn ile-btn--primary">Add and E-mail Them</button>
       </form>
     </section>
   )

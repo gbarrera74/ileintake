@@ -54,7 +54,7 @@ export default async function Reminders({ searchParams }: { searchParams: Promis
           </p>
         </div>
         <div className="ilad-head-actions">
-          <form action={runRemindersNow}><button type="submit" className="ile-btn ile-btn--ghost ile-btn--sm" disabled={!set.enabled || !dueToday.length}>Send today&apos;s reminders now ({dueToday.length})</button></form>
+          <form action={runRemindersNow}><button type="submit" className="ile-btn ile-btn--ghost ile-btn--sm" disabled={!set.enabled || !dueToday.length}>Send Today&apos;s Reminders Now ({dueToday.length})</button></form>
         </div>
       </header>
       {ran !== undefined && <div className={failed && failed !== '0' ? 'ilpo-alert' : 'ilpo-success'} role="status">{off ? 'Reminders are turned off.' : `${ran} reminder${ran === '1' ? '' : 's'} ${testMode() ? 'recorded (Test site: Not e-mailed)' : 'sent'}.${failed && failed !== '0' ? ` ${failed} could not be sent; they'll be tried again next time.` : ''}`}</div>}

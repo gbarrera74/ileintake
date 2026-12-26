@@ -29,7 +29,7 @@ export default async function Donations({ searchParams }: { searchParams: Promis
         </div>
         <div className="ilad-head-actions">
           {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- file download; Link would prefetch it */}
-          <a href="/staff/export/donations/" className="ile-btn ile-btn--ghost ile-btn--sm">Download donations (CSV)</a>
+          <a href="/staff/export/donations/" className="ile-btn ile-btn--ghost ile-btn--sm">Download Donations (CSV)</a>
         </div>
       </header>
       {saved && <div className="ilpo-success" role="status">Saved.</div>}

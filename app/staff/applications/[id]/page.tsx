@@ -28,7 +28,7 @@ export default async function ApplicationPage({ params, searchParams }: { params
   return (
     <section className="ilpo-wrap">
       <StaffNav active="applications" email={staff} />
-      <div className="ilpo-top"><span><Link href="/staff/applications/">← All applications</Link></span><span className="ilpo-top-actions">{st !== 'applicant' && <Link href={`/staff/students/${e.id}/`} className="ile-btn ile-btn--ghost ile-btn--sm">Open student record</Link>}<Link href={`/staff/applications/${e.id}/edit/`} className="ile-btn ile-btn--primary ile-btn--sm">Edit application</Link></span></div>
+      <div className="ilpo-top"><span><Link href="/staff/applications/">← All applications</Link></span><span className="ilpo-top-actions">{st !== 'applicant' && <Link href={`/staff/students/${e.id}/`} className="ile-btn ile-btn--ghost ile-btn--sm">Open Student Record</Link>}<Link href={`/staff/applications/${e.id}/edit/`} className="ile-btn ile-btn--primary ile-btn--sm">Edit Application</Link></span></div>
       <h1 className="ilpo-h1">{e.student.firstName} {e.student.lastName}</h1>
       <p className="ilpo-muted">{[p.grade && `Grade ${p.grade}`, age !== undefined && `Age ${age} at departure`, p.sex, p.school, [p.city, p.state].filter(Boolean).join(', ')].filter(Boolean).join(' · ')} · Applied {new Date(e.application.submittedAt).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}{e.application.editedAt && ` · Edited by ${e.application.editedBy} on ${e.application.editedAt.slice(0, 10)}`}</p>
 
@@ -49,7 +49,7 @@ export default async function ApplicationPage({ params, searchParams }: { params
               </form>
               <form action={declineApplication} className="ilpo-decision-box is-no">
                 <input type="hidden" name="id" value={e.id} />
-                <button type="submit" className="ile-btn ile-btn--ghost">Not accepted</button>
+                <button type="submit" className="ile-btn ile-btn--ghost">Not Accepted</button>
                 <label className="ilpo-small"><input type="checkbox" name="sendEmail" /> Send a kind &ldquo;not this year&rdquo; e-mail to the family</label>
               </form>
             </div>
@@ -61,7 +61,7 @@ export default async function ApplicationPage({ params, searchParams }: { params
               <h2 style={{ margin: 0 }}>{e.review?.decision === 'declined' || st === 'declined' ? <em className="ilpo-chip ilpo-chip--overdue">Not accepted</em> : <em className="ilpo-chip ilpo-chip--paid">Approved</em>}</h2>
               {e.review && <p className="ilpo-small" style={{ margin: '6px 0 0' }}>By {e.review.by} on {e.review.at.slice(0, 10)}.</p>}
             </div>
-            <form action={reopenApplication}><input type="hidden" name="id" value={e.id} /><button type="submit" className="ilpo-linkbtn">Undo decision</button></form>
+            <form action={reopenApplication}><input type="hidden" name="id" value={e.id} /><button type="submit" className="ilpo-linkbtn">Undo Decision</button></form>
           </div>
         )}
       </div>

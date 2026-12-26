@@ -109,7 +109,7 @@ export default async function TrackerPage({ searchParams }: { searchParams: Prom
         </div>
         <div className="ilad-head-actions">
           {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- file download; Link would prefetch it */}
-          <a href="/staff/export/tracker/" className="ile-btn ile-btn--ghost ile-btn--sm">Download as a spreadsheet (CSV)</a>
+          <a href="/staff/export/tracker/" className="ile-btn ile-btn--ghost ile-btn--sm">Download as a Spreadsheet (CSV)</a>
         </div>
       </header>
 

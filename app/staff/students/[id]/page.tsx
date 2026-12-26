@@ -57,7 +57,7 @@ export default async function ManageEnrollment({ params, searchParams }: { param
       <StaffNav active="students" email={staff} />
       <div className="ilpo-top">
         <span><Link href="/staff/">← All students</Link></span>
-        <Link href={`/staff/students/${e.id}/preview/`} className="ile-btn ile-btn--ghost ile-btn--sm">View as family</Link>
+        <Link href={`/staff/students/${e.id}/preview/`} className="ile-btn ile-btn--ghost ile-btn--sm">View as Family</Link>
       </div>
       <h1 className="ilpo-h1">{e.student.firstName} {e.student.lastName}</h1>
       <p className="ilpo-small" style={{ marginTop: -6 }}>
@@ -67,7 +67,7 @@ export default async function ManageEnrollment({ params, searchParams }: { param
       {openAlerts(e).map((a) => (
         <div key={a.id} className="ilpo-alert" role="alert">
           <strong>{a.kind === 'failed' ? 'Bank payment failed' : a.kind === 'refund' ? 'Refund' : 'Card dispute'} · {when(a.at)}</strong> {a.note}
-          <form action={resolvePaymentAlert} style={{ marginTop: 8 }}><input type="hidden" name="id" value={e.id} /><input type="hidden" name="alertId" value={a.id} /><button type="submit" className="ile-btn ile-btn--ghost ile-btn--sm">Mark handled</button></form>
+          <form action={resolvePaymentAlert} style={{ marginTop: 8 }}><input type="hidden" name="id" value={e.id} /><input type="hidden" name="alertId" value={a.id} /><button type="submit" className="ile-btn ile-btn--ghost ile-btn--sm">Mark Handled</button></form>
         </div>
       ))}
       {saved && <div className="ilpo-success">Saved-the family dashboard is updated.</div>}
@@ -101,7 +101,7 @@ export default async function ManageEnrollment({ params, searchParams }: { param
                 <button type="submit" className="ile-btn ile-btn--primary ile-btn--sm">{e.welcomeSentAt ? 'Resend welcome e-mail' : 'Send welcome e-mail'}</button>
               </form>
             )}
-            <Link href={`/staff/students/${e.id}/welcome/`} className="ile-btn ile-btn--ghost ile-btn--sm">Preview welcome e-mail</Link>
+            <Link href={`/staff/students/${e.id}/welcome/`} className="ile-btn ile-btn--ghost ile-btn--sm">Preview Welcome E-mail</Link>
             <form action={setStatus}>
               <input type="hidden" name="id" value={e.id} />
               <input type="hidden" name="status" value={withdrawn ? 'accepted' : 'withdrawn'} />
@@ -193,7 +193,7 @@ export default async function ManageEnrollment({ params, searchParams }: { param
               <label key={c.key}><input type="checkbox" name={`c_${c.key}`} defaultChecked={c.done} /> {c.label}</label>
             ))}
           </div>
-          <button type="submit" className="ile-btn ile-btn--primary">Save changes</button>
+          <button type="submit" className="ile-btn ile-btn--primary">Save Changes</button>
         </form>
 
         <div>
@@ -231,7 +231,7 @@ export default async function ManageEnrollment({ params, searchParams }: { param
                   <label>Amount ($)<input name="amount" className="ilm-input" inputMode="decimal" required /></label>
                   <label className="ilpo-span2">Description (the family sees this)<input name="label" className="ilm-input" placeholder="e.g. Rotary Club scholarship" maxLength={120} /></label>
                 </div>
-                <button type="submit" className="ile-btn ile-btn--primary ile-btn--sm">Apply to {e.student.firstName}&apos;s price</button>
+                <button type="submit" className="ile-btn ile-btn--primary ile-btn--sm">Apply to {e.student.firstName}&apos;s Price</button>
               </form>
             </details>
             <details className="ilpo-adj">
@@ -240,7 +240,7 @@ export default async function ManageEnrollment({ params, searchParams }: { param
                 <input type="hidden" name="id" value={e.id} />
                 <label>Program price before adjustments ($)<input name="basePrice" className="ilm-input" defaultValue={dollars(basePriceOf(e))} inputMode="decimal" required /></label>
                 <p className="ilpo-small">For example $6,050 for the early-bird rate. Scholarships and discounts above still apply.</p>
-                <button type="submit" className="ile-btn ile-btn--primary ile-btn--sm">Save price</button>
+                <button type="submit" className="ile-btn ile-btn--primary ile-btn--sm">Save Price</button>
               </form>
             </details>
           </div>
@@ -275,9 +275,9 @@ export default async function ManageEnrollment({ params, searchParams }: { param
                                 </select>
                               </label>
                               <label>Note<input name="note" className="ilm-input" defaultValue={p.note ?? ''} /></label>
-                              <button type="submit" className="ile-btn ile-btn--primary ile-btn--sm">Save payment</button>
+                              <button type="submit" className="ile-btn ile-btn--primary ile-btn--sm">Save Payment</button>
                             </form>
-                            <form action={deletePayment}><input type="hidden" name="id" value={e.id} /><input type="hidden" name="paymentId" value={p.id} /><button className="ilpo-linkbtn" type="submit">Remove this payment</button></form>
+                            <form action={deletePayment}><input type="hidden" name="id" value={e.id} /><input type="hidden" name="paymentId" value={p.id} /><button className="ilpo-linkbtn" type="submit">Remove This Payment</button></form>
                           </details>
                         )}
                       </td>
@@ -318,7 +318,7 @@ export default async function ManageEnrollment({ params, searchParams }: { param
                 {Object.keys(e.remindersSent ?? {}).length > 0 && <> Last sent {Object.values(e.remindersSent!).sort().at(-1)!.slice(0, 10)}.</>}
               </p>
               <div className="ilad-head-actions">
-                <form action={remindNow}><input type="hidden" name="id" value={e.id} /><button type="submit" className="ile-btn ile-btn--ghost ile-btn--sm">Send a reminder now</button></form>
+                <form action={remindNow}><input type="hidden" name="id" value={e.id} /><button type="submit" className="ile-btn ile-btn--ghost ile-btn--sm">Send a Reminder Now</button></form>
                 <form action={setRemindersPaused}><input type="hidden" name="id" value={e.id} /><input type="hidden" name="paused" value={e.remindersPaused ? '0' : '1'} /><button type="submit" className="ilpo-linkbtn">{e.remindersPaused ? 'Resume automatic reminders' : 'Pause automatic reminders'}</button></form>
               </div>
             </div>
@@ -337,7 +337,7 @@ export default async function ManageEnrollment({ params, searchParams }: { param
               </label>
               <label>Note (e.g. check #)<input name="note" className="ilm-input" /></label>
             </div>
-            <button type="submit" className="ile-btn ile-btn--primary">Add payment</button>
+            <button type="submit" className="ile-btn ile-btn--primary">Add Payment</button>
           </form>
 
           <div className="ilpo-card">
@@ -384,7 +384,7 @@ export default async function ManageEnrollment({ params, searchParams }: { param
                         {got.terms && (
                           <>
                             <details className="ilpo-online"><summary>The exact text they signed</summary><ReleaseText blocks={got.terms} /></details>
-                            <form action={reopenRelease}><input type="hidden" name="id" value={e.id} /><button type="submit" className="ilpo-linkbtn">Clear this signature so they can sign again</button></form>
+                            <form action={reopenRelease}><input type="hidden" name="id" value={e.id} /><button type="submit" className="ilpo-linkbtn">Clear This Signature so They Can Sign Again</button></form>
                           </>
                         )}
                       </>

@@ -63,8 +63,8 @@ export default async function Emails({ searchParams }: { searchParams: Promise<{
           <p className="ilpo-muted">E-mails that go to accepted families automatically on the right day: Deadlines, check-ins, and countdowns. Each family gets each e-mail once, with their own sign-in button. Payment reminders are set up separately under <Link href="/staff/reminders/">Payments → Payment reminders</Link>.</p>
         </div>
         <div className="ilad-head-actions">
-          <Link href="/staff/emails/new/" className="ile-btn ile-btn--primary ile-btn--sm">New scheduled e-mail</Link>
-          <form action={runScheduledNow}><button type="submit" className="ile-btn ile-btn--ghost ile-btn--sm" disabled={!dueNow}>Send today&apos;s e-mails now ({dueNow})</button></form>
+          <Link href="/staff/emails/new/" className="ile-btn ile-btn--primary ile-btn--sm">New Scheduled E-mail</Link>
+          <form action={runScheduledNow}><button type="submit" className="ile-btn ile-btn--ghost ile-btn--sm" disabled={!dueNow}>Send Today&apos;s E-mails Now ({dueNow})</button></form>
         </div>
       </header>
       {q.ran !== undefined && <div className="ilpo-success" role="status">{q.ran} e-mail{q.ran === '1' ? '' : 's'} {testMode() ? 'recorded (Test site: Not e-mailed)' : 'sent'}.{q.failed && q.failed !== '0' ? ` ${q.failed} failed and will be retried.` : ''}</div>}
@@ -75,7 +75,7 @@ export default async function Emails({ searchParams }: { searchParams: Promise<{
         <div className="ilpo-card">
           <h2>Get Started</h2>
           <p className="ilpo-muted">Add a ready-made set for ILE&apos;s usual deadlines (forms check-in, passport check, medical info, documents deadline, handbook, one week to go, welcome home). They&apos;re added switched off so you can review the wording first.</p>
-          <form action={addStarterCampaigns}><button type="submit" className="ile-btn ile-btn--primary">Add the starter e-mails</button></form>
+          <form action={addStarterCampaigns}><button type="submit" className="ile-btn ile-btn--primary">Add the Starter E-mails</button></form>
         </div>
       )}
       {upcoming.length > 0 && <div className="ilpo-card"><h2>On <span className="ilpo-count-small">{upcoming.length}</span></h2>{table(upcoming)}</div>}
