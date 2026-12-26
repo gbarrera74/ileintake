@@ -56,7 +56,7 @@ export type CodeState = { status: 'idle' | 'code' | 'error'; email?: string; mes
 /** Family sign-in, step 1: email a 6-digit code. */
 export async function requestCode(_prev: CodeState, fd: FormData): Promise<CodeState> {
   const email = normEmail(str(fd, 'email'))
-  if (!validEmail(email)) return { status: 'error', message: 'Please enter a valid email address.' }
+  if (!validEmail(email)) return { status: 'error', message: 'Please enter a valid e-mail address.' }
   // Limits are per address and email together, so one stranger can't lock a parent out of asking for a code;
   // a looser per-email cap still stops someone flooding a family's inbox.
   const ip = await clientIp()
@@ -72,13 +72,13 @@ export async function requestCode(_prev: CodeState, fd: FormData): Promise<CodeS
   const code = await createLoginCode(email)
   await audit(email, 'sign-in code requested', undefined, ip)
   // Test site only: show the code on screen so testers don't need email set up.
-  if (testMode()) return { ...sent, message: 'Test site: No email is sent. Your code is below.', testCode: code }
+  if (testMode()) return { ...sent, message: 'Test site: No e-mail is sent. Your code is below.', testCode: code }
 
   try {
     await sendLoginCode(email, code)
   } catch (e) {
     console.error('[portal] sign-in code email failed', (e as Error).message)
-    return { status: 'error', message: 'We couldn’t send the email just now. Please try again, or call 855-IRISH-LIFE.' }
+    return { status: 'error', message: 'We couldn’t send the e-mail just now. Please try again, or call 855-IRISH-LIFE.' }
   }
   return sent
 }
@@ -103,14 +103,14 @@ export async function verifyCode(_prev: LoginState, fd: FormData): Promise<Login
   // A new code gets five tries, but asking for new codes must not reset the count of wrong guesses on an email.
   const ip = await clientIp()
   if (await rateHit(`ver:${ip}`, 30) || await rateBlocked(`verfail:${email}`, 10, HOUR)) {
-    await auditOnce(`verblock:${email}`, email, 'family sign-in blocked: too many tries', undefined, ip)
+    await auditOnce(`verblock:${email}`, email, 'family sign-in blocked: Too many tries', undefined, ip)
     return { status: 'error', message: 'Too many tries. Please wait a while and try again.' }
   }
   // The email may have stopped being on an accepted enrollment since the code was sent.
   if (code.length !== 6 || !(await consumeLoginCode(email, code)) || !(await allowed('family', email))) {
     await rateHit(`verfail:${email}`, 10, HOUR)
     await audit(email, 'failed family sign-in', undefined, ip)
-    return { status: 'error', message: 'That code is wrong or has expired. Check your most recent email, or request a new code.' }
+    return { status: 'error', message: 'That code is wrong or has expired. Check your most recent e-mail, or request a new code.' }
   }
   await rateClear(`verfail:${email}`)
   await startSession('family', email)
@@ -121,7 +121,7 @@ export async function verifyCode(_prev: LoginState, fd: FormData): Promise<Login
 /** The button on the page an emailed link opens: swap the one-time link for a session. */
 export async function continueWithLink(fd: FormData) {
   const ip = await clientIp()
-  if (await rateHit(`lnk:${ip}`, 30)) { await auditOnce(`lnkblock:${ip}`, 'unknown', 'emailed-link sign-in blocked: too many tries', undefined, ip); redirect('/login/?expired=1') }
+  if (await rateHit(`lnk:${ip}`, 30)) { await auditOnce(`lnkblock:${ip}`, 'unknown', 'e-mailed-link sign-in blocked: Too many tries', undefined, ip); redirect('/login/?expired=1') }
   const raw = str(fd, 't')
   const email = raw ? await consumeLoginToken('family', raw) : null
   if (!email || !(await allowed('family', email))) {
@@ -155,14 +155,14 @@ export async function staffSignIn(_prev: LoginState, fd: FormData): Promise<Logi
   const ip = await clientIp()
   // Only wrong attempts count (see below), so check without adding one.
   if (await rateBlocked(`pw:${email}`, 5) || await rateBlocked(`pwi:${ip}`, 20)) {
-    await auditOnce(`pwblock:${email}`, email, 'staff sign-in blocked: too many tries', undefined, ip)
+    await auditOnce(`pwblock:${email}`, email, 'staff sign-in blocked: Too many tries', undefined, ip)
     return { status: 'error', message: 'Too many tries. Please wait 15 minutes, or set a new password below.' }
   }
   if (!password || !(await checkStaffPassword(email, password))) {
     await rateHit(`pw:${email}`, 5)
     await rateHit(`pwi:${ip}`, 20)
     await audit(email, 'failed staff sign-in', undefined, `wrong email or password · ${ip}`)
-    return { status: 'error', message: 'That email and password don’t match. First time here, or forgot your password? Set one below.' }
+    return { status: 'error', message: 'That e-mail and password don’t match. First time here, or forgot your password? Set one below.' }
   }
   await rateClear(`pw:${email}`)
   if (!mfaRequired()) return finishStaffSignIn(email)
@@ -214,7 +214,7 @@ export async function staffStepUp(_prev: LoginState, fd: FormData): Promise<Logi
   if (!mfaRequired()) redirect(next)
   const ip = await clientIp()
   if (await rateHit(`mfai:${ip}`, 30) || await rateBlocked(`mfa:${email}`, 10, HOUR)) {
-    await audit(email, 'authenticator check blocked: too many tries', undefined, ip)
+    await audit(email, 'authenticator check blocked: Too many tries', undefined, ip)
     return { status: 'error', message: 'Too many wrong codes. Please wait an hour, or ask an owner to reset your authenticator.' }
   }
   const second = await checkSecondFactor(email, str(fd, 'code'))
@@ -289,19 +289,19 @@ export type PasswordLinkState = { status: 'idle' | 'sent' | 'error'; message?: s
 /** First time or forgot: email a link for creating a password. Only staff emails get one. */
 export async function requestStaffPasswordLink(_prev: PasswordLinkState, fd: FormData): Promise<PasswordLinkState> {
   const email = normEmail(str(fd, 'email'))
-  if (!validEmail(email)) return { status: 'error', message: 'Please enter a valid email address.' }
+  if (!validEmail(email)) return { status: 'error', message: 'Please enter a valid e-mail address.' }
   const ip = await clientIp()
   if (await rateHit(`pwl:${email}:${ip}`, 5) || await rateHit(`pwl:${email}`, 10, HOUR) || await rateHit(`pwli:${ip}`, 20)) return { status: 'error', message: 'Too many requests. Please wait a few minutes and try again.' }
   const sent: PasswordLinkState = { status: 'sent', message: `If ${email} is a staff account, a link to set your password is on its way.` }
   if (!(await allowed('staff', email))) return sent
   await audit(email, 'requested Staff password link', undefined, ip)
   const link = await staffPasswordLink(email, PASSWORD_LINK_MINUTES)
-  if (testMode()) return { status: 'sent', message: 'Test site: No email is sent. Use the button below.', testLink: link }
+  if (testMode()) return { status: 'sent', message: 'Test site: No e-mail is sent. Use the button below.', testLink: link }
   try {
     await sendStaffPasswordEmail(email, link, { invite: false })
   } catch (e) {
     console.error('[portal] Staff password email failed', (e as Error).message)
-    return { status: 'error', message: 'We couldn’t send the email just now. Please try again.' }
+    return { status: 'error', message: 'We couldn’t send the e-mail just now. Please try again.' }
   }
   return sent
 }
@@ -348,7 +348,7 @@ async function inviteStaff(email: string, by: string): Promise<Record<string, st
 export async function addStaff(fd: FormData) {
   const by = await requireOwner()
   const email = normEmail(str(fd, 'email'))
-  if (!validEmail(email)) teamNote({ err: 'Please enter a valid email address.' })
+  if (!validEmail(email)) teamNote({ err: 'Please enter a valid e-mail address.' })
   if (await allowed('staff', email)) teamNote({ err: `${email} already has a staff login.` })
   await update((d) => { (d.staff ??= []).push({ email, name: str(fd, 'name') || undefined, addedAt: new Date().toISOString(), addedBy: by }) })
   await audit(by, 'added staff login', email)
@@ -615,7 +615,7 @@ async function deliverWelcome(id: string, staff: string): Promise<'sent' | 'test
   if (result !== 'error') {
     await update((d) => { const x = d.enrollments.find((y) => y.id === id); if (x) { x.welcomeSentAt = new Date().toISOString(); tick(x, 'acceptance') } })
   }
-  await audit(staff, result === 'error' ? 'welcome email failed' : 'sent welcome email', `${e.student.firstName} ${e.student.lastName}`, to.map((r) => r.email).join(', '))
+  await audit(staff, result === 'error' ? 'welcome e-mail failed' : 'sent welcome e-mail', `${e.student.firstName} ${e.student.lastName}`, to.map((r) => r.email).join(', '))
   return result
 }
 
@@ -698,7 +698,7 @@ export async function saveEnrollment(fd: FormData) {
       const done = fd.get(`c_${c.key}`) === 'on'
       return { ...c, done, doneAt: done ? c.doneAt ?? new Date().toISOString().slice(0, 10) : undefined }
     })
-    note('student name or email', was.student, e.student)
+    note('student name or e-mail', was.student, e.student)
     note('parents or guardians', was.guardians, e.guardians)
     note('profile', was.profile, e.profile)
     note('staff notes', was.notes, e.staffNotes)
@@ -971,7 +971,7 @@ export async function saveOnlineForm(_prev: OnlineFormState, fd: FormData): Prom
   const result = await update<{ who?: string; error?: string }>((d) => {
     const e = d.enrollments.find((x) => x.id === id)
     if (!e || !isFamilyOf(email, e)) return { error: 'We couldn’t find that enrollment. Please sign in again.' }
-    if (form.guardianOnly && !isGuardian(e, email)) return { error: 'A parent or guardian needs to sign in with their own email to submit this form.' }
+    if (form.guardianOnly && !isGuardian(e, email)) return { error: 'A parent or guardian needs to sign in with their own e-mail to submit this form.' }
     // A signed release stays as signed. Staff can reopen it if it has to be signed again.
     if (form.id === 'release' && e.online?.release) return { error: 'This release has already been signed.' }
     const trip = d.trips.find((t) => t.id === e.tripId) ?? d.trips[0]
@@ -1089,7 +1089,7 @@ export async function saveCampaign(fd: FormData) {
   const audience = (AUDIENCE_VALUES as string[]).includes(str(fd, 'audience')) ? (str(fd, 'audience') as CampaignAudience) : 'all'
   const now = new Date().toISOString()
   const fields = {
-    name: str(fd, 'name') || 'Untitled email', enabled: fd.get('enabled') === 'on', trigger, audience,
+    name: str(fd, 'name') || 'Untitled e-mail', enabled: fd.get('enabled') === 'on', trigger, audience,
     includeStudents: fd.get('includeStudents') === 'on', subject: str(fd, 'subject') || 'A note from the ILE Team', body: String(fd.get('body') ?? '').trim(), updatedAt: now,
   }
   const saved = await update((d) => {
@@ -1100,7 +1100,7 @@ export async function saveCampaign(fd: FormData) {
     d.campaigns.push(n)
     return n.id
   })
-  await audit(staff, id ? 'edited scheduled email' : 'created scheduled email', undefined, fields.name)
+  await audit(staff, id ? 'edited scheduled e-mail' : 'created scheduled e-mail', undefined, fields.name)
   revalidatePath('/staff', 'layout')
   redirect(`/staff/emails/${saved}/?saved=1`)
 }
@@ -1109,7 +1109,7 @@ export async function toggleCampaign(fd: FormData) {
   const staff = await requireStaff()
   const id = str(fd, 'id')
   const name = await update((d) => { const c = d.campaigns?.find((x) => x.id === id); if (!c) return ''; c.enabled = !c.enabled; return `${c.name}: ${c.enabled ? 'on' : 'off'}` })
-  if (name) await audit(staff, 'switched scheduled email', undefined, name)
+  if (name) await audit(staff, 'switched scheduled e-mail', undefined, name)
   revalidatePath('/staff', 'layout')
   redirect(str(fd, 'back') || '/staff/emails/')
 }
@@ -1118,7 +1118,7 @@ export async function deleteCampaign(fd: FormData) {
   const staff = await requireStaff()
   const id = str(fd, 'id')
   await update((d) => { d.campaigns = (d.campaigns ?? []).filter((x) => x.id !== id) })
-  await audit(staff, 'deleted scheduled email')
+  await audit(staff, 'deleted scheduled e-mail')
   revalidatePath('/staff', 'layout')
   redirect('/staff/emails/')
 }
@@ -1126,7 +1126,7 @@ export async function deleteCampaign(fd: FormData) {
 export async function addStarterCampaigns() {
   const staff = await requireStaff()
   await update((d) => { d.campaigns ??= []; d.campaigns.push(...starterCampaigns()) })
-  await audit(staff, 'added starter scheduled emails')
+  await audit(staff, 'added starter scheduled e-mails')
   revalidatePath('/staff', 'layout')
   redirect('/staff/emails/?starters=1')
 }
@@ -1390,9 +1390,9 @@ export async function clearAllStudents(fd: FormData) {
 /** Owner: send the "payment received" email for a made-up payment, to check it arrives. Records nothing. */
 export async function sendTestPaymentEmail() {
   const by = await requireOwner()
-  if (await rateHit(`test-payment-email:${by}`, 5, HOUR)) redirect('/staff/payments/?err=' + encodeURIComponent('That’s a lot of test emails. Try again in an hour.'))
+  if (await rateHit(`test-payment-email:${by}`, 5, HOUR)) redirect('/staff/payments/?err=' + encodeURIComponent('That’s a lot of test e-mails. Try again in an hour.'))
   const results = await sendTestPaymentNotice(by)
-  await audit(by, 'sent test payment email', undefined, results.map((r) => `${r.to}${r.ok ? '' : ' (failed)'}`).join(', '))
+  await audit(by, 'sent test payment e-mail', undefined, results.map((r) => `${r.to}${r.ok ? '' : ' (failed)'}`).join(', '))
   const failed = results.filter((r) => !r.ok).map((r) => r.to)
   redirect('/staff/payments/?' + (failed.length
     ? 'err=' + encodeURIComponent(`Couldn’t send to ${failed.join(', ')}.`)

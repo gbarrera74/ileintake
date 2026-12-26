@@ -41,11 +41,11 @@ export default async function PaymentsPage({ searchParams }: { searchParams: Pro
           {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- file download; Link would prefetch it */}
           <a href="/staff/export/payments/" className="ile-btn ile-btn--ghost ile-btn--sm">Download payments (CSV)</a>
           <Link href="/staff/reminders/" className="ile-btn ile-btn--ghost ile-btn--sm">Payment Reminders</Link>
-          {owner && <form action={sendTestPaymentEmail}><button type="submit" className="ile-btn ile-btn--ghost ile-btn--sm">Send test payment email</button></form>}
+          {owner && <form action={sendTestPaymentEmail}><button type="submit" className="ile-btn ile-btn--ghost ile-btn--sm">Send test payment e-mail</button></form>}
         </div>
       </header>
-      {owner && <p className="ilpo-small" style={{ marginTop: -8 }}>Every payment recorded emails {paymentNoticeTo().join(', ')}.</p>}
-      {sent && <p className="ilpo-success" role="status">Test payment email sent to {sent}. Nothing was recorded.</p>}
+      {owner && <p className="ilpo-small" style={{ marginTop: -8 }}>Every payment recorded e-mails {paymentNoticeTo().join(', ')}.</p>}
+      {sent && <p className="ilpo-success" role="status">Test payment e-mail sent to {sent}. Nothing was recorded.</p>}
       {err && <p className="ilm-form-error" role="alert">{err}</p>}
 
       {data.enrollments.some((e) => (e.checkNotices ?? []).some((c) => !c.receivedAt)) && (

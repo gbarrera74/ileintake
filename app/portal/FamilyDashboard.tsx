@@ -58,7 +58,7 @@ export default function FamilyDashboard({ enrollment, trip, siblings = [], email
   return (
     <section className="ilpo-wrap">
       {preview ? (
-        <div className="ilpo-announce ilpo-preview"><strong>Staff preview:</strong> this is exactly what {enrollment.student.firstName}&apos;s family sees. Buttons are switched off here.</div>
+        <div className="ilpo-announce ilpo-preview"><strong>Staff preview:</strong> This is exactly what {enrollment.student.firstName}&apos;s family sees. Buttons are switched off here.</div>
       ) : <Topbar email={email} />}
 
       {!preview && siblings.length > 1 && (
@@ -147,7 +147,7 @@ export default function FamilyDashboard({ enrollment, trip, siblings = [], email
               )}
               {checksOnTheWay(enrollment).length > 0 && (
                 <div className="ilpo-checks-way">
-                  {checksOnTheWay(enrollment).map((c) => <span key={c.id}>✉️ Check for <strong>{money(c.amount)}</strong> mailed {fmt(c.mailedOn)}{c.checkNumber ? ` (#${c.checkNumber})` : ''}: on its way. We&apos;ll mark it paid when it arrives.</span>)}
+                  {checksOnTheWay(enrollment).map((c) => <span key={c.id}>✉️ Check for <strong>{money(c.amount)}</strong> mailed {fmt(c.mailedOn)}{c.checkNumber ? ` (#${c.checkNumber})` : ''}: On its way. We&apos;ll mark it paid when it arrives.</span>)}
                 </div>
               )}
               {due === 0 && <p className="ilpo-success" style={{ marginTop: 14 }}>Paid in full. Thank you!</p>}

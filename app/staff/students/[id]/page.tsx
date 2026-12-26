@@ -46,10 +46,10 @@ export default async function ManageEnrollment({ params, searchParams }: { param
   const recipients = [...e.guardians.map((x) => x.email), e.student.email].filter(Boolean)
   const when = (iso: string) => new Date(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
   const WELCOME: Record<string, string> = {
-    sent: `Welcome email sent to ${recipients.join(', ')}.`,
-    test: 'Test site: No email was sent. Use "Preview welcome email" to see exactly what the family would get.',
-    error: 'The welcome email could not be sent. Please try again in a moment.',
-    none: 'No welcome email sent: Add a parent email first (and make sure the student is accepted).',
+    sent: `Welcome e-mail sent to ${recipients.join(', ')}.`,
+    test: 'Test site: No e-mail was sent. Use "Preview welcome e-mail" to see exactly what the family would get.',
+    error: 'The welcome e-mail could not be sent. Please try again in a moment.',
+    none: 'No welcome e-mail sent: Add a parent e-mail first (And make sure the student is accepted).',
   }
 
   return (
@@ -83,7 +83,7 @@ export default async function ManageEnrollment({ params, searchParams }: { param
                 ? `Withdrawn${e.statusChangedAt ? ` ${when(e.statusChangedAt)}` : ''}. The family can't sign in; records, payments, and files are kept.`
                 : applicant ? 'Tracking their application. The family can’t sign in until you accept them.'
                 : 'The family can sign in to their dashboard.'}
-              {st === 'accepted' && (e.welcomeSentAt ? ` Welcome email sent ${when(e.welcomeSentAt)}.` : ' Welcome email not sent yet.')}
+              {st === 'accepted' && (e.welcomeSentAt ? ` Welcome e-mail sent ${when(e.welcomeSentAt)}.` : ' Welcome e-mail not sent yet.')}
             </p>
           </div>
           <div className="ilpo-status-actions">
@@ -92,16 +92,16 @@ export default async function ManageEnrollment({ params, searchParams }: { param
                 <input type="hidden" name="id" value={e.id} />
                 <input type="hidden" name="status" value="accepted" />
                 <button type="submit" className="ile-btn ile-btn--primary ile-btn--sm">Accept {e.student.firstName}</button>
-                <label className="ilpo-small"><input type="checkbox" name="sendWelcome" defaultChecked /> and send the welcome email</label>
+                <label className="ilpo-small"><input type="checkbox" name="sendWelcome" defaultChecked /> and send the welcome e-mail</label>
               </form>
             )}
             {st === 'accepted' && (
               <form action={sendWelcomeEmail}>
                 <input type="hidden" name="id" value={e.id} />
-                <button type="submit" className="ile-btn ile-btn--primary ile-btn--sm">{e.welcomeSentAt ? 'Resend welcome email' : 'Send welcome email'}</button>
+                <button type="submit" className="ile-btn ile-btn--primary ile-btn--sm">{e.welcomeSentAt ? 'Resend welcome e-mail' : 'Send welcome e-mail'}</button>
               </form>
             )}
-            <Link href={`/staff/students/${e.id}/welcome/`} className="ile-btn ile-btn--ghost ile-btn--sm">Preview welcome email</Link>
+            <Link href={`/staff/students/${e.id}/welcome/`} className="ile-btn ile-btn--ghost ile-btn--sm">Preview welcome e-mail</Link>
             <form action={setStatus}>
               <input type="hidden" name="id" value={e.id} />
               <input type="hidden" name="status" value={withdrawn ? 'accepted' : 'withdrawn'} />
@@ -109,8 +109,8 @@ export default async function ManageEnrollment({ params, searchParams }: { param
             </form>
           </div>
         </div>
-        {!withdrawn && !trip.mailingAddress && mailForms.length > 0 && <p className="ilpo-small ilpo-warn">Add the office mailing address on the <Link href="/staff/trip/">Trip page</Link> before sending, so the email can tell families where to mail the original forms.</p>}
-        {testMode() && <p className="ilpo-small" style={{ marginBottom: 0 }}>Test site: emails aren&apos;t sent.</p>}
+        {!withdrawn && !trip.mailingAddress && mailForms.length > 0 && <p className="ilpo-small ilpo-warn">Add the office mailing address on the <Link href="/staff/trip/">Trip page</Link> before sending, so the e-mail can tell families where to mail the original forms.</p>}
+        {testMode() && <p className="ilpo-small" style={{ marginBottom: 0 }}>Test site: E-mails aren&apos;t sent.</p>}
       </div>
 
       <div className="ilpo-grid ilpo-grid--2">
@@ -131,7 +131,7 @@ export default async function ManageEnrollment({ params, searchParams }: { param
             <label>Grade<input name="p_grade" className="ilm-input" defaultValue={p.grade ?? ''} /></label>
             <label>Shirt size<input name="p_shirt" className="ilm-input" defaultValue={p.shirt ?? ''} /></label>
             <label className="ilpo-span2">School<input name="p_school" className="ilm-input" defaultValue={p.school ?? ''} /></label>
-            <label className="ilpo-span2">Student email (lets the student sign in; they won&apos;t see payments)<input name="studentEmail" type="email" className="ilm-input" defaultValue={e.student.email ?? ''} /></label>
+            <label className="ilpo-span2">Student E-mail (Lets the student sign in; they won&apos;t see payments)<input name="studentEmail" type="email" className="ilm-input" defaultValue={e.student.email ?? ''} /></label>
             <label>Student cell phone<input name="p_studentPhone" className="ilm-input" defaultValue={p.studentPhone ?? ''} /></label>
             <label>Home phone<input name="p_homePhone" className="ilm-input" defaultValue={p.homePhone ?? ''} /></label>
             <label className="ilpo-span2">Home address<input name="p_street" className="ilm-input" defaultValue={p.street ?? ''} /></label>
@@ -149,7 +149,7 @@ export default async function ManageEnrollment({ params, searchParams }: { param
               <div key={i} className="ilpo-guardian ilpo-span2">
                 <label>Relation<input name={`g${i + 1}Relation`} className="ilm-input" defaultValue={x.relation ?? ''} /></label>
                 <label>Name<input name={`g${i + 1}Name`} className="ilm-input" defaultValue={x.name} /></label>
-                <label>Email (signs in)<input name={`g${i + 1}Email`} type="email" className="ilm-input" defaultValue={x.email} /></label>
+                <label>E-mail (Signs in)<input name={`g${i + 1}Email`} type="email" className="ilm-input" defaultValue={x.email} /></label>
                 <label>Cell phone<input name={`g${i + 1}Phone`} className="ilm-input" defaultValue={x.phone ?? ''} /></label>
               </div>
             ))}
@@ -312,7 +312,7 @@ export default async function ManageEnrollment({ params, searchParams }: { param
           {st === 'accepted' && balance(e) > 0 && (
             <div className="ilpo-card" id="reminders">
               <h2>Payment Reminders</h2>
-              {reminder && <div className={reminder === 'error' ? 'ilpo-alert' : 'ilpo-success'} role="status">{reminder === 'sent' ? 'Reminder sent.' : reminder === 'test' ? 'Test site: Reminder recorded, not emailed.' : reminder === 'error' ? 'The reminder could not be sent. Please try again.' : 'Nothing to remind about.'}</div>}
+              {reminder && <div className={reminder === 'error' ? 'ilpo-alert' : 'ilpo-success'} role="status">{reminder === 'sent' ? 'Reminder sent.' : reminder === 'test' ? 'Test site: Reminder recorded, not e-mailed.' : reminder === 'error' ? 'The reminder could not be sent. Please try again.' : 'Nothing to remind about.'}</div>}
               <p className="ilpo-small" style={{ marginTop: 0 }}>
                 {e.remindersPaused ? 'Automatic reminders are paused for this family.' : 'Parents get automatic reminders before each payment is due.'}
                 {Object.keys(e.remindersSent ?? {}).length > 0 && <> Last sent {Object.values(e.remindersSent!).sort().at(-1)!.slice(0, 10)}.</>}

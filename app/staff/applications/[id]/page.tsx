@@ -33,8 +33,8 @@ export default async function ApplicationPage({ params, searchParams }: { params
       <p className="ilpo-muted">{[p.grade && `Grade ${p.grade}`, age !== undefined && `Age ${age} at departure`, p.sex, p.school, [p.city, p.state].filter(Boolean).join(', ')].filter(Boolean).join(' · ')} · Applied {new Date(e.application.submittedAt).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}{e.application.editedAt && ` · Edited by ${e.application.editedBy} on ${e.application.editedAt.slice(0, 10)}`}</p>
 
       {q.edited && <div className="ilpo-success" role="status">{q.edited === '0' ? 'Nothing was changed.' : 'Saved. The application and the student record are both updated.'}</div>}
-      {q.approved && <div className="ilpo-success" role="status">Approved. {e.student.firstName}&apos;s family can now sign in. {q.welcome === 'sent' ? `The congratulations email went to ${recipients}.` : q.welcome === 'test' ? 'Test site: The congratulations email was not sent (preview it from the student record).' : q.welcome === 'skipped' ? 'No email was sent; send it from the student record when you’re ready.' : 'The congratulations email could not be sent; try again from the student record.'}</div>}
-      {q.declined && <div className="ilpo-success" role="status">Marked as not accepted. {q.emailed === 'yes' ? 'A kind note was emailed to the family.' : q.emailed === 'test' ? 'Test site: No email was sent.' : 'No email was sent.'}</div>}
+      {q.approved && <div className="ilpo-success" role="status">Approved. {e.student.firstName}&apos;s family can now sign in. {q.welcome === 'sent' ? `The congratulations e-mail went to ${recipients}.` : q.welcome === 'test' ? 'Test site: The congratulations e-mail was not sent (Preview it from the student record).' : q.welcome === 'skipped' ? 'No e-mail was sent; send it from the student record when you’re ready.' : 'The congratulations e-mail could not be sent; try again from the student record.'}</div>}
+      {q.declined && <div className="ilpo-success" role="status">Marked as not accepted. {q.emailed === 'yes' ? 'A kind note was e-mailed to the family.' : q.emailed === 'test' ? 'Test site: No e-mail was sent.' : 'No e-mail was sent.'}</div>}
 
       <div className="ilpo-card ilpo-decision">
         {st === 'applicant' ? (
@@ -44,16 +44,16 @@ export default async function ApplicationPage({ params, searchParams }: { params
               <form action={approveApplication} className="ilpo-decision-box is-yes">
                 <input type="hidden" name="id" value={e.id} />
                 <button type="submit" className="ile-btn ile-btn--primary">Approve {e.student.firstName}</button>
-                <label className="ilpo-small"><input type="checkbox" name="sendWelcome" defaultChecked /> Email the family &ldquo;Congratulations, you&apos;ve been accepted&rdquo; with their sign-in link and next steps (to {recipients || 'no email on file'})</label>
-                <p className="ilpo-small" style={{ margin: 0 }}>Sets up their dashboard with everything read from this application: name, birthdate, gender, grade, school, address, phones, both parents and T-shirt size.</p>
+                <label className="ilpo-small"><input type="checkbox" name="sendWelcome" defaultChecked /> E-mail the family &ldquo;Congratulations, you&apos;ve been accepted&rdquo; with their sign-in link and next steps (To {recipients || 'no e-mail on file'})</label>
+                <p className="ilpo-small" style={{ margin: 0 }}>Sets up their dashboard with everything read from this application: Name, birthdate, gender, grade, school, address, phones, both parents and T-shirt size.</p>
               </form>
               <form action={declineApplication} className="ilpo-decision-box is-no">
                 <input type="hidden" name="id" value={e.id} />
                 <button type="submit" className="ile-btn ile-btn--ghost">Not accepted</button>
-                <label className="ilpo-small"><input type="checkbox" name="sendEmail" /> Send a kind &ldquo;not this year&rdquo; email to the family</label>
+                <label className="ilpo-small"><input type="checkbox" name="sendEmail" /> Send a kind &ldquo;not this year&rdquo; e-mail to the family</label>
               </form>
             </div>
-            {testMode() && <p className="ilpo-small" style={{ marginBottom: 0 }}>Test site: No emails are sent.</p>}
+            {testMode() && <p className="ilpo-small" style={{ marginBottom: 0 }}>Test site: No e-mails are sent.</p>}
           </>
         ) : (
           <div className="ilpo-status-main">

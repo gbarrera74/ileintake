@@ -148,7 +148,7 @@ export default function PayOnline({ enrollmentId, publishableKey, online, option
             ))}
             <label className={`ilpo-choice${amount === 'other' ? ' is-on' : ''}`}>
               <input type="radio" name="amount" value="other" checked={amount === 'other'} onChange={() => setAmount('other')} />
-              <span className="ilpo-choice-title">Another amount</span>
+              <span className="ilpo-choice-title">Another Amount</span>
               <span className="ilpo-choice-note ilpo-other-wrap">
                 <span className="ilpo-other">
                   <span aria-hidden="true">$</span>
@@ -186,7 +186,7 @@ export default function PayOnline({ enrollmentId, publishableKey, online, option
         ) : (
           <div className="ilpo-mailto">
             <strong>Mail a check{ready ? ` for ${usd(chosen.amount)}` : ''}</strong>, payable to the <strong>Irish Life Experience</strong>, to:
-            {mailingAddress ? <address>{mailingAddress}</address> : <p>Call 855-IRISH-LIFE or email info@irishlifeexperience.com for our mailing address.</p>}
+            {mailingAddress ? <address>{mailingAddress}</address> : <p>Call 855-IRISH-LIFE or e-mail info@irishlifeexperience.com for our mailing address.</p>}
             <p className="ilpo-small">Please write the student&apos;s name on the memo line. It shows here once the office records it.</p>
             <button type="button" className="ile-btn ile-btn--primary ile-btn--sm" onClick={() => dialog.current?.showModal()}>I&apos;ve Mailed My Check</button>
           </div>

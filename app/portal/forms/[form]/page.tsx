@@ -81,7 +81,7 @@ export default async function OnlineFormPage({ params, searchParams }: { params:
           <p className="ilpo-small">Need to change something? Call 855-IRISH-LIFE and we&apos;ll reopen it for you.</p>
         </article>
       ) : blocked ? (
-        <div className="ilpo-alert">A parent or guardian needs to sign this. Ask them to sign in with their own email, then sign it together.</div>
+        <div className="ilpo-alert">A parent or guardian needs to sign this. Ask them to sign in with their own e-mail, then sign it together.</div>
       ) : (
         <fieldset disabled={preview} className="ilpo-lock ilpo-noprint"><OnlineForm enrollmentId={e.id} form={form.id} sections={sectionsFor(form.id, trip)} initial={initial} submit={form.submit} /></fieldset>
       )}

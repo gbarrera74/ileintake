@@ -48,7 +48,7 @@ export default async function Reminders({ searchParams }: { searchParams: Promis
           <h1 className="ilpo-h1">Payment Reminders</h1>
           <p className="ilpo-muted">
             {set.enabled
-              ? <>Parents get an email {set.daysBefore.map((d) => d === 0 ? 'on the due date' : d === 1 ? 'the day before' : `${d} days before`).join(' and ')} each payment is due, unless it&apos;s already paid. Students never get them.</>
+              ? <>Parents get an e-mail {set.daysBefore.map((d) => d === 0 ? 'on the due date' : d === 1 ? 'the day before' : `${d} days before`).join(' and ')} each payment is due, unless it&apos;s already paid. Students never get them.</>
               : <>Automatic reminders are <strong>off</strong>.</>}{' '}
             <Link href="/staff/trip/#reminders">Change</Link>
           </p>
@@ -57,8 +57,8 @@ export default async function Reminders({ searchParams }: { searchParams: Promis
           <form action={runRemindersNow}><button type="submit" className="ile-btn ile-btn--ghost ile-btn--sm" disabled={!set.enabled || !dueToday.length}>Send today&apos;s reminders now ({dueToday.length})</button></form>
         </div>
       </header>
-      {ran !== undefined && <div className={failed && failed !== '0' ? 'ilpo-alert' : 'ilpo-success'} role="status">{off ? 'Reminders are turned off.' : `${ran} reminder${ran === '1' ? '' : 's'} ${testMode() ? 'recorded (test site: not emailed)' : 'sent'}.${failed && failed !== '0' ? ` ${failed} could not be sent; they'll be tried again next time.` : ''}`}</div>}
-      {testMode() && <p className="ilpo-small">Test site: Reminders are recorded here but never emailed.</p>}
+      {ran !== undefined && <div className={failed && failed !== '0' ? 'ilpo-alert' : 'ilpo-success'} role="status">{off ? 'Reminders are turned off.' : `${ran} reminder${ran === '1' ? '' : 's'} ${testMode() ? 'recorded (Test site: Not e-mailed)' : 'sent'}.${failed && failed !== '0' ? ` ${failed} could not be sent; they'll be tried again next time.` : ''}`}</div>}
+      {testMode() && <p className="ilpo-small">Test site: Reminders are recorded here but never e-mailed.</p>}
 
       <div className="ilpo-grid ilpo-grid--2">
         <article className="ilpo-card">
@@ -103,7 +103,7 @@ export default async function Reminders({ searchParams }: { searchParams: Promis
         <div className="ilpo-card">
           <h2>What Parents Receive</h2>
           <p className="ilpo-small" style={{ marginTop: 0 }}><strong>Subject:</strong> {preview.subject}</p>
-          <iframe title="Reminder email" srcDoc={preview.html} className="ilpo-email-frame" style={{ height: 720 }} sandbox="" />
+          <iframe title="Reminder e-mail" srcDoc={preview.html} className="ilpo-email-frame" style={{ height: 720 }} sandbox="" />
         </div>
       )}
     </section>

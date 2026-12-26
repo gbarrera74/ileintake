@@ -27,7 +27,7 @@ export default async function ImportPage({ searchParams }: { searchParams: Promi
         <>
           <div className="ilpo-card">
             <h2>Check Before Importing: {p.fileName}</h2>
-            <p className="ilpo-small" style={{ marginTop: 0 }}>Nothing has been saved yet. No emails are sent by importing; send welcome emails from each student&apos;s page when you&apos;re ready.</p>
+            <p className="ilpo-small" style={{ marginTop: 0 }}>Nothing has been saved yet. No e-mails are sent by importing; send welcome e-mails from each student&apos;s page when you&apos;re ready.</p>
             <div className="ilad-stats ilad-stats--3">
               <div><span>Students</span><strong>{p.enrollments.length}</strong><em>{['applicant', 'accepted', 'withdrawn'].map((s) => { const n = p.enrollments.filter((e) => e.status === s).length; return n ? `${n} ${STATUS[s].toLowerCase()}` : '' }).filter(Boolean).join(' · ')}</em></div>
               <div><span>Payments found</span><strong>{money(p.enrollments.reduce((a, e) => a + paidTotal(e), 0))}</strong><em>Recorded as &ldquo;imported&rdquo;</em></div>
@@ -82,7 +82,7 @@ export default async function ImportPage({ searchParams }: { searchParams: Promi
             <label>Import students as
               <select name="status" className="ilm-input" defaultValue="applicant">
                 <option value="applicant">Applicants (can&apos;t sign in yet)</option>
-                <option value="accepted">Accepted (can sign in; no email sent)</option>
+                <option value="accepted">Accepted (Can sign in; no e-mail sent)</option>
               </select>
             </label>
             <label>Program price ($)<input name="price" className="ilm-input" defaultValue="6550" inputMode="decimal" /></label>

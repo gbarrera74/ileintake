@@ -9,7 +9,7 @@ import { parts } from '@/lib/program'
 import StaffNav from '../StaffNav'
 import type { Campaign } from '@/lib/portal/types'
 
-export const metadata: Metadata = { title: 'Scheduled emails' }
+export const metadata: Metadata = { title: 'Scheduled e-mails' }
 
 const short = (iso: string) => { const p = parts(iso); return `${p.weekday.slice(0, 3)}, ${p.month.slice(0, 3)} ${p.day}, ${p.year}` }
 
@@ -44,7 +44,7 @@ export default async function Emails({ searchParams }: { searchParams: Promise<{
               <td>{Object.keys(c.sent).length}</td>
               <td>
                 <form action={toggleCampaign}><input type="hidden" name="id" value={c.id} /><input type="hidden" name="back" value="/staff/emails/" />
-                  <button type="submit" className={`ilpo-toggle${c.enabled ? ' is-on' : ''}`} aria-pressed={c.enabled} title={c.enabled ? 'On: click to switch off' : 'Off: Click to switch on'}><span />{c.enabled ? 'On' : 'Off'}</button>
+                  <button type="submit" className={`ilpo-toggle${c.enabled ? ' is-on' : ''}`} aria-pressed={c.enabled} title={c.enabled ? 'On: Click to switch off' : 'Off: Click to switch on'}><span />{c.enabled ? 'On' : 'Off'}</button>
                 </form>
               </td>
             </tr>
@@ -60,22 +60,22 @@ export default async function Emails({ searchParams }: { searchParams: Promise<{
       <header className="ilad-head">
         <div>
           <h1 className="ilpo-h1">Scheduled E-mails</h1>
-          <p className="ilpo-muted">Emails that go to accepted families automatically on the right day: deadlines, check-ins and countdowns. Each family gets each email once, with their own sign-in button. Payment reminders are set up separately under <Link href="/staff/reminders/">Payments → Payment reminders</Link>.</p>
+          <p className="ilpo-muted">E-mails that go to accepted families automatically on the right day: Deadlines, check-ins, and countdowns. Each family gets each e-mail once, with their own sign-in button. Payment reminders are set up separately under <Link href="/staff/reminders/">Payments → Payment reminders</Link>.</p>
         </div>
         <div className="ilad-head-actions">
-          <Link href="/staff/emails/new/" className="ile-btn ile-btn--primary ile-btn--sm">New scheduled email</Link>
-          <form action={runScheduledNow}><button type="submit" className="ile-btn ile-btn--ghost ile-btn--sm" disabled={!dueNow}>Send today&apos;s emails now ({dueNow})</button></form>
+          <Link href="/staff/emails/new/" className="ile-btn ile-btn--primary ile-btn--sm">New scheduled e-mail</Link>
+          <form action={runScheduledNow}><button type="submit" className="ile-btn ile-btn--ghost ile-btn--sm" disabled={!dueNow}>Send today&apos;s e-mails now ({dueNow})</button></form>
         </div>
       </header>
-      {q.ran !== undefined && <div className="ilpo-success" role="status">{q.ran} email{q.ran === '1' ? '' : 's'} {testMode() ? 'recorded (test site: not emailed)' : 'sent'}.{q.failed && q.failed !== '0' ? ` ${q.failed} failed and will be retried.` : ''}</div>}
-      {q.starters && <div className="ilpo-success" role="status">Starter emails added. They&apos;re switched off: open each one, check the wording and dates, then switch it on.</div>}
-      {testMode() && <p className="ilpo-small">Test site: emails are recorded but never sent.</p>}
+      {q.ran !== undefined && <div className="ilpo-success" role="status">{q.ran} e-mail{q.ran === '1' ? '' : 's'} {testMode() ? 'recorded (Test site: Not e-mailed)' : 'sent'}.{q.failed && q.failed !== '0' ? ` ${q.failed} failed and will be retried.` : ''}</div>}
+      {q.starters && <div className="ilpo-success" role="status">Starter e-mails added. They&apos;re switched off: Open each one, check the wording and dates, then switch it on.</div>}
+      {testMode() && <p className="ilpo-small">Test site: E-mails are recorded but never sent.</p>}
 
       {!list.length && (
         <div className="ilpo-card">
           <h2>Get Started</h2>
           <p className="ilpo-muted">Add a ready-made set for ILE&apos;s usual deadlines (forms check-in, passport check, medical info, documents deadline, handbook, one week to go, welcome home). They&apos;re added switched off so you can review the wording first.</p>
-          <form action={addStarterCampaigns}><button type="submit" className="ile-btn ile-btn--primary">Add the starter emails</button></form>
+          <form action={addStarterCampaigns}><button type="submit" className="ile-btn ile-btn--primary">Add the starter e-mails</button></form>
         </div>
       )}
       {upcoming.length > 0 && <div className="ilpo-card"><h2>On <span className="ilpo-count-small">{upcoming.length}</span></h2>{table(upcoming)}</div>}
