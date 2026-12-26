@@ -24,7 +24,9 @@ export async function sendEmail(msg: { to: string; subject: string; text: string
       reply_to: { email: 'info@irishlifeexperience.com', name: 'Irish Life Experience' },
       subject: msg.subject,
       content: [{ type: 'text/plain', value: msg.text }, ...(msg.html ? [{ type: 'text/html', value: msg.html }] : [])],
-      attachments: msg.attachments?.map((a) => ({ filename: a.filename, type: a.type, content: a.content.toString('base64'), disposition: 'attachment' })),
+      // SendGrid rejects an empty attachments array ("must have at least one attachment"),
+      // so omit the field entirely when there is nothing to attach.
+      attachments: msg.attachments?.length ? msg.attachments.map((a) => ({ filename: a.filename, type: a.type, content: a.content.toString('base64'), disposition: 'attachment' })) : undefined,
       tracking_settings: { click_tracking: { enable: false, enable_text: false } }, // keep sign-in links untouched
     }),
     signal: AbortSignal.timeout(20_000),
