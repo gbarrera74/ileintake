@@ -238,17 +238,17 @@ export default function FamilyDashboard({ enrollment, trip, siblings = [], email
       {hasSouvenirs && (
         <article className="ilpo-card ilpo-souvenirs">
           <h2>Souvenir Guide</h2>
-          <p className="ilpo-small">Fun things to bring home, with rough prices in euro. Your spending money covers these, plus day-to-day extras.</p>
+          <p className="ilpo-small">Fun things to bring home, with rough prices in euro. Your spending money covers these, plus day-to-day extras. Tap a category to open it.</p>
           <div className="ilpo-souv">
-            {souvenirGroups.filter((g) => g.items.length).map((g) => (
-              <div className="ilpo-souv-group" key={g.heading || 'other'}>
-                {g.heading && <h3 className="ilpo-souv-h">{g.heading}</h3>}
+            {souvenirGroups.filter((g) => g.items.length).map((g, gi) => (
+              <details className="ilpo-souv-group" key={g.heading || gi} open={gi === 0}>
+                <summary className="ilpo-souv-h">{g.heading || 'Souvenirs'}<span className="ilpo-souv-count">{g.items.length}</span></summary>
                 <ul>
                   {g.items.map((it, i) => (
                     <li key={i}><span>{it.name}</span>{it.price && <strong>{it.price}</strong>}</li>
                   ))}
                 </ul>
-              </div>
+              </details>
             ))}
           </div>
         </article>
