@@ -84,10 +84,10 @@ export default async function EditEmail({ params, searchParams }: { params: Prom
               <p className="ilpo-small" style={{ marginTop: 0 }}>{matching.length} {matching.length === 1 ? 'family matches' : 'families match'} right now; {willGetNow} haven&apos;t had it yet.</p>
               <div className="ilad-head-actions">
                 <form action={toggleCampaign}><input type="hidden" name="id" value={c.id} /><input type="hidden" name="back" value={`/staff/emails/${c.id}/`} /><button type="submit" className="ile-btn ile-btn--ghost ile-btn--sm">{c.enabled ? 'Switch off' : 'Switch on'}</button></form>
-                <form action={campaignSendTest}><input type="hidden" name="id" value={c.id} /><button type="submit" className="ile-btn ile-btn--ghost ile-btn--sm">Send a test to me</button></form>
-                <form action={campaignSendNow}><input type="hidden" name="id" value={c.id} /><button type="submit" className="ile-btn ile-btn--ghost ile-btn--sm" disabled={!willGetNow}>Send now to {willGetNow}</button></form>
+                <form action={campaignSendTest}><input type="hidden" name="id" value={c.id} /><button type="submit" className="ile-btn ile-btn--ghost ile-btn--sm">Send a Test to Me</button></form>
+                <form action={campaignSendNow}><input type="hidden" name="id" value={c.id} /><button type="submit" className="ile-btn ile-btn--ghost ile-btn--sm" disabled={!willGetNow}>Send Now to {willGetNow}</button></form>
               </div>
-              <form action={deleteCampaign} style={{ marginTop: 12 }}><input type="hidden" name="id" value={c.id} /><button type="submit" className="ilpo-linkbtn">Delete this e-mail</button></form>
+              <form action={deleteCampaign} style={{ marginTop: 12 }}><input type="hidden" name="id" value={c.id} /><button type="submit" className="ilpo-linkbtn">Delete This E-mail</button></form>
             </div>
           )}
           {preview && (

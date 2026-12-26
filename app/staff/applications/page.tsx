@@ -37,7 +37,7 @@ export default async function Applications({ searchParams }: { searchParams: Pro
                 <input type="hidden" name="back" value="applications" />
                 <p className="ilpo-small">Permanently removes {e.student.firstName} {e.student.lastName} and their records. Type DELETE to confirm.</p>
                 <input name="confirm" className="ilm-input" placeholder="DELETE" aria-label={`Type DELETE to remove ${e.student.firstName} ${e.student.lastName}`} autoComplete="off" required />
-                <button type="submit" className="ile-btn ile-btn--ghost ile-btn--sm">Delete student</button>
+                <button type="submit" className="ile-btn ile-btn--ghost ile-btn--sm">Delete Student</button>
               </form>
             </details>
           )}

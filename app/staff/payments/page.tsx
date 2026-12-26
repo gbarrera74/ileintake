@@ -39,9 +39,9 @@ export default async function PaymentsPage({ searchParams }: { searchParams: Pro
         <div><h1 className="ilpo-h1">Payments</h1><p className="ilpo-muted">Every payment recorded, and every installment still to come.</p></div>
         <div className="ilad-head-actions">
           {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- file download; Link would prefetch it */}
-          <a href="/staff/export/payments/" className="ile-btn ile-btn--ghost ile-btn--sm">Download payments (CSV)</a>
+          <a href="/staff/export/payments/" className="ile-btn ile-btn--ghost ile-btn--sm">Download Payments (CSV)</a>
           <Link href="/staff/reminders/" className="ile-btn ile-btn--ghost ile-btn--sm">Payment Reminders</Link>
-          {owner && <form action={sendTestPaymentEmail}><button type="submit" className="ile-btn ile-btn--ghost ile-btn--sm">Send test payment e-mail</button></form>}
+          {owner && <form action={sendTestPaymentEmail}><button type="submit" className="ile-btn ile-btn--ghost ile-btn--sm">Send Test Payment E-mail</button></form>}
         </div>
       </header>
       {owner && <p className="ilpo-small" style={{ marginTop: -8 }}>Every payment recorded e-mails {paymentNoticeTo().join(', ')}.</p>}

@@ -21,7 +21,7 @@ export default async function ImportPage({ searchParams }: { searchParams: Promi
       <h1 className="ilpo-h1">Import From Spreadsheet</h1>
       <p className="ilpo-muted">Upload the applicant spreadsheet (like <em>ILE Applicants 2026</em>) to add everyone at once instead of typing them in. Columns are matched by their heading, so the order doesn&apos;t matter.</p>
       {err && <div className="ilpo-alert" role="alert">{err}</div>}
-      {done && <div className="ilpo-success" role="status">Imported {done} {done === '1' ? 'student' : 'students'}{dons && dons !== '0' ? ` and ${dons} donations` : ''}. <Link href="/staff/">See the students</Link>.</div>}
+      {done && <div className="ilpo-success" role="status">Imported {done} {done === '1' ? 'student' : 'students'}{dons && dons !== '0' ? ` and ${dons} donations` : ''}. <Link href="/staff/">See the Students</Link>.</div>}
 
       {p ? (
         <>
@@ -35,7 +35,7 @@ export default async function ImportPage({ searchParams }: { searchParams: Promi
             </div>
             {p.skipped.length > 0 && <div className="ilpo-alert"><strong>Skipped:</strong> {p.skipped.join(', ')}</div>}
             <div className="ilad-head-actions" style={{ marginTop: 16 }}>
-              <form action={confirmImport}><input type="hidden" name="id" value={p.id} /><button type="submit" className="ile-btn ile-btn--primary">Import {p.enrollments.length} students{p.donations.length ? ` and ${p.donations.length} donations` : ''}</button></form>
+              <form action={confirmImport}><input type="hidden" name="id" value={p.id} /><button type="submit" className="ile-btn ile-btn--primary">Import {p.enrollments.length} Students{p.donations.length ? ` and ${p.donations.length} Donations` : ''}</button></form>
               <form action={cancelImport}><button type="submit" className="ile-btn ile-btn--ghost">Cancel</button></form>
             </div>
           </div>
@@ -94,7 +94,7 @@ export default async function ImportPage({ searchParams }: { searchParams: Promi
             <li>Students already in the dashboard (same name) are skipped, so it&apos;s safe to upload again.</li>
             <li>You&apos;ll see everything before it&apos;s saved.</li>
           </ul>
-          <button type="submit" className="ile-btn ile-btn--primary">Upload and check</button>
+          <button type="submit" className="ile-btn ile-btn--primary">Upload and Check</button>
         </form>
       )}
     </section>

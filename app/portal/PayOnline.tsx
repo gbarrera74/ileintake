@@ -179,7 +179,7 @@ export default function PayOnline({ enrollmentId, publishableKey, online, option
         {m.online ? (
           <>
             <button type="button" className="ile-btn ile-btn--primary" onClick={open} disabled={stage === 'loading' || !ready} aria-busy={stage === 'loading'}>
-              {stage === 'loading' ? 'Opening secure payment…' : ready ? `Continue to payment: ${usd(total)}` : 'Enter an amount to continue'}
+              {stage === 'loading' ? 'Opening Secure Payment…' : ready ? `Continue to Payment: ${usd(total)}` : 'Enter an Amount to Continue'}
             </button>
             <p className="ilpo-small" style={{ margin: 0 }}>Only the payment itself ({usd(chosen.amount)}) counts toward your balance.</p>
           </>
