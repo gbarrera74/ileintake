@@ -59,12 +59,12 @@ export default async function AdminHome({ searchParams }: { searchParams: Promis
       ))}
 
       <div className="ilad-stats">
-        <div><span>Collected</span><strong>{money(collected)}</strong><em>{totalPrice ? Math.round((collected / totalPrice) * 100) : 0}% of {money(totalPrice)}</em></div>
-        <div><span>Outstanding</span><strong>{money(outstanding)}</strong><em>{count('owing')} families with a balance</em></div>
-        <div className={pastDue.length ? 'is-bad' : ''}><span>Past due</span><strong>{money(sum((r) => r.overdueAmount))}</strong><em>{pastDue.length} {pastDue.length === 1 ? 'family' : 'families'}</em></div>
-        <div><span>Due in the next 30 days</span><strong>{money(dueSoon)}</strong><em>Upcoming installments</em></div>
-        <div><span>Documents complete</span><strong>{active.length - count('docs')}/{active.length}</strong><em>Forms, passport, photo, insurance</em></div>
-        <div><span>Medical info in</span><strong>{active.length - count('medical')}/{active.length}</strong><em>{count('alerts')} with alerts to review</em></div>
+        <div><span>Collected</span><strong>{money(collected)}</strong><em>{totalPrice ? Math.round((collected / totalPrice) * 100) : 0}% of {money(totalPrice)}.</em></div>
+        <div><span>Outstanding</span><strong>{money(outstanding)}</strong><em>{count('owing')} families with a balance.</em></div>
+        <div className={pastDue.length ? 'is-bad' : ''}><span>Past Due</span><strong>{money(sum((r) => r.overdueAmount))}</strong><em>{pastDue.length} {pastDue.length === 1 ? 'family' : 'families'}.</em></div>
+        <div><span>Due in the Next 30 Days</span><strong>{money(dueSoon)}</strong><em>Upcoming installments.</em></div>
+        <div><span>Documents Complete</span><strong>{active.length - count('docs')}/{active.length}</strong><em>Forms, passport, photo, insurance.</em></div>
+        <div><span>Medical Info In</span><strong>{active.length - count('medical')}/{active.length}</strong><em>{count('alerts')} with alerts to review.</em></div>
       </div>
 
       <div className="ilpo-card">
