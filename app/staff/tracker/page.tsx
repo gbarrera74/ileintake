@@ -16,7 +16,7 @@ const short = (iso: string) => { const p = parts(iso); return `${p.month.slice(0
 const METHOD: Record<string, string> = { check: 'check', card: 'online', transfer: 'bank', scholarship: 'scholarship', other: 'other' }
 
 const COLS = [
-  { key: 'deposit', label: '$600 deposit', match: /^deposit/i },
+  { key: 'deposit', label: '$600 Deposit', match: /^deposit/i },
   { key: 'second', label: '$1,000 by Apr 1', match: /second/i },
   { key: 'final', label: 'Balance by Jun 1', match: /final|balance/i },
 ]
@@ -27,11 +27,11 @@ const Yes = ({ c }: { c: Cell }) => (
 )
 
 const VIEWS = [
-  { key: 'accepted', label: 'All accepted' },
-  { key: 'owing', label: 'Owes money' },
-  { key: 'pastdue', label: 'Past due' },
-  { key: 'forms', label: 'Missing forms or documents' },
-  { key: 'done', label: 'Everything done' },
+  { key: 'accepted', label: 'All Accepted' },
+  { key: 'owing', label: 'Owes Money' },
+  { key: 'pastdue', label: 'Past Due' },
+  { key: 'forms', label: 'Missing Forms or Documents' },
+  { key: 'done', label: 'Everything Done' },
   { key: 'applicants', label: 'Applicants' },
 ] as const
 type View = (typeof VIEWS)[number]['key']
@@ -68,14 +68,14 @@ export default async function TrackerPage({ searchParams }: { searchParams: Prom
       const needed = [
         ...sched.filter((s) => s.state === 'overdue').map((s) => `${money(s.remaining)} past due (${shortLabel(s.label)})`),
         ...(forms.release.ok ? [] : ['Release']),
-        ...(forms.flight.ok ? [] : ['Flight info']),
-        ...(forms.passport.ok ? [] : ['Passport info']),
+        ...(forms.flight.ok ? [] : ['Flight Info']),
+        ...(forms.passport.ok ? [] : ['Passport Info']),
         ...(forms.medical.ok ? [] : ['Medical Form']),
-        ...(forms.passportScan.ok ? [] : ['Passport scan']),
+        ...(forms.passportScan.ok ? [] : ['Passport Scan']),
         ...(forms.photo.ok ? [] : ['Headshot']),
-        ...(forms.insurance.ok ? [] : ['Insurance card']),
+        ...(forms.insurance.ok ? [] : ['Insurance Card']),
         ...(forms.eta.ok ? [] : ['UK ETA']),
-        ...(forms.medDeposit.ok ? [] : ['$100 medical deposit']),
+        ...(forms.medDeposit.ok ? [] : ['$100 Medical Deposit']),
         ...extraForms.filter((f) => !f.done).map((f) => f.title),
       ]
       const papersMissing = needed.filter((n) => !n.includes('past due')).length
@@ -116,10 +116,10 @@ export default async function TrackerPage({ searchParams }: { searchParams: Prom
       <div className="ilad-stats">
         <div><span>Students</span><strong>{active.length}</strong><em>accepted</em></div>
         <div><span>Collected</span><strong>{money(sum((x) => x.r.paid))}</strong><em>of {money(sum((x) => x.r.price))}</em></div>
-        <div><span>Still owed</span><strong>{money(sum((x) => x.r.balance))}</strong><em>{active.filter((x) => x.r.balance > 0).length} families</em></div>
-        <div className={active.some((x) => x.r.isOverdue) ? 'is-bad' : ''}><span>Past due</span><strong>{money(sum((x) => x.r.overdueAmount))}</strong><em>{active.filter((x) => x.r.isOverdue).length} families</em></div>
-        <div><span>All paperwork in</span><strong>{active.filter((x) => x.papersMissing === 0).length}/{active.length}</strong><em>forms, uploads, medical deposit</em></div>
-        <div><span>Completely done</span><strong>{active.filter((x) => x.needed.length === 0 && x.r.balance === 0).length}/{active.length}</strong><em>paid in full and all paperwork in</em></div>
+        <div><span>Still Owed</span><strong>{money(sum((x) => x.r.balance))}</strong><em>{active.filter((x) => x.r.balance > 0).length} families</em></div>
+        <div className={active.some((x) => x.r.isOverdue) ? 'is-bad' : ''}><span>Past Due</span><strong>{money(sum((x) => x.r.overdueAmount))}</strong><em>{active.filter((x) => x.r.isOverdue).length} families</em></div>
+        <div><span>All Paperwork in</span><strong>{active.filter((x) => x.papersMissing === 0).length}/{active.length}</strong><em>forms, uploads, medical deposit</em></div>
+        <div><span>Completely Done</span><strong>{active.filter((x) => x.needed.length === 0 && x.r.balance === 0).length}/{active.length}</strong><em>paid in full and all paperwork in</em></div>
       </div>
 
       <div className="ilpo-card">
@@ -145,14 +145,14 @@ export default async function TrackerPage({ searchParams }: { searchParams: Prom
                   <th colSpan={7} className="iltr-g-money">Payments</th>
                   <th colSpan={5} className="iltr-g-forms">Online Forms</th>
                   <th colSpan={5} className="iltr-g-docs">Documents and Mail-Ins</th>
-                  <th rowSpan={2}>Still needed</th>
+                  <th rowSpan={2}>Still Needed</th>
                 </tr>
                 <tr>
                   <th>Price</th><th>Paid</th><th>Balance</th>
                   {COLS.map((c) => <th key={c.key}>{c.label}</th>)}
-                  <th>Payments made</th>
-                  <th>Release</th><th>Flight</th><th>Passport info</th><th>Medical</th><th>HS credit</th>
-                  <th>Passport scan</th><th>Headshot</th><th>Insurance card</th><th>UK ETA</th><th>$100 medical deposit (Mail)</th>
+                  <th>Payments Made</th>
+                  <th>Release</th><th>Flight</th><th>Passport Info</th><th>Medical</th><th>HS Credit</th>
+                  <th>Passport Scan</th><th>Headshot</th><th>Insurance Card</th><th>UK ETA</th><th>$100 Medical Deposit (Mail)</th>
                 </tr>
               </thead>
               <tbody>
@@ -170,7 +170,7 @@ export default async function TrackerPage({ searchParams }: { searchParams: Prom
                       const s = sched.find((x) => c.match.test(x.label)) ?? sched[i]
                       if (!s) return <td key={c.key} className="iltr-cell is-opt">-</td>
                       const cls = s.state === 'paid' ? 'is-ok' : s.state === 'overdue' ? 'is-late' : s.state === 'partial' ? 'is-part' : 'is-opt'
-                      const text = s.state === 'paid' ? '✓ Paid' : s.state === 'overdue' ? `Past due ${money(s.remaining)}` : s.state === 'partial' ? `${money(s.remaining)} left · due ${short(s.due)}` : `Due ${short(s.due)}`
+                      const text = s.state === 'paid' ? '✓ Paid' : s.state === 'overdue' ? `Past Due ${money(s.remaining)}` : s.state === 'partial' ? `${money(s.remaining)} left · due ${short(s.due)}` : `Due ${short(s.due)}`
                       return <td key={c.key} className={`iltr-cell ${cls}`}>{text}</td>
                     })}
                     <td className="iltr-pays">
