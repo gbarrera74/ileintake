@@ -29,9 +29,9 @@ export default async function ImportPage({ searchParams }: { searchParams: Promi
             <h2>Check Before Importing: {p.fileName}</h2>
             <p className="ilpo-small" style={{ marginTop: 0 }}>Nothing has been saved yet. No e-mails are sent by importing; send welcome e-mails from each student&apos;s page when you&apos;re ready.</p>
             <div className="ilad-stats ilad-stats--3">
-              <div><span>Students</span><strong>{p.enrollments.length}</strong><em>{['applicant', 'accepted', 'withdrawn'].map((s) => { const n = p.enrollments.filter((e) => e.status === s).length; return n ? `${n} ${STATUS[s].toLowerCase()}` : '' }).filter(Boolean).join(' · ')}.</em></div>
-              <div><span>Payments Found</span><strong>{money(p.enrollments.reduce((a, e) => a + paidTotal(e), 0))}</strong><em>Recorded as &ldquo;imported.&rdquo;</em></div>
-              <div><span>Donations</span><strong>{p.donations.length}</strong><em>{money(p.donations.reduce((a, d) => a + d.amount, 0))}.</em></div>
+              <div><span>Students</span><strong>{p.enrollments.length}</strong><em>{['applicant', 'accepted', 'withdrawn'].map((s) => { const n = p.enrollments.filter((e) => e.status === s).length; return n ? `${n} ${STATUS[s]}` : '' }).filter(Boolean).join(' · ')}</em></div>
+              <div><span>Payments Found</span><strong>{money(p.enrollments.reduce((a, e) => a + paidTotal(e), 0))}</strong><em>Recorded as &ldquo;Imported&rdquo;</em></div>
+              <div><span>Donations</span><strong>{p.donations.length}</strong><em>{money(p.donations.reduce((a, d) => a + d.amount, 0))}</em></div>
             </div>
             {p.skipped.length > 0 && <div className="ilpo-alert"><strong>Skipped:</strong> {p.skipped.join(', ')}</div>}
             <div className="ilad-head-actions" style={{ marginTop: 16 }}>
