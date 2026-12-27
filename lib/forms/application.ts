@@ -66,7 +66,7 @@ export const SECTIONS: Section[] = [
     intro: 'Guardian #2 is optional.',
     minutes: 2,
     fields: [
-      { name: 'custody', label: 'Custody', type: 'text', required: true, placeholder: 'I primarily live with (mother, father, both, or other)', span: 6 },
+      { name: 'custody', label: 'Custody', type: 'text', required: true, placeholder: 'I primarily live with (Mother, father, both, or other)', span: 6 },
       { name: 'guardian1FirstName', label: 'Guardian #1 First Name', type: 'text', required: true, span: 3 },
       { name: 'guardian1LastName', label: 'Guardian #1 Last Name', type: 'text', required: true, span: 3 },
       { name: 'guardian1Phone', label: 'Guardian #1 Cell Phone', type: 'tel', required: true, span: 3 },
@@ -81,7 +81,7 @@ export const SECTIONS: Section[] = [
   },
   {
     title: 'Why ILE?',
-    intro: 'There are no wrong answers — we simply want to get to know you. A few honest sentences per question is plenty.',
+    intro: 'There are no wrong answers. We simply want to get to know you. A few honest sentences per question is plenty.',
     minutes: 6,
     fields: [
       { name: 'whyIle', label: 'Why do you want to participate in the Irish Life Experience?', type: 'textarea', required: true, max: ESSAY },
@@ -93,12 +93,12 @@ export const SECTIONS: Section[] = [
   },
   {
     title: 'Your Life and Interests',
-    intro: 'Almost there — the last of the written answers.',
+    intro: 'Almost there, the last of the written answers.',
     minutes: 6,
     fields: [
       { name: 'favoriteSubjects', label: 'What school subjects do you enjoy most? Why?', type: 'textarea', required: true, max: ESSAY },
       { name: 'interests', label: 'Interests/Hobbies', type: 'textarea', required: true, placeholder: 'Describe your interests and hobbies. List organizations and/or teams you belong to, sports in which you participate, instruments you play, etc.', max: ESSAY },
-      { name: 'familyLife', label: 'Family/Home Life', type: 'textarea', required: true, placeholder: "Briefly describe your family and home life (parents' work and interests, siblings' ages and interests, etc.).", max: ESSAY },
+      { name: 'familyLife', label: 'Family/Home Life', type: 'textarea', required: true, placeholder: "Briefly describe your family and home life (Parents' work and interests, siblings' ages and interests, etc.).", max: ESSAY },
       { name: 'lookingForward', label: 'What are you looking forward to the most about being in Ireland?', type: 'textarea', required: true, max: ESSAY },
       { name: 'leastLookingForward', label: 'What are you least looking forward to about being in Ireland?', type: 'textarea', required: true, max: ESSAY },
       { name: 'funFacts', label: 'What are two unusual fun facts about yourself?', type: 'textarea', max: ESSAY },

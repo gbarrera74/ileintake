@@ -28,7 +28,7 @@ export default async function Applications({ searchParams }: { searchParams: Pro
         <td><span className="ilad-sub">{e.guardians.map((g) => g.name).filter(Boolean).join(', ') || '-'}</span></td>
         <td>{when(e.application!.submittedAt)}</td>
         <td>
-          {e.review ? <em className={`ilpo-chip ${e.review.decision === 'approved' ? 'ilpo-chip--paid' : 'ilpo-chip--overdue'}`}>{e.review.decision === 'approved' ? 'Approved' : 'Not accepted'}</em> : <Link href={`/staff/applications/${e.id}/`} className="ile-btn ile-btn--primary ile-btn--sm">Review</Link>}
+          {e.review ? <em className={`ilpo-chip ${e.review.decision === 'approved' ? 'ilpo-chip--paid' : 'ilpo-chip--overdue'}`}>{e.review.decision === 'approved' ? 'Approved' : 'Not Accepted'}</em> : <Link href={`/staff/applications/${e.id}/`} className="ile-btn ile-btn--primary ile-btn--sm">Review</Link>}
           {owner && (
             <details className="ilad-delete">
               <summary className="ilpo-linkbtn">Delete</summary>

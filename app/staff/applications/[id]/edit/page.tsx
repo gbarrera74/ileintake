@@ -7,7 +7,7 @@ import { audit } from '@/lib/portal/audit'
 import StaffNav from '../../../StaffNav'
 import EditApplicationForm from './EditApplicationForm'
 
-export const metadata: Metadata = { title: 'Edit application' }
+export const metadata: Metadata = { title: 'Edit Application' }
 
 export default async function EditApplicationPage({ params }: { params: Promise<{ id: string }> }) {
   const staff = await requireStaff()
@@ -19,8 +19,8 @@ export default async function EditApplicationPage({ params }: { params: Promise<
   return (
     <section className="ilpo-wrap">
       <StaffNav active="applications" email={staff} />
-      <div className="ilpo-top"><span><Link href={`/staff/applications/${e.id}/`}>← Back to application</Link></span></div>
-      <h1 className="ilpo-h1">Edit {e.student.firstName} {e.student.lastName}&apos;s application</h1>
+      <div className="ilpo-top"><span><Link href={`/staff/applications/${e.id}/`}>← Back to Application</Link></span></div>
+      <h1 className="ilpo-h1">Edit {e.student.firstName} {e.student.lastName}&apos;s Application</h1>
       <p className="ilpo-muted">Fix anything that was entered wrong. Changes are saved to the application and the student record. No e-mail is sent to the family.</p>
       <EditApplicationForm id={e.id} answers={e.application.answers} />
     </section>

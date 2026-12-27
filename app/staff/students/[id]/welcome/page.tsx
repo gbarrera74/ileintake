@@ -7,7 +7,7 @@ import { stripeEnabled } from '@/lib/portal/stripe'
 import { buildWelcome } from '@/lib/portal/welcome'
 import StaffNav from '../../../StaffNav'
 
-export const metadata: Metadata = { title: 'Welcome e-mail preview' }
+export const metadata: Metadata = { title: 'Welcome E-mail Preview' }
 
 // Shows staff exactly what the acceptance & welcome email will look like for this family.
 export default async function WelcomePreview({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ to?: string }> }) {
@@ -30,7 +30,7 @@ export default async function WelcomePreview({ params, searchParams }: { params:
         <span><Link href={`/staff/students/${e.id}/`}>← Back to {e.student.firstName} {e.student.lastName}</Link></span>
         {e.student.email && (
           <Link href={student ? `/staff/students/${e.id}/welcome/` : `/staff/students/${e.id}/welcome/?to=student`} className="ile-btn ile-btn--ghost ile-btn--sm">
-            {student ? 'Show parent version' : 'Show student version'}
+            {student ? 'Show Parent Version' : 'Show Student Version'}
           </Link>
         )}
       </div>

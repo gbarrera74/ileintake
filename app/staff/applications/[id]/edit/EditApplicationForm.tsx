@@ -28,7 +28,7 @@ export default function EditApplicationForm({ id, answers }: { id: string; answe
       ))}
       <div className="ilpo-card ilpo-savebar">
         {state.status === 'error' && <p className="ilm-form-error" role="alert">{state.message}</p>}
-        <button type="submit" className="ile-btn ile-btn--primary" disabled={pending} aria-busy={pending}>{pending ? 'Saving…' : 'Save changes'}</button>
+        <button type="submit" className="ile-btn ile-btn--primary" disabled={pending} aria-busy={pending}>{pending ? 'Saving…' : 'Save Changes'}</button>
         <Link href={`/staff/applications/${id}/`} className="ile-btn ile-btn--ghost">Cancel</Link>
       </div>
     </form>
