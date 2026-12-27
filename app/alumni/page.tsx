@@ -40,7 +40,7 @@ const STORIES = [
   {
     t: 'Alumna Starts Life in Ireland',
     lead: '“Ireland has become my home this past year, and what a year it has been. My journey started here at 17 with the ILE program.”',
-    more: '“They say all roads lead to Ireland, and for me this rings true. If it was not for the ILE, I would have never met some of my nearest and dearest friends, eventually meeting the love of my life, and recently giving birth to my miracle Irish baby. As a teenager, you never picture what your life will be like 20 years after a summer of a lifetime abroad. I have lived, loved, and breathed the Irish air, and now it is my new home. Thank you so much to the ILE for some of the biggest Irish blessings I could have ever asked for. There is so much to discover in Ireland that you might just discover yourself and your future.” — Katy Farrell O’Connor',
+    more: '“They say all roads lead to Ireland, and for me this rings true. If it was not for the ILE, I would have never met some of my nearest and dearest friends, eventually meeting the love of my life, and recently giving birth to my miracle Irish baby. As a teenager, you never picture what your life will be like 20 years after a summer of a lifetime abroad. I have lived, loved, and breathed the Irish air, and now it is my new home. Thank you so much to the ILE for some of the biggest Irish blessings I could have ever asked for. There is so much to discover in Ireland that you might just discover yourself and your future.” (Katy Farrell O’Connor)',
   },
 ]
 
