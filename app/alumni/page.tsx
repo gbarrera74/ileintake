@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 const ARROW = <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><line x1="5" y1="12" x2="19" y2="12" /><polyline points="12 5 19 12 12 19" /></svg>
 
 const WAYS = [
-  { t: 'Alumni Ambassadors', d: 'Prospective families can connect with our Ambassadors — past students who answer first-hand questions about life on the program.', href: '#ambassadors', cta: 'Meet Our Ambassadors' },
+  { t: 'Alumni Ambassadors', d: 'Prospective families can connect with our Ambassadors, past students who answer first-hand questions about life on the program.', href: '#ambassadors', cta: 'Meet Our Ambassadors' },
   { t: 'Reconnect with Friends', d: 'Lost touch with friends from your summer? Over the years, many groups have set up their own Instagram and Facebook pages. If you can’t find yours, reach out and our Team will help.', href: '/contact/', cta: 'Get in Touch' },
   { t: 'Alumni Stories', d: 'From published authors to those who built a life in Ireland, our alumni carry their experience into everything they do.', href: '#stories', cta: 'Read Alumni Stories' },
 ]
@@ -23,13 +23,13 @@ const WAYS = [
 const STORIES = [
   {
     t: 'Durham Family Thoughts',
-    lead: 'The Durham family has been a huge supporter of this program for decades — starting with four siblings, and now four from the next generation.',
+    lead: 'The Durham family has been a huge supporter of this program for decades, starting with four siblings, and now four from the next generation.',
     more: 'This is not just a tourist trip to Ireland. This is an opportunity of a lifetime. Traveling to Ireland, learning the history and culture, making new friends, learning self-reliance, and gaining independence are just a few of the benefits. Simply put, this program is priceless. Listen to Maureen and give the gift of a lifetime to a special teen in your life!',
   },
   {
     t: 'A New Book from an Alumna Author',
     lead: 'Elevation and Beyond, by Marcy Gannon (Irish Life Experience / Irish Way alumna, 1993), is the true story of the birth of an unreasonable devotion to a rock band.',
-    more: 'It is one fan’s voyage through life within the context of that devotion, following an arcing, sometimes looping, path from self-centered isolation to connection and integration. It begins in an Irish Catholic family in the eighties, where the author first hears U2 on her older siblings’ vinyl. After a traumatic brain injury in adolescence, the only light through the depression that followed was Bono singing alone at a darkened bar in the 1992 video for “One.” From there, the chase begins — from a teenage bedroom wallpapered with U2 to seeing them live again, and again, and again. Available on Amazon.',
+    more: 'It is one fan’s voyage through life within the context of that devotion, following an arcing, sometimes looping, path from self-centered isolation to connection and integration. It begins in an Irish Catholic family in the eighties, where the author first hears U2 on her older siblings’ vinyl. After a traumatic brain injury in adolescence, the only light through the depression that followed was Bono singing alone at a darkened bar in the 1992 video for “One.” From there, the chase begins, from a teenage bedroom wallpapered with U2 to seeing them live again, and again, and again. Available on Amazon.',
     href: '/blog/hot-off-the-press-from-alumna-author/', cta: 'Read the Announcement',
   },
   {
@@ -50,7 +50,7 @@ export default function AlumniPage() {
       <PageHero
         eyebrow="Alumni"
         title={<>Once ILE, <em>Always ILE</em></>}
-        subtitle="Generations of students have crossed the Atlantic with us since 1998 — and the bonds formed over one Irish summer last a lifetime."
+        subtitle="Generations of students have crossed the Atlantic with us since 1998, and the bonds formed over one Irish summer last a lifetime."
         image="/images/ile-kylemore-abbey-group.jpg"
         breadcrumb={[{ label: 'Alumni' }]}
       />
@@ -84,7 +84,7 @@ export default function AlumniPage() {
                 <h3>{st.t}</h3>
                 <p>{st.lead}</p>
                 <details className="ilt-more">
-                  <summary>Read the full story</summary>
+                  <summary>Read the Full Story</summary>
                   <p>{st.more}</p>
                 </details>
                 {st.href && <Link href={st.href} className="ilm-post-more">{st.cta} {ARROW}</Link>}
@@ -92,7 +92,7 @@ export default function AlumniPage() {
             ))}
           </div>
           <div className="ile-center" style={{ marginTop: 36 }}>
-            <Link href="/blog/topic/alumni-stories/" className="ile-btn ile-btn--ghost">More alumni stories on the blog {ARROW}</Link>
+            <Link href="/blog/topic/alumni-stories/" className="ile-btn ile-btn--ghost">More Alumni Stories on the Blog {ARROW}</Link>
           </div>
         </div>
       </section>
@@ -101,8 +101,8 @@ export default function AlumniPage() {
         <div className="ile-container">
           <div className="ile-center">
             <span className="ile-eyebrow">Alumni Ambassadors</span>
-            <h2 className="ile-h2">Hear It From Our Alumni</h2>
-            <p className="ile-lead">Past students share their ILE summers in their own words — and are happy to answer questions from families considering the program.</p>
+            <h2 className="ile-h2">Hear It from Our Alumni</h2>
+            <p className="ile-lead">Past students share their ILE summers in their own words, and are happy to answer questions from families considering the program.</p>
           </div>
           <AmbassadorGrid items={ambassadors()} />
         </div>

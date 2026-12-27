@@ -17,7 +17,7 @@ export default function ContactForm() {
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
           </span>
           <h3>Go raibh maith agat!</h3>
-          <p>Thanks for reaching out — we&apos;ll get back to you within 1–2 business days.</p>
+          <p>Thanks for reaching out, we&apos;ll get back to you within 1-2 business days.</p>
         </div>
       </div>
     )
@@ -44,7 +44,7 @@ export default function ContactForm() {
         setSent(true)
       } catch (e) {
         logFormError('contact', e, undefined, payload)
-        setErr("Sorry — we couldn't send that just now. Please email info@irishlifeexperience.com or try again.")
+        setErr("Sorry, we couldn't send that just now. Please e-mail info@irishlifeexperience.com or try again.")
       } finally {
         setBusy(false)
       }
@@ -62,7 +62,7 @@ export default function ContactForm() {
         </div>
       </div>
       <div className="ilm-field">
-        <label htmlFor="cf-email">Email <span className="req">*</span></label>
+        <label htmlFor="cf-email">E-mail <span className="req">*</span></label>
         <input id="cf-email" name="email" type="email" className="ilm-input" required autoComplete="email" />
       </div>
       <div className="ilm-field">

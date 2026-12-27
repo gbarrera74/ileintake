@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   alternates: { canonical: '/meet-the-team/' },
   title: 'Meet the Team',
   description:
-    'Meet the people behind the Irish Life Experience — founder Taryn Harrison, finance director Gerardo Barrera, and Waterford-born history teacher Mark Cooney.',
+    'Meet the people behind the Irish Life Experience: Founder Taryn Harrison, finance director Gerardo Barrera, and Waterford-born history teacher Mark Cooney.',
 }
 
 // Bios sourced verbatim from irishlifeexperience.com/meet-the-team/
@@ -16,7 +16,7 @@ const TEAM = [
     role: 'President and Founder',
     where: 'Polson, Montana',
     photo: '/images/team-taryn-harrison.png',
-    bio: 'Hailing from Polson, Montana, Taryn was bitten by the travel bug at an early age. At sixteen, she had the opportunity to participate in a summer study-abroad program in Ireland. After graduating from college, Taryn served as a Peace Corps volunteer in Kyrgyzstan. Before being evacuated after 9/11, she worked in a small Muslim village teaching English to 5–11 graders. Upon returning to the States, she decided she needed a change of pace and moved to Ireland for a year, where she immersed herself in the tiny town of Camlough, County Armagh. Since her return to the States, Taryn has traveled to 28 different countries and has been taking high school students to Ireland for over 25 years. She has dedicated her life to sharing her knowledge and love for Ireland with young adults, combining education, travel, and fun. In her spare time she loves spending time with family and friends, hiking, running, singing, skiing, traveling, and cheering for Gonzaga basketball.',
+    bio: 'Hailing from Polson, Montana, Taryn was bitten by the travel bug at an early age. At sixteen, she had the opportunity to participate in a summer study-abroad program in Ireland. After graduating from college, Taryn served as a Peace Corps volunteer in Kyrgyzstan. Before being evacuated after 9/11, she worked in a small Muslim village teaching English to 5-11 graders. Upon returning to the States, she decided she needed a change of pace and moved to Ireland for a year, where she immersed herself in the tiny town of Camlough, County Armagh. Since her return to the States, Taryn has traveled to 28 different countries and has been taking high school students to Ireland for over 25 years. She has dedicated her life to sharing her knowledge and love for Ireland with young adults, combining education, travel, and fun. In her spare time she loves spending time with family and friends, hiking, running, singing, skiing, traveling, and cheering for Gonzaga basketball.',
   },
   {
     name: 'Gerardo Barrera',
@@ -65,7 +65,7 @@ export default function TeamPage() {
                   <p className="iltm-lead">{lead}</p>
                   {rest.length > 0 && (
                     <details className="iltm-more">
-                      <summary>Read full bio</summary>
+                      <summary>Read Full Bio</summary>
                       <p>{rest.join(' ')}</p>
                     </details>
                   )}
