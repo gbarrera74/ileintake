@@ -55,7 +55,7 @@ export default async function PaymentsPage({ searchParams }: { searchParams: Pro
             <thead><tr><th>Mailed</th><th>Student</th><th>Amount</th><th>Check #</th><th></th></tr></thead>
             <tbody>
               {data.enrollments.flatMap((e) => (e.checkNotices ?? []).filter((c) => !c.receivedAt).map((c) => ({ e, c }))).sort((a, b) => a.c.mailedOn.localeCompare(b.c.mailedOn)).map(({ e, c }) => (
-                <tr key={c.id}><td>{c.mailedOn}</td><td>{e.student.firstName} {e.student.lastName}</td><td>{money(c.amount)}</td><td>{c.checkNumber ?? '-'}</td><td><Link href={`/staff/students/${e.id}/#checks`}>Record when it arrives</Link></td></tr>
+                <tr key={c.id}><td>{c.mailedOn}</td><td>{e.student.firstName} {e.student.lastName}</td><td>{money(c.amount)}</td><td>{c.checkNumber ?? '-'}</td><td><Link href={`/staff/students/${e.id}/#checks`}>Record When It Arrives</Link></td></tr>
               ))}
             </tbody>
           </table>
@@ -95,7 +95,7 @@ export default async function PaymentsPage({ searchParams }: { searchParams: Pro
                   const d = daysUntil(u.due, today)
                   return (
                     <tr key={u.e.id + u.label}>
-                      <td>{fmt(u.due)}<span className="ilad-sub">{d < 0 ? `${-d} days late` : d === 0 ? 'Today' : `in ${d} days`}</span></td>
+                      <td>{fmt(u.due)}<span className="ilad-sub">{d < 0 ? `${-d} Days Late` : d === 0 ? 'Today' : `In ${d} Days`}</span></td>
                       <td><Link href={`/staff/students/${u.e.id}/`} className="ilad-name">{u.e.student.lastName}, {u.e.student.firstName}</Link></td>
                       <td>{u.label}</td>
                       <td className="ilad-num">{money(u.remaining)}</td>

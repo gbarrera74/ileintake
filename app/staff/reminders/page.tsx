@@ -8,7 +8,7 @@ import { testMode } from '@/lib/portal/testmode'
 import { parts } from '@/lib/program'
 import StaffNav from '../StaffNav'
 
-export const metadata: Metadata = { title: 'Payment reminders' }
+export const metadata: Metadata = { title: 'Payment Reminders' }
 
 const short = (iso: string) => { const p = parts(iso); return `${p.weekday.slice(0, 3)}, ${p.month.slice(0, 3)} ${p.day}` }
 const addDays = (iso: string, n: number) => new Date(Date.parse(iso + 'T00:00:00Z') + n * 86_400_000).toISOString().slice(0, 10)
@@ -65,11 +65,11 @@ export default async function Reminders({ searchParams }: { searchParams: Promis
           <h2>Coming Up (Next 30 Days)</h2>
           {upcoming.length ? (
             <table className="ilpo-table ilpo-table--tight">
-              <thead><tr><th>Goes out</th><th>Student</th><th>Payment</th><th>Due</th></tr></thead>
+              <thead><tr><th>Goes Out</th><th>Student</th><th>Payment</th><th>Due</th></tr></thead>
               <tbody>
                 {upcoming.map((x) => (
                   <tr key={`${x.e.id}${x.s.label}${x.d}`}>
-                    <td>{x.on === today ? 'Today' : short(x.on)}<span className="ilad-sub">{x.d === 1 ? 'day before' : x.d === 0 ? 'due date' : `${x.d} days before`}</span></td>
+                    <td>{x.on === today ? 'Today' : short(x.on)}<span className="ilad-sub">{x.d === 1 ? 'Day Before' : x.d === 0 ? 'Due Date' : `${x.d} Days Before`}</span></td>
                     <td><Link href={`/staff/students/${x.e.id}/#reminders`}>{x.e.student.firstName} {x.e.student.lastName}</Link></td>
                     <td>{money(x.s.remaining)}<span className="ilad-sub">{x.s.label}</span></td>
                     <td>{short(x.s.due)}</td>
@@ -90,7 +90,7 @@ export default async function Reminders({ searchParams }: { searchParams: Promis
                   <tr key={`${x.e.id}${x.at}`}>
                     <td>{x.at.slice(0, 10)}</td>
                     <td><Link href={`/staff/students/${x.e.id}/`}>{x.e.student.firstName} {x.e.student.lastName}</Link></td>
-                    <td>{x.label}<span className="ilad-sub">due {x.due}{x.manual ? ' · sent by Staff' : ''}</span></td>
+                    <td>{x.label}<span className="ilad-sub">Due {x.due}{x.manual ? ' · Sent by Staff' : ''}</span></td>
                   </tr>
                 ))}
               </tbody>
