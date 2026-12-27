@@ -22,7 +22,7 @@ export default function TestimonialCard({ t }: { t: Testimonial }) {
       </blockquote>
       {isLong && (
         <button type="button" className="ilm-tst-toggle" aria-expanded={open} onClick={() => setOpen((v) => !v)}>
-          {open ? 'Show less' : 'Read full story'}
+          {open ? 'Show Less' : 'Read Full Story'}
         </button>
       )}
       <figcaption className="ilm-tst-by">
