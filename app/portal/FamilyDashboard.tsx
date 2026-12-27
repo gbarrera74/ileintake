@@ -62,7 +62,7 @@ export default function FamilyDashboard({ enrollment, trip, siblings = [], email
 
   let countdown: React.ReactNode
   if (toGo > 1) countdown = <><strong>{toGo}</strong><span>Days Until Departure</span></>
-  else if (toGo === 1) countdown = <><strong>1</strong><span>day-you fly tomorrow!</span></>
+  else if (toGo === 1) countdown = <><strong>1</strong><span>day, you fly tomorrow!</span></>
   else if (toGo === 0) countdown = <><strong>Today</strong><span>is departure day!</span></>
   else if (daysUntil(trip.returns, today) >= 0) countdown = <><strong>Day {1 - toGo}</strong><span>in Ireland</span></>
   else countdown = <><strong>Fáilte abhaile</strong><span>Welcome home!</span></>
@@ -84,8 +84,8 @@ export default function FamilyDashboard({ enrollment, trip, siblings = [], email
       )}
 
       {trip.announcements && <div className="ilpo-announce" role="note"><strong>Update from the ILE Team:</strong> {trip.announcements}</div>}
-      {justPaid === 'recorded' && <div className="ilpo-success">Thank you-your payment went through and is shown below. A receipt is on its way from Stripe.</div>}
-      {justPaid === 'processing' && <div className="ilpo-success">Thank you-your bank payment is on its way. Bank transfers take a few business days to clear; it will show here as soon as it does.</div>}
+      {justPaid === 'recorded' && <div className="ilpo-success">Thank you. Your payment went through and is shown below. A receipt is on its way from Stripe.</div>}
+      {justPaid === 'processing' && <div className="ilpo-success">Thank you. Your bank payment is on its way. Bank transfers take a few business days to clear; it will show here as soon as it does.</div>}
 
       <header className="ilpo-hero">
         <div className="ilpo-hero-id">
@@ -185,7 +185,7 @@ export default function FamilyDashboard({ enrollment, trip, siblings = [], email
             {upcomingDates.length ? (
               <ul className="ilpo-dates">
                 {upcomingDates.map((d) => (
-                  <li key={d.date + d.label}><time dateTime={d.date}><b>{parts(d.date).day}</b>{parts(d.date).month.slice(0, 3)}</time><span>{d.label}<em>{daysUntil(d.date, today) === 0 ? 'Today' : `in ${daysUntil(d.date, today)} days`}</em></span></li>
+                  <li key={d.date + d.label}><time dateTime={d.date}><b>{parts(d.date).day}</b>{parts(d.date).month.slice(0, 3)}</time><span>{d.label}<em>{daysUntil(d.date, today) === 0 ? 'Today' : `In ${daysUntil(d.date, today)} Days`}</em></span></li>
                 ))}
               </ul>
             ) : <p className="ilpo-muted">No upcoming dates.</p>}
@@ -202,7 +202,7 @@ export default function FamilyDashboard({ enrollment, trip, siblings = [], email
                 mailingAddress={trip.mailingAddress}
                 finalDue={sched.length ? fmt(sched[sched.length - 1].due) : undefined}
                 options={[
-                  ...(nextDue && nextDue.remaining < due ? [{ value: 'next' as const, label: `Next Payment (${nextDue.label}, due ${fmt(nextDue.due)})`, amount: nextDue.remaining }] : []),
+                  ...(nextDue && nextDue.remaining < due ? [{ value: 'next' as const, label: `Next Payment (${nextDue.label}, Due ${fmt(nextDue.due)})`, amount: nextDue.remaining }] : []),
                   { value: 'balance' as const, label: 'Pay the Full Balance', amount: due },
                 ]}
               />
@@ -213,7 +213,7 @@ export default function FamilyDashboard({ enrollment, trip, siblings = [], email
             <dl className="ilpo-dl">
               <dt>Outbound · {fmtShort(trip.departs)}</dt><dd>{trip.outboundFlight}</dd>
               <dt>Return · {fmtShort(trip.returns)}</dt><dd>{trip.returnFlight}</dd>
-              {enrollment.connectingFrom && <><dt>{name}&apos;s connection</dt><dd>{enrollment.connectingFrom}. ILE counselors meet connecting students after security at Logan.</dd></>}
+              {enrollment.connectingFrom && <><dt>{name}&apos;s Connection</dt><dd>{enrollment.connectingFrom}. ILE counselors meet connecting students after security at Logan.</dd></>}
             </dl>
             {enrollment.roommateNotes && <><h3 className="ilpo-h3">Notes for {name}</h3><p className="ilpo-note">{enrollment.roommateNotes}</p></>}
           </article>
@@ -258,7 +258,7 @@ export default function FamilyDashboard({ enrollment, trip, siblings = [], email
       <article className="ilpo-card ilpo-contact">
         <span className="ile-script">Go raibh maith agaibh!</span>
         <h2>We&apos;re Here to Help</h2>
-        <p className="ilpo-contact-intro">Questions about forms, packing, payments, or anything at all? Give us a shout-we&apos;d love to hear from you, and no question is too small.</p>
+        <p className="ilpo-contact-intro">Questions about forms, packing, payments, or anything at all? Give us a shout. We&apos;d love to hear from you, and no question is too small.</p>
         <ul className="ilpo-contacts">
           {trip.contacts.map((c) => (
             <li key={c.name}>
