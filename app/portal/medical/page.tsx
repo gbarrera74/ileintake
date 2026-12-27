@@ -24,7 +24,7 @@ export default async function MedicalPage({ searchParams }: { searchParams: Prom
   return (
     <section className="ilpo-wrap">
       {preview && <PreviewBar id={e.id} />}
-      <div className="ilpo-top"><span><Link href={`/portal/documents/${qs(e.id, preview)}`}>← Back to {name}&apos;s forms</Link></span></div>
+      <div className="ilpo-top"><span><Link href={`/portal/documents/${qs(e.id, preview)}`}>← Back to {name}&apos;s Forms</Link></span></div>
       <h1 className="ilpo-h1 ilpo-h1--script">Medical Form</h1>
       <p className="ilpo-muted">Required for every student. Please complete it by {due}. It&apos;s private: Only {name}&apos;s family and the ILE Team can see it. You can update it any time before departure.</p>
       {saved && <div className="ilpo-success" role="status">Saved. Thank you! The ILE Team can now see the latest information.</div>}

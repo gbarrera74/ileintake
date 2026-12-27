@@ -34,10 +34,10 @@ export default async function Documents({ searchParams }: { searchParams: Promis
   return (
     <section className="ilpo-wrap">
       {preview && <PreviewBar id={e.id} />}
-      {!preview && <div className="ilpo-top"><span><Link href={`/portal/?s=${e.id}`}>← Back to {name}&apos;s dashboard</Link></span></div>}
+      {!preview && <div className="ilpo-top"><span><Link href={`/portal/?s=${e.id}`}>← Back to {name}&apos;s Dashboard</Link></span></div>}
       <fieldset disabled={preview} className="ilpo-lock">
       <h1 className="ilpo-h1 ilpo-h1--script">Forms and Documents</h1>
-      <p className="ilpo-muted">Everything ILE needs from you before {name} travels. It&apos;s private: Only {name}&apos;s family and the ILE Team can see it. PDFs or photos, up to 10 MB each-a clear phone photo is fine.</p>
+      <p className="ilpo-muted">Everything ILE needs from you before {name} travels. It&apos;s private: Only {name}&apos;s family and the ILE Team can see it. PDFs or photos, up to 10 MB each. A clear phone photo is fine.</p>
       {ok && <div className="ilpo-success" role="status">{ok}</div>}
       {err && <div className="ilpo-alert" role="alert">{err}</div>}
 
@@ -157,7 +157,7 @@ export default async function Documents({ searchParams }: { searchParams: Promis
 
         <article className="ilpo-card">
           <h2>Health Insurance Card {latest('insurance') ? <em className="ilpo-chip ilpo-chip--paid">Received</em> : <em className="ilpo-chip ilpo-chip--partial">Needed</em>}</h2>
-          <p className="ilpo-small" style={{ marginTop: 0 }}>Proof of international health coverage-the front and back of the card, or the policy letter.</p>
+          <p className="ilpo-small" style={{ marginTop: 0 }}>Proof of international health coverage. The front and back of the card, or the policy letter.</p>
           <UploadForm enrollmentId={e.id} kind="insurance" label="Upload Insurance Proof" />
           <FileList files={all('insurance')} enrollmentId={e.id} />
         </article>
@@ -166,7 +166,7 @@ export default async function Documents({ searchParams }: { searchParams: Promis
           <h2>UK Electronic Travel Authorization (ETA) {latest('eta') ? <em className="ilpo-chip ilpo-chip--paid">Received</em> : <em className="ilpo-chip ilpo-chip--partial">Needed by {when(etaDue(trip))}</em>}</h2>
           <p className="ilpo-small" style={{ marginTop: 0 }}>The UK ETA is a digital travel permission required for visitors who do not need a visa to enter the United Kingdom, including US citizens. It is not a visa, but travelers must be approved before traveling to the UK. Each traveler, including children, needs their own ETA, and it is electronically linked to their passport.</p>
           <p className="ilpo-small">As of December 2026, the application fee is £20 per person. The ETA is generally valid for two years, or until the passport expires, whichever comes first, and allows multiple visits of up to six months each. Apply online or through the official UK ETA app; approval usually arrives by e-mail within a day but can take up to three working days.</p>
-          <p className="ilpo-small"><strong>{name} must have an approved ETA by {when(etaDue(trip))}, two weeks before departure.</strong> Apply at <a href={ETA_URL} target="_blank" rel="noopener noreferrer">gov.uk/eta</a> (the official site; avoid look-alike sites that charge extra), then upload the approval e-mail or a screenshot here.</p>
+          <p className="ilpo-small"><strong>{name} must have an approved ETA by {when(etaDue(trip))}, two weeks before departure.</strong> Apply at <a href={ETA_URL} target="_blank" rel="noopener noreferrer">gov.uk/eta</a> (The official site; avoid look-alike sites that charge extra), then upload the approval e-mail or a screenshot here.</p>
           <UploadForm enrollmentId={e.id} kind="eta" label="Upload ETA Approval" />
           <FileList files={all('eta')} enrollmentId={e.id} />
         </article>

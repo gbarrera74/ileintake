@@ -4,7 +4,7 @@ import { useState } from 'react'
 import YesNo from './YesNo'
 import type { MedicalFull } from '@/lib/portal/types'
 
-const REASONS = ['Academic', 'Cancer', 'Depression', 'Divorce', 'Family issues', 'Substance abuse', 'Suicide', 'Other']
+const REASONS = ['Academic', 'Cancer', 'Depression', 'Divorce', 'Family Issues', 'Substance Abuse', 'Suicide', 'Other']
 
 /** Counseling questions: the details only appear when either answer is yes. */
 export default function Counseling({ f }: { f?: MedicalFull }) {
@@ -17,16 +17,16 @@ export default function Counseling({ f }: { f?: MedicalFull }) {
       {(past === 'Yes' || now === 'Yes') && (
         <>
           <div className="ilpo-form-grid">
-            <label>Reason for counseling/treatment
+            <label>Reason for Counseling/Treatment
               <select name="counselingReason" className="ilm-input" required defaultValue={f?.counselingReason ?? ''}>
                 <option value="" disabled>Select…</option>
                 {REASONS.map((r) => <option key={r}>{r}</option>)}
               </select>
             </label>
             <label>How long have you been seeing this counselor?<input name="counselingHowLong" className="ilm-input" defaultValue={f?.counselingHowLong ?? ''} /></label>
-            <label>Counselor&apos;s name<input name="counselorName" className="ilm-input" required defaultValue={f?.counselorName ?? ''} /></label>
-            <label>Clinic/hospital name<input name="counselorClinic" className="ilm-input" defaultValue={f?.counselorClinic ?? ''} /></label>
-            <label>Counselor&apos;s phone<input name="counselorPhone" type="tel" className="ilm-input" required defaultValue={f?.counselorPhone ?? ''} /></label>
+            <label>Counselor&apos;s Name<input name="counselorName" className="ilm-input" required defaultValue={f?.counselorName ?? ''} /></label>
+            <label>Clinic/Hospital Name<input name="counselorClinic" className="ilm-input" defaultValue={f?.counselorClinic ?? ''} /></label>
+            <label>Counselor&apos;s Phone<input name="counselorPhone" type="tel" className="ilm-input" required defaultValue={f?.counselorPhone ?? ''} /></label>
           </div>
           <YesNo name="counselorRelease" label="Please arrange for a release of information with your counselor so we may contact her/him. Have you done so?" value={f?.counselorRelease} />
         </>

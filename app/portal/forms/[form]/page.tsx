@@ -32,7 +32,7 @@ export default async function OnlineFormPage({ params, searchParams }: { params:
   return (
     <section className="ilpo-wrap">
       {preview && <PreviewBar id={e.id} />}
-      <div className="ilpo-top"><span><Link href={`/portal/documents/${qs(e.id, preview)}`}>← Back to {name}&apos;s forms</Link></span></div>
+      <div className="ilpo-top"><span><Link href={`/portal/documents/${qs(e.id, preview)}`}>← Back to {name}&apos;s Forms</Link></span></div>
       <h1 className="ilpo-h1 ilpo-h1--script">{form.title}</h1>
       <p className="ilpo-muted">{{
         release: `For ${name} and a parent or guardian. Please read it all together, then sign at the bottom of the page.`,
@@ -76,7 +76,7 @@ export default async function OnlineFormPage({ params, searchParams }: { params:
           <h2>Signed <em className="ilpo-chip ilpo-chip--paid">{new Date(signed.submittedAt).toLocaleDateString('en-US', { dateStyle: 'medium', timeZone: 'America/New_York' })}</em></h2>
           <dl className="ilpo-dl ilpo-dl--form">
             <dt>Student</dt><dd>{signed.answers.studentName}</dd>
-            <dt>Parent or guardian</dt><dd>{[signed.answers.parent1Name, signed.answers.parent2Name].filter(Boolean).join(' and ')}</dd>
+            <dt>Parent or Guardian</dt><dd>{[signed.answers.parent1Name, signed.answers.parent2Name].filter(Boolean).join(' and ')}</dd>
           </dl>
           <p className="ilpo-small">Need to change something? Call 855-IRISH-LIFE and we&apos;ll reopen it for you.</p>
         </article>
