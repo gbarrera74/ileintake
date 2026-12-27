@@ -60,11 +60,11 @@ export default async function AdminHome({ searchParams }: { searchParams: Promis
 
       <div className="ilad-stats">
         <div><span>Collected</span><strong>{money(collected)}</strong><em>{totalPrice ? Math.round((collected / totalPrice) * 100) : 0}% of {money(totalPrice)}</em></div>
-        <div><span>Outstanding</span><strong>{money(outstanding)}</strong><em>{count('owing')} families with a balance</em></div>
-        <div className={pastDue.length ? 'is-bad' : ''}><span>Past due</span><strong>{money(sum((r) => r.overdueAmount))}</strong><em>{pastDue.length} {pastDue.length === 1 ? 'family' : 'families'}</em></div>
-        <div><span>Due in the next 30 days</span><strong>{money(dueSoon)}</strong><em>Upcoming installments</em></div>
-        <div><span>Documents complete</span><strong>{active.length - count('docs')}/{active.length}</strong><em>Forms, passport, photo, insurance</em></div>
-        <div><span>Medical info in</span><strong>{active.length - count('medical')}/{active.length}</strong><em>{count('alerts')} with alerts to review</em></div>
+        <div><span>Outstanding</span><strong>{money(outstanding)}</strong><em>{count('owing')} Families With a Balance</em></div>
+        <div className={pastDue.length ? 'is-bad' : ''}><span>Past Due</span><strong>{money(sum((r) => r.overdueAmount))}</strong><em>{pastDue.length} {pastDue.length === 1 ? 'Family' : 'Families'}</em></div>
+        <div><span>Due in the Next 30 Days</span><strong>{money(dueSoon)}</strong><em>Upcoming Installments</em></div>
+        <div><span>Documents Complete</span><strong>{active.length - count('docs')}/{active.length}</strong><em>Forms, Passport, Photo, Insurance</em></div>
+        <div><span>Medical Info In</span><strong>{active.length - count('medical')}/{active.length}</strong><em>{count('alerts')} With Alerts to Review</em></div>
       </div>
 
       <div className="ilpo-card">
@@ -110,7 +110,7 @@ export default async function AdminHome({ searchParams }: { searchParams: Promis
                     </td>
                     <td>
                       {r.balance === 0 ? <em className="ilpo-chip ilpo-chip--paid">Paid in Full</em>
-                        : r.next ? <><strong className="ilad-num">{money(r.next.remaining)}</strong> <span className="ilad-sub">due {short(r.next.due)}</span> <em className={`ilpo-chip ilpo-chip--${r.next.state}`}>{r.next.state === 'overdue' ? 'Past Due' : r.next.state === 'partial' ? 'Part Paid' : 'Upcoming'}</em></>
+                        : r.next ? <><strong className="ilad-num">{money(r.next.remaining)}</strong> <span className="ilad-sub">Due {short(r.next.due)}</span> <em className={`ilpo-chip ilpo-chip--${r.next.state}`}>{r.next.state === 'overdue' ? 'Past Due' : r.next.state === 'partial' ? 'Part Paid' : 'Upcoming'}</em></>
                         : null}
                     </td>
                     <td>
