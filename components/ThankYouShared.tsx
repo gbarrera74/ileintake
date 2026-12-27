@@ -42,7 +42,7 @@ export function TalkWithTaryn({ script = 'Can’t Wait?', title = 'Talk With Tar
               <a href={`tel:${SITE.phone}`} className={`ile-btn ${SITE.consultationUrl ? 'ile-btn--outline-light' : 'ile-btn--gold'}`}>
                 {I.phone} Call {SITE.phoneDisplay}
               </a>
-              <a href={`mailto:${SITE.email}`} className="ile-btn ile-btn--outline-light">{I.mail} Email Us</a>
+              <a href={`mailto:${SITE.email}`} className="ile-btn ile-btn--outline-light">{I.mail} E-mail Us</a>
             </div>
           </div>
         </div>

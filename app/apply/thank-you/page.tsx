@@ -9,7 +9,7 @@ import { I, TalkWithTaryn } from '@/components/ThankYouShared'
 // Not in the sitemap and never indexed: it only makes sense after applying.
 export const metadata: Metadata = {
   title: 'Application Received',
-  description: 'Your Irish Life Experience application is in — here is what happens next.',
+  description: 'Your Irish Life Experience application is in. Here is what happens next.',
   alternates: { canonical: '/apply/thank-you/' },
   robots: { index: false, follow: false },
 }
@@ -25,13 +25,13 @@ const TODO = [
   { t: 'Give your teacher and counselor a heads-up', d: 'Let them know a request from ILE is on its way so it doesn’t sit in their inbox.' },
   { t: 'Request a current transcript', d: 'Your school counseling office can usually send one within a week.' },
   { t: 'Have the $600 deposit ready', d: 'Paying before January 1 locks in the early-bird rate of $6,050.' },
-  { t: 'Check your passport', d: 'No passport yet, or it expires soon? Start now — processing can take several weeks.' },
+  { t: 'Check your passport', d: 'No passport yet, or it expires soon? Start now. Processing can take several weeks.' },
 ]
 
 const EXPLORE = [
-  { kicker: 'The Program', t: '25 Days Across Ireland', d: 'Waterford, Dublin, Killarney and Galway — see the whole journey.', href: '/programs/', img: '/images/photo-8282.jpg' },
-  { kicker: 'Parents', t: 'Answers for Families', d: 'Safety, supervision, accommodations and travel, explained.', href: '/parents/faq/', img: '/images/photo-3301.jpg' },
-  { kicker: 'Testimonials', t: 'Hear It From Our Alumni', d: 'Students and parents on the summer that changed everything.', href: '/testimonials/', img: '/images/photo-1979.jpg' },
+  { kicker: 'The Program', t: '25 Days Across Ireland', d: 'Waterford, Dublin, Killarney, and Galway. See the whole journey.', href: '/programs/', img: '/images/photo-8282.jpg' },
+  { kicker: 'Parents', t: 'Answers for Families', d: 'Safety, supervision, accommodations, and travel, explained.', href: '/parents/faq/', img: '/images/photo-3301.jpg' },
+  { kicker: 'Testimonials', t: 'Hear It from Our Alumni', d: 'Students and parents on the summer that changed everything.', href: '/testimonials/', img: '/images/photo-1979.jpg' },
 ]
 
 export default function ApplicationThankYouPage() {
@@ -45,7 +45,7 @@ export default function ApplicationThankYouPage() {
           <span className="ile-script ilt-script">Go raibh maith agat!</span>
           <ThankYouGreeting variant="application" />
           <p className="ilp-hero-sub">
-            Your application is safely with the ILE Team. That was the biggest step — the rest is quick,
+            Your application is safely with the ILE Team. That was the biggest step, the rest is quick,
             and we&apos;ll guide you through each part of it.
           </p>
         </div>
