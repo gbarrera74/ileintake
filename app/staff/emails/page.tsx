@@ -9,7 +9,7 @@ import { parts } from '@/lib/program'
 import StaffNav from '../StaffNav'
 import type { Campaign } from '@/lib/portal/types'
 
-export const metadata: Metadata = { title: 'Scheduled e-mails' }
+export const metadata: Metadata = { title: 'Scheduled E-mails' }
 
 const short = (iso: string) => { const p = parts(iso); return `${p.weekday.slice(0, 3)}, ${p.month.slice(0, 3)} ${p.day}, ${p.year}` }
 
@@ -24,7 +24,7 @@ export default async function Emails({ searchParams }: { searchParams: Promise<{
   const next = (c: Campaign) => {
     if (c.trigger.type === 'afterAcceptance') return 'For each family as they’re accepted'
     const d = sendDate(c, trip)!
-    return d < today ? `Was ${short(d)}` : d === today ? 'Today' : `${short(d)} (in ${daysUntil(d, today)} days)`
+    return d < today ? `Was ${short(d)}` : d === today ? 'Today' : `${short(d)} (In ${daysUntil(d, today)} days)`
   }
   const order = (c: Campaign) => (c.trigger.type === 'afterAcceptance' ? '0000' : sendDate(c, trip) ?? '9999')
   const upcoming = list.filter((c) => c.enabled).sort((a, b) => order(a).localeCompare(order(b)))
@@ -60,7 +60,7 @@ export default async function Emails({ searchParams }: { searchParams: Promise<{
       <header className="ilad-head">
         <div>
           <h1 className="ilpo-h1">Scheduled E-mails</h1>
-          <p className="ilpo-muted">E-mails that go to accepted families automatically on the right day: Deadlines, check-ins, and countdowns. Each family gets each e-mail once, with their own sign-in button. Payment reminders are set up separately under <Link href="/staff/reminders/">Payments → Payment reminders</Link>.</p>
+          <p className="ilpo-muted">E-mails that go to accepted families automatically on the right day: Deadlines, check-ins, and countdowns. Each family gets each e-mail once, with their own sign-in button. Payment reminders are set up separately under <Link href="/staff/reminders/">Payments → Payment Reminders</Link>.</p>
         </div>
         <div className="ilad-head-actions">
           <Link href="/staff/emails/new/" className="ile-btn ile-btn--primary ile-btn--sm">New Scheduled E-mail</Link>
@@ -74,7 +74,7 @@ export default async function Emails({ searchParams }: { searchParams: Promise<{
       {!list.length && (
         <div className="ilpo-card">
           <h2>Get Started</h2>
-          <p className="ilpo-muted">Add a ready-made set for ILE&apos;s usual deadlines (Forms check-in, passport check, medical info, documents deadline, handbook, one week to go, welcome home). They&apos;re added switched off so you can review the wording first.</p>
+          <p className="ilpo-muted">Add a ready-made set for ILE&apos;s usual deadlines (Forms check-in, passport check, medical info, documents deadline, handbook, one week to go, and welcome home). They&apos;re added switched off so you can review the wording first.</p>
           <form action={addStarterCampaigns}><button type="submit" className="ile-btn ile-btn--primary">Add the Starter E-mails</button></form>
         </div>
       )}
