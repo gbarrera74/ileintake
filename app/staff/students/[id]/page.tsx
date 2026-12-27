@@ -70,7 +70,7 @@ export default async function ManageEnrollment({ params, searchParams }: { param
           <form action={resolvePaymentAlert} style={{ marginTop: 8 }}><input type="hidden" name="id" value={e.id} /><input type="hidden" name="alertId" value={a.id} /><button type="submit" className="ile-btn ile-btn--ghost ile-btn--sm">Mark Handled</button></form>
         </div>
       ))}
-      {saved && <div className="ilpo-success">Saved-the family dashboard is updated.</div>}
+      {saved && <div className="ilpo-success">Saved. The family dashboard is updated.</div>}
       {welcome && WELCOME[welcome] && <div className={welcome === 'error' || welcome === 'none' ? 'ilpo-alert' : 'ilpo-success'} role="status">{WELCOME[welcome]}</div>}
       {status && <div className="ilpo-success" role="status">{status === 'withdrawn' ? 'Marked as withdrawn. The family can no longer sign in; their records are kept.' : status === 'accepted-new' ? `${e.student.firstName} is accepted. The family can now sign in.` : 'Restored to accepted. The family can sign in again.'}</div>}
 
