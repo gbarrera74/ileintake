@@ -46,7 +46,7 @@ export default async function EditTrip({ searchParams }: { searchParams: Promise
 
       <section className="ilpo-card ilpo-form" id="forms">
         <h2>Blank ILE Forms</h2>
-        <p className="ilpo-small" style={{ marginTop: 0 }}>Families download these from their dashboard (And get them attached to their welcome e-mail). Most are filled in and uploaded back; forms we need the <em>original</em> of, like the notarized permission to travel, are mailed to the office instead and you tick them off when they arrive. When a form comes back, the checklist item you link it to (e.g. &ldquo;Physician&apos;s forms received&rdquo;) ticks itself.</p>
+        <p className="ilpo-small" style={{ marginTop: 0 }}>Families download these from their dashboard (And get them attached to their welcome e-mail). Most are filled in and uploaded back; forms we need the <em>original</em> of, like the notarized permission to travel, are mailed to the office instead and you tick them off when they arrive. When a form comes back, the checklist item you link it to (E.g. &ldquo;Physician&apos;s forms received&rdquo;) ticks itself.</p>
         {formOk && <div className="ilpo-success">Form added-families can download it now.</div>}
         {formErr && <div className="ilpo-alert">{formErr}</div>}
         {t.forms.length > 0 && (

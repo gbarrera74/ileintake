@@ -335,7 +335,7 @@ export default async function ManageEnrollment({ params, searchParams }: { param
                   <option value="check">Check</option><option value="transfer">Bank Transfer</option><option value="card">Card (By Phone)</option><option value="scholarship">Scholarship or donation money received (No payment e-mail)</option><option value="other">Other</option>
                 </select>
               </label>
-              <label>Note (e.g. check #)<input name="note" className="ilm-input" /></label>
+              <label>Note (E.g. check #)<input name="note" className="ilm-input" /></label>
             </div>
             <button type="submit" className="ile-btn ile-btn--primary">Add Payment</button>
           </form>
