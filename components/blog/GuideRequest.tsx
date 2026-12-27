@@ -55,8 +55,8 @@ export default function GuideRequest() {
             </span>
             <h3 id="gr-title">Thanks{done.firstName ? `, ${done.firstName}` : ''}!</h3>
             <p>
-              {done.emailed === true && <>We&apos;ve emailed you a copy of the {PARENT_GUIDE.title}. </>}
-              {done.emailed === false && <>We couldn&apos;t email it just now, so please download your copy here. </>}
+              {done.emailed === true && <>We&apos;ve e-mailed you a copy of the {PARENT_GUIDE.title}. </>}
+              {done.emailed === false && <>We couldn&apos;t e-mail it just now, so please download your copy here. </>}
               Your guide is ready to download.
             </p>
             <p className="ilm-gr-download">{download}</p>
@@ -84,14 +84,14 @@ export default function GuideRequest() {
               setDone({ firstName: payload.firstName.trim(), emailed: payload.emailGuide ? data.emailed : undefined })
             } catch (e) {
               logFormError(PARENT_GUIDE.source, e, undefined, payload)
-              setErr("Sorry — we couldn't send that just now. Please email info@irishlifeexperience.com or try again.")
+              setErr("Sorry, we couldn't send that just now. Please e-mail info@irishlifeexperience.com or try again.")
             } finally {
               setBusy(false)
             }
           }}>
             <Image className="ilm-ri-logo" src="/images/ile-logo.png" alt="Irish Life Experience" width={1040} height={436} />
             <h3 id="gr-title">Get the 2027 Parent Guide</h3>
-            <p className="ilm-form-sub">Tell us who you are and the guide is yours: dates, pricing, a sample day and the full safety protocols.</p>
+            <p className="ilm-form-sub">Tell us who you are and the guide is yours: Dates, pricing, a sample day, and the full safety protocols.</p>
 
             <div className="ilm-form-row">
               <div className="ilm-field">
@@ -104,7 +104,7 @@ export default function GuideRequest() {
               </div>
             </div>
             <div className="ilm-field">
-              <label htmlFor="gr-email">Email <span className="req">*</span></label>
+              <label htmlFor="gr-email">E-mail <span className="req">*</span></label>
               <input id="gr-email" name="email" type="email" className="ilm-input" required autoComplete="email" />
             </div>
             <div className="ilm-form-row">
@@ -126,7 +126,7 @@ export default function GuideRequest() {
             </div>
             <label className="ilm-gr-check">
               <input type="checkbox" name="emailGuide" defaultChecked />
-              <span>Also email me a copy of the guide</span>
+              <span>Also e-mail me a copy of the guide</span>
             </label>
 
             {/* honeypot — bots fill hidden fields; humans never see it */}

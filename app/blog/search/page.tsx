@@ -18,7 +18,7 @@ export default function BlogSearchPage() {
       <PageHero
         eyebrow="Blog"
         title={<>Search the <em>Archive</em></>}
-        subtitle="Find any story from any ILE summer — search by place, person, topic, or year."
+        subtitle="Find any story from any ILE summer. Search by place, person, topic, or year."
         breadcrumb={[{ label: 'Blog', href: '/blog/' }, { label: 'Search' }]}
       />
       <section className="ile-section ile-section--cream">

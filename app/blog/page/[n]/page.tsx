@@ -17,7 +17,7 @@ type Props = { params: Promise<{ n: string }> }
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { n } = await params
   return {
-    title: `Blog — Page ${n}`,
+    title: `Blog (Page ${n})`,
     description: `Older stories from the Irish Life Experience blog, page ${n}.`,
     alternates: { canonical: `/blog/page/${n}/` },
   }
@@ -32,9 +32,9 @@ export default async function BlogPageN({ params }: Props) {
       page={page}
       base="/blog/"
       eyebrow="Blog"
-      title={<>News &amp; <em>Stories</em></>}
+      title={<>News and <em>Stories</em></>}
       name="Blog"
-      subtitle={`Older stories from the ILE archive — page ${page}.`}
+      subtitle={`Older stories from the ILE archive, page ${page}.`}
     />
   )
 }

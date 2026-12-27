@@ -67,7 +67,7 @@ export default function SearchResults() {
       )}
 
       <p className="ilb-count" aria-live="polite">
-        {failed ? 'Search is unavailable right now — browse by topic below.'
+        {failed ? 'Search is unavailable right now. Browse by topic below.'
           : !index ? 'Loading the archive…'
           : q.trim() ? `${results.length} ${results.length === 1 ? 'story matches' : 'stories match'} “${q.trim()}”` : ''}
       </p>
