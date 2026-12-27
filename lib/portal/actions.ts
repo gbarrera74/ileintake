@@ -885,6 +885,9 @@ export async function saveTrip(fd: FormData) {
     t.packing = lines('packing')
     t.contacts = lines('contacts').map(cells).map(([name, role, phone, email]) => ({ name: name ?? '', role: role ?? '', phone: phone || undefined, email: email || undefined }))
     t.importantDates = lines('importantDates').map(cells).map(([date, ...label]) => ({ date: isoDate(date ?? '') || t.departs, label: label.join(' | ') }))
+    t.souvenirs = lines('souvenirs').map((l) => l.startsWith('#')
+      ? { group: l.replace(/^#+\s*/, '') }
+      : (([name, price]) => ({ name: name ?? '', price: price || undefined }))(cells(l)))
   })
   await audit(by, 'edited trip settings')
   revalidatePath('/portal', 'layout')

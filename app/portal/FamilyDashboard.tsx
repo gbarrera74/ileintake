@@ -48,6 +48,17 @@ export default function FamilyDashboard({ enrollment, trip, siblings = [], email
   ].sort((a, b) => a.label.localeCompare(b.label))
   const docsDone = docItems.filter((d) => d.done).length
 
+  // Group the flat souvenir list into { heading, items } for display.
+  const souvenirGroups: { heading: string; items: { name: string; price?: string }[] }[] = []
+  for (const s of trip.souvenirs ?? []) {
+    if (s.group) souvenirGroups.push({ heading: s.group, items: [] })
+    else if (s.name) {
+      if (!souvenirGroups.length) souvenirGroups.push({ heading: '', items: [] })
+      souvenirGroups[souvenirGroups.length - 1].items.push({ name: s.name, price: s.price })
+    }
+  }
+  const hasSouvenirs = souvenirGroups.some((g) => g.items.length)
+
   let countdown: React.ReactNode
   if (toGo > 1) countdown = <><strong>{toGo}</strong><span>Days Until Departure</span></>
   else if (toGo === 1) countdown = <><strong>1</strong><span>day-you fly tomorrow!</span></>
@@ -223,6 +234,25 @@ export default function FamilyDashboard({ enrollment, trip, siblings = [], email
           </article>
         </div>
       </div>
+
+      {hasSouvenirs && (
+        <article className="ilpo-card ilpo-souvenirs">
+          <h2>Souvenir Guide</h2>
+          <p className="ilpo-small">Fun things to bring home, with rough prices in euro. Your spending money covers these, plus day-to-day extras. Tap a category to open it.</p>
+          <div className="ilpo-souv">
+            {souvenirGroups.filter((g) => g.items.length).map((g, gi) => (
+              <details className="ilpo-souv-group" key={g.heading || gi} open={gi === 0}>
+                <summary className="ilpo-souv-h">{g.heading || 'Souvenirs'}<span className="ilpo-souv-count">{g.items.length}</span></summary>
+                <ul>
+                  {g.items.map((it, i) => (
+                    <li key={i}><span>{it.name}</span>{it.price && <strong>{it.price}</strong>}</li>
+                  ))}
+                </ul>
+              </details>
+            ))}
+          </div>
+        </article>
+      )}
 
       <article className="ilpo-card ilpo-contact">
         <span className="ile-script">Go raibh maith agaibh!</span>

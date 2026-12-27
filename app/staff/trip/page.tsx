@@ -18,6 +18,7 @@ export default async function EditTrip({ searchParams }: { searchParams: Promise
   const itinerary = t.itinerary.map((d) => [d.date, d.base, d.title, d.details ?? ''].join(' | ')).join('\n')
   const contacts = t.contacts.map((c) => [c.name, c.role, c.phone ?? '', c.email ?? ''].join(' | ')).join('\n')
   const dates = t.importantDates.map((d) => `${d.date} | ${d.label}`).join('\n')
+  const souvenirs = (t.souvenirs ?? []).map((s) => s.group ? `# ${s.group}` : `${s.name ?? ''}${s.price ? ` | ${s.price}` : ''}`).join('\n')
 
   return (
     <section className="ilpo-wrap">
@@ -110,6 +111,10 @@ export default async function EditTrip({ searchParams }: { searchParams: Promise
         <h2>Packing List</h2>
         <p className="ilpo-small">One item per line.</p>
         <textarea name="packing" className="ilm-input ilpo-mono" rows={8} defaultValue={t.packing.join('\n')} />
+
+        <h2>Souvenir Guide</h2>
+        <p className="ilpo-small">Shown to families on their dashboard. One per line: Start a category with <code>#</code>, then list items as <code>name | price</code>-e.g. <code># Jewelry</code>, then <code>Claddagh Ring (Sterling Silver) | €30-60</code>.</p>
+        <textarea name="souvenirs" className="ilm-input ilpo-mono" rows={16} defaultValue={souvenirs} />
 
         <h2>Important Dates</h2>
         <p className="ilpo-small">One per line: <code>date | label</code></p>
