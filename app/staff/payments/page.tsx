@@ -89,7 +89,7 @@ export default async function PaymentsPage({ searchParams }: { searchParams: Pro
         {upcoming.length ? (
           <div className="ilad-table-wrap">
             <table className="ilpo-table">
-              <thead><tr><th>Due</th><th>Student</th><th>Installment</th><th>Amount left</th><th>Status</th></tr></thead>
+              <thead><tr><th>Due</th><th>Student</th><th>Installment</th><th>Amount Left</th><th>Status</th></tr></thead>
               <tbody>
                 {upcoming.map((u) => {
                   const d = daysUntil(u.due, today)
@@ -99,7 +99,7 @@ export default async function PaymentsPage({ searchParams }: { searchParams: Pro
                       <td><Link href={`/staff/students/${u.e.id}/`} className="ilad-name">{u.e.student.lastName}, {u.e.student.firstName}</Link></td>
                       <td>{u.label}</td>
                       <td className="ilad-num">{money(u.remaining)}</td>
-                      <td><em className={`ilpo-chip ilpo-chip--${u.state}`}>{u.state === 'overdue' ? 'Past due' : u.state === 'partial' ? 'Part paid' : 'Upcoming'}</em></td>
+                      <td><em className={`ilpo-chip ilpo-chip--${u.state}`}>{u.state === 'overdue' ? 'Past Due' : u.state === 'partial' ? 'Part Paid' : 'Upcoming'}</em></td>
                     </tr>
                   )
                 })}
