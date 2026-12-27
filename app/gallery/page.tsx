@@ -8,7 +8,7 @@ import { PROGRAM } from '@/lib/program'
 
 export const metadata: Metadata = {
   title: 'Photo Gallery',
-  description: 'Photos from Irish Life Experience summers — castles, cliffs, classes, Croke Park, and the friendships made along the way.',
+  description: 'Photos from Irish Life Experience summers: castles, cliffs, classes, Croke Park, and the friendships made along the way.',
   alternates: { canonical: '/gallery/' },
 }
 
@@ -19,7 +19,7 @@ export default function GalleryPage() {
       <PageHero
         eyebrow="Gallery"
         title={<>Snapshots of an <em>Irish Summer</em></>}
-        subtitle="Castles and cliffs, classrooms and céilís — a look at life on the Irish Life Experience."
+        subtitle="Castles and cliffs, classrooms and céilís, a look at life on the Irish Life Experience."
         image="/images/ile-cliffs-of-moher-group.jpg"
         breadcrumb={[{ label: 'Gallery' }]}
       />
@@ -40,7 +40,7 @@ export default function GalleryPage() {
             : null,
           )}
           <div className="ilb-gallery-more">
-            <h3>Hundreds more photos in the blog</h3>
+            <h3>Hundreds More Photos in the Blog</h3>
             <p>Every summer diary is packed with photos from the road. Pick a year to browse:</p>
             <div className="ilb-chips">
               {years().filter((y) => y >= 2011).map((y) => <Link key={y} href={`/blog/year/${y}/`} className="ilb-chip">{y}</Link>)}

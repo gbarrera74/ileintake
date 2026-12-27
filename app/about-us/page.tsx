@@ -24,7 +24,7 @@ const OUTCOMES = [
   'Learned and performed traditional Irish folk dance',
   'Been introduced to the basics of the Irish language',
   'Gained a working knowledge of Irish drama, music, and song',
-  'Engaged with Irish sport — Gaelic football, hurling, and rugby',
+  'Engaged with Irish sport: Gaelic football, hurling, and rugby',
 ]
 
 export default function AboutPage() {
@@ -45,13 +45,13 @@ export default function AboutPage() {
             <span className="ile-eyebrow" style={{ justifyContent: 'center', display: 'inline-flex' }}>Since 1998</span>
             <h2 style={{ marginTop: 14 }}>Founded on a Simple Belief</h2>
             <p>The Irish Life Experience was founded on the belief that cultural exploration can play an important role in helping to develop a young adult&apos;s identity. Since 1998, our executives, managers, teachers, and counselors have successfully led countless groups of students abroad.</p>
-            <p>Our experienced team is dedicated to helping students learn about different cultures and traditions — while maintaining the highest level of education, safety, and fun.</p>
+            <p>Our experienced Team is dedicated to helping students learn about different cultures and traditions, while maintaining the highest level of education, safety, and fun.</p>
             <p>The superior experience and safety the Irish Life Experience provides is matched only by the selection of educational classes, workshops, and fun-filled Irish tours provided to each student. We look forward to meeting you soon!</p>
             <div className="ila-sign">
               <Image src="/images/team-taryn-harrison.png" alt="Taryn Harrison" width={72} height={72} />
               <div>
                 <span className="ila-sign-name">Taryn Harrison</span>
-                <span className="ila-sign-role">President &amp; Founder</span>
+                <span className="ila-sign-role">President and Founder</span>
               </div>
             </div>
           </div>
@@ -97,7 +97,7 @@ export default function AboutPage() {
         <div className="ile-container">
           <span className="ile-eyebrow">The People Behind It</span>
           <h2 className="ile-h2">Nearly 150 Years of Combined Experience</h2>
-          <p className="ile-lead">Our Team has the knowledge and the &ldquo;know-how&rdquo; to make every student&apos;s experience unforgettable — and most of us were once students on this very program.</p>
+          <p className="ile-lead">Our Team has the knowledge and the &ldquo;know-how&rdquo; to make every student&apos;s experience unforgettable, and most of us were once students on this very program.</p>
           <div style={{ marginTop: 28 }}>
             <Link href="/meet-the-team/" className="ile-btn ile-btn--primary">Meet the Team {ARROW}</Link>
           </div>

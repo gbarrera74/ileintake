@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   alternates: { canonical: '/contact/' },
   title: 'Contact Us',
   description:
-    'Get in touch with the Irish Life Experience. Book a call with founder Taryn Harrison, call 855-IRISH-LIFE, email info@irishlifeexperience.com, or send us a message — a real person will reply.',
+    'Get in touch with the Irish Life Experience. Book a call with founder Taryn Harrison, call 855-IRISH-LIFE, e-mail info@irishlifeexperience.com, or send us a message. A real person will reply.',
 }
 
 // Quick answers to what families usually call about. Facts mirror /parents/faq/
@@ -19,27 +19,27 @@ const QUICK = [
   {
     q: 'When is the next program?',
     a: `${PROGRAM.label}: ${PROGRAM.days} days in Ireland, flying out together from Boston Logan (BOS). Students live in four home bases: Waterford, Dublin, Killarney, and Galway.`,
-    href: '/programs/', link: 'See the program',
+    href: '/programs/', link: 'See the Program',
   },
   {
     q: 'Who can apply?',
     a: 'Students who have finished eighth grade, up through those finishing high school, typically ages 14 to 18. The application includes a teacher and a counselor recommendation and a transcript. The final deadline is April 1.',
-    href: '/apply/', link: 'How to apply',
+    href: '/apply/', link: 'How to Apply',
   },
   {
     q: 'What does it cost?',
     a: 'One all-inclusive price covers round-trip airfare from Boston, 24 nights of room and board, all classes and workshops, ground transportation, and tours. Applying and paying before January 1 locks in the early rate.',
-    href: '/programs/', link: 'View pricing',
+    href: '/programs/', link: 'View Pricing',
   },
   {
     q: 'How do you keep students safe?',
     a: 'Coordinators, counselors, and teachers supervise students for the whole program, with a Staff member on duty at all times and a typical student-to-Staff ratio of 7:1. Every night ends with a bed check at 10:45 PM.',
-    href: '/parents/', link: 'For parents',
+    href: '/parents/', link: 'For Parents',
   },
   {
     q: 'Can we talk to a past family?',
     a: 'Yes. Our alumni are our best advocates, and we can put you in touch with past students and parents for first-hand answers.',
-    href: '/alumni/', link: 'Meet our alumni',
+    href: '/alumni/', link: 'Meet Our Alumni',
   },
 ]
 
@@ -53,7 +53,7 @@ export default function ContactPage() {
       <PageHero
         eyebrow="Contact"
         title={<>Get in <em>Touch</em></>}
-        subtitle="Have a question about the program, pricing, or what your student's summer will look like? Book a call with Taryn or send us a message."
+        subtitle="Have a question about the program, pricing, or what your student's summer will look like? Book a Call with Taryn or send us a message."
         image="/images/ile-blarney-castle-group.jpg"
         breadcrumb={[{ label: 'Contact' }]}
       />
@@ -67,18 +67,18 @@ export default function ContactPage() {
                   <Image className="ilc-book-photo" src="/images/team-taryn-harrison.png" alt="Taryn Harrison" width={297} height={313} />
                   <div>
                     <span className="ile-eyebrow">Talk to the Founder</span>
-                    <h2>Book a call with Taryn</h2>
-                    <p>Taryn Harrison has taken high school students to Ireland for over 25 years. Pick a time for a free 30-minute video call and ask her anything: safety, the itinerary, cost, or whether ILE is right for your student.</p>
+                    <h2>Book a Call with Taryn</h2>
+                    <p>Taryn Harrison has taken high school students to Ireland for over 25 years. Pick a time for a free 30-minute video call and ask her anything: Safety, the itinerary, cost, or whether ILE is right for your student.</p>
                   </div>
                 </div>
                 <iframe
                   className="ilc-book-cal"
                   src={`${SITE.consultationUrl}?gv=true`}
-                  title="Book a call with Taryn Harrison"
+                  title="Book a Call with Taryn Harrison"
                   loading="lazy"
                 />
                 <p className="ilc-book-note">
-                  Calendar not loading? <a href={SITE.consultationUrl} target="_blank" rel="noopener noreferrer">Open Taryn&apos;s booking page</a>
+                  Calendar not loading? <a href={SITE.consultationUrl} target="_blank" rel="noopener noreferrer">Open Taryn&apos;s Booking Page</a>
                 </p>
               </div>
             )}
@@ -92,7 +92,7 @@ export default function ContactPage() {
             </a>
             <a className="ilc-reach-item" href={`mailto:${SITE.email}`}>
               <span className="ic"><Mail /></span>
-              <span><span className="lbl">Email Us</span><span className="val">{SITE.email}</span></span>
+              <span><span className="lbl">E-mail Us</span><span className="val">{SITE.email}</span></span>
             </a>
             <div className="ilc-reach-item">
               <span className="ic"><Pin /></span>

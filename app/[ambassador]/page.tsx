@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const a = getLegacyPage((await params).ambassador)
   if (!a) return { title: 'Not Found' }
   return {
-    title: `${a.name} — ILE ${a.year} Alumni Ambassador`,
+    title: `${a.name}: ILE ${a.year} Alumni Ambassador`,
     description: a.excerpt,
     alternates: { canonical: `/${a.slug}/` },
     openGraph: a.photo ? { images: [{ url: a.photo }] } : undefined,
@@ -45,7 +45,7 @@ export default async function AmbassadorPage({ params }: Props) {
       <PageHero
         eyebrow={`Alumni Ambassador · ILE ${a.year}`}
         title={<>Meet <em>{a.name}</em></>}
-        subtitle="One of our alumni ambassadors — past students who share what an ILE summer is really like."
+        subtitle="One of our alumni ambassadors, past students who share what an ILE summer is really like."
         breadcrumb={[{ label: 'Alumni', href: '/alumni/' }, { label: a.name ?? a.title }]}
       />
 
