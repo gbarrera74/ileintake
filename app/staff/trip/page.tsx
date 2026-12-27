@@ -9,7 +9,7 @@ import { saveTrip, deleteForm } from '@/lib/portal/actions'
 import { reminderSettings } from '@/lib/portal/reminders'
 import StaffNav from '../StaffNav'
 
-export const metadata: Metadata = { title: 'Edit trip' }
+export const metadata: Metadata = { title: 'Edit Trip' }
 
 export default async function EditTrip({ searchParams }: { searchParams: Promise<{ saved?: string; formOk?: string; formErr?: string }> }) {
   const email = await requireStaff()
@@ -55,7 +55,7 @@ export default async function EditTrip({ searchParams }: { searchParams: Promise
               {t.forms.map((f) => (
                 <tr key={f.id}>
                   <td><strong>{f.title}</strong>{f.description ? <><br /><span className="ilpo-small">{f.description}</span></> : null}</td>
-                  <td>{f.required ? 'Required' : 'Optional'}<br /><span className="ilpo-small">{f.returnBy === 'mail' ? `Mail original${f.notarize ? ', notarized' : ''}` : 'Upload'}{f.checklistKey ? ` · ticks “${CHECK_LABEL[f.checklistKey] ?? f.checklistKey}”` : ''}</span></td>
+                  <td>{f.required ? 'Required' : 'Optional'}<br /><span className="ilpo-small">{f.returnBy === 'mail' ? `Mail Original${f.notarize ? ', Notarized' : ''}` : 'Upload'}{f.checklistKey ? ` · ticks “${CHECK_LABEL[f.checklistKey] ?? f.checklistKey}”` : ''}</span></td>
                   <td><a href={`/portal/form/${f.id}/`}>{f.fileName}</a></td>
                   <td><form action={deleteForm}><input type="hidden" name="formId" value={f.id} /><button type="submit" className="ilpo-linkbtn">Remove</button></form></td>
                 </tr>
@@ -96,7 +96,7 @@ export default async function EditTrip({ searchParams }: { searchParams: Promise
             <legend>Payment Reminder E-mails</legend>
             <label className="ilpo-consent"><input type="checkbox" name="remindersEnabled" defaultChecked={reminderSettings(t).enabled} /> <span>E-mail parents before each payment is due (Skipped if it&apos;s already paid)</span></label>
             <label>Days Before the Due Date (Comma-separated)<input name="reminderDays" className="ilm-input" defaultValue={reminderSettings(t).daysBefore.join(', ')} placeholder="10, 7, 3" /></label>
-            <p className="ilpo-small" style={{ margin: 0 }}>&ldquo;10, 7, 3&rdquo; = one 10 days before, one a week before, and one 3 days before. <Link href="/staff/reminders/">See upcoming and sent reminders</Link>.</p>
+            <p className="ilpo-small" style={{ margin: 0 }}>&ldquo;10, 7, 3&rdquo; = one 10 days before, one a week before, and one 3 days before. <Link href="/staff/reminders/">See Upcoming and Sent Reminders</Link>.</p>
           </fieldset>
           <label className="ilpo-span2">Office Mailing Address (For checks and original forms; shown on dashboards and in the welcome e-mail)<textarea name="mailingAddress" className="ilm-input" rows={3} defaultValue={t.mailingAddress ?? ''} placeholder={'Irish Life Experience\nStreet address\nCity, State ZIP'} /></label>
           <label className="ilpo-span2">Announcement Banner (Shown at the top of every dashboard; leave blank for none)<textarea name="announcements" className="ilm-input" rows={2} defaultValue={t.announcements} /></label>
