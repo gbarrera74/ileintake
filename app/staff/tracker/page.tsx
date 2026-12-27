@@ -13,7 +13,7 @@ export const metadata: Metadata = { title: 'Tracker' }
 // form or document, and a plain list of what's still needed.
 
 const short = (iso: string) => { const p = parts(iso); return `${p.month.slice(0, 3)} ${p.day}` }
-const METHOD: Record<string, string> = { check: 'check', card: 'online', transfer: 'bank', scholarship: 'scholarship', other: 'other' }
+const METHOD: Record<string, string> = { check: 'Check', card: 'Online', transfer: 'Bank', scholarship: 'Scholarship', other: 'Other' }
 
 const COLS = [
   { key: 'deposit', label: '$600 Deposit', match: /^deposit/i },
@@ -66,7 +66,7 @@ export default async function TrackerPage({ searchParams }: { searchParams: Prom
       } satisfies Record<string, Cell>
       const extraForms = t.forms.filter((f) => f.required).map((f) => ({ title: f.title, done: r.docs.find((d) => d.label === f.title)?.done ?? false }))
       const needed = [
-        ...sched.filter((s) => s.state === 'overdue').map((s) => `${money(s.remaining)} past due (${shortLabel(s.label)})`),
+        ...sched.filter((s) => s.state === 'overdue').map((s) => `${money(s.remaining)} Past Due (${shortLabel(s.label)})`),
         ...(forms.release.ok ? [] : ['Release']),
         ...(forms.flight.ok ? [] : ['Flight Info']),
         ...(forms.passport.ok ? [] : ['Passport Info']),
@@ -78,7 +78,7 @@ export default async function TrackerPage({ searchParams }: { searchParams: Prom
         ...(forms.medDeposit.ok ? [] : ['$100 Medical Deposit']),
         ...extraForms.filter((f) => !f.done).map((f) => f.title),
       ]
-      const papersMissing = needed.filter((n) => !n.includes('past due')).length
+      const papersMissing = needed.filter((n) => !n.includes('Past Due')).length
       return { r, e, sched, forms, needed, papersMissing, checks: checksOnTheWay(e) }
     })
     .sort((a, b) => a.r.sortName.localeCompare(b.r.sortName))
@@ -133,7 +133,7 @@ export default async function TrackerPage({ searchParams }: { searchParams: Prom
           </div>
           <input type="hidden" name="v" value={view} />
           <label className="ilpo-sr" htmlFor="iltr-q">Search students or parents</label>
-          <input id="iltr-q" name="q" type="search" className="ilm-input ilad-search" placeholder="Search name or parent" defaultValue={q} />
+          <input id="iltr-q" name="q" type="search" className="ilm-input ilad-search" placeholder="Search Name or Parent" defaultValue={q} />
         </form>
 
         {shown.length ? (
@@ -170,18 +170,18 @@ export default async function TrackerPage({ searchParams }: { searchParams: Prom
                       const s = sched.find((x) => c.match.test(x.label)) ?? sched[i]
                       if (!s) return <td key={c.key} className="iltr-cell is-opt">-</td>
                       const cls = s.state === 'paid' ? 'is-ok' : s.state === 'overdue' ? 'is-late' : s.state === 'partial' ? 'is-part' : 'is-opt'
-                      const text = s.state === 'paid' ? '✓ Paid' : s.state === 'overdue' ? `Past Due ${money(s.remaining)}` : s.state === 'partial' ? `${money(s.remaining)} left · due ${short(s.due)}` : `Due ${short(s.due)}`
+                      const text = s.state === 'paid' ? '✓ Paid' : s.state === 'overdue' ? `Past Due ${money(s.remaining)}` : s.state === 'partial' ? `${money(s.remaining)} Left · Due ${short(s.due)}` : `Due ${short(s.due)}`
                       return <td key={c.key} className={`iltr-cell ${cls}`}>{text}</td>
                     })}
                     <td className="iltr-pays">
                       {e.payments.length ? e.payments.slice().sort((a, b) => a.date.localeCompare(b.date)).map((p) => (
                         <span key={p.id}>{short(p.date)}: {money(p.amount)} {METHOD[p.method] ?? p.method}</span>
                       )) : <span className="iltr-none">None Yet</span>}
-                      {checks.map((c) => <span key={c.id} className="iltr-coming">Check mailed {short(c.mailedOn)}: {money(c.amount)}</span>)}
+                      {checks.map((c) => <span key={c.id} className="iltr-coming">Check Mailed {short(c.mailedOn)}: {money(c.amount)}</span>)}
                     </td>
                     <Yes c={forms.release} /><Yes c={forms.flight} /><Yes c={forms.passport} /><Yes c={forms.medical} /><Yes c={forms.credit} />
                     <Yes c={forms.passportScan} /><Yes c={forms.photo} /><Yes c={forms.insurance} /><Yes c={forms.eta} /><Yes c={forms.medDeposit} />
-                    <td className="iltr-needed">{needed.length ? needed.join(', ') : r.balance > 0 ? <span className="iltr-none">Only the remaining balance</span> : <strong className="iltr-done">All done</strong>}</td>
+                    <td className="iltr-needed">{needed.length ? needed.join(', ') : r.balance > 0 ? <span className="iltr-none">Only the Remaining Balance</span> : <strong className="iltr-done">All Done</strong>}</td>
                   </tr>
                 ))}
               </tbody>
