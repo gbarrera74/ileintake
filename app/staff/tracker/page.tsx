@@ -176,7 +176,7 @@ export default async function TrackerPage({ searchParams }: { searchParams: Prom
                     <td className="iltr-pays">
                       {e.payments.length ? e.payments.slice().sort((a, b) => a.date.localeCompare(b.date)).map((p) => (
                         <span key={p.id}>{short(p.date)}: {money(p.amount)} {METHOD[p.method] ?? p.method}</span>
-                      )) : <span className="iltr-none">None yet</span>}
+                      )) : <span className="iltr-none">None Yet</span>}
                       {checks.map((c) => <span key={c.id} className="iltr-coming">Check mailed {short(c.mailedOn)}: {money(c.amount)}</span>)}
                     </td>
                     <Yes c={forms.release} /><Yes c={forms.flight} /><Yes c={forms.passport} /><Yes c={forms.medical} /><Yes c={forms.credit} />
