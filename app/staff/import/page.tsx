@@ -5,9 +5,9 @@ import { requireStaff } from '@/lib/portal/session'
 import { confirmImport, cancelImport } from '@/lib/portal/actions'
 import StaffNav from '../StaffNav'
 
-export const metadata: Metadata = { title: 'Import spreadsheet' }
+export const metadata: Metadata = { title: 'Import Spreadsheet' }
 
-const STATUS: Record<string, string> = { applicant: 'Applicant', accepted: 'Accepted', withdrawn: 'Withdrawn', declined: 'Not accepted' }
+const STATUS: Record<string, string> = { applicant: 'Applicant', accepted: 'Accepted', withdrawn: 'Withdrawn', declined: 'Not Accepted' }
 
 export default async function ImportPage({ searchParams }: { searchParams: Promise<{ err?: string; done?: string; dons?: string }> }) {
   const email = await requireStaff()
@@ -18,7 +18,7 @@ export default async function ImportPage({ searchParams }: { searchParams: Promi
   return (
     <section className="ilpo-wrap">
       <StaffNav active="import" email={email} />
-      <h1 className="ilpo-h1">Import From Spreadsheet</h1>
+      <h1 className="ilpo-h1">Import from Spreadsheet</h1>
       <p className="ilpo-muted">Upload the applicant spreadsheet (Like <em>ILE Applicants 2026</em>) to add everyone at once instead of typing them in. Columns are matched by their heading, so the order doesn&apos;t matter.</p>
       {err && <div className="ilpo-alert" role="alert">{err}</div>}
       {done && <div className="ilpo-success" role="status">Imported {done} {done === '1' ? 'student' : 'students'}{dons && dons !== '0' ? ` and ${dons} donations` : ''}. <Link href="/staff/">See the Students</Link>.</div>}
@@ -29,8 +29,8 @@ export default async function ImportPage({ searchParams }: { searchParams: Promi
             <h2>Check Before Importing: {p.fileName}</h2>
             <p className="ilpo-small" style={{ marginTop: 0 }}>Nothing has been saved yet. No e-mails are sent by importing; send welcome e-mails from each student&apos;s page when you&apos;re ready.</p>
             <div className="ilad-stats ilad-stats--3">
-              <div><span>Students</span><strong>{p.enrollments.length}</strong><em>{['applicant', 'accepted', 'withdrawn'].map((s) => { const n = p.enrollments.filter((e) => e.status === s).length; return n ? `${n} ${STATUS[s].toLowerCase()}` : '' }).filter(Boolean).join(' · ')}</em></div>
-              <div><span>Payments found</span><strong>{money(p.enrollments.reduce((a, e) => a + paidTotal(e), 0))}</strong><em>Recorded as &ldquo;imported&rdquo;</em></div>
+              <div><span>Students</span><strong>{p.enrollments.length}</strong><em>{['applicant', 'accepted', 'withdrawn'].map((s) => { const n = p.enrollments.filter((e) => e.status === s).length; return n ? `${n} ${STATUS[s]}` : '' }).filter(Boolean).join(' · ')}</em></div>
+              <div><span>Payments Found</span><strong>{money(p.enrollments.reduce((a, e) => a + paidTotal(e), 0))}</strong><em>Recorded as &ldquo;Imported&rdquo;</em></div>
               <div><span>Donations</span><strong>{p.donations.length}</strong><em>{money(p.donations.reduce((a, d) => a + d.amount, 0))}</em></div>
             </div>
             {p.skipped.length > 0 && <div className="ilpo-alert"><strong>Skipped:</strong> {p.skipped.join(', ')}</div>}
@@ -79,13 +79,13 @@ export default async function ImportPage({ searchParams }: { searchParams: Promi
           <h2>Upload</h2>
           <div className="ilpo-form-grid">
             <label className="ilpo-span2">Spreadsheet (.xlsx or .csv)<input name="file" type="file" required accept=".xlsx,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,text/csv" /></label>
-            <label>Import students as
+            <label>Import Students as
               <select name="status" className="ilm-input" defaultValue="applicant">
-                <option value="applicant">Applicants (can&apos;t sign in yet)</option>
+                <option value="applicant">Applicants (Can&apos;t sign in yet)</option>
                 <option value="accepted">Accepted (Can sign in; no e-mail sent)</option>
               </select>
             </label>
-            <label>Program price ($)<input name="price" className="ilm-input" defaultValue="6550" inputMode="decimal" /></label>
+            <label>Program Price ($)<input name="price" className="ilm-input" defaultValue="6550" inputMode="decimal" /></label>
           </div>
           <ul className="ilpo-small ilpo-bullets">
             <li><strong>Applicants tab:</strong> Each row becomes a student, with any payments, checklist ticks (Dates kept), parents, and their profile.</li>
