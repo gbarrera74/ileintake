@@ -84,8 +84,8 @@ export default function FamilyDashboard({ enrollment, trip, siblings = [], email
       )}
 
       {trip.announcements && <div className="ilpo-announce" role="note"><strong>Update from the ILE Team:</strong> {trip.announcements}</div>}
-      {justPaid === 'recorded' && <div className="ilpo-success">Thank you-your payment went through and is shown below. A receipt is on its way from Stripe.</div>}
-      {justPaid === 'processing' && <div className="ilpo-success">Thank you-your bank payment is on its way. Bank transfers take a few business days to clear; it will show here as soon as it does.</div>}
+      {justPaid === 'recorded' && <div className="ilpo-success">Thank you. Your payment went through and is shown below. A receipt is on its way from Stripe.</div>}
+      {justPaid === 'processing' && <div className="ilpo-success">Thank you. Your bank payment is on its way. Bank transfers take a few business days to clear; it will show here as soon as it does.</div>}
 
       <header className="ilpo-hero">
         <div className="ilpo-hero-id">
