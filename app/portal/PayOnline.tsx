@@ -220,9 +220,9 @@ function CheckMailedForm({ enrollmentId, amount, onClose }: { enrollmentId: stri
       <p className="ilpo-small" style={{ marginTop: 0 }}>So the office knows when to expect it. We&apos;ll mark it paid as soon as it arrives.</p>
       <input type="hidden" name="id" value={enrollmentId} />
       <div className="ilpo-form-grid">
-        <label>Amount of the check ($)<input name="amount" className="ilm-input" inputMode="decimal" required defaultValue={(amount / 100).toFixed(2)} /></label>
-        <label>Date you mailed it<input name="mailedOn" type="date" className="ilm-input" required defaultValue={iso} max={iso} /></label>
-        <label>Check number (Optional)<input name="checkNumber" className="ilm-input" maxLength={30} /></label>
+        <label>Amount of the Check ($)<input name="amount" className="ilm-input" inputMode="decimal" required defaultValue={(amount / 100).toFixed(2)} /></label>
+        <label>Date You Mailed It<input name="mailedOn" type="date" className="ilm-input" required defaultValue={iso} max={iso} /></label>
+        <label>Check Number (Optional)<input name="checkNumber" className="ilm-input" maxLength={30} /></label>
         <label>Note (Optional)<input name="note" className="ilm-input" maxLength={300} placeholder="e.g. Covers the second payment" /></label>
       </div>
       {state.status === 'error' && <p className="ilm-form-error" role="alert">{state.message}</p>}

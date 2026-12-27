@@ -4,9 +4,9 @@ import Link from 'next/link'
 export default function PreviewBar({ id }: { id: string }) {
   return (
     <div className="ilpo-announce ilpo-preview" role="note">
-      <strong>Staff preview:</strong> this is exactly what families see, shown blank and read-only (nothing can be submitted here).
+      <strong>Staff preview:</strong> This is exactly what families see, shown blank and read-only (Nothing can be submitted here).
       {' '}A family&apos;s answers are on their student page under <em>Online Forms</em> and <em>Medical</em>.
-      {' '}<Link href={id === 'sample' ? '/staff/trip/#online-forms' : `/staff/students/${id}/#online-forms`}>Back to staff</Link>
+      {' '}<Link href={id === 'sample' ? '/staff/trip/#online-forms' : `/staff/students/${id}/#online-forms`}>Back to Staff</Link>
     </div>
   )
 }
