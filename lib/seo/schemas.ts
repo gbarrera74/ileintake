@@ -93,7 +93,7 @@ export function programCourse(): Record<string, unknown> {
     '@context': 'https://schema.org',
     '@type': ['Course', 'EducationalOccupationalProgram'],
     '@id': `${SITE.url}/programs/#course`,
-    name: 'Irish Life Experience — 25-Day Summer Program',
+    name: 'Irish Life Experience: 25-Day Summer Program',
     description:
       'A 25-day all-inclusive summer study-abroad program in Ireland for North American high school students, based in Waterford, Dublin, Killarney, and Galway. Includes round-trip airfare from Logan (BOS), room and board, tuition, group tours, transportation, and activities.',
     url: `${SITE.url}/programs/`,

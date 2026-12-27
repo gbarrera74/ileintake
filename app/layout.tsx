@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     template: '%s | Irish Life Experience',
   },
   description:
-    'The Irish Life Experience is a 25-day summer study-abroad program in Ireland for North American high school students — culture, classes, and guided tours across Waterford, Dublin, Killarney, and Galway. Céad Míle Fáilte!',
+    'The Irish Life Experience is a 25-day summer study-abroad program in Ireland for North American high school students, culture, classes, and guided tours across Waterford, Dublin, Killarney, and Galway. Céad Míle Fáilte!',
   openGraph: {
     type: 'website',
     locale: 'en_US',
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
     siteName: 'Irish Life Experience',
     title: 'Irish Life Experience | Summer Study Abroad in Ireland',
     description:
-      'A 25-day summer program in Ireland for high school students — culture, education, travel, safety, and fun across Waterford, Dublin, Killarney, and Galway.',
+      'A 25-day summer program in Ireland for high school students, culture, education, travel, safety, and fun across Waterford, Dublin, Killarney, and Galway.',
     // OG image is auto-generated from app/opengraph-image.tsx
   },
   twitter: {
