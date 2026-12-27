@@ -70,7 +70,7 @@ export default async function TrackerPage({ searchParams }: { searchParams: Prom
         ...(forms.release.ok ? [] : ['Release']),
         ...(forms.flight.ok ? [] : ['Flight info']),
         ...(forms.passport.ok ? [] : ['Passport info']),
-        ...(forms.medical.ok ? [] : ['Medical form']),
+        ...(forms.medical.ok ? [] : ['Medical Form']),
         ...(forms.passportScan.ok ? [] : ['Passport scan']),
         ...(forms.photo.ok ? [] : ['Headshot']),
         ...(forms.insurance.ok ? [] : ['Insurance card']),
@@ -152,7 +152,7 @@ export default async function TrackerPage({ searchParams }: { searchParams: Prom
                   {COLS.map((c) => <th key={c.key}>{c.label}</th>)}
                   <th>Payments made</th>
                   <th>Release</th><th>Flight</th><th>Passport info</th><th>Medical</th><th>HS credit</th>
-                  <th>Passport scan</th><th>Headshot</th><th>Insurance card</th><th>UK ETA</th><th>$100 medical deposit (mail)</th>
+                  <th>Passport scan</th><th>Headshot</th><th>Insurance card</th><th>UK ETA</th><th>$100 medical deposit (Mail)</th>
                 </tr>
               </thead>
               <tbody>

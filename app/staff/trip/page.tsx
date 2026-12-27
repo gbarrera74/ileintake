@@ -33,7 +33,7 @@ export default async function EditTrip({ searchParams }: { searchParams: Promise
         <table className="ilpo-table ilpo-table--tight">
           <tbody>
             {[...ONLINE_FORMS.map((f) => ({ id: f.id, title: f.title, short: f.short, required: f.required, href: `/portal/forms/${f.id}/?preview=1` })),
-              { id: 'medical', title: 'Medical form', short: 'Emergency contacts, health history, insurance, and medications. A parent signs it.', required: true, href: '/portal/medical/?preview=1' }].map((f) => (
+              { id: 'medical', title: 'Medical Form', short: 'Emergency contacts, health history, insurance, and medications. A parent signs it.', required: true, href: '/portal/medical/?preview=1' }].map((f) => (
               <tr key={f.id}>
                 <td><strong>{f.title}</strong><br /><span className="ilpo-small">{f.short}</span></td>
                 <td>{f.required ? 'Required' : 'Optional'}</td>
@@ -46,7 +46,7 @@ export default async function EditTrip({ searchParams }: { searchParams: Promise
 
       <section className="ilpo-card ilpo-form" id="forms">
         <h2>Blank ILE Forms</h2>
-        <p className="ilpo-small" style={{ marginTop: 0 }}>Families download these from their dashboard (and get them attached to their welcome e-mail). Most are filled in and uploaded back; forms we need the <em>original</em> of, like the notarized permission to travel, are mailed to the office instead and you tick them off when they arrive. When a form comes back, the checklist item you link it to (e.g. &ldquo;Physician&apos;s forms received&rdquo;) ticks itself.</p>
+        <p className="ilpo-small" style={{ marginTop: 0 }}>Families download these from their dashboard (And get them attached to their welcome e-mail). Most are filled in and uploaded back; forms we need the <em>original</em> of, like the notarized permission to travel, are mailed to the office instead and you tick them off when they arrive. When a form comes back, the checklist item you link it to (e.g. &ldquo;Physician&apos;s forms received&rdquo;) ticks itself.</p>
         {formOk && <div className="ilpo-success">Form added-families can download it now.</div>}
         {formErr && <div className="ilpo-alert">{formErr}</div>}
         {t.forms.length > 0 && (
@@ -94,7 +94,7 @@ export default async function EditTrip({ searchParams }: { searchParams: Promise
           <label>Returns<input name="returns" type="date" className="ilm-input" defaultValue={t.returns} /></label>
           <fieldset className="ilpo-span2 ilpo-reminders" id="reminders">
             <legend>Payment Reminder E-mails</legend>
-            <label className="ilpo-consent"><input type="checkbox" name="remindersEnabled" defaultChecked={reminderSettings(t).enabled} /> <span>E-mail parents before each payment is due (skipped if it&apos;s already paid)</span></label>
+            <label className="ilpo-consent"><input type="checkbox" name="remindersEnabled" defaultChecked={reminderSettings(t).enabled} /> <span>E-mail parents before each payment is due (Skipped if it&apos;s already paid)</span></label>
             <label>Days Before the Due Date (Comma-separated)<input name="reminderDays" className="ilm-input" defaultValue={reminderSettings(t).daysBefore.join(', ')} placeholder="10, 7, 3" /></label>
             <p className="ilpo-small" style={{ margin: 0 }}>&ldquo;10, 7, 3&rdquo; = one 10 days before, one a week before, and one 3 days before. <Link href="/staff/reminders/">See upcoming and sent reminders</Link>.</p>
           </fieldset>

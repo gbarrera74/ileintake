@@ -164,13 +164,13 @@ export default async function ManageEnrollment({ params, searchParams }: { param
                 </select>
               </label>
             ))}
-            <label className="ilpo-span2">Connecting flight details (shown to the family)<input name="connectingFrom" className="ilm-input" defaultValue={e.connectingFrom ?? ''} placeholder="e.g. Chicago O'Hare → Boston, AA 1234, lands 2:10 PM" /></label>
+            <label className="ilpo-span2">Connecting flight details (Shown to the family)<input name="connectingFrom" className="ilm-input" defaultValue={e.connectingFrom ?? ''} placeholder="e.g. Chicago O'Hare → Boston, AA 1234, lands 2:10 PM" /></label>
           </div>
 
           <h2>Notes</h2>
           <div className="ilpo-form-grid">
             <label className="ilpo-span2">Fun fact / from the application<textarea name="p_funFact" className="ilm-input" rows={2} defaultValue={p.funFact ?? ''} /></label>
-            <label className="ilpo-span2">Staff notes (never shown to the family)<textarea name="staffNotes" className="ilm-input" rows={3} defaultValue={e.staffNotes ?? ''} /></label>
+            <label className="ilpo-span2">Staff notes (Never shown to the family)<textarea name="staffNotes" className="ilm-input" rows={3} defaultValue={e.staffNotes ?? ''} /></label>
             <label className="ilpo-span2">Personal note shown to the family<textarea name="roommateNotes" className="ilm-input" rows={2} defaultValue={e.roommateNotes ?? ''} /></label>
             <input type="hidden" name="p_irish" value={p.irish ?? ''} />
           </div>
@@ -332,7 +332,7 @@ export default async function ManageEnrollment({ params, searchParams }: { param
               <label>Date Received<input name="date" type="date" className="ilm-input" /></label>
               <label>Method
                 <select name="method" className="ilm-input" defaultValue="check">
-                  <option value="check">Check</option><option value="transfer">Bank transfer</option><option value="card">Card (by phone)</option><option value="scholarship">Scholarship or donation money received (No payment e-mail)</option><option value="other">Other</option>
+                  <option value="check">Check</option><option value="transfer">Bank Transfer</option><option value="card">Card (By Phone)</option><option value="scholarship">Scholarship or donation money received (No payment e-mail)</option><option value="other">Other</option>
                 </select>
               </label>
               <label>Note (e.g. check #)<input name="note" className="ilm-input" /></label>

@@ -19,7 +19,7 @@ export default async function ImportPage({ searchParams }: { searchParams: Promi
     <section className="ilpo-wrap">
       <StaffNav active="import" email={email} />
       <h1 className="ilpo-h1">Import From Spreadsheet</h1>
-      <p className="ilpo-muted">Upload the applicant spreadsheet (like <em>ILE Applicants 2026</em>) to add everyone at once instead of typing them in. Columns are matched by their heading, so the order doesn&apos;t matter.</p>
+      <p className="ilpo-muted">Upload the applicant spreadsheet (Like <em>ILE Applicants 2026</em>) to add everyone at once instead of typing them in. Columns are matched by their heading, so the order doesn&apos;t matter.</p>
       {err && <div className="ilpo-alert" role="alert">{err}</div>}
       {done && <div className="ilpo-success" role="status">Imported {done} {done === '1' ? 'student' : 'students'}{dons && dons !== '0' ? ` and ${dons} donations` : ''}. <Link href="/staff/">See the Students</Link>.</div>}
 
@@ -88,10 +88,10 @@ export default async function ImportPage({ searchParams }: { searchParams: Promi
             <label>Program price ($)<input name="price" className="ilm-input" defaultValue="6550" inputMode="decimal" /></label>
           </div>
           <ul className="ilpo-small ilpo-bullets">
-            <li><strong>Applicants tab:</strong> each row becomes a student, with any payments, checklist ticks (dates kept), parents, and their profile.</li>
-            <li><strong>Canceled tab:</strong> imported as withdrawn.</li>
-            <li><strong>Donations tab:</strong> added to Donations.</li>
-            <li>Students already in the dashboard (same name) are skipped, so it&apos;s safe to upload again.</li>
+            <li><strong>Applicants tab:</strong> Each row becomes a student, with any payments, checklist ticks (Dates kept), parents, and their profile.</li>
+            <li><strong>Canceled tab:</strong> Imported as withdrawn.</li>
+            <li><strong>Donations tab:</strong> Added to Donations.</li>
+            <li>Students already in the dashboard (Same name) are skipped, so it&apos;s safe to upload again.</li>
             <li>You&apos;ll see everything before it&apos;s saved.</li>
           </ul>
           <button type="submit" className="ile-btn ile-btn--primary">Upload and Check</button>
