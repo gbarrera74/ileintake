@@ -28,7 +28,7 @@ const I = {
 }
 
 const WHY = [
-  { ico: I.globe, t: 'Discover a Different Culture', d: 'Learn the language, the cooking, the dancing, and the everyday rhythms of Irish life — from the inside.' },
+  { ico: I.globe, t: 'Discover a Different Culture', d: 'Learn the language, the cooking, the dancing, and the everyday rhythms of Irish life, from the inside.' },
   { ico: I.heritage, t: 'Explore Your Heritage', d: "Walk in your ancestors' footsteps and discover how they lived, worked, and played generations ago." },
   { ico: I.friends, t: 'Make Lifelong Friends', d: 'Journey alongside like-minded young people and form the kind of friendships that last a lifetime.' },
   { ico: I.compass, t: 'Experience Life Abroad', d: 'Grow in independence and confidence while seeing the beauty of the wider world for yourself.' },
@@ -36,15 +36,15 @@ const WHY = [
 
 const TRACKS = [
   { kicker: 'The Program', t: 'Be Inspired to Travel', d: 'Discover what makes our 25-day Irish summer so unforgettable.', href: '/programs/', img: '/images/photo-8282.jpg' },
-  { kicker: 'Students', t: 'Create Lifelong Memories', d: 'See what awaits — the classes, the tours, and the friends.', href: '/students/', img: '/images/photo-1979.jpg' },
+  { kicker: 'Students', t: 'Create Lifelong Memories', d: 'See what awaits: The classes, the tours, and the friends.', href: '/students/', img: '/images/photo-1979.jpg' },
   { kicker: 'Parents', t: 'Book with Confidence', d: 'Safety, accommodations, and answers to every question.', href: '/parents/', img: '/images/photo-3301.jpg' },
   { kicker: 'Alumni', t: 'Connect and Give Back', d: 'Stay in touch and help the next generation discover Ireland.', href: '/alumni/', img: '/images/photo-2063.jpg' },
 ]
 
 const CITIES = [
   { n: '01', city: 'Waterford', tag: "Ireland's Oldest City", d: 'Settle in at the Newtown School, a short walk from the historic city center, and begin your immersion into Irish history and language.' },
-  { n: '02', city: 'Dublin', tag: 'The Vibrant Capital', d: "Live at the King's Hospital and explore the capital — from a live match at Croke Park to the cobbled streets of the city center." },
-  { n: '03', city: 'Killarney', tag: 'Gateway to Kerry', d: 'Stay at the Gleneagle Apartments inside Killarney National Park — a stone’s throw from the Lakes, Muckross House, and Torc Waterfall.' },
+  { n: '02', city: 'Dublin', tag: 'The Vibrant Capital', d: "Live at the King's Hospital and explore the capital, from a live match at Croke Park to the cobbled streets of the city center." },
+  { n: '03', city: 'Killarney', tag: 'Gateway to Kerry', d: 'Stay at the Gleneagle Apartments inside Killarney National Park, a stone’s throw from the Lakes, Muckross House, and Torc Waterfall.' },
   { n: '04', city: 'Galway', tag: 'Cultural Heart of the West', d: 'Stay near Eyre Square and venture to the Aran Islands to practice your Gaelic with native speakers.' },
 ]
 
@@ -82,7 +82,7 @@ export default function Home() {
             <span className="ile-script">Céad Míle Fáilte</span>
             <h1>The Irish Summer of <em>a Lifetime</em></h1>
             <p className="ilm-hero-sub">
-              A 25-day cultural adventure across Waterford, Dublin, Killarney &amp; Galway — where North American
+              A 25-day cultural adventure across Waterford, Dublin, Killarney, and Galway, where North American
               high schoolers discover Ireland&apos;s heritage, make lifelong friends, and grow in confidence.
             </p>
             <div className="ilm-hero-actions">
@@ -113,8 +113,8 @@ export default function Home() {
         <div className="ile-container ile-center">
           <SectionDivider />
           <span className="ile-eyebrow">Why Choose ILE</span>
-          <h2 className="ile-h2">More Than a Trip — A Transformation</h2>
-          <p className="ile-lead">Every summer, students return home changed: more curious, more capable, and more connected to a culture and a community an ocean away.</p>
+          <h2 className="ile-h2">More Than a Trip: A Transformation</h2>
+          <p className="ile-lead">Every summer, students return home changed: More curious, more capable, and more connected to a culture and a community an ocean away.</p>
           <div className="ilm-why-grid">
             {WHY.map((c) => (
               <div className="ilm-card" key={c.t}>
@@ -174,7 +174,7 @@ export default function Home() {
       <section className="ile-section ile-section--cream">
         <div className="ile-container ile-center">
           <span className="ile-eyebrow">What People Say About Us</span>
-          <h2 className="ile-h2">Loved by Students &amp; Parents Alike</h2>
+          <h2 className="ile-h2">Loved by Students and Parents Alike</h2>
           <div className="ilm-tst-grid" style={{ textAlign: 'left' }}>
             {TESTIMONIALS.map((t) => (
               <TestimonialCard key={`${t.name}-${t.year}`} t={t} />
@@ -190,8 +190,8 @@ export default function Home() {
       <section className="ile-section ile-section--cream-deep">
         <div className="ile-container ile-center">
           <span className="ile-eyebrow">Our Latest Moments</span>
-          <h2 className="ile-h2">Snapshots From an ILE Summer</h2>
-          <p className="ile-lead">Real students, real friendships, real Ireland — follow along on Instagram for more.</p>
+          <h2 className="ile-h2">Snapshots from an ILE Summer</h2>
+          <p className="ile-lead">Real students, real friendships, real Ireland. Follow along on Instagram for more.</p>
         </div>
         <div className="ile-container">
           <div className="ilm-gallery">
@@ -256,7 +256,7 @@ export default function Home() {
             <div className="ilm-lead-body">
               <span className="ile-script">Let&apos;s Talk</span>
               <h2>Speak With Our Dedicated Team</h2>
-              <p>Have questions about the program, pricing, or what your student&apos;s summer will look like? We&apos;d love to help — reach out and a real person will get back to you.</p>
+              <p>Have questions about the program, pricing, or what your student&apos;s summer will look like? We&apos;d love to help. Reach out and a real person will get back to you.</p>
               <div className="ilm-lead-contact">
                 <a href={`tel:${SITE.phone}`}><span className="ic">{I.phone}</span> {SITE.phoneDisplay}</a>
                 <a href={`mailto:${SITE.email}`}><span className="ic">{I.mail}</span> {SITE.email}</a>

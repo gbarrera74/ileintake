@@ -66,7 +66,7 @@ export default function RequestInfo() {
               router.push('/thank-you/')
             } catch (e) {
               logFormError('hero-request-info', e, undefined, payload)
-              setErr("Sorry — we couldn't send that just now. Please email info@irishlifeexperience.com or try again.")
+              setErr("Sorry, we couldn't send that just now. Please e-mail info@irishlifeexperience.com or try again.")
               setBusy(false)
             }
           }}>
@@ -85,7 +85,7 @@ export default function RequestInfo() {
               </div>
             </div>
             <div className="ilm-field">
-              <label htmlFor="ri-email">Email <span className="req">*</span></label>
+              <label htmlFor="ri-email">E-mail <span className="req">*</span></label>
               <input id="ri-email" name="email" type="email" className="ilm-input" required autoComplete="email" />
             </div>
             <div className="ilm-field">

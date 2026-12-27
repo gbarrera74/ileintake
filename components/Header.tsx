@@ -92,7 +92,7 @@ export default function Header() {
     <header className={`ileh-wrap${scrolled ? ' is-scrolled' : ''}${mobileOpen ? ' is-menu-open' : ''}`}>
       <div className="ileh-bar">
         <div className="ileh-inner">
-          <Link href="/" className="ileh-logo" aria-label="Irish Life Experience-home">
+          <Link href="/" className="ileh-logo" aria-label="Irish Life Experience, home">
             <Image src="/images/ile-logo.png" alt="Irish Life Experience" width={316} height={132} priority />
           </Link>
 
