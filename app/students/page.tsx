@@ -7,15 +7,15 @@ export const metadata: Metadata = {
   alternates: { canonical: '/students/' },
   title: 'For Students',
   description:
-    'Classes, workshops, and tours across Ireland — see what awaits on the Irish Life Experience summer program, from Gaelic football to the Aran Islands.',
+    'Classes, workshops, and tours across Ireland. See what awaits on the Irish Life Experience summer program, from Gaelic football to the Aran Islands.',
 }
 
 const ARROW = <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><line x1="5" y1="12" x2="19" y2="12" /><polyline points="12 5 19 12 12 19" /></svg>
 
 const AREAS = [
-  { kicker: 'Learn', t: 'Classes', d: 'Gaelic, history, literature, drama, music, and more — taught where it all happened.', href: '/students/classes/' },
+  { kicker: 'Learn', t: 'Classes', d: 'Gaelic, history, literature, drama, music, and more, taught where it all happened.', href: '/students/classes/' },
   { kicker: 'Do', t: 'Workshops', d: 'Hands-on Irish sports, dance, and music workshops that get you off the sidelines.', href: '/students/workshops/' },
-  { kicker: 'Explore', t: 'Tours', d: 'From Croke Park to the Aran Islands — guided excursions across the island.', href: '/students/tours/' },
+  { kicker: 'Explore', t: 'Tours', d: 'From Croke Park to the Aran Islands, guided excursions across the island.', href: '/students/tours/' },
 ]
 
 export default function StudentsPage() {
@@ -24,7 +24,7 @@ export default function StudentsPage() {
       <PageHero
         eyebrow="For Students"
         title={<>Your Irish Adventure <em>Starts Here</em></>}
-        subtitle="Experience the world, dive into a new culture, and make lifelong friends — all in one unforgettable summer."
+        subtitle="Experience the world, dive into a new culture, and make lifelong friends, all in one unforgettable summer."
         image="/images/students-hero-brigid-crosses.jpg"
         photoTop
         lightOverlay
@@ -36,7 +36,7 @@ export default function StudentsPage() {
         <div className="ile-container ile-center">
           <span className="ile-eyebrow">What You&apos;ll Do</span>
           <h2 className="ile-h2">Three Ways to Dive In</h2>
-          <p className="ile-lead">Every day blends learning, doing, and exploring — so the culture isn&apos;t something you read about, it&apos;s something you live.</p>
+          <p className="ile-lead">Every day blends learning, doing, and exploring, so the culture isn&apos;t something you read about, it&apos;s something you live.</p>
           <div className="ilp-grid-3 ilm-tracks-grid" style={{ marginTop: 32 }}>
             {AREAS.map((a) => (
               <Link href={a.href} className="ilm-track" key={a.t}>
@@ -54,8 +54,8 @@ export default function StudentsPage() {
       <section className="ile-section ile-section--forest ile-center">
         <div className="ile-container">
           <span className="ile-script" style={{ color: 'var(--ile-gold-soft)', fontSize: 36 }}>The adventure awaits…</span>
-          <h2 className="ile-h2">Experience the World &amp; Make Lifelong Friends</h2>
-          <p className="ile-lead">You&apos;ll arrive as a traveler and leave with a second family — and a confidence that lasts long after the plane lands home.</p>
+          <h2 className="ile-h2">Experience the World and Make Lifelong Friends</h2>
+          <p className="ile-lead">You&apos;ll arrive as a traveler and leave with a second family, and a confidence that lasts long after the plane lands home.</p>
           <div style={{ marginTop: 30, display: 'flex', gap: 14, justifyContent: 'center', flexWrap: 'wrap' }}>
             <Link href="/apply/#application" className="ile-btn ile-btn--gold">Apply Now</Link>
             <Link href="/contact/" className="ile-btn ile-btn--outline-light">Request Info</Link>

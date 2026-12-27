@@ -6,12 +6,12 @@ export const metadata: Metadata = {
   alternates: { canonical: '/parents/travel/' },
   title: 'Travel',
   description:
-    'How students travel to Ireland — group flights from Logan Airport (BOS), counselors who meet connecting students, what to bring, and our Juniper Tours and Landmark Educational Tours travel partners.',
+    'How students travel to Ireland: group flights from Logan Airport (BOS), counselors who meet connecting students, what to bring, and our Juniper Tours and Landmark Educational Tours travel partners.',
 }
 
 const STEPS = [
   { t: 'Group Flight from Logan (BOS)', d: 'Students fly round-trip together from Boston’s Logan Airport to Ireland, accompanied by ILE Staff the entire way.' },
-  { t: 'Connecting Students Are Met', d: 'Students with connecting flights into Logan are met after security by ILE counselors, escorted to the Aer Lingus terminal, and helped through check-in — and assisted again on the return.' },
+  { t: 'Connecting Students Are Met', d: 'Students with connecting flights into Logan are met after security by ILE counselors, escorted to the Aer Lingus terminal, and helped through check-in, and assisted again on the return.' },
   { t: 'Arrival and Transfers in Ireland', d: 'All ground transportation in Ireland is included. From the airport to each city and every tour, students travel together as a group.' },
   { t: 'The Return Home', d: 'Staff accompany students back through the airport on the return, reuniting them with connecting flights or family.' },
 ]
@@ -19,8 +19,8 @@ const BRING = [
   'A valid passport',
   'Proof of valid international health insurance',
   'A signed Participant and Parent Release',
-  '$500–$700 in recommended spending money',
-  'A debit/credit card (with your bank notified of travel)',
+  '$500-$700 in recommended spending money',
+  'A debit/credit card (With your bank notified of travel)',
 ]
 
 const PARTNERS = [
@@ -44,7 +44,7 @@ const PARTNERS = [
     phone: '888-886-2781',
     code: undefined,
     body: [
-      'Landmark Educational Tours shares a passion for travel that helps others explore the landmarks of the world — an experiential education that stays with students long after they return.',
+      'Landmark Educational Tours shares a passion for travel that helps others explore the landmarks of the world, an experiential education that stays with students long after they return.',
       'Landmark is committed to safe, memorable trips, with seasoned leaders who handle every detail for group trip organizers.',
     ],
   },
