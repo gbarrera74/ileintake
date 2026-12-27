@@ -48,7 +48,7 @@ export function defaultSchedule(priceCents: number, year = PROGRAM.year): Instal
   ]
 }
 
-export const ADJUST_KINDS = { scholarship: 'Scholarship', discount: 'Discount', donation: 'Donation', charge: 'Extra charge' } as const
+export const ADJUST_KINDS = { scholarship: 'Scholarship', discount: 'Discount', donation: 'Donation', charge: 'Extra Charge' } as const
 export const basePriceOf = (e: Enrollment) => e.basePrice ?? e.price
 /** Signed amount of an adjustment: negative lowers the price. */
 export const adjustDelta = (a: { kind: string; amount: number }) => (a.kind === 'charge' ? a.amount : -a.amount)

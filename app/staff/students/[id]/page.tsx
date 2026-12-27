@@ -204,7 +204,7 @@ export default async function ManageEnrollment({ params, searchParams }: { param
             {priceMsg === 'bad' && <div className="ilpo-alert" role="alert">That didn&apos;t look right. Check the amount and try again.</div>}
             <table className="ilpo-table ilpo-table--tight">
               <tbody>
-                <tr><td>Program price</td><td className="ilad-num" style={{ textAlign: 'right' }}>{money(basePriceOf(e))}</td><td /></tr>
+                <tr><td>Program Price</td><td className="ilad-num" style={{ textAlign: 'right' }}>{money(basePriceOf(e))}</td><td /></tr>
                 {(e.adjustments ?? []).map((a) => (
                   <tr key={a.id}>
                     <td>{a.label}<span className="ilad-sub">{ADJUST_KINDS[a.kind]} · added {a.at.slice(0, 10)} by {a.by}</span></td>
@@ -212,7 +212,7 @@ export default async function ManageEnrollment({ params, searchParams }: { param
                     <td><form action={removeAdjustment}><input type="hidden" name="id" value={e.id} /><input type="hidden" name="adjustmentId" value={a.id} /><button className="ilpo-linkbtn" type="submit">Remove</button></form></td>
                   </tr>
                 ))}
-                <tr><td><strong>Total this family owes</strong></td><td className="ilad-num" style={{ textAlign: 'right' }}><strong>{money(e.price)}</strong></td><td /></tr>
+                <tr><td><strong>Total This Family Owes</strong></td><td className="ilad-num" style={{ textAlign: 'right' }}><strong>{money(e.price)}</strong></td><td /></tr>
               </tbody>
             </table>
             <details className="ilpo-adj">
@@ -238,7 +238,7 @@ export default async function ManageEnrollment({ params, searchParams }: { param
               <summary>Change the program price ({money(basePriceOf(e))})</summary>
               <form action={setBasePrice} className="ilpo-form">
                 <input type="hidden" name="id" value={e.id} />
-                <label>Program price before adjustments ($)<input name="basePrice" className="ilm-input" defaultValue={dollars(basePriceOf(e))} inputMode="decimal" required /></label>
+                <label>Program Price before Adjustments ($)<input name="basePrice" className="ilm-input" defaultValue={dollars(basePriceOf(e))} inputMode="decimal" required /></label>
                 <p className="ilpo-small">For example $6,050 for the early-bird rate. Scholarships and discounts above still apply.</p>
                 <button type="submit" className="ile-btn ile-btn--primary ile-btn--sm">Save Price</button>
               </form>
