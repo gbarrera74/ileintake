@@ -244,7 +244,7 @@ export default function ApplicationForm() {
     } catch (e) {
       // Report the failure without the applicant's details.
       logFormError('apply', e)
-      setErr((e as { userMessage?: string }).userMessage ?? 'Sorry — we couldn’t submit your application just now. Please try again, or email info@irishlifeexperience.com.')
+      setErr((e as { userMessage?: string }).userMessage ?? 'Sorry, we couldn’t submit your application just now. Please try again, or e-mail info@irishlifeexperience.com.')
       setBusy(false)
     }
   }
@@ -323,7 +323,7 @@ export default function ApplicationForm() {
         {savedAt ? <>✓ Progress saved on this device. You can close this page and finish later.</> : <>Your progress saves automatically on this device, so you can finish later.</>}
         {' '}On a shared computer? <button type="button" onClick={startOver}>Clear My Answers</button>
       </p>
-      <p className="ilm-form-note">Your application goes straight to the ILE Team. We respect your privacy — your information is never shared or sold.</p>
+      <p className="ilm-form-note">Your application goes straight to the ILE Team. We respect your privacy. Your information is never shared or sold.</p>
     </form>
   )
 }

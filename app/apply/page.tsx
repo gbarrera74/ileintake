@@ -16,7 +16,7 @@ const STEPS = [
   { t: 'Complete the Application', d: 'Both the student and a parent/guardian fill out the application, including short essay responses about your motivation, interests, and what you hope to experience in Ireland.' },
   { t: 'Submit Recommendations and Transcript', d: 'Provide written recommendations from at least one teacher and one counselor, along with a current school transcript.' },
   { t: 'Reserve Your Spot', d: 'Submit a $600 deposit with your application ($100 is non-refundable if not accepted) to hold your place.' },
-  { t: 'Hear Back Within 14 Days', d: 'Our Team reviews each completed application and notifies you of the decision — typically within two weeks.' },
+  { t: 'Hear Back Within 14 Days', d: 'Our Team reviews each completed application and notifies you of the decision, typically within two weeks.' },
   { t: 'Confirm Your Place', d: 'Once accepted, an additional $1,000 is due by March 1, with the balance due by June 1. Early-bird payment before January 1 locks in the lower rate.' },
 ]
 const NEED = [
@@ -34,7 +34,7 @@ export default function ApplyPage() {
       <PageHero
         eyebrow="Apply"
         title={<>Begin Your Irish <em>Adventure</em></>}
-        subtitle="Spots fill quickly each year, so we encourage you to apply early. The final deadline is April 1 — but the sooner you apply, the better your options."
+        subtitle="Spots fill quickly each year, so we encourage you to apply early. The final deadline is April 1, but the sooner you apply, the better your options."
         image="/images/photo-8282.jpg"
         breadcrumb={[{ label: 'Apply' }]}
       />
@@ -70,12 +70,12 @@ export default function ApplyPage() {
             <div className="ilp-infocard" style={{ background: 'var(--ile-green-900)', color: '#fff', borderColor: 'transparent' }}>
               <h3 style={{ color: '#fff' }}>Pricing at a Glance</h3>
               <div style={{ marginTop: 6 }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', padding: '12px 0', borderBottom: '1px solid rgba(255,255,255,0.12)' }}><span style={{ color: 'rgba(255,255,255,0.82)' }}>Apply &amp; pay before Jan 1</span><strong style={{ color: 'var(--ile-gold)', fontFamily: 'var(--font-head)' }}>$6,050</strong></div>
+                <div style={{ display: 'flex', justifyContent: 'space-between', padding: '12px 0', borderBottom: '1px solid rgba(255,255,255,0.12)' }}><span style={{ color: 'rgba(255,255,255,0.82)' }}>Apply and pay before Jan 1</span><strong style={{ color: 'var(--ile-gold)', fontFamily: 'var(--font-head)' }}>$6,050</strong></div>
                 <div style={{ display: 'flex', justifyContent: 'space-between', padding: '12px 0', borderBottom: '1px solid rgba(255,255,255,0.12)' }}><span style={{ color: 'rgba(255,255,255,0.82)' }}>Apply after Jan 1</span><strong style={{ color: '#fff', fontFamily: 'var(--font-head)' }}>$6,550</strong></div>
                 <div style={{ display: 'flex', justifyContent: 'space-between', padding: '12px 0', borderBottom: '1px solid rgba(255,255,255,0.12)' }}><span style={{ color: 'rgba(255,255,255,0.82)' }}>Deposit with application</span><strong style={{ color: '#fff', fontFamily: 'var(--font-head)' }}>$600</strong></div>
                 <div style={{ display: 'flex', justifyContent: 'space-between', padding: '12px 0' }}><span style={{ color: 'rgba(255,255,255,0.82)' }}>Due by March 1</span><strong style={{ color: '#fff', fontFamily: 'var(--font-head)' }}>+$1,000</strong></div>
               </div>
-              <p style={{ fontSize: 12.5, color: 'rgba(255,255,255,0.6)', marginTop: 14 }}>A $140 credit-card processing fee applies. All-inclusive of airfare, room &amp; board, tuition, tours, and activities.</p>
+              <p style={{ fontSize: 12.5, color: 'rgba(255,255,255,0.6)', marginTop: 14 }}>A $140 credit-card processing fee applies. All-inclusive of airfare, room and board, tuition, tours, and activities.</p>
             </div>
           </div>
         </div>

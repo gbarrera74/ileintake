@@ -20,7 +20,7 @@ export default function PrivacyPage() {
             <p>The Irish Life Experience (&ldquo;ILE,&rdquo; &ldquo;we,&rdquo; &ldquo;us&rdquo;) respects your privacy. This policy explains what information we collect, how we use it, and the choices you have.</p>
 
             <h2>Information We Collect</h2>
-            <p>When you submit a form, apply to the program, or contact us, we may collect information such as your name, email address, phone number, your student&apos;s grade and program year, and any details you choose to share. We also collect basic, non-identifying analytics about how visitors use our website.</p>
+            <p>When you submit a form, apply to the program, or contact us, we may collect information such as your name, e-mail address, phone number, your student&apos;s grade and program year, and any details you choose to share. We also collect basic, non-identifying analytics about how visitors use our website.</p>
 
             <h2>How We Use Your Information</h2>
             <ul>
