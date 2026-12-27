@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   alternates: { canonical: '/testimonials/' },
   title: 'Testimonials',
   description:
-    'In their own words — students and parents on the Irish Life Experience. Read what families from across the US and Canada say about their summer in Ireland.',
+    'In their own words: Students and parents on the Irish Life Experience. Read what families from across the US and Canada say about their summer in Ireland.',
 }
 
 export default function TestimonialsPage() {
@@ -19,7 +19,7 @@ export default function TestimonialsPage() {
       <PageHero
         eyebrow="Testimonials"
         title={<>In Their Own <em>Words</em></>}
-        subtitle="Summer after summer since 1998, the same story again and again: students who arrived curious and came home changed."
+        subtitle="Summer after summer since 1998, the same story again and again: Students who arrived curious and came home changed."
         image="/images/testimonials-hero-guinness-gate.jpg"
         lightOverlay
         className="iltst-hero"
