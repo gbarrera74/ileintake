@@ -35,9 +35,9 @@ export default async function Donations({ searchParams }: { searchParams: Promis
       {saved && <div className="ilpo-success" role="status">Saved.</div>}
 
       <div className="ilad-stats ilad-stats--3">
-        <div><span>Total donated</span><strong>{money(total)}</strong><em>{list.length} {list.length === 1 ? 'gift' : 'gifts'}</em></div>
-        <div><span>Applied to students</span><strong>{money(applied)}</strong><em>{list.filter((d) => d.enrollmentId).length} scholarships</em></div>
-        <div><span>Not yet applied</span><strong>{money(total - applied)}</strong><em>Available for scholarships</em></div>
+        <div><span>Total Donated</span><strong>{money(total)}</strong><em>{list.length} {list.length === 1 ? 'gift' : 'gifts'}.</em></div>
+        <div><span>Applied to Students</span><strong>{money(applied)}</strong><em>{list.filter((d) => d.enrollmentId).length} scholarships.</em></div>
+        <div><span>Not Yet Applied</span><strong>{money(total - applied)}</strong><em>Available for scholarships.</em></div>
       </div>
 
       <div className="ilpo-card">
