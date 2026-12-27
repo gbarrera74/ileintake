@@ -114,12 +114,12 @@ export default async function TrackerPage({ searchParams }: { searchParams: Prom
       </header>
 
       <div className="ilad-stats">
-        <div><span>Students</span><strong>{active.length}</strong><em>accepted</em></div>
-        <div><span>Collected</span><strong>{money(sum((x) => x.r.paid))}</strong><em>of {money(sum((x) => x.r.price))}</em></div>
-        <div><span>Still Owed</span><strong>{money(sum((x) => x.r.balance))}</strong><em>{active.filter((x) => x.r.balance > 0).length} families</em></div>
-        <div className={active.some((x) => x.r.isOverdue) ? 'is-bad' : ''}><span>Past Due</span><strong>{money(sum((x) => x.r.overdueAmount))}</strong><em>{active.filter((x) => x.r.isOverdue).length} families</em></div>
-        <div><span>All Paperwork In</span><strong>{active.filter((x) => x.papersMissing === 0).length}/{active.length}</strong><em>forms, uploads, medical deposit</em></div>
-        <div><span>Completely Done</span><strong>{active.filter((x) => x.needed.length === 0 && x.r.balance === 0).length}/{active.length}</strong><em>paid in full and all paperwork in</em></div>
+        <div><span>Students</span><strong>{active.length}</strong><em>Accepted.</em></div>
+        <div><span>Collected</span><strong>{money(sum((x) => x.r.paid))}</strong><em>Of {money(sum((x) => x.r.price))}.</em></div>
+        <div><span>Still Owed</span><strong>{money(sum((x) => x.r.balance))}</strong><em>{active.filter((x) => x.r.balance > 0).length} families.</em></div>
+        <div className={active.some((x) => x.r.isOverdue) ? 'is-bad' : ''}><span>Past Due</span><strong>{money(sum((x) => x.r.overdueAmount))}</strong><em>{active.filter((x) => x.r.isOverdue).length} families.</em></div>
+        <div><span>All Paperwork In</span><strong>{active.filter((x) => x.papersMissing === 0).length}/{active.length}</strong><em>Forms, uploads, medical deposit.</em></div>
+        <div><span>Completely Done</span><strong>{active.filter((x) => x.needed.length === 0 && x.r.balance === 0).length}/{active.length}</strong><em>Paid in full and all paperwork in.</em></div>
       </div>
 
       <div className="ilpo-card">
