@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   alternates: { canonical: '/students/tours/' },
   title: 'Tours and Excursions',
   description:
-    'From the Cliffs of Moher and the Aran Islands to a live match at Croke Park and the Giant\'s Causeway — explore all 40+ guided tours and excursions of the Irish Life Experience, county by county.',
+    'From the Cliffs of Moher and the Aran Islands to a live match at Croke Park and the Giant\'s Causeway. Explore all 40+ guided tours and excursions of the Irish Life Experience, county by county.',
 }
 
 /** Blog stories from a tour's destination, if any. */
@@ -59,16 +59,16 @@ export default function ToursPage() {
       <PageHero
         eyebrow="For Students"
         title={<>The Whole Island Is Your <em>Classroom</em></>}
-        subtitle="Castles and cliffs, museums and matches, ancient sites and seaside villages — guided tours and excursions woven through all 25 days."
+        subtitle="Castles and cliffs, museums and matches, ancient sites and seaside villages, guided tours and excursions woven through all 25 days."
         image="/images/ile-cliffs-of-moher-group.jpg"
         breadcrumb={[{ label: 'For Students', href: '/students/' }, { label: 'Tours' }]}
       />
 
       <section className="ilm-stats">
         <div className="ilm-stats-row">
-          <div className="ilm-stat"><div className="ilm-stat-num">{TOURS.length}</div><div className="ilm-stat-label">Tours &amp; Excursions</div></div>
+          <div className="ilm-stat"><div className="ilm-stat-num">{TOURS.length}</div><div className="ilm-stat-label">Tours and Excursions</div></div>
           <div className="ilm-stat"><div className="ilm-stat-num">{counties.length}</div><div className="ilm-stat-label">Counties</div></div>
-          <div className="ilm-stat"><div className="ilm-stat-num">All {PROVINCES}</div><div className="ilm-stat-label">Provinces, North &amp; South</div></div>
+          <div className="ilm-stat"><div className="ilm-stat-num">All {PROVINCES}</div><div className="ilm-stat-label">Provinces, North and South</div></div>
           <div className="ilm-stat"><div className="ilm-stat-num">25</div><div className="ilm-stat-label">Days on the Road</div></div>
         </div>
       </section>
@@ -115,7 +115,7 @@ export default function ToursPage() {
           <div className="ile-center">
             <span className="ile-eyebrow">And So Much More</span>
             <h2 className="ile-h2">Every Stop on the Map</h2>
-            <p className="ile-lead">Pick a county to see where you&apos;ll go — tap any tour for the full story.</p>
+            <p className="ile-lead">Pick a county to see where you&apos;ll go. Tap any tour for the full story.</p>
           </div>
           <ToursExplorer counties={counties} />
         </div>
