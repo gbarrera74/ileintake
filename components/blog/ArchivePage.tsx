@@ -9,7 +9,7 @@ export function archiveMetadata(kind: ArchiveKind, key: string, page = 1): Metad
   if (!a) return { title: 'Not Found' }
   const label = kind === 'year' ? `${a.name} Stories` : a.name
   return {
-    title: page > 1 ? `${label} — Page ${page} | Blog` : `${label} | Blog`,
+    title: page > 1 ? `${label} (Page ${page}) | Blog` : `${label} | Blog`,
     description: a.subtitle,
     alternates: { canonical: page > 1 ? `${a.base}page/${page}/` : a.base },
   }

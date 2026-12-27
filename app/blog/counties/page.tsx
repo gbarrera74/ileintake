@@ -11,7 +11,7 @@ import { postsInCounty } from '@/lib/blog/posts'
 
 export const metadata: Metadata = {
   title: 'Stories by County | Blog',
-  description: 'Browse nearly two decades of Irish Life Experience stories by county and destination — from Waterford and Dublin to Kerry, Galway, Clare, and the Causeway Coast.',
+  description: 'Browse nearly two decades of Irish Life Experience stories by county and destination, from Waterford and Dublin to Kerry, Galway, Clare, and the Causeway Coast.',
   alternates: { canonical: '/blog/counties/' },
 }
 
@@ -29,7 +29,7 @@ export default function CountiesPage() {
       <PageHero
         eyebrow="Blog · Explore Ireland"
         title={<>Stories by <em>County</em></>}
-        subtitle={`Every ILE summer crosses the island. Pick a county — or a single destination within it — to read every story from there.`}
+        subtitle={`Every ILE summer crosses the island. Pick a county (or a single destination within it) to read every story from there.`}
         image="/images/hero-cliffs.webp"
         breadcrumb={[{ label: 'Blog', href: '/blog/' }, { label: 'Counties' }]}
       />

@@ -36,7 +36,7 @@ export default function BlogListing({ posts, page, base, eyebrow, title, name, s
   const collection = {
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
-    name: page > 1 ? `${name} — page ${page}` : name,
+    name: page > 1 ? `${name} (page ${page})` : name,
     description: subtitle,
     url: `${SITE.url}${page > 1 ? `${base}page/${page}/` : base}`,
     mainEntity: {
@@ -89,7 +89,7 @@ export default function BlogListing({ posts, page, base, eyebrow, title, name, s
               {grid.map((p, i) => <PostCard key={p.slug} post={p} priority={!feature && i < 3} />)}
             </div>
           ) : !feature && (
-            <p className="ilb-empty">No stories here yet — <Link href="/blog/">see all stories</Link>.</p>
+            <p className="ilb-empty">No stories here yet. <Link href="/blog/">See all stories</Link>.</p>
           )}
 
           <Pagination base={base} page={page} pages={pages} />

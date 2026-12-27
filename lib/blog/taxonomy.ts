@@ -14,13 +14,13 @@ export const TOPICS: Term[] = [
   {
     slug: 'summer-diaries',
     label: 'Summer Diaries',
-    description: 'Day-by-day stories from every ILE summer — the tours, the classes, the craic, written from the road.',
+    description: 'Day-by-day stories from every ILE summer, the tours, the classes, the craic, written from the road.',
     image: '/images/ile-cliffs-of-moher-group.jpg',
   },
   {
     slug: 'for-parents',
     label: 'For Parents',
-    description: 'Straight answers for parents weighing a summer in Ireland — cost, safety, deadlines, college applications, and how ILE works.',
+    description: 'Straight answers for parents weighing a summer in Ireland, cost, safety, deadlines, college applications, and how ILE works.',
     image: '/images/ile-logan-airport-group.jpg',
   },
   {
@@ -32,13 +32,13 @@ export const TOPICS: Term[] = [
   {
     slug: 'alumni-stories',
     label: 'Alumni Stories',
-    description: 'Advice, reflections, and life updates from ILE alumni — in their own words.',
+    description: 'Advice, reflections, and life updates from ILE alumni, in their own words.',
     image: '/images/ile-kylemore-abbey-group.jpg',
   },
   {
     slug: 'irish-culture',
     label: 'Irish Culture',
-    description: 'Irish films, music, books, food, history, and everyday life — a taste of Ireland from home.',
+    description: 'Irish films, music, books, food, history, and everyday life, a taste of Ireland from home.',
     image: '/images/ile-riverdance-group.jpg',
   },
   {
@@ -85,17 +85,17 @@ export const PROVINCES: Province[] = ['Munster', 'Leinster', 'Connacht', 'Ulster
 
 // Every county an ILE summer has visited. Hubs with no posts are not built.
 export const COUNTIES: County[] = [
-  { slug: 'waterford', label: 'County Waterford', short: 'Waterford', province: 'Munster', description: 'Ireland’s oldest city and the first ILE home base at the Newtown School — plus Waterford Crystal, Tramore, and the Greenway.', image: '/images/ile-waterford-walking-tour.jpg' },
-  { slug: 'kerry', label: 'County Kerry', short: 'Kerry', province: 'Munster', description: 'Killarney National Park, the Ring of Kerry, and the Dingle Peninsula — the Kingdom at its most beautiful.', image: '/images/hero-headland.jpg' },
-  { slug: 'cork', label: 'County Cork', short: 'Cork', province: 'Munster', description: 'Kissing the Blarney Stone, Kinsale’s colourful streets, and Charles Fort on the harbour.', image: '/images/ile-blarney-castle-group.jpg' },
+  { slug: 'waterford', label: 'County Waterford', short: 'Waterford', province: 'Munster', description: 'Ireland’s oldest city and the first ILE home base at the Newtown School, plus Waterford Crystal, Tramore, and the Greenway.', image: '/images/ile-waterford-walking-tour.jpg' },
+  { slug: 'kerry', label: 'County Kerry', short: 'Kerry', province: 'Munster', description: 'Killarney National Park, the Ring of Kerry, and the Dingle Peninsula, the Kingdom at its most beautiful.', image: '/images/hero-headland.jpg' },
+  { slug: 'cork', label: 'County Cork', short: 'Cork', province: 'Munster', description: 'Kissing the Blarney Stone, Kinsale’s colorful streets, and Charles Fort on the harbor.', image: '/images/ile-blarney-castle-group.jpg' },
   { slug: 'clare', label: 'County Clare', short: 'Clare', province: 'Munster', description: 'The Cliffs of Moher, the lunar landscape of the Burren, and Bunratty Castle and Folk Park.', image: '/images/ile-cliffs-of-moher-group.jpg' },
   { slug: 'tipperary', label: 'County Tipperary', short: 'Tipperary', province: 'Munster', description: 'The Rock of Cashel and the mighty Cahir Castle on the River Suir.', image: '/images/ile-cahir-castle-group.jpg' },
-  { slug: 'dublin', label: 'County Dublin', short: 'Dublin', province: 'Leinster', description: 'The capital — Croke Park, Trinity and the Book of Kells, Kilmainham Gaol, Howth, and life at the King’s Hospital.', image: '/images/ile-croke-park.jpg' },
+  { slug: 'dublin', label: 'County Dublin', short: 'Dublin', province: 'Leinster', description: 'The capital: Croke Park, Trinity and the Book of Kells, Kilmainham Gaol, Howth, and life at the King’s Hospital.', image: '/images/ile-croke-park.jpg' },
   { slug: 'kilkenny', label: 'County Kilkenny', short: 'Kilkenny', province: 'Leinster', description: 'Kilkenny Castle and the medieval Marble City.', image: '/images/photo-8282.jpg' },
-  { slug: 'wicklow', label: 'County Wicklow', short: 'Wicklow', province: 'Leinster', description: 'Glendalough’s glacial valley and the Wicklow Mountains — the Garden of Ireland.', image: '/images/photo-9343.jpg' },
-  { slug: 'meath', label: 'County Meath', short: 'Meath', province: 'Leinster', description: 'Newgrange and the Boyne Valley — a passage tomb older than the pyramids.' },
-  { slug: 'wexford', label: 'County Wexford', short: 'Wexford', province: 'Leinster', description: 'The Irish National Heritage Park — 9,000 years of Irish history in one walk.' },
-  { slug: 'galway', label: 'County Galway', short: 'Galway', province: 'Connacht', description: 'Galway city, the Aran Islands, Connemara, and Kylemore Abbey — the cultural heart of the west.', image: '/images/ile-connemara-group.jpg' },
+  { slug: 'wicklow', label: 'County Wicklow', short: 'Wicklow', province: 'Leinster', description: 'Glendalough’s glacial valley and the Wicklow Mountains, the Garden of Ireland.', image: '/images/photo-9343.jpg' },
+  { slug: 'meath', label: 'County Meath', short: 'Meath', province: 'Leinster', description: 'Newgrange and the Boyne Valley, a passage tomb older than the pyramids.' },
+  { slug: 'wexford', label: 'County Wexford', short: 'Wexford', province: 'Leinster', description: 'The Irish National Heritage Park, 9,000 years of Irish history in one walk.' },
+  { slug: 'galway', label: 'County Galway', short: 'Galway', province: 'Connacht', description: 'Galway city, the Aran Islands, Connemara, and Kylemore Abbey, the cultural heart of the west.', image: '/images/ile-connemara-group.jpg' },
   { slug: 'sligo', label: 'County Sligo', short: 'Sligo', province: 'Connacht', description: 'Yeats Country, under the shadow of Benbulben.' },
   { slug: 'antrim', label: 'County Antrim', short: 'Antrim', province: 'Ulster', description: 'The Giant’s Causeway, the Carrick-a-Rede Rope Bridge, Dunluce Castle, and Titanic Belfast.', image: '/images/ile-giants-causeway-group.jpg' },
   { slug: 'derry', label: 'County Derry', short: 'Derry', province: 'Ulster', description: 'The walled city of Derry and the Bogside murals.' },
@@ -114,7 +114,7 @@ export const DESTINATIONS: Destination[] = [
   { slug: 'guinness-storehouse', label: 'Guinness Storehouse', county: 'dublin', description: 'St. James’s Gate and the view from the Gravity Bar.' },
   { slug: 'trinity-book-of-kells', label: 'Trinity College and the Book of Kells', county: 'dublin', description: 'The illuminated manuscript and the Long Room library.' },
   { slug: 'kilmainham-gaol', label: 'Kilmainham Gaol', county: 'dublin', description: 'Where the leaders of the 1916 Rising were held.' },
-  { slug: 'howth', label: 'Howth', county: 'dublin', description: 'The cliff walk and harbour village on Dublin Bay.' },
+  { slug: 'howth', label: 'Howth', county: 'dublin', description: 'The cliff walk and harbor village on Dublin Bay.' },
   { slug: 'epic-museum', label: 'EPIC The Irish Emigration Museum', county: 'dublin', description: 'Twenty interactive galleries on the Irish abroad.' },
   { slug: 'facebook-hq', label: 'Facebook Dublin', county: 'dublin', description: 'Visits to Facebook’s international headquarters in Dublin.' },
   { slug: 'kings-hospital', label: 'The King’s Hospital', county: 'dublin', description: 'Life at the ILE’s Dublin home base in Palmerstown.' },
@@ -127,7 +127,7 @@ export const DESTINATIONS: Destination[] = [
   { slug: 'dingle', label: 'Dingle Peninsula', county: 'kerry', description: 'Slea Head, Inch Beach, and “the most beautiful place on earth.”', image: '/images/hero-headland.jpg' },
   // Galway
   { slug: 'galway-city', label: 'Galway City', county: 'galway', description: 'Eyre Square, Quay Street, and Salthill.' },
-  { slug: 'aran-islands', label: 'Aran Islands', county: 'galway', description: 'Cycling Inis Mór and practising Gaelic with native speakers.', image: '/images/blog-wheely-cover.jpg' },
+  { slug: 'aran-islands', label: 'Aran Islands', county: 'galway', description: 'Cycling Inis Mór and practicing Gaelic with native speakers.', image: '/images/blog-wheely-cover.jpg' },
   { slug: 'connemara', label: 'Connemara', county: 'galway', description: 'Dan O’Hara’s Cottage and the Twelve Bens.', image: '/images/ile-connemara-group.jpg' },
   { slug: 'kylemore-abbey', label: 'Kylemore Abbey', county: 'galway', description: 'The fairytale abbey on its Connemara lake.', image: '/images/ile-kylemore-abbey-group.jpg' },
   // Clare
@@ -137,7 +137,7 @@ export const DESTINATIONS: Destination[] = [
   { slug: 'doolin', label: 'Doolin', county: 'clare', description: 'The traditional music village on the Clare coast.' },
   // Cork
   { slug: 'blarney-castle', label: 'Blarney Castle', county: 'cork', description: 'Kissing the Blarney Stone for the gift of the gab.', image: '/images/ile-blarney-castle-group.jpg' },
-  { slug: 'kinsale', label: 'Kinsale and Charles Fort', county: 'cork', description: 'The harbour town and its star-shaped fortress.' },
+  { slug: 'kinsale', label: 'Kinsale and Charles Fort', county: 'cork', description: 'The harbor town and its star-shaped fortress.' },
   { slug: 'cobh', label: 'Cobh', county: 'cork', description: 'The Titanic’s last port of call.' },
   { slug: 'cork-city', label: 'Cork City', county: 'cork', description: 'The Rebel City and the English Market.' },
   // Kilkenny, Tipperary, Wicklow, Meath, Wexford, Sligo

@@ -52,7 +52,7 @@ export function getArchive(kind: ArchiveKind, key: string): Archive | null {
     const posts = c ? postsInCounty(c.slug) : []
     if (!c || !posts.length) return null
     return {
-      base: `/blog/county/${c.slug}/`, posts, eyebrow: `${c.province} · Stories From`, name: c.label, subtitle: c.description,
+      base: `/blog/county/${c.slug}/`, posts, eyebrow: `${c.province} · Stories from`, name: c.label, subtitle: c.description,
       image: c.image ?? coverOf(posts), activeCounty: c.slug,
       trail: [{ label: 'Counties', href: '/blog/counties/' }, { label: c.label }],
       subnav: countySubnav(c.slug),
@@ -64,7 +64,7 @@ export function getArchive(kind: ArchiveKind, key: string): Archive | null {
     if (!d || !posts.length) return null
     const c = getCounty(d.county)!
     return {
-      base: `/blog/place/${d.slug}/`, posts, eyebrow: `${c.label} · Stories From`, name: d.label, subtitle: d.description,
+      base: `/blog/place/${d.slug}/`, posts, eyebrow: `${c.label} · Stories from`, name: d.label, subtitle: d.description,
       image: d.image ?? coverOf(posts), activeCounty: c.slug,
       trail: [{ label: 'Counties', href: '/blog/counties/' }, { label: c.label, href: `/blog/county/${c.slug}/` }, { label: d.label }],
       subnav: countySubnav(c.slug, d.slug),
