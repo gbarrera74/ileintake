@@ -70,7 +70,7 @@ export default async function ManageEnrollment({ params, searchParams }: { param
           <form action={resolvePaymentAlert} style={{ marginTop: 8 }}><input type="hidden" name="id" value={e.id} /><input type="hidden" name="alertId" value={a.id} /><button type="submit" className="ile-btn ile-btn--ghost ile-btn--sm">Mark Handled</button></form>
         </div>
       ))}
-      {saved && <div className="ilpo-success">Saved-the family dashboard is updated.</div>}
+      {saved && <div className="ilpo-success">Saved. The family dashboard is updated.</div>}
       {welcome && WELCOME[welcome] && <div className={welcome === 'error' || welcome === 'none' ? 'ilpo-alert' : 'ilpo-success'} role="status">{WELCOME[welcome]}</div>}
       {status && <div className="ilpo-success" role="status">{status === 'withdrawn' ? 'Marked as withdrawn. The family can no longer sign in; their records are kept.' : status === 'accepted-new' ? `${e.student.firstName} is accepted. The family can now sign in.` : 'Restored to accepted. The family can sign in again.'}</div>}
 
@@ -98,14 +98,14 @@ export default async function ManageEnrollment({ params, searchParams }: { param
             {st === 'accepted' && (
               <form action={sendWelcomeEmail}>
                 <input type="hidden" name="id" value={e.id} />
-                <button type="submit" className="ile-btn ile-btn--primary ile-btn--sm">{e.welcomeSentAt ? 'Resend welcome e-mail' : 'Send welcome e-mail'}</button>
+                <button type="submit" className="ile-btn ile-btn--primary ile-btn--sm">{e.welcomeSentAt ? 'Resend Welcome E-mail' : 'Send Welcome E-mail'}</button>
               </form>
             )}
             <Link href={`/staff/students/${e.id}/welcome/`} className="ile-btn ile-btn--ghost ile-btn--sm">Preview Welcome E-mail</Link>
             <form action={setStatus}>
               <input type="hidden" name="id" value={e.id} />
               <input type="hidden" name="status" value={withdrawn ? 'accepted' : 'withdrawn'} />
-              <button type="submit" className="ile-btn ile-btn--ghost ile-btn--sm">{withdrawn ? 'Restore to accepted' : applicant ? 'Mark as withdrawn / not accepted' : 'Mark as withdrawn'}</button>
+              <button type="submit" className="ile-btn ile-btn--ghost ile-btn--sm">{withdrawn ? 'Restore to Accepted' : applicant ? 'Mark as Withdrawn / Not Accepted' : 'Mark as Withdrawn'}</button>
             </form>
           </div>
         </div>
@@ -118,9 +118,9 @@ export default async function ManageEnrollment({ params, searchParams }: { param
           <input type="hidden" name="id" value={e.id} />
           <h2>Details</h2>
           <div className="ilpo-form-grid">
-            <label>First name<input name="firstName" className="ilm-input" defaultValue={e.student.firstName} required /></label>
-            <label>Last name<input name="lastName" className="ilm-input" defaultValue={e.student.lastName} required /></label>
-            <label>Middle name<input name="p_middleName" className="ilm-input" defaultValue={p.middleName ?? ''} /></label>
+            <label>First Name<input name="firstName" className="ilm-input" defaultValue={e.student.firstName} required /></label>
+            <label>Last Name<input name="lastName" className="ilm-input" defaultValue={e.student.lastName} required /></label>
+            <label>Middle Name<input name="p_middleName" className="ilm-input" defaultValue={p.middleName ?? ''} /></label>
             <label>Program
               <select name="p_program" className="ilm-input" defaultValue={p.program ?? 'ILE'}>
                 {[...new Set(['ILE', 'ILE/Junior Counselor', 'GI', 'IW', p.program ?? 'ILE'])].map((x) => <option key={x}>{x}</option>)}
@@ -129,18 +129,18 @@ export default async function ManageEnrollment({ params, searchParams }: { param
             <label>Sex<input name="p_sex" className="ilm-input" defaultValue={p.sex ?? ''} /></label>
             <label>Birthdate{age !== undefined ? ` (${age} at departure)` : ''}<input name="p_birthdate" type="date" className="ilm-input" defaultValue={p.birthdate ?? ''} /></label>
             <label>Grade<input name="p_grade" className="ilm-input" defaultValue={p.grade ?? ''} /></label>
-            <label>Shirt size<input name="p_shirt" className="ilm-input" defaultValue={p.shirt ?? ''} /></label>
+            <label>Shirt Size<input name="p_shirt" className="ilm-input" defaultValue={p.shirt ?? ''} /></label>
             <label className="ilpo-span2">School<input name="p_school" className="ilm-input" defaultValue={p.school ?? ''} /></label>
             <label className="ilpo-span2">Student E-mail (Lets the student sign in; they won&apos;t see payments)<input name="studentEmail" type="email" className="ilm-input" defaultValue={e.student.email ?? ''} /></label>
-            <label>Student cell phone<input name="p_studentPhone" className="ilm-input" defaultValue={p.studentPhone ?? ''} /></label>
-            <label>Home phone<input name="p_homePhone" className="ilm-input" defaultValue={p.homePhone ?? ''} /></label>
-            <label className="ilpo-span2">Home address<input name="p_street" className="ilm-input" defaultValue={p.street ?? ''} /></label>
+            <label>Student Cell Phone<input name="p_studentPhone" className="ilm-input" defaultValue={p.studentPhone ?? ''} /></label>
+            <label>Home Phone<input name="p_homePhone" className="ilm-input" defaultValue={p.homePhone ?? ''} /></label>
+            <label className="ilpo-span2">Home Address<input name="p_street" className="ilm-input" defaultValue={p.street ?? ''} /></label>
             <label>City<input name="p_city" className="ilm-input" defaultValue={p.city ?? ''} /></label>
             <div className="ilpo-form-grid ilpo-form-grid--tight">
               <label>State<input name="p_state" className="ilm-input" defaultValue={p.state ?? ''} /></label>
               <label>Zip<input name="p_zip" className="ilm-input" defaultValue={p.zip ?? ''} /></label>
             </div>
-            <label className="ilpo-span2">Lives with<input name="p_livesWith" className="ilm-input" defaultValue={p.livesWith ?? ''} placeholder="Both, Mother, Father…" /></label>
+            <label className="ilpo-span2">Lives With<input name="p_livesWith" className="ilm-input" defaultValue={p.livesWith ?? ''} placeholder="Both, Mother, Father…" /></label>
           </div>
 
           <h2>Parents and Guardians</h2>
@@ -150,28 +150,28 @@ export default async function ManageEnrollment({ params, searchParams }: { param
                 <label>Relation<input name={`g${i + 1}Relation`} className="ilm-input" defaultValue={x.relation ?? ''} /></label>
                 <label>Name<input name={`g${i + 1}Name`} className="ilm-input" defaultValue={x.name} /></label>
                 <label>E-mail (Signs in)<input name={`g${i + 1}Email`} type="email" className="ilm-input" defaultValue={x.email} /></label>
-                <label>Cell phone<input name={`g${i + 1}Phone`} className="ilm-input" defaultValue={x.phone ?? ''} /></label>
+                <label>Cell Phone<input name={`g${i + 1}Phone`} className="ilm-input" defaultValue={x.phone ?? ''} /></label>
               </div>
             ))}
           </div>
 
           <h2>Travel</h2>
           <div className="ilpo-form-grid">
-            {([['inboundConnecting', 'Inbound connecting flight'], ['outboundConnecting', 'Outbound connecting flight'], ['extension', 'Extension in Ireland'], ['canBike', 'Can ride a bike?']] as const).map(([k, label]) => (
+            {([['inboundConnecting', 'Inbound Connecting Flight'], ['outboundConnecting', 'Outbound Connecting Flight'], ['extension', 'Extension in Ireland'], ['canBike', 'Can ride a bike?']] as const).map(([k, label]) => (
               <label key={k}>{label}
                 <select name={`p_${k}`} className="ilm-input" defaultValue={p[k] ?? ''}>
                   <option value="">-</option><option>Yes</option><option>No</option>
                 </select>
               </label>
             ))}
-            <label className="ilpo-span2">Connecting flight details (Shown to the family)<input name="connectingFrom" className="ilm-input" defaultValue={e.connectingFrom ?? ''} placeholder="e.g. Chicago O'Hare → Boston, AA 1234, lands 2:10 PM" /></label>
+            <label className="ilpo-span2">Connecting Flight Details (Shown to the family)<input name="connectingFrom" className="ilm-input" defaultValue={e.connectingFrom ?? ''} placeholder="e.g. Chicago O'Hare → Boston, AA 1234, lands 2:10 PM" /></label>
           </div>
 
           <h2>Notes</h2>
           <div className="ilpo-form-grid">
-            <label className="ilpo-span2">Fun fact / from the application<textarea name="p_funFact" className="ilm-input" rows={2} defaultValue={p.funFact ?? ''} /></label>
-            <label className="ilpo-span2">Staff notes (Never shown to the family)<textarea name="staffNotes" className="ilm-input" rows={3} defaultValue={e.staffNotes ?? ''} /></label>
-            <label className="ilpo-span2">Personal note shown to the family<textarea name="roommateNotes" className="ilm-input" rows={2} defaultValue={e.roommateNotes ?? ''} /></label>
+            <label className="ilpo-span2">Fun Fact / From the Application<textarea name="p_funFact" className="ilm-input" rows={2} defaultValue={p.funFact ?? ''} /></label>
+            <label className="ilpo-span2">Staff Notes (Never shown to the family)<textarea name="staffNotes" className="ilm-input" rows={3} defaultValue={e.staffNotes ?? ''} /></label>
+            <label className="ilpo-span2">Personal Note Shown to the Family<textarea name="roommateNotes" className="ilm-input" rows={2} defaultValue={e.roommateNotes ?? ''} /></label>
             <input type="hidden" name="p_irish" value={p.irish ?? ''} />
           </div>
 
@@ -216,20 +216,20 @@ export default async function ManageEnrollment({ params, searchParams }: { param
               </tbody>
             </table>
             <details className="ilpo-adj">
-              <summary>Give a scholarship, discount or donation, or add a charge</summary>
+              <summary>Give a scholarship, discount, or donation, or add a charge</summary>
               <form action={addAdjustment} className="ilpo-form">
                 <input type="hidden" name="id" value={e.id} />
                 <div className="ilpo-form-grid">
                   <label>Type
                     <select name="kind" className="ilm-input" defaultValue="scholarship">
-                      <option value="scholarship">Scholarship (lowers the price)</option>
-                      <option value="donation">Donation (lowers the price)</option>
-                      <option value="discount">Discount (lowers the price)</option>
-                      <option value="charge">Extra charge (raises the price)</option>
+                      <option value="scholarship">Scholarship (Lowers the price)</option>
+                      <option value="donation">Donation (Lowers the price)</option>
+                      <option value="discount">Discount (Lowers the price)</option>
+                      <option value="charge">Extra Charge (Raises the price)</option>
                     </select>
                   </label>
                   <label>Amount ($)<input name="amount" className="ilm-input" inputMode="decimal" required /></label>
-                  <label className="ilpo-span2">Description (the family sees this)<input name="label" className="ilm-input" placeholder="e.g. Rotary Club scholarship" maxLength={120} /></label>
+                  <label className="ilpo-span2">Description (The family sees this)<input name="label" className="ilm-input" placeholder="e.g. Rotary Club scholarship" maxLength={120} /></label>
                 </div>
                 <button type="submit" className="ile-btn ile-btn--primary ile-btn--sm">Apply to {e.student.firstName}&apos;s Price</button>
               </form>
@@ -319,7 +319,7 @@ export default async function ManageEnrollment({ params, searchParams }: { param
               </p>
               <div className="ilad-head-actions">
                 <form action={remindNow}><input type="hidden" name="id" value={e.id} /><button type="submit" className="ile-btn ile-btn--ghost ile-btn--sm">Send a Reminder Now</button></form>
-                <form action={setRemindersPaused}><input type="hidden" name="id" value={e.id} /><input type="hidden" name="paused" value={e.remindersPaused ? '0' : '1'} /><button type="submit" className="ilpo-linkbtn">{e.remindersPaused ? 'Resume automatic reminders' : 'Pause automatic reminders'}</button></form>
+                <form action={setRemindersPaused}><input type="hidden" name="id" value={e.id} /><input type="hidden" name="paused" value={e.remindersPaused ? '0' : '1'} /><button type="submit" className="ilpo-linkbtn">{e.remindersPaused ? 'Resume Automatic Reminders' : 'Pause Automatic Reminders'}</button></form>
               </div>
             </div>
           )}
@@ -332,7 +332,7 @@ export default async function ManageEnrollment({ params, searchParams }: { param
               <label>Date Received<input name="date" type="date" className="ilm-input" /></label>
               <label>Method
                 <select name="method" className="ilm-input" defaultValue="check">
-                  <option value="check">Check</option><option value="transfer">Bank Transfer</option><option value="card">Card (By Phone)</option><option value="scholarship">Scholarship or donation money received (No payment e-mail)</option><option value="other">Other</option>
+                  <option value="check">Check</option><option value="transfer">Bank Transfer</option><option value="card">Card (By Phone)</option><option value="scholarship">Scholarship or Donation Money Received (No Payment E-mail)</option><option value="other">Other</option>
                 </select>
               </label>
               <label>Note (E.g. check #)<input name="note" className="ilm-input" /></label>
@@ -351,14 +351,14 @@ export default async function ManageEnrollment({ params, searchParams }: { param
                 <dt>Conditions</dt><dd>{historyYes(m).length > 0 && <strong>{historyYes(m).join(', ')}<br /></strong>}{m.conditions || (historyYes(m).length ? '' : '-')}</dd>
                 <dt>Dietary</dt><dd>{m.dietary || '-'}</dd>
                 <dt>Doctor</dt><dd>{[m.doctorName, m.doctorPhone].filter(Boolean).join(' · ') || '-'}</dd>
-                <dt>Insurance</dt><dd>{[m.insuranceProvider, m.insurancePolicy, m.full?.insurancePhone, m.full && `Covers overseas: ${m.full.overseasCover}`].filter(Boolean).join(' · ') || '-'}</dd>
-                <dt>Emergency contacts</dt><dd>{m.emergency.map((c) => `${c.name}${c.relation ? ` (${c.relation})` : ''} ${c.phone}`).join(' · ') || '-'}</dd>
+                <dt>Insurance</dt><dd>{[m.insuranceProvider, m.insurancePolicy, m.full?.insurancePhone, m.full && `Covers Overseas: ${m.full.overseasCover}`].filter(Boolean).join(' · ') || '-'}</dd>
+                <dt>Emergency Contacts</dt><dd>{m.emergency.map((c) => `${c.name}${c.relation ? ` (${c.relation})` : ''} ${c.phone}`).join(' · ') || '-'}</dd>
                 {m.full && <>
-                  <dt>Tetanus immunization</dt><dd>{m.full.tetanus}</dd>
-                  <dt>Counseling</dt><dd>Past two years: {m.full.counselingPast} · Current: {m.full.counselingNow}{[m.full.counselingReason, m.full.counselingHowLong, m.full.counselorName, m.full.counselorClinic, m.full.counselorPhone, m.full.counselorRelease && `Release of information arranged: ${m.full.counselorRelease}`].filter(Boolean).map((x) => ` · ${x}`)}</dd>
+                  <dt>Tetanus Immunization</dt><dd>{m.full.tetanus}</dd>
+                  <dt>Counseling</dt><dd>Past Two Years: {m.full.counselingPast} · Current: {m.full.counselingNow}{[m.full.counselingReason, m.full.counselingHowLong, m.full.counselorName, m.full.counselorClinic, m.full.counselorPhone, m.full.counselorRelease && `Release of Information Arranged: ${m.full.counselorRelease}`].filter(Boolean).map((x) => ` · ${x}`)}</dd>
                   <dt>Signed</dt><dd>{m.full.studentSignature} and {m.full.parentSignature}, {when(m.full.signedAt)}</dd>
                 </>}
-                <dt>Treatment consent</dt><dd>{m.consentTreatment ? 'Given' : 'Not given'}</dd>
+                <dt>Treatment Consent</dt><dd>{m.consentTreatment ? 'Given' : 'Not Given'}</dd>
                 {m.otherNotes && <><dt>Other</dt><dd>{m.otherNotes}</dd></>}
               </dl>
             ) : <p className="ilpo-muted">The family hasn&apos;t filled this in yet.</p>}
@@ -371,7 +371,7 @@ export default async function ManageEnrollment({ params, searchParams }: { param
               const got = e.online?.[f.id]
               return (
                 <details key={f.id} className="ilpo-online">
-                  <summary><strong>{f.title}</strong> {got ? <em className="ilpo-chip ilpo-chip--paid">{f.id === 'release' ? 'Signed' : 'Received'} {when(got.submittedAt)}</em> : <em className={`ilpo-chip ilpo-chip--${f.required ? 'partial' : 'due'}`}>{f.required ? 'Waiting' : 'Not requested'}</em>}</summary>
+                  <summary><strong>{f.title}</strong> {got ? <em className="ilpo-chip ilpo-chip--paid">{f.id === 'release' ? 'Signed' : 'Received'} {when(got.submittedAt)}</em> : <em className={`ilpo-chip ilpo-chip--${f.required ? 'partial' : 'due'}`}>{f.required ? 'Waiting' : 'Not Requested'}</em>}</summary>
                   {!got ? <p className="ilpo-small">The family hasn&apos;t submitted this yet.</p>
                     : f.id === 'passport' && !verified ? <p className="ilpo-small">🔒 <Link href={here}>Confirm with your authenticator</Link> to see passport details.</p>
                     : (
@@ -383,7 +383,7 @@ export default async function ManageEnrollment({ params, searchParams }: { param
                         <p className="ilpo-small">Submitted {new Date(got.submittedAt).toLocaleString('en-US', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'America/New_York' })} ET, signed in as {got.submittedBy}.</p>
                         {got.terms && (
                           <>
-                            <details className="ilpo-online"><summary>The exact text they signed</summary><ReleaseText blocks={got.terms} /></details>
+                            <details className="ilpo-online"><summary>The Exact Text They Signed</summary><ReleaseText blocks={got.terms} /></details>
                             <form action={reopenRelease}><input type="hidden" name="id" value={e.id} /><button type="submit" className="ilpo-linkbtn">Clear This Signature so They Can Sign Again</button></form>
                           </>
                         )}
@@ -404,7 +404,7 @@ export default async function ManageEnrollment({ params, searchParams }: { param
                   const got = e.originals?.[f.id]
                   return (
                     <li key={f.id}>
-                      <div><strong>{f.title}</strong>{f.notarize && <span className="ilpo-small"> · notarized</span>}<br />
+                      <div><strong>{f.title}</strong>{f.notarize && <span className="ilpo-small"> · Notarized</span>}<br />
                         {got ? <em className="ilpo-chip ilpo-chip--paid">Received {got}</em> : <em className="ilpo-chip ilpo-chip--partial">Waiting</em>}</div>
                       <form action={setOriginalReceived}>
                         <input type="hidden" name="id" value={e.id} />
@@ -434,7 +434,7 @@ export default async function ManageEnrollment({ params, searchParams }: { param
                   {[...uploads].reverse().map((u) => (
                     <tr key={u.id}>
                       <td><strong>{label(u)}</strong></td>
-                      <td>{isSensitiveUpload(u, trip) && !verified ? <Link href={here}>🔒 Confirm to open</Link> : <a href={`/portal/file/${u.id}/`} target="_blank" rel="noopener noreferrer">{u.fileName}</a>}</td>
+                      <td>{isSensitiveUpload(u, trip) && !verified ? <Link href={here}>🔒 Confirm to Open</Link> : <a href={`/portal/file/${u.id}/`} target="_blank" rel="noopener noreferrer">{u.fileName}</a>}</td>
                       <td>{u.uploadedAt.slice(0, 10)}</td>
                       <td><form action={staffDeleteUpload}><input type="hidden" name="id" value={e.id} /><input type="hidden" name="uploadId" value={u.id} /><button type="submit" className="ilpo-linkbtn">Remove</button></form></td>
                     </tr>

@@ -7,7 +7,7 @@ import { audit } from '@/lib/portal/audit'
 import FamilyDashboard from '@/app/portal/FamilyDashboard'
 import StaffNav from '../../../StaffNav'
 
-export const metadata: Metadata = { title: 'Family view' }
+export const metadata: Metadata = { title: 'Family View' }
 
 // Staff see a student's family dashboard exactly as the family does, read-only.
 export default async function FamilyPreview({ params }: { params: Promise<{ id: string }> }) {
@@ -22,7 +22,7 @@ export default async function FamilyPreview({ params }: { params: Promise<{ id: 
     <>
       <section className="ilpo-wrap" style={{ marginBottom: 22 }}>
         <StaffNav active="students" email={staff} />
-        <div className="ilpo-top"><span><Link href={`/staff/students/${e.id}/`}>← Back to {e.student.firstName}&apos;s record</Link></span></div>
+        <div className="ilpo-top"><span><Link href={`/staff/students/${e.id}/`}>← Back to {e.student.firstName}&apos;s Record</Link></span></div>
       </section>
       <FamilyDashboard enrollment={e} trip={trip} preview />
     </>
