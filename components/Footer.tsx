@@ -41,7 +41,7 @@ export default function Footer() {
           <Image className="ilef-logo" src="/images/ile-logo.png" alt="Irish Life Experience" width={320} height={134} />
           <p className="ilef-about">
             A summer study-abroad program introducing North American high school students to the
-            magic, heritage, and warmth of Irish life-across Waterford, Dublin, Killarney, and Galway.
+            magic, heritage, and warmth of Irish life, across Waterford, Dublin, Killarney, and Galway.
           </p>
           <div className="ilef-contact">
             <span><IconPin /> {SITE.address.street}, {SITE.address.city}, {SITE.address.region} {SITE.address.postalCode}</span>
@@ -80,7 +80,7 @@ export default function Footer() {
         <div className="ilef-col">
           <h4>Ready to Begin?</h4>
           <p className="ilef-about" style={{ marginBottom: 18 }}>
-            Spots fill quickly each year. Apply today or reach out with any questions-we&apos;d love to hear from you.
+            Spots fill quickly each year. Apply today or reach out with any questions. We&apos;d love to hear from you.
           </p>
           <Link href="/apply/#application" className="ile-btn ile-btn--primary">Start Your Application</Link>
         </div>

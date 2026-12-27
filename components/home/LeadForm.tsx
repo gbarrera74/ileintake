@@ -36,7 +36,7 @@ export default function LeadForm() {
         router.push('/thank-you/')
       } catch (e) {
         logFormError('home-lead', e, undefined, payload)
-        setErr("Sorry — we couldn't send that just now. Please email info@irishlifeexperience.com or try again.")
+        setErr("Sorry, we couldn't send that just now. Please e-mail info@irishlifeexperience.com or try again.")
         setBusy(false)
       }
     }}>
@@ -56,7 +56,7 @@ export default function LeadForm() {
 
       <div className="ilm-form-row">
         <div className="ilm-field">
-          <label htmlFor="lf-email">Email <span className="req">*</span></label>
+          <label htmlFor="lf-email">E-mail <span className="req">*</span></label>
           <input id="lf-email" name="email" type="email" className="ilm-input" required autoComplete="email" />
         </div>
         <div className="ilm-field">
