@@ -76,7 +76,7 @@ function DonationForm({ d, students }: { d?: Donation; students: { id: string; n
       <h2>{d ? 'Edit donation' : 'Add a donation'}</h2>
       {d && <input type="hidden" name="id" value={d.id} />}
       <div className="ilpo-form-grid">
-        <label className="ilpo-span2">Organization / program (e.g. Ancient Order of Hibernians, J.F.K. Division)<input name="organization" className="ilm-input" defaultValue={d?.organization ?? ''} /></label>
+        <label className="ilpo-span2">Organization / program (E.g. Ancient Order of Hibernians, J.F.K. Division)<input name="organization" className="ilm-input" defaultValue={d?.organization ?? ''} /></label>
         <label>Contact First Name<input name="firstName" className="ilm-input" defaultValue={d?.firstName ?? ''} /></label>
         <label>Contact Last Name<input name="lastName" className="ilm-input" defaultValue={d?.lastName ?? ''} /></label>
         <label>E-mail<input name="email" type="email" className="ilm-input" defaultValue={d?.email ?? ''} /></label>
