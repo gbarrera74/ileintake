@@ -3,7 +3,7 @@ import { requireStaff } from '@/lib/portal/session'
 import { recentAudit, audit } from '@/lib/portal/audit'
 import StaffNav from '../StaffNav'
 
-export const metadata: Metadata = { title: 'Access log' }
+export const metadata: Metadata = { title: 'Access Log' }
 
 export default async function ActivityPage({ searchParams }: { searchParams: Promise<{ q?: string }> }) {
   const email = await requireStaff()
@@ -15,10 +15,10 @@ export default async function ActivityPage({ searchParams }: { searchParams: Pro
     <section className="ilpo-wrap">
       <StaffNav active="activity" email={email} />
       <header className="ilad-head">
-        <div><h1 className="ilpo-h1">Access Log</h1><p className="ilpo-muted">Sign-ins and failed attempts, who opened student records, medical details and documents, uploads, downloads, payments and changes. Showing the most recent {rows.length}{q ? ' matching' : ''} entries.</p></div>
+        <div><h1 className="ilpo-h1">Access Log</h1><p className="ilpo-muted">Sign-ins and failed attempts, who opened student records, medical details, and documents, uploads, downloads, payments, and changes. Showing the most recent {rows.length}{q ? ' matching' : ''} entries.</p></div>
       </header>
       <form method="get" className="ilpo-form" style={{ marginBottom: 16, display: 'flex', gap: 8 }}>
-        <input name="q" defaultValue={q} className="ilm-input" placeholder="Search by person, action or student (E.g. failed, passport, Maeve)" aria-label="Search the access log" />
+        <input name="q" defaultValue={q} className="ilm-input" placeholder="Search by person, action, or student (E.g. failed, passport, Maeve)" aria-label="Search the access log" />
         <button type="submit" className="ile-btn ile-btn--ghost">Search</button>
       </form>
       <article className="ilpo-card">

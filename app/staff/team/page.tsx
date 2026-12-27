@@ -5,7 +5,7 @@ import { addStaff, removeStaff, sendStaffLink, resetStaffMfa, setStaffRole } fro
 import { testMode } from '@/lib/portal/testmode'
 import StaffNav from '../StaffNav'
 
-export const metadata: Metadata = { title: 'Staff logins' }
+export const metadata: Metadata = { title: 'Staff Logins' }
 
 const day = (iso?: string) => (iso ? new Date(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : '-')
 
@@ -30,21 +30,21 @@ export default async function TeamPage({ searchParams }: { searchParams: Promise
         <h2>Who Has Access</h2>
         <div className="ilad-table-wrap">
           <table className="ilpo-table ilad-table">
-            <thead><tr><th>Name</th><th>Role</th><th>Password</th><th>Authenticator</th><th>Last sign-in</th><th>Added</th><th></th></tr></thead>
+            <thead><tr><th>Name</th><th>Role</th><th>Password</th><th>Authenticator</th><th>Last Sign-In</th><th>Added</th><th></th></tr></thead>
             <tbody>
               {everyone.map(({ email: e, serverOwner, owner, account: a }) => (
                 <tr key={e}>
-                  <td><strong>{a?.name || e}</strong>{a?.name && <span className="ilad-sub">{e}</span>}{serverOwner && <span className="ilad-sub">Set on the server</span>}</td>
+                  <td><strong>{a?.name || e}</strong>{a?.name && <span className="ilad-sub">{e}</span>}{serverOwner && <span className="ilad-sub">Set on the Server</span>}</td>
                   <td>{owner ? 'Owner' : 'Staff'}</td>
-                  <td>{a?.passwordHash ? 'Set' : 'Not created yet'}</td>
-                  <td>{a?.totpSecret ? 'Set up' : 'Not yet'}</td>
+                  <td>{a?.passwordHash ? 'Set' : 'Not Created Yet'}</td>
+                  <td>{a?.totpSecret ? 'Set Up' : 'Not Yet'}</td>
                   <td>{day(a?.lastSignIn)}</td>
                   <td>{a && !serverOwner ? <>{day(a.addedAt)}<span className="ilad-sub">by {a.addedBy}</span></> : '-'}</td>
                   <td>
                     <div className="ilad-head-actions">
                       <form action={sendStaffLink}><input type="hidden" name="email" value={e} /><button type="submit" className="ile-btn ile-btn--ghost ile-btn--sm">Send Password Link</button></form>
                       {a?.totpSecret && <form action={resetStaffMfa}><input type="hidden" name="email" value={e} /><button type="submit" className="ilpo-linkbtn" title="Use if they lost their phone and recovery codes">Reset Authenticator</button></form>}
-                      {a && !serverOwner && e !== email && <form action={setStaffRole}><input type="hidden" name="email" value={e} /><input type="hidden" name="role" value={owner ? 'staff' : 'owner'} /><button type="submit" className="ilpo-linkbtn">{owner ? 'Make regular staff' : 'Make owner'}</button></form>}
+                      {a && !serverOwner && e !== email && <form action={setStaffRole}><input type="hidden" name="email" value={e} /><input type="hidden" name="role" value={owner ? 'staff' : 'owner'} /><button type="submit" className="ilpo-linkbtn">{owner ? 'Make Regular Staff' : 'Make Owner'}</button></form>}
                       {!serverOwner && e !== email && <form action={removeStaff}><input type="hidden" name="email" value={e} /><button type="submit" className="ilpo-linkbtn">Remove</button></form>}
                     </div>
                   </td>
