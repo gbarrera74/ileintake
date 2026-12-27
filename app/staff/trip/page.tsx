@@ -33,7 +33,7 @@ export default async function EditTrip({ searchParams }: { searchParams: Promise
         <table className="ilpo-table ilpo-table--tight">
           <tbody>
             {[...ONLINE_FORMS.map((f) => ({ id: f.id, title: f.title, short: f.short, required: f.required, href: `/portal/forms/${f.id}/?preview=1` })),
-              { id: 'medical', title: 'Medical form', short: 'Emergency contacts, health history, insurance, and medications. A parent signs it.', required: true, href: '/portal/medical/?preview=1' }].map((f) => (
+              { id: 'medical', title: 'Medical Form', short: 'Emergency contacts, health history, insurance, and medications. A parent signs it.', required: true, href: '/portal/medical/?preview=1' }].map((f) => (
               <tr key={f.id}>
                 <td><strong>{f.title}</strong><br /><span className="ilpo-small">{f.short}</span></td>
                 <td>{f.required ? 'Required' : 'Optional'}</td>

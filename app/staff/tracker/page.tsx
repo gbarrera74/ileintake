@@ -70,7 +70,7 @@ export default async function TrackerPage({ searchParams }: { searchParams: Prom
         ...(forms.release.ok ? [] : ['Release']),
         ...(forms.flight.ok ? [] : ['Flight info']),
         ...(forms.passport.ok ? [] : ['Passport info']),
-        ...(forms.medical.ok ? [] : ['Medical form']),
+        ...(forms.medical.ok ? [] : ['Medical Form']),
         ...(forms.passportScan.ok ? [] : ['Passport scan']),
         ...(forms.photo.ok ? [] : ['Headshot']),
         ...(forms.insurance.ok ? [] : ['Insurance card']),
