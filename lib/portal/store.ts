@@ -341,6 +341,13 @@ function shape(data: PortalData): PortalData {
     const cap = e.schedule[1]?.due
     first.due = cap && due > cap ? cap : due
   }
+  // Title-case the standard installment labels; older data stored some lower-cased,
+  // e.g. "Deposit (due after acceptance)" and "Second payment".
+  const CANON_LABELS = [DEPOSIT_LABEL, 'Second Payment', 'Final Balance']
+  for (const e of data.enrollments) for (const s of e.schedule) {
+    const canon = CANON_LABELS.find((x) => x.toLowerCase() === s.label.toLowerCase())
+    if (canon) s.label = canon
+  }
   for (const e of data.enrollments) { e.uploads ??= []; normalizeChecklist(e) }
   return data
 }
