@@ -38,7 +38,7 @@ function FamilyForm({ next }: { next?: string }) {
         <form action={verify} className="ilpo-login-form">
           <input type="hidden" name="email" value={sent.email} />
           {next && <input type="hidden" name="next" value={next} />}
-          <label htmlFor="ilpo-code">6-digit code</label>
+          <label htmlFor="ilpo-code">6-Digit Code</label>
           <input id="ilpo-code" name="code" className="ilm-input ilpo-code-input" required inputMode="numeric" autoComplete="one-time-code" pattern="[0-9 ]*" maxLength={7} autoFocus />
           <button type="submit" className="ile-btn ile-btn--primary" disabled={verifying} aria-busy={verifying}>{verifying ? 'Checking…' : 'Sign In'}</button>
           {checked.status === 'error' && <p className="ilm-form-error" role="alert">{checked.message}</p>}
@@ -81,7 +81,7 @@ function MfaStep({ state, onCancel }: { state: LoginState; onCancel: () => void 
         <ul className="ilpo-recovery">{now.codes?.map((c) => <li key={c}><code>{c}</code></li>)}</ul>
         <form action={finish} className="ilpo-login-form">
           <input type="hidden" name="mfa" value={now.mfa} />
-          <button type="submit" className="ile-btn ile-btn--primary" disabled={finishing} aria-busy={finishing}>{finishing ? 'Opening…' : 'I’ve saved them-open the dashboard'}</button>
+          <button type="submit" className="ile-btn ile-btn--primary" disabled={finishing} aria-busy={finishing}>{finishing ? 'Opening…' : 'I’ve Saved Them, Open the Dashboard'}</button>
           {finished.status === 'error' && <p className="ilm-form-error" role="alert">{finished.message}</p>}
         </form>
       </div>
@@ -108,7 +108,7 @@ function MfaStep({ state, onCancel }: { state: LoginState; onCancel: () => void 
       ) : (
         <p className="ilpo-staffnote">Open your authenticator app and enter the 6-digit code for ILE.</p>
       )}
-      <label htmlFor="ilpo-mfa">{now.status === 'enroll' ? '6-digit code' : '6-digit code (or a recovery code)'}</label>
+      <label htmlFor="ilpo-mfa">{now.status === 'enroll' ? '6-Digit Code' : '6-Digit Code (Or a recovery code)'}</label>
       <input id="ilpo-mfa" name="code" className="ilm-input ilpo-code-input" required inputMode="text" autoComplete="one-time-code" maxLength={12} autoFocus />
       <button type="submit" className="ile-btn ile-btn--primary" disabled={verifying} aria-busy={verifying}>{verifying ? 'Checking…' : now.status === 'enroll' ? 'Finish Setup and Sign In' : 'Sign In'}</button>
       {now.message && <p className="ilm-form-error" role="alert">{now.message}</p>}
