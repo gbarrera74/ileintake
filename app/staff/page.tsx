@@ -110,7 +110,7 @@ export default async function AdminHome({ searchParams }: { searchParams: Promis
                     </td>
                     <td>
                       {r.balance === 0 ? <em className="ilpo-chip ilpo-chip--paid">Paid in Full</em>
-                        : r.next ? <><strong className="ilad-num">{money(r.next.remaining)}</strong> <span className="ilad-sub">due {short(r.next.due)}</span> <em className={`ilpo-chip ilpo-chip--${r.next.state}`}>{r.next.state === 'overdue' ? 'Past Due' : r.next.state === 'partial' ? 'Part Paid' : 'Upcoming'}</em></>
+                        : r.next ? <><strong className="ilad-num">{money(r.next.remaining)}</strong> <span className="ilad-sub">Due {short(r.next.due)}</span> <em className={`ilpo-chip ilpo-chip--${r.next.state}`}>{r.next.state === 'overdue' ? 'Past Due' : r.next.state === 'partial' ? 'Part Paid' : 'Upcoming'}</em></>
                         : null}
                     </td>
                     <td>
