@@ -57,6 +57,7 @@ export default function FamilyDashboard({ enrollment, trip, siblings = [], email
       souvenirGroups[souvenirGroups.length - 1].items.push({ name: s.name, price: s.price })
     }
   }
+  for (const g of souvenirGroups) g.items.sort((a, b) => a.name.localeCompare(b.name, 'en', { sensitivity: 'base' }))
   const hasSouvenirs = souvenirGroups.some((g) => g.items.length)
 
   let countdown: React.ReactNode
