@@ -20,7 +20,7 @@ const LINK_MINUTES = 3 * 24 * 60
 
 export const AUDIENCES: { value: CampaignAudience; label: string }[] = [
   { value: 'all', label: 'All accepted families' },
-  { value: 'missing_docs', label: 'Families still missing any document (forms, passport, headshot, insurance)' },
+  { value: 'missing_docs', label: 'Families still missing any document (Forms, headshot, insurance, and passport)' },
   { value: 'missing_forms', label: 'Families still missing a required ILE form' },
   { value: 'missing_passport', label: 'Families without a passport on file' },
   { value: 'missing_medical', label: 'Families who haven’t filled in medical and emergency info' },
@@ -37,7 +37,7 @@ export const MERGE_FIELDS: [string, string][] = [
   ['{{return_date}}', 'Return date'],
   ['{{days_to_go}}', 'Days until departure'],
   ['{{balance}}', 'Balance owing'],
-  ['{{missing_items}}', 'What’s still missing (documents and medical info)'],
+  ['{{missing_items}}', 'What’s still missing (Documents and medical info)'],
 ]
 
 const addDays = (iso: string, n: number) => new Date(Date.parse(iso + 'T00:00:00Z') + n * 86_400_000).toISOString().slice(0, 10)
@@ -47,9 +47,9 @@ const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 export function describeTrigger(t: CampaignTrigger) {
   switch (t.type) {
     case 'date': return `On ${longDate(t.date)}`
-    case 'beforeDeparture': return t.days === 0 ? 'On departure day' : `${t.days} day${t.days === 1 ? '' : 's'} before departure`
-    case 'afterReturn': return t.days === 0 ? 'On return day' : `${t.days} day${t.days === 1 ? '' : 's'} after return`
-    case 'afterAcceptance': return t.days === 0 ? 'The day a family is accepted' : `${t.days} day${t.days === 1 ? '' : 's'} after a family is accepted`
+    case 'beforeDeparture': return t.days === 0 ? 'On Departure Day' : `${t.days} Day${t.days === 1 ? '' : 's'} Before Departure`
+    case 'afterReturn': return t.days === 0 ? 'On Return Day' : `${t.days} Day${t.days === 1 ? '' : 's'} After Return`
+    case 'afterAcceptance': return t.days === 0 ? 'The Day a Family Is Accepted' : `${t.days} Day${t.days === 1 ? '' : 's'} After a Family Is Accepted`
   }
 }
 
