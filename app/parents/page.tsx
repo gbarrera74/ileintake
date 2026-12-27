@@ -14,7 +14,7 @@ const ARROW = <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke
 
 const AREAS = [
   { kicker: 'Where They Stay', t: 'Accommodations', d: 'Safe, supervised boarding-school and apartment housing in each city.', href: '/parents/accommodations/' },
-  { kicker: 'Your Questions', t: 'FAQ', d: 'Spending money, phones, laundry, medical, curfews — answered.', href: '/parents/faq/' },
+  { kicker: 'Your Questions', t: 'FAQ', d: 'Spending money, phones, laundry, medical, curfews. Answered.', href: '/parents/faq/' },
   { kicker: 'Getting There', t: 'Travel', d: 'Group flights from Logan (BOS) with Staff accompanying students.', href: '/parents/travel/' },
 ]
 const SAFETY = [
@@ -78,9 +78,9 @@ export default function ParentsPage() {
       {/* Inclusions snapshot */}
       <section className="ile-section ile-section--cream-deep ile-center">
         <div className="ile-container">
-          <span className="ile-eyebrow">Dream, Discover &amp; Travel</span>
+          <span className="ile-eyebrow">Dream, Discover, and Travel</span>
           <h2 className="ile-h2">One All-Inclusive Price</h2>
-          <p className="ile-lead">Airfare from Logan, 24 nights of accommodation with room and board, tuition, transportation, tours, and a full Team of teachers and counselors — all covered.</p>
+          <p className="ile-lead">Airfare from Logan, 24 nights of accommodation with room and board, tuition, transportation, tours, and a full Team of teachers and counselors, all covered.</p>
           <div style={{ marginTop: 30, display: 'flex', gap: 14, justifyContent: 'center', flexWrap: 'wrap' }}>
             <Link href="/programs/" className="ile-btn ile-btn--primary">See What&apos;s Included {ARROW}</Link>
             <Link href="/parents/faq/" className="ile-btn ile-btn--ghost">Read the FAQ</Link>

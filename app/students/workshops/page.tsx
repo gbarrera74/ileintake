@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   alternates: { canonical: '/students/workshops/' },
   title: 'Workshops',
   description:
-    'Hands-on Irish workshops — Gaelic football and hurling, traditional music and dance, baking soda bread and boxty, Celtic crafts, and guided city walking tours.',
+    'Hands-on Irish workshops: Gaelic football and hurling, traditional music and dance, baking soda bread and boxty, Celtic crafts, and guided city walking tours.',
 }
 
 const GROUPS = [
@@ -27,7 +27,7 @@ const GROUPS = [
   },
   {
     title: 'Craft',
-    blurb: "Design Celtic cards and frames, make a t-shirt for your Irish county, and weave a St. Brigid's cross, a symbol of protection hung in Irish homes.",
+    blurb: "Design Celtic cards and frames, make a T-shirt for your Irish county, and weave a St. Brigid's cross, a symbol of protection hung in Irish homes.",
     items: ['Celtic Cards', 'Celtic Frames', 'County T-Shirts', "St. Brigid's Cross"],
   },
   {
@@ -42,8 +42,8 @@ export default function WorkshopsPage() {
     <main>
       <PageHero
         eyebrow="For Students"
-        title={<>Get Off the Sidelines &amp; <em>Dive In</em></>}
-        subtitle="Workshops are where Irish culture becomes hands-on — swing a hurley, bake soda bread, learn the tin whistle, and craft a St. Brigid's cross. Every student completes at least three."
+        title={<>Get Off the Sidelines and <em>Dive In</em></>}
+        subtitle="Workshops are where Irish culture becomes hands-on: Swing a hurley, bake soda bread, learn the tin whistle, and craft a St. Brigid's cross. Every student completes at least three."
         image="/images/ile-hurling-workshop.jpg"
         breadcrumb={[{ label: 'For Students', href: '/students/' }, { label: 'Workshops' }]}
       />

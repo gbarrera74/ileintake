@@ -8,9 +8,9 @@ import { programCourse, breadcrumb } from '@/lib/seo/schemas'
 
 export const metadata: Metadata = {
   alternates: { canonical: '/programs/' },
-  title: 'The Program — 25-Day Summer in Ireland',
+  title: 'The Program: 25-Day Summer in Ireland',
   description:
-    'A 25-day all-inclusive summer study-abroad program in Ireland for high school students — classes, workshops, and guided tours across Waterford, Dublin, Killarney, and Galway. See what\'s included and pricing.',
+    'A 25-day all-inclusive summer study-abroad program in Ireland for high school students: classes, workshops, and guided tours across Waterford, Dublin, Killarney, and Galway. See what\'s included and pricing.',
 }
 
 const ARROW = <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><line x1="5" y1="12" x2="19" y2="12" /><polyline points="12 5 19 12 12 19" /></svg>
@@ -24,10 +24,10 @@ const INCLUDED = [
   'Featured tours, excursions, and admissions',
 ]
 const NOT_INCLUDED = [
-  'International health insurance (proof of coverage required)',
-  'Personal spending money ($500–$700 recommended)',
+  'International health insurance (Proof of coverage required)',
+  'Personal spending money ($500-$700 recommended)',
   'Souvenirs, snacks, and personal items',
-  'Optional add-ons (amusement rides, concerts, movies)',
+  'Optional add-ons (Amusement rides, concerts, movies)',
   'Credit-card processing fee ($140)',
 ]
 // The seven real classes, matching irishlifeexperience.com/students/classes/
@@ -36,17 +36,17 @@ const CLASSES = [
   'Irish Literature', 'Irish Studies', 'Dance', 'Drama',
 ]
 const CITIES = [
-  { n: '01', city: 'Waterford', d: "Ireland's oldest city — your first home, a short walk from the city center." },
-  { n: '02', city: 'Dublin', d: 'The vibrant capital — Croke Park, museums, and cobbled streets.' },
-  { n: '03', city: 'Killarney', d: 'Inside Killarney National Park — gateway to Dingle and the Ring of Kerry.' },
-  { n: '04', city: 'Galway', d: 'The cultural heart of the west — and the Gaeltacht of the Aran Islands.' },
+  { n: '01', city: 'Waterford', d: "Ireland's oldest city, your first home, a short walk from the city center." },
+  { n: '02', city: 'Dublin', d: 'The vibrant capital: Croke Park, museums, and cobbled streets.' },
+  { n: '03', city: 'Killarney', d: 'Inside Killarney National Park, gateway to Dingle and the Ring of Kerry.' },
+  { n: '04', city: 'Galway', d: 'The cultural heart of the west, and the Gaeltacht of the Aran Islands.' },
 ]
 
 // Rhythm only — no clock times, since ILE has not published a daily schedule.
 // The one published time is the curfew (rooms by 10:45 PM, lights out 11:00 PM).
 const DAY = [
-  { when: 'Morning', t: 'Classes', d: 'Gaelic, Irish History, Irish-American History, Literature, Irish Studies, Dance, or Drama — taught by teachers who know the country first-hand.' },
-  { when: 'Workshops', t: 'Hands-On Culture', d: 'Every student completes at least three workshops — from hurling and Gaelic football to Celtic crafts, baking, and traditional music.' },
+  { when: 'Morning', t: 'Classes', d: 'Gaelic, Irish History, Irish-American History, Literature, Irish Studies, Dance, or Drama, taught by teachers who know the country first-hand.' },
+  { when: 'Workshops', t: 'Hands-On Culture', d: 'Every student completes at least three workshops, from hurling and Gaelic football to Celtic crafts, baking, and traditional music.' },
   { when: 'Afternoon', t: 'Tours and Excursions', d: 'Out into Ireland: Castles and cliffs, museums and matches, ancient sites and seaside towns.' },
   { when: 'Evening', t: 'Free Time and Curfew', d: 'Dinner together, then free time with friends. Students are in their rooms by 10:45 PM, with lights out at 11:00 PM.' },
 ]
@@ -78,8 +78,8 @@ export default function ProgramsPage() {
             <div className="ilp-split-body">
               <span className="ile-eyebrow">Why Ireland</span>
               <h2>A Land That Stays With You</h2>
-              <p>Our Irish Life Experience Team has a deep affinity with Ireland, and we&apos;ve crafted the ultimate itinerary to make each student&apos;s journey not only unique — but unforgettable.</p>
-              <p>Breathtaking landscapes and famously friendly, welcoming people leave everyone wanting to return for more <em>craic</em>. Over 25 days, students don&apos;t just visit Ireland — they live it.</p>
+              <p>Our Irish Life Experience Team has a deep affinity with Ireland, and we&apos;ve crafted the ultimate itinerary to make each student&apos;s journey not only unique, but unforgettable.</p>
+              <p>Breathtaking landscapes and famously friendly, welcoming people leave everyone wanting to return for more <em>craic</em>. Over 25 days, students don&apos;t just visit Ireland. They live it.</p>
               <Link href="/apply/#application" className="ile-btn ile-btn--primary">Apply Now {ARROW}</Link>
             </div>
           </div>
@@ -130,7 +130,7 @@ export default function ProgramsPage() {
           <div className="ilp-pricing">
             <div className="ilp-price ilp-price--featured">
               <span className="ilp-price-tag">Best Value</span>
-              <div className="ilp-price-label">Apply &amp; pay before Jan 1</div>
+              <div className="ilp-price-label">Apply and pay before Jan 1</div>
               <div className="ilp-price-amount">$6,050</div>
               <div className="ilp-price-note">All-inclusive · airfare to activities</div>
             </div>
@@ -141,7 +141,7 @@ export default function ProgramsPage() {
             </div>
           </div>
           <p className="ile-center" style={{ marginTop: 28, color: 'var(--ile-ink-muted)', fontSize: 14 }}>
-            A $140 credit-card processing fee applies. <Link href="/apply/" style={{ color: 'var(--ile-green-700)', fontWeight: 700 }}>See the full application &amp; payment details →</Link>
+            A $140 credit-card processing fee applies. <Link href="/apply/" style={{ color: 'var(--ile-green-700)', fontWeight: 700 }}>See the full application and payment details →</Link>
           </p>
         </div>
       </section>
