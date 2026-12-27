@@ -164,13 +164,13 @@ export default async function ManageEnrollment({ params, searchParams }: { param
                 </select>
               </label>
             ))}
-            <label className="ilpo-span2">Connecting flight details (shown to the family)<input name="connectingFrom" className="ilm-input" defaultValue={e.connectingFrom ?? ''} placeholder="e.g. Chicago O'Hare → Boston, AA 1234, lands 2:10 PM" /></label>
+            <label className="ilpo-span2">Connecting flight details (Shown to the family)<input name="connectingFrom" className="ilm-input" defaultValue={e.connectingFrom ?? ''} placeholder="e.g. Chicago O'Hare → Boston, AA 1234, lands 2:10 PM" /></label>
           </div>
 
           <h2>Notes</h2>
           <div className="ilpo-form-grid">
             <label className="ilpo-span2">Fun fact / from the application<textarea name="p_funFact" className="ilm-input" rows={2} defaultValue={p.funFact ?? ''} /></label>
-            <label className="ilpo-span2">Staff notes (never shown to the family)<textarea name="staffNotes" className="ilm-input" rows={3} defaultValue={e.staffNotes ?? ''} /></label>
+            <label className="ilpo-span2">Staff notes (Never shown to the family)<textarea name="staffNotes" className="ilm-input" rows={3} defaultValue={e.staffNotes ?? ''} /></label>
             <label className="ilpo-span2">Personal note shown to the family<textarea name="roommateNotes" className="ilm-input" rows={2} defaultValue={e.roommateNotes ?? ''} /></label>
             <input type="hidden" name="p_irish" value={p.irish ?? ''} />
           </div>

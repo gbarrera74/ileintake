@@ -74,7 +74,7 @@ export default async function Emails({ searchParams }: { searchParams: Promise<{
       {!list.length && (
         <div className="ilpo-card">
           <h2>Get Started</h2>
-          <p className="ilpo-muted">Add a ready-made set for ILE&apos;s usual deadlines (forms check-in, passport check, medical info, documents deadline, handbook, one week to go, welcome home). They&apos;re added switched off so you can review the wording first.</p>
+          <p className="ilpo-muted">Add a ready-made set for ILE&apos;s usual deadlines (Forms check-in, passport check, medical info, documents deadline, handbook, one week to go, welcome home). They&apos;re added switched off so you can review the wording first.</p>
           <form action={addStarterCampaigns}><button type="submit" className="ile-btn ile-btn--primary">Add the Starter E-mails</button></form>
         </div>
       )}

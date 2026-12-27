@@ -54,7 +54,7 @@ export default async function AdminHome({ searchParams }: { searchParams: Promis
 
       {data.enrollments.filter((e) => openAlerts(e).length > 0).map((e) => (
         <div key={e.id} className="ilpo-alert" role="alert">
-          <Link href={`/staff/students/${e.id}/`}><strong>{e.student.firstName} {e.student.lastName}</strong></Link>: {openAlerts(e).length} payment {openAlerts(e).length === 1 ? 'alert needs' : 'alerts need'} a look (dispute, failed bank payment, or refund).
+          <Link href={`/staff/students/${e.id}/`}><strong>{e.student.firstName} {e.student.lastName}</strong></Link>: {openAlerts(e).length} payment {openAlerts(e).length === 1 ? 'alert needs' : 'alerts need'} a look (Dispute, failed bank payment, or refund).
         </div>
       ))}
 
@@ -134,7 +134,7 @@ export default async function AdminHome({ searchParams }: { searchParams: Promis
       {testMode() && (
         <div className="ilpo-card ilad-test">
           <h2>Test Site Tools</h2>
-          <p className="ilpo-small" style={{ marginTop: 0 }}>Only on the test site. Sample families use made-up <code>.test</code> e-mails. To sign in as one, go to the family Login page and enter their parent e-mail (shown in the list)-the sign-in button appears on screen.</p>
+          <p className="ilpo-small" style={{ marginTop: 0 }}>Only on the test site. Sample families use made-up <code>.test</code> e-mails. To sign in as one, go to the family Login page and enter their parent e-mail (Shown in the list)-the sign-in button appears on screen.</p>
           <div className="ilad-head-actions">
             <form action={loadSampleFamilies}><button type="submit" className="ile-btn ile-btn--primary ile-btn--sm">Load 6 Sample Families</button></form>
             <form action={clearAllStudents} className="ilad-clear">
