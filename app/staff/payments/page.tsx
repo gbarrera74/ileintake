@@ -10,7 +10,7 @@ import StaffNav from '../StaffNav'
 export const metadata: Metadata = { title: 'Payments' }
 
 const fmt = (iso: string) => { const p = parts(iso); return `${p.month.slice(0, 3)} ${p.day}, ${p.year}` }
-const METHOD: Record<string, string> = { check: 'Check', card: 'Card (online)', transfer: 'Bank transfer', scholarship: 'Scholarship', other: 'Other' }
+const METHOD: Record<string, string> = { check: 'Check', card: 'Card (Online)', transfer: 'Bank Transfer', scholarship: 'Scholarship', other: 'Other' }
 
 export default async function PaymentsPage({ searchParams }: { searchParams: Promise<{ sent?: string; err?: string }> }) {
   const email = await requireStaff()

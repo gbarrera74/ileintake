@@ -332,7 +332,7 @@ export default async function ManageEnrollment({ params, searchParams }: { param
               <label>Date Received<input name="date" type="date" className="ilm-input" /></label>
               <label>Method
                 <select name="method" className="ilm-input" defaultValue="check">
-                  <option value="check">Check</option><option value="transfer">Bank transfer</option><option value="card">Card (by phone)</option><option value="scholarship">Scholarship or donation money received (No payment e-mail)</option><option value="other">Other</option>
+                  <option value="check">Check</option><option value="transfer">Bank Transfer</option><option value="card">Card (By Phone)</option><option value="scholarship">Scholarship or donation money received (No payment e-mail)</option><option value="other">Other</option>
                 </select>
               </label>
               <label>Note (e.g. check #)<input name="note" className="ilm-input" /></label>
