@@ -109,7 +109,6 @@ export default async function ManageEnrollment({ params, searchParams }: { param
             </form>
           </div>
         </div>
-        {!withdrawn && !trip.mailingAddress && mailForms.length > 0 && <p className="ilpo-small ilpo-warn">Add the office mailing address on the <Link href="/staff/trip/">Trip page</Link> before sending, so the e-mail can tell families where to mail the original forms.</p>}
         {testMode() && <p className="ilpo-small" style={{ marginBottom: 0 }}>Test site: E-mails aren&apos;t sent.</p>}
       </div>
 

@@ -4,7 +4,7 @@ import { loadEnrollment, qs } from '@/lib/portal/load'
 import PreviewBar from '../PreviewBar'
 import { deleteUpload } from '@/lib/portal/actions'
 import { parts } from '@/lib/program'
-import { formDone, etaDue, ETA_URL } from '@/lib/portal/store'
+import { formDone, etaDue, ETA_URL, officeAddress } from '@/lib/portal/store'
 import { ONLINE_FORMS, medicalComplete } from '@/lib/portal/online'
 import type { Upload, UploadKind } from '@/lib/portal/types'
 
@@ -81,7 +81,7 @@ export default async function Documents({ searchParams }: { searchParams: Promis
         </ul>
         <div className="ilpo-mailto">
           <strong>Mail to:</strong>
-          {trip.mailingAddress ? <address>{trip.mailingAddress}</address> : <p>Call 855-IRISH-LIFE or e-mail info@irishlifeexperience.com for our mailing address.</p>}
+          <address>{officeAddress(trip)}</address>
           <p className="ilpo-small">Paying the trip by check? Mail those to the same address, or pay online from your dashboard.</p>
         </div>
       </article>
@@ -108,7 +108,7 @@ export default async function Documents({ searchParams }: { searchParams: Promis
                     </div>
                     <div className="ilpo-mailto">
                       <strong>Mail the original to:</strong>
-                      {trip.mailingAddress ? <address>{trip.mailingAddress}</address> : <p>Call 855-IRISH-LIFE or e-mail info@irishlifeexperience.com for our mailing address.</p>}
+                      <address>{officeAddress(trip)}</address>
                       <p className="ilpo-small">We need the original paper copy, not a scan or photo. It will show as received here once it arrives.</p>
                     </div>
                   </li>

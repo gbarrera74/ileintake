@@ -75,6 +75,11 @@ export function rebalanceSchedule(e: Enrollment) {
 export const ETA_URL = 'https://www.gov.uk/eta'
 export const etaDue = (trip: { departs: string }) => new Date(Date.parse(trip.departs + 'T00:00:00Z') - 14 * 86_400_000).toISOString().slice(0, 10)
 
+/** The ILE office mailing address, used wherever a trip has no custom one set. */
+export const DEFAULT_OFFICE_ADDRESS = 'Irish Life Experience\n1 Central Street, Suite 205\nMiddleton, MA 01949'
+/** A trip's office mailing address: the staff-entered one, or the ILE default above. */
+export const officeAddress = (trip: { mailingAddress?: string }) => trip.mailingAddress?.trim() || DEFAULT_OFFICE_ADDRESS
+
 export const DEPOSIT_LABEL = 'Deposit (Due After Acceptance)'
 export const DEPOSIT_DAYS = 7
 
