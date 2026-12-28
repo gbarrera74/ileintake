@@ -12,8 +12,8 @@ import { normEmail, allowed, isAdmin, staffAccount, sessionEmail, mfaRequired, m
 import { rateHit, rateBlocked, rateClear, HOUR } from './ratelimit'
 import { checkCode, newSecret, otpauthUrl, newRecoveryCodes, hashRecovery } from './totp'
 import { exec } from './db'
-import { removeUpload, removeForm, removeAllUploads, readFormFile } from './files'
-import { sendLoginCode, sendStaffPasswordEmail, sendEmail, type Attachment } from './email'
+import { removeUpload, removeForm, removeAllUploads } from './files'
+import { sendLoginCode, sendStaffPasswordEmail, sendEmail } from './email'
 import { buildWelcome, type WelcomeFor } from './welcome'
 import { audit, auditOnce } from './audit'
 import { editApplication } from './intake'
@@ -572,7 +572,6 @@ export async function createEnrollment(fd: FormData) {
 // ── Acceptance & welcome email ──
 
 const WELCOME_LINK_MINUTES = 3 * 24 * 60
-const MAX_ATTACH = 15 * 1024 * 1024
 
 /** Emails each guardian (and the student, without payment details) their welcome pack with their own sign-in link. */
 async function deliverWelcome(id: string, staff: string): Promise<'sent' | 'test' | 'error' | 'none'> {
@@ -586,17 +585,9 @@ async function deliverWelcome(id: string, staff: string): Promise<'sent' | 'test
   ]
   if (!to.length) return 'none'
 
-  const attachments: Attachment[] = []
-  let total = 0
-  for (const f of trip.forms) {
-    try {
-      const content = await readFormFile(f)
-      if (total + content.length > MAX_ATTACH) continue // too big to attach; it's on the dashboard
-      attachments.push({ filename: f.fileName, type: f.mime, content })
-      total += content.length
-    } catch { /* missing file: families can still download it from the dashboard */ }
-  }
-  const attached = trip.forms.filter((f) => attachments.some((a) => a.filename === f.fileName)).map((f) => f.title)
+  // We don't attach the blank forms: families download them from their own
+  // dashboard (Forms and Documents). Keeps the e-mail light and out of spam.
+  const attached: string[] = []
 
   let result: 'sent' | 'test' | 'error' = testMode() ? 'test' : 'sent'
   if (!testMode()) {
@@ -605,7 +596,7 @@ async function deliverWelcome(id: string, staff: string): Promise<'sent' | 'test
       const link = `${base}/portal/verify/?t=${await createLoginToken('family', r.email, WELCOME_LINK_MINUTES)}`
       const msg = buildWelcome(e, trip, r, link, { stripe: stripeEnabled(), attached })
       try {
-        await sendEmail({ to: r.email, ...msg, attachments: r.isStudent ? undefined : attachments })
+        await sendEmail({ to: r.email, ...msg })
       } catch (err) {
         console.error('[portal] welcome email failed', (err as Error).message)
         result = 'error'

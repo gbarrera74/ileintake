@@ -100,7 +100,7 @@ export function recipients(c: Campaign, e: Enrollment) {
 }
 
 export function render(c: Campaign, e: Enrollment, trip: Trip, to: { name: string; isStudent: boolean }, link: string) {
-  const first = (to.isStudent ? e.student.firstName : to.name.trim().split(/\s+/)[0]) || 'ILE family'
+  const first = (to.isStudent ? e.student.firstName : to.name.trim().split(/\s+/)[0]) || 'ILE Family'
   const missing = missingItems(e, trip)
   const fields: Record<string, string> = {
     '{{parent_first}}': first,
@@ -116,16 +116,23 @@ export function render(c: Campaign, e: Enrollment, trip: Trip, to: { name: strin
   const fill = (s: string) => s.replace(/\{\{\s*\w+\s*\}\}/g, (m) => fields[m.replace(/\s/g, '')] ?? m)
   const subject = fill(c.subject)
   const body = fill(c.body)
-  const text = `${body}\n\nOpen ${e.student.firstName}'s dashboard: ${link}\n(The link signs you in and works once within 3 days. After that, sign in at portal.irishlifeexperience.com.)\n\nQuestions? Reply to this email or call 855-IRISH-LIFE.`
-  const paras = body.split(/\n{2,}/).map((p) => `<p style="margin:0 0 12px;font-size:15px;line-height:1.6;color:#1f2a22;">${esc(p).replace(/\n/g, '<br>')}</p>`).join('')
-  const html = `<!doctype html><html><body style="margin:0;padding:0;background:#eef2ec;">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#eef2ec;padding:24px 12px;"><tr><td align="center">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:580px;background:#fff;border-radius:12px;overflow:hidden;font-family:Helvetica,Arial,sans-serif;">
-  <tr><td style="background:#07583D;padding:20px 28px;"><div style="color:#92D557;font-size:12px;letter-spacing:3px;font-weight:700;">IRISH LIFE EXPERIENCE</div><div style="color:#fff;font-size:21px;font-weight:700;margin-top:6px;">${esc(subject)}</div></td></tr>
-  <tr><td style="padding:26px 28px 8px;">${paras}
-    <div style="margin:18px 0 8px;"><a href="${esc(link)}" style="display:inline-block;background:#07583D;color:#fff;font-weight:700;font-size:16px;text-decoration:none;padding:13px 24px;border-radius:999px;">Open ${esc(to.isStudent ? 'your' : `${e.student.firstName}’s`)} dashboard</a></div>
-    <p style="margin:0 0 22px;font-size:12.5px;color:#5b675e;">The button signs you in and works once within 3 days. Questions? Reply to this email or call 855-IRISH-LIFE.</p>
+  const text = `${body}\n\nOpen ${e.student.firstName}'s dashboard: ${link}\n(The link signs you in and works once within 3 days. After that, sign in at portal.irishlifeexperience.com.)\n\nQuestions? Reply to this e-mail or call 855-IRISH-LIFE.`
+  const paras = body.split(/\n{2,}/).map((p) => `<p style="margin:0 0 12px;font-size:15px;line-height:1.6;color:#07583D;">${esc(p).replace(/\n/g, '<br>')}</p>`).join('')
+  const html = `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&display=swap" rel="stylesheet"></head><body style="margin:0;padding:0;background:#eef2ec;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#eef2ec;padding:28px 12px;"><tr><td align="center">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;background:#ffffff;border-radius:16px;overflow:hidden;border:1px solid #dce6d6;font-family:Helvetica,Arial,sans-serif;">
+  <tr><td style="height:5px;background:#70C52E;font-size:0;line-height:0;">&nbsp;</td></tr>
+  <tr><td style="background:#07583D;padding:28px 32px;text-align:center;">
+    <div style="color:#ffffff;font-size:12px;letter-spacing:4px;font-weight:700;text-transform:uppercase;">Irish Life Experience</div>
+    <div style="width:44px;height:2px;background:#70C52E;margin:14px auto;font-size:0;line-height:0;">&nbsp;</div>
+    <div style="color:#70C52E;font-size:26px;font-weight:700;line-height:1.25;font-family:'Permanent Marker',Helvetica,Arial,sans-serif;">${esc(subject)}</div>
   </td></tr>
+  <tr><td style="padding:28px 32px 8px;">${paras}
+    <div style="text-align:center;margin:22px 0 10px;"><a href="${esc(link)}" style="display:inline-block;background:#07583D;color:#fff;font-weight:700;font-size:16px;text-decoration:none;padding:15px 34px;border-radius:999px;letter-spacing:.3px;">Open ${esc(to.isStudent ? 'Your' : `${e.student.firstName}’s`)} Dashboard</a></div>
+    <p style="margin:0 0 24px;font-size:13px;color:#4f6b5e;text-align:center;">The button signs you in and works once within 3 days. Questions? Just reply to this e-mail or call 855-IRISH-LIFE.</p>
+  </td></tr>
+  <tr><td style="height:5px;background:#70C52E;font-size:0;line-height:0;">&nbsp;</td></tr>
+  <tr><td style="background:#07583D;padding:18px 32px;font-size:12px;line-height:1.6;color:#cfe8d9;text-align:center;">Irish Life Experience · 855-IRISH-LIFE · <a href="mailto:info@irishlifeexperience.com" style="color:#92D557;text-decoration:none;">info@irishlifeexperience.com</a></td></tr>
 </table></td></tr></table></body></html>`
   return { subject, text, html }
 }

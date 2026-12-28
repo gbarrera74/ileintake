@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { isGuardian, paidTotal, balance, scheduleStatus, daysUntil, isoToday, money, checksOnTheWay } from '@/lib/portal/store'
+import { isGuardian, paidTotal, balance, scheduleStatus, daysUntil, isoToday, money, checksOnTheWay, officeAddress } from '@/lib/portal/store'
 import { stripeEnabled, publishableKey } from '@/lib/portal/stripe'
 import PayOnline from './PayOnline'
 import { signOut, signOutEverywhere } from '@/lib/portal/actions'
@@ -199,7 +199,7 @@ export default function FamilyDashboard({ enrollment, trip, siblings = [], email
                 enrollmentId={enrollment.id}
                 publishableKey={publishableKey()}
                 online={stripeEnabled()}
-                mailingAddress={trip.mailingAddress}
+                mailingAddress={officeAddress(trip)}
                 finalDue={sched.length ? fmt(sched[sched.length - 1].due) : undefined}
                 options={[
                   ...(nextDue && nextDue.remaining < due ? [{ value: 'next' as const, label: `Next Payment (${nextDue.label}, Due ${fmt(nextDue.due)})`, amount: nextDue.remaining }] : []),

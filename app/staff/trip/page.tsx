@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { read, DEFAULT_CHECKLIST, FORM_CHECKLIST_KEYS } from '@/lib/portal/store'
+import { read, DEFAULT_CHECKLIST, FORM_CHECKLIST_KEYS, DEFAULT_OFFICE_ADDRESS } from '@/lib/portal/store'
 
 const CHECK_LABEL: Record<string, string> = Object.fromEntries(DEFAULT_CHECKLIST.map((c) => [c.key, c.label]))
 import { requireStaff } from '@/lib/portal/session'
@@ -98,7 +98,7 @@ export default async function EditTrip({ searchParams }: { searchParams: Promise
             <label>Days Before the Due Date (Comma-separated)<input name="reminderDays" className="ilm-input" defaultValue={reminderSettings(t).daysBefore.join(', ')} placeholder="10, 7, 3" /></label>
             <p className="ilpo-small" style={{ margin: 0 }}>&ldquo;10, 7, 3&rdquo; = one 10 days before, one a week before, and one 3 days before. <Link href="/staff/reminders/">See Upcoming and Sent Reminders</Link>.</p>
           </fieldset>
-          <label className="ilpo-span2">Office Mailing Address (For checks and original forms; shown on dashboards and in the welcome e-mail)<textarea name="mailingAddress" className="ilm-input" rows={3} defaultValue={t.mailingAddress ?? ''} placeholder={'Irish Life Experience\nStreet address\nCity, State ZIP'} /></label>
+          <label className="ilpo-span2">Office Mailing Address (For checks and original forms; shown on dashboards and in the welcome e-mail. Blank uses the ILE office address.)<textarea name="mailingAddress" className="ilm-input" rows={3} defaultValue={t.mailingAddress ?? ''} placeholder={DEFAULT_OFFICE_ADDRESS} /></label>
           <label className="ilpo-span2">Announcement Banner (Shown at the top of every dashboard; leave blank for none)<textarea name="announcements" className="ilm-input" rows={2} defaultValue={t.announcements} /></label>
           <label className="ilpo-span2">Outbound Flight<textarea name="outboundFlight" className="ilm-input" rows={2} defaultValue={t.outboundFlight} /></label>
           <label className="ilpo-span2">Return Flight<textarea name="returnFlight" className="ilm-input" rows={2} defaultValue={t.returnFlight} /></label>
