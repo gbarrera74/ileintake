@@ -117,8 +117,8 @@ export default function FamilyDashboard({ enrollment, trip, siblings = [], email
         <p className="ilpo-small">Questions about a form? E-mail info@irishlifeexperience.com.</p>
       </article>
 
-      <div className="ilpo-grid ilpo-cols">
-        <div className="ilpo-col">
+      {/* Balanced flow: the browser evens the two columns, so no tall card leaves a void beside it. */}
+      <div className="ilpo-flow">
           {showMoney && (
             <article className="ilpo-card ilpo-pay">
               <h2>Trip Charges</h2>
@@ -165,33 +165,6 @@ export default function FamilyDashboard({ enrollment, trip, siblings = [], email
               {due === 0 && <p className="ilpo-success" style={{ marginTop: 14 }}>Paid in full. Thank you!</p>}
             </article>
           )}
-          <article className="ilpo-card ilpo-docs">
-            <h2>Forms and Documents <span className="ilpo-count-small">{docsDone}/{docItems.length}</span></h2>
-            <ul className="ilpo-check">
-              {docItems.map((d) => (
-                <li key={d.label} className={d.done ? 'is-done' : ''}>
-                  <span className="ilpo-tick" aria-hidden="true">{d.done ? '✓' : ''}</span>
-                  <span>{d.label}</span>
-                  <span className="ilpo-sr">{d.done ? 'done' : 'to do'}</span>
-                </li>
-              ))}
-            </ul>
-            <div className="ilpo-docs-actions">
-              <Link href={`/portal/documents/?s=${enrollment.id}${preview ? '&preview=1' : ''}`} className="ile-btn ile-btn--primary ile-btn--sm">{preview ? 'See the Forms (Read-Only)' : <>Complete Forms and Documents</>}</Link>
-            </div>
-          </article>
-          <article className="ilpo-card">
-            <h2>Coming Up</h2>
-            {upcomingDates.length ? (
-              <ul className="ilpo-dates">
-                {upcomingDates.map((d) => (
-                  <li key={d.date + d.label}><time dateTime={d.date}><b>{parts(d.date).day}</b>{parts(d.date).month.slice(0, 3)}</time><span>{d.label}<em>{daysUntil(d.date, today) === 0 ? 'Today' : `In ${daysUntil(d.date, today)} Days`}</em></span></li>
-                ))}
-              </ul>
-            ) : <p className="ilpo-muted">No upcoming dates.</p>}
-          </article>
-        </div>
-        <div className="ilpo-col">
           {showMoney && due > 0 && !preview && (
             <article className="ilpo-card ilpo-paycard" id="make-a-payment">
               <h2>Make a Payment</h2>
@@ -208,6 +181,21 @@ export default function FamilyDashboard({ enrollment, trip, siblings = [], email
               />
             </article>
           )}
+          <article className="ilpo-card ilpo-docs">
+            <h2>Forms and Documents <span className="ilpo-count-small">{docsDone}/{docItems.length}</span></h2>
+            <ul className="ilpo-check">
+              {docItems.map((d) => (
+                <li key={d.label} className={d.done ? 'is-done' : ''}>
+                  <span className="ilpo-tick" aria-hidden="true">{d.done ? '✓' : ''}</span>
+                  <span>{d.label}</span>
+                  <span className="ilpo-sr">{d.done ? 'done' : 'to do'}</span>
+                </li>
+              ))}
+            </ul>
+            <div className="ilpo-docs-actions">
+              <Link href={`/portal/documents/?s=${enrollment.id}${preview ? '&preview=1' : ''}`} className="ile-btn ile-btn--primary ile-btn--sm">{preview ? 'See the Forms (Read-Only)' : <>Complete Forms and Documents</>}</Link>
+            </div>
+          </article>
           <article className="ilpo-card">
             <h2>Flights</h2>
             <dl className="ilpo-dl">
@@ -217,24 +205,35 @@ export default function FamilyDashboard({ enrollment, trip, siblings = [], email
             </dl>
             {enrollment.roommateNotes && <><h3 className="ilpo-h3">Notes for {name}</h3><p className="ilpo-note">{enrollment.roommateNotes}</p></>}
           </article>
-          <article className="ilpo-card ilpo-itin">
-            <h2>Itinerary</h2>
-            <ol className="ilpo-timeline">
-              {trip.itinerary.map((d, i) => (
-                <li key={i}>
-                  <time dateTime={d.date}>{fmtShort(d.date)}</time>
-                  <div>
-                    <span className="ilpo-base">{d.base}</span>
-                    <strong>{d.title}</strong>
-                    {d.details && <p>{d.details}</p>}
-                  </div>
-                </li>
-              ))}
-            </ol>
-            <p className="ilpo-small">Plans can shift with weather and tour availability. About three weeks before departure, each student receives a detailed Travel App with their full day-to-day itinerary.</p>
+          <article className="ilpo-card">
+            <h2>Coming Up</h2>
+            {upcomingDates.length ? (
+              <ul className="ilpo-dates">
+                {upcomingDates.map((d) => (
+                  <li key={d.date + d.label}><time dateTime={d.date}><b>{parts(d.date).day}</b>{parts(d.date).month.slice(0, 3)}</time><span>{d.label}<em>{daysUntil(d.date, today) === 0 ? 'Today' : `In ${daysUntil(d.date, today)} Days`}</em></span></li>
+                ))}
+              </ul>
+            ) : <p className="ilpo-muted">No upcoming dates.</p>}
           </article>
-        </div>
       </div>
+
+      {/* Full width: the itinerary timeline reads better across the whole page. */}
+      <article className="ilpo-card ilpo-itin">
+        <h2>Itinerary</h2>
+        <ol className="ilpo-timeline">
+          {trip.itinerary.map((d, i) => (
+            <li key={i}>
+              <time dateTime={d.date}>{fmtShort(d.date)}</time>
+              <div>
+                <span className="ilpo-base">{d.base}</span>
+                <strong>{d.title}</strong>
+                {d.details && <p>{d.details}</p>}
+              </div>
+            </li>
+          ))}
+        </ol>
+        <p className="ilpo-small">Plans can shift with weather and tour availability. About three weeks before departure, each student receives a detailed Travel App with their full day-to-day itinerary.</p>
+      </article>
 
       {hasSouvenirs && (
         <article className="ilpo-card ilpo-souvenirs">
