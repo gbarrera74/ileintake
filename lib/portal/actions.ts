@@ -16,8 +16,8 @@ import { removeUpload, removeForm, removeAllUploads } from './files'
 import { sendLoginCode, sendStaffPasswordEmail, sendEmail } from './email'
 import { buildWelcome, type WelcomeFor } from './welcome'
 import { audit, auditOnce } from './audit'
-import { editApplication } from './intake'
-import { FIELDS, validateEdit } from '@/lib/forms/application'
+import { editApplication, saveApplication } from './intake'
+import { FIELDS, validate, validateEdit } from '@/lib/forms/application'
 import { runReminders, sendReminderNow } from './reminders'
 import { starterCampaigns, sendCampaignNow, sendCampaignTest, runCampaigns } from './campaigns'
 import { stripeEnabled } from './stripe'
@@ -1239,6 +1239,25 @@ export async function saveApplicationEdits(_prev: EditApplicationState, fd: Form
   revalidatePath('/portal', 'layout')
   revalidatePath('/staff', 'layout')
   redirect(`/staff/applications/${id}/?edited=${v.changed.length}`)
+}
+
+export type AddApplicationState = { status: 'idle' | 'error'; message?: string; invalid?: string[] }
+
+/**
+ * Staff enter an application that arrived by e-mail or on paper. It is saved to the
+ * dashboard as an applicant, exactly like a website submission, but nothing is e-mailed
+ * and nothing is sent to HubSpot. Same validation as the public form, so the record is complete.
+ */
+export async function addApplication(_prev: AddApplicationState, fd: FormData): Promise<AddApplicationState> {
+  const staff = await requireStaff()
+  const raw = Object.fromEntries(FIELDS.map((f) => [f.name, f.type === 'checkbox' ? fd.getAll(f.name).map(String) : String(fd.get(f.name) ?? '')]))
+  const v = validate(raw)
+  if (!v.ok) return { status: 'error', message: `Nothing was saved yet. Please check: ${v.invalid.map((n) => FIELDS.find((f) => f.name === n)?.label ?? n).join(', ')}.`, invalid: v.invalid }
+  const id = await saveApplication(v.answers)
+  await audit(staff, 'added application by hand', `${v.answers.firstName} ${v.answers.lastName}`)
+  revalidatePath('/portal', 'layout')
+  revalidatePath('/staff', 'layout')
+  redirect(`/staff/applications/${id}/?added=1`)
 }
 
 // ── Payment reminders ──

@@ -11,7 +11,7 @@ import StaffNav from '../../StaffNav'
 
 export const metadata: Metadata = { title: 'Application' }
 
-export default async function ApplicationPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ approved?: string; declined?: string; welcome?: string; emailed?: string; edited?: string }> }) {
+export default async function ApplicationPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ approved?: string; declined?: string; welcome?: string; emailed?: string; edited?: string; added?: string }> }) {
   const staff = await requireStaff()
   const { id } = await params
   const q = await searchParams
@@ -32,6 +32,7 @@ export default async function ApplicationPage({ params, searchParams }: { params
       <h1 className="ilpo-h1">{e.student.firstName} {e.student.lastName}</h1>
       <p className="ilpo-muted">{[p.grade && `Grade ${p.grade}`, age !== undefined && `Age ${age} at departure`, p.sex, p.school, [p.city, p.state].filter(Boolean).join(', ')].filter(Boolean).join(' · ')} · Applied {new Date(e.application.submittedAt).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}{e.application.editedAt && ` · Edited by ${e.application.editedBy} on ${e.application.editedAt.slice(0, 10)}`}</p>
 
+      {q.added && <div className="ilpo-success" role="status">Added. {e.student.firstName}&apos;s application is saved as an applicant. No e-mails were sent.</div>}
       {q.edited && <div className="ilpo-success" role="status">{q.edited === '0' ? 'Nothing was changed.' : 'Saved. The application and the student record are both updated.'}</div>}
       {q.approved && <div className="ilpo-success" role="status">Approved. {e.student.firstName}&apos;s family can now sign in. {q.welcome === 'sent' ? `The congratulations e-mail went to ${recipients}.` : q.welcome === 'test' ? 'Test site: The congratulations e-mail was not sent (Preview it from the student record).' : q.welcome === 'skipped' ? 'No e-mail was sent; send it from the student record when you’re ready.' : 'The congratulations e-mail could not be sent; try again from the student record.'}</div>}
       {q.declined && <div className="ilpo-success" role="status">Marked as not accepted. {q.emailed === 'yes' ? 'A kind note was e-mailed to the family.' : q.emailed === 'test' ? 'Test site: No e-mail was sent.' : 'No e-mail was sent.'}</div>}

@@ -49,10 +49,13 @@ export default async function Applications({ searchParams }: { searchParams: Pro
   return (
     <section className="ilpo-wrap">
       <StaffNav active="applications" email={email} />
-      <h1 className="ilpo-h1">Applications</h1>
+      <div className="ilpo-top" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
+        <h1 className="ilpo-h1" style={{ margin: 0 }}>Applications</h1>
+        <Link href="/staff/applications/new/" className="ile-btn ile-btn--primary ile-btn--sm">Add Application</Link>
+      </div>
       {err && <div className="ilpo-alert" role="alert">{err}</div>}
       {deleted && <div className="ilpo-success" role="status">Deleted {deleted}.</div>}
-      <p className="ilpo-muted">Every application submitted on the website lands here, and Staff get an e-mail with a link. Approving one turns on the family&apos;s dashboard and sends the congratulations e-mail with their next steps.</p>
+      <p className="ilpo-muted">Every application submitted on the website lands here, and Staff get an e-mail with a link. Approving one turns on the family&apos;s dashboard and sends the congratulations e-mail with their next steps. An application that came in by e-mail or on paper can be added with the button above.</p>
 
       <div className="ilpo-card">
         <h2>Waiting for a Decision <span className="ilpo-count-small">{waiting.length}</span></h2>
