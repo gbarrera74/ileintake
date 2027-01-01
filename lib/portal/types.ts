@@ -256,7 +256,82 @@ export type Enrollment = {
   originals?: Record<string, string>
   /** Failed bank payments, refunds and disputes reported by Stripe. */
   paymentAlerts?: PaymentAlert[]
+  /** Adventure Passport: this student's stamps, Graduate status and whether staff have unlocked it. */
+  passport?: Passport
   createdAt: string
+}
+
+// ── Adventure Passport (Stage 1) ──
+//
+// A digital passport students collect stamps in while they travel in Ireland. The
+// catalog (seasons and destinations) is shared, like a Trip; each student's own
+// passport state (their earned stamps, whether staff have unlocked it, and the
+// Graduate stamp) lives on their Enrollment, so it is encrypted in the same private
+// per-student row as their medical and document records.
+
+/** A stamp's kind. 'destination' stamps are scanned on-site; 'workshop' and 'class' are awarded by staff; 'finale' is the single ILE Graduate stamp. */
+export type StampCategory = 'destination' | 'workshop' | 'class' | 'finale'
+
+/** One stamp in the catalog: a place to visit or an activity to complete. Reused across seasons. */
+export type Destination = {
+  id: string
+  name: string
+  category: StampCategory
+  /** Sort order within its category on the staff catalog. */
+  order: number
+  /** Short placeholder stamp art: an emoji or one or two letters shown in the stamp emblem. */
+  art?: string
+  /** Brand color token for the stamp emblem: 'green' | 'forest' | 'blue' | 'sea' | 'plum'. */
+  tone?: string
+  /** One-line description shown under the stamp. */
+  blurb?: string
+  /** Retired stamps are kept for students who already earned them but are not offered in new seasons. */
+  retired?: boolean
+}
+
+/** A summer's passport: its name, year, and the ordered list of destinations it includes. */
+export type Season = {
+  id: string
+  name: string // e.g. "Irish Life Experience 2027 Adventure Passport"
+  year: number
+  tripId?: string // the Trip this season's passport belongs to
+  /** Destination ids in the order they appear in the passport. */
+  destinationIds: string[]
+  createdAt: string
+  updatedAt: string
+}
+
+/** A stamp a student has earned: which destination, when, and how it was awarded. */
+export type EarnedStamp = {
+  destinationId: string
+  at: string // ISO time
+  /** 'scan' when the student scanned the on-site QR code; 'staff' when a staff member awarded it by hand. */
+  how: 'scan' | 'staff'
+  by?: string // staff email, for 'staff' awards
+}
+
+/** The three marks a student must meet before the ILE Graduate stamp can be awarded. */
+export type GraduateMarks = { conduct: boolean; engagement: boolean; attendance: boolean }
+
+/** The ILE Graduate stamp: the three marks, and whether it has been awarded. */
+export type PassportGraduate = {
+  marks: GraduateMarks
+  awarded: boolean
+  awardedAt?: string
+  awardedBy?: string // staff email
+}
+
+/**
+ * One student's passport. Private to that student and their family, and only visible to them once
+ * staff unlock it on arrival in Ireland (see unlockedAt). Staff see it at any time, ungated.
+ */
+export type Passport = {
+  seasonId: string
+  /** The per-student release switch. Absent or empty means locked: the family cannot open the passport yet. Staff set it on arrival. */
+  unlockedAt?: string // ISO time
+  unlockedBy?: string // staff email who unlocked it
+  stamps: EarnedStamp[]
+  graduate: PassportGraduate
 }
 
 export type LoginToken = { hash: string; email: string; exp: number; scope?: 'family' | 'staff-setup' | 'staff-mfa' }
@@ -312,6 +387,9 @@ export type PortalData = {
   staff?: StaffAccount[]
   donations?: Donation[]
   campaigns?: Campaign[]
+  /** Adventure Passport catalog: the stamps (destinations and activities) and the seasons that group them. */
+  destinations?: Destination[]
+  seasons?: Season[]
   /** A spreadsheet upload waiting for Staff to confirm. */
   pendingImport?: PendingImport
 }

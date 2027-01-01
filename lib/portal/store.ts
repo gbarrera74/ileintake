@@ -4,8 +4,9 @@ import { existsSync } from 'fs'
 import { join } from 'path'
 import { randomUUID } from 'crypto'
 import type { PoolConnection, RowDataPacket } from 'mysql2/promise'
-import type { PortalData, Trip, Enrollment, ChecklistItem, Installment, StaffAccount, Donation, Campaign, PendingImport } from './types'
+import type { PortalData, Trip, Enrollment, ChecklistItem, Installment, StaffAccount, Donation, Campaign, PendingImport, Destination, Season } from './types'
 import { PROGRAM } from '@/lib/program'
+import { defaultDestinations, defaultSeason } from './passport'
 import { encrypt, decrypt } from './crypto'
 import { DIR } from './dir'
 import { pool, transaction, dbReady } from './db'
@@ -316,6 +317,14 @@ function shape(data: PortalData): PortalData {
   data.staff ??= []
   data.donations ??= []
   data.campaigns ??= []
+  data.destinations ??= []
+  data.seasons ??= []
+  // Adventure Passport: seed the default season-one catalog once, and a season per trip. Staff edit
+  // both on the back end afterwards, so this never overwrites their changes (it only fills what's empty).
+  if (!data.destinations.length) data.destinations = defaultDestinations(newId)
+  for (const t of data.trips) {
+    if (!data.seasons!.some((s) => s.tripId === t.id)) data.seasons!.push(defaultSeason(newId, t, data.destinations!))
+  }
   for (const t of data.trips) {
     t.forms ??= []
     if (t.id === 'ile-2027' && t.outboundFlight === OLD_OUT) t.outboundFlight = GROUP_FLIGHTS.out
@@ -359,7 +368,7 @@ function shape(data: PortalData): PortalData {
 
 // ── Rows ──
 
-type Kind = 'trip' | 'enrollment' | 'donation' | 'staff' | 'campaign' | 'pending'
+type Kind = 'trip' | 'enrollment' | 'donation' | 'staff' | 'campaign' | 'destination' | 'season' | 'pending'
 type Row = { kind: Kind; id: string; pos: number; json: string }
 const rowKey = (r: { kind: string; id: string }) => `${r.kind}\u0000${r.id}`
 const fingerprint = (r: Row) => `${r.pos}|${r.json}`
@@ -374,6 +383,8 @@ function toRows(d: PortalData): Row[] {
   list<Donation>('donation', d.donations, (x) => x.id)
   list<StaffAccount>('staff', d.staff, (x) => x.email)
   list<Campaign>('campaign', d.campaigns, (x) => x.id)
+  list<Destination>('destination', d.destinations, (x) => x.id)
+  list<Season>('season', d.seasons, (x) => x.id)
   if (d.pendingImport) out.push({ kind: 'pending', id: 'import', pos: 0, json: JSON.stringify(d.pendingImport) })
   return out
 }
@@ -387,6 +398,8 @@ function fromRows(rs: Row[]): PortalData {
     else if (r.kind === 'donation') (d.donations ??= []).push(v)
     else if (r.kind === 'staff') (d.staff ??= []).push(v as StaffAccount)
     else if (r.kind === 'campaign') (d.campaigns ??= []).push(v)
+    else if (r.kind === 'destination') (d.destinations ??= []).push(v as Destination)
+    else if (r.kind === 'season') (d.seasons ??= []).push(v as Season)
     else if (r.kind === 'pending') d.pendingImport = v as PendingImport
   }
   return d

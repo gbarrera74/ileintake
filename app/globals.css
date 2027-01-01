@@ -2657,3 +2657,164 @@ body:has(.ilpo) .ileh-wrap:not(.is-scrolled) .ileh-bar { background: var(--ile-g
 
 /* Form page titles in the script (penmanship) font. */
 .ilpo-h1--script { font-family: var(--font-script); font-weight: 400; letter-spacing: 0.3px; color: var(--ile-green); }
+
+/* ========================================================================
+   Adventure Passport (Stage 1)
+   A digital passport students collect stamps in while travelling in Ireland.
+   On-brand green and cream, Quicksand headings, no gold or shamrock. Private:
+   these pages are only ever served to the student's family (once staff unlock)
+   and to ILE Staff, behind the portal login.
+   ======================================================================== */
+
+/* ── Passport cover ── */
+.ilpa-cover {
+  position: relative; margin: 0 0 22px; padding: 30px 26px 26px; border-radius: 18px;
+  color: var(--ile-cream); text-align: center; overflow: hidden;
+  background: radial-gradient(120% 80% at 50% 0%, #0d6c4b 0%, var(--ile-green-900) 60%, #06402c 100%);
+  box-shadow: 0 18px 40px -20px rgba(7,40,30,0.6), inset 0 0 0 1.5px rgba(231,219,196,0.45);
+}
+.ilpa-cover::before { content: ""; position: absolute; inset: 10px; border: 1px solid rgba(231,219,196,0.4); border-radius: 12px; pointer-events: none; }
+.ilpa-cover-kicker { font-family: var(--font-head); font-weight: 700; letter-spacing: 3px; font-size: 11px; text-transform: uppercase; color: rgba(231,219,196,0.95); }
+.ilpa-cover h1 { font-family: var(--font-head); font-weight: 700; font-size: clamp(26px, 5vw, 34px); line-height: 1.05; margin: 8px 0 4px; color: var(--ile-cream); }
+.ilpa-cover h1 em { color: var(--ile-green); font-style: normal; }
+.ilpa-cover-org { font-size: 12px; letter-spacing: 1px; text-transform: uppercase; color: rgba(245,239,227,0.82); margin-top: 6px; }
+
+.ilpa-holder {
+  display: flex; align-items: center; gap: 14px; margin: 20px auto 0; max-width: 420px; text-align: left;
+  background: rgba(255,255,255,0.08); border: 1px solid rgba(231,219,196,0.35); border-radius: 14px; padding: 13px 15px;
+}
+.ilpa-holder-avatar {
+  flex: 0 0 auto; width: 58px; height: 58px; border-radius: 12px; overflow: hidden; border: 1.5px solid rgba(255,255,255,0.45);
+  background: linear-gradient(135deg, var(--ile-green) 0%, var(--ile-sea) 100%);
+  display: grid; place-items: center; color: #053; font-family: var(--font-head); font-weight: 700; font-size: 24px;
+}
+.ilpa-holder-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.ilpa-holder-meta { flex: 1; min-width: 0; }
+.ilpa-holder-meta .nm { font-family: var(--font-head); font-weight: 700; font-size: 18px; color: #fff; }
+.ilpa-holder-meta .sub { font-size: 12px; color: rgba(245,239,227,0.78); margin-top: 2px; }
+.ilpa-holder-meta .pid { font-family: var(--font-head); font-size: 11px; letter-spacing: 1.5px; color: var(--ile-cream-deep); margin-top: 6px; }
+
+.ilpa-chip-row { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-top: 16px; }
+.ilpa-chip { display: inline-flex; align-items: center; gap: 6px; font-family: var(--font-head); font-weight: 700; font-size: 11px; color: var(--ile-cream); background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.18); border-radius: 999px; padding: 6px 12px; }
+
+/* ── Section labels ── */
+.ilpa-label { font-family: var(--font-head); font-weight: 700; font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--ile-green-900); opacity: 0.72; margin: 26px 2px 14px; display: flex; align-items: center; gap: 10px; }
+.ilpa-label::after { content: ""; flex: 1; height: 1px; background: var(--ile-line); }
+.ilpa-label .ilpa-count { opacity: 1; color: var(--ile-green-700); }
+
+/* ── Stamp grid ── */
+.ilpa-stamps { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 16px; }
+.ilpa-stamp {
+  --tone: var(--ile-green-900);
+  position: relative; background: #FBF7EE; border: 1px solid var(--ile-line); border-radius: 14px;
+  padding: 16px 12px 13px; text-align: center; box-shadow: 0 10px 22px -16px rgba(7,40,30,0.4);
+}
+.ilpa-stamp.is-green { --tone: var(--ile-green-700); }
+.ilpa-stamp.is-forest { --tone: var(--ile-green-900); }
+.ilpa-stamp.is-blue { --tone: var(--ile-coral); }
+.ilpa-stamp.is-sea { --tone: var(--ile-sea); }
+.ilpa-stamp.is-plum { --tone: var(--ile-teal); }
+.ilpa-emblem {
+  width: 78px; height: 78px; margin: 2px auto 9px; border-radius: 50%; display: grid; place-items: center;
+  font-size: 34px; color: var(--tone); border: 2.5px dashed var(--tone);
+  background: color-mix(in srgb, var(--tone) 9%, #fff); transform: rotate(-6deg);
+}
+.ilpa-stamp .nm { font-family: var(--font-script); font-size: 16px; line-height: 1.1; color: var(--tone); }
+.ilpa-stamp .dt { font-family: var(--font-head); font-weight: 700; font-size: 10px; letter-spacing: 0.5px; text-transform: uppercase; color: var(--ile-green-900); opacity: 0.6; margin-top: 6px; }
+.ilpa-stamp.is-locked { background: repeating-linear-gradient(45deg, #efe8da 0 8px, #ece4d4 8px 16px); }
+.ilpa-stamp.is-locked .ilpa-emblem { border-style: dotted; color: var(--ile-green-900); opacity: 0.45; background: rgba(255,255,255,0.4); transform: none; }
+.ilpa-stamp.is-locked .nm { font-family: var(--font-head); font-weight: 700; font-size: 12.5px; color: var(--ile-green-900); opacity: 0.6; }
+.ilpa-newtag { position: absolute; top: -8px; right: -6px; background: var(--ile-green); color: #063; font-family: var(--font-head); font-weight: 700; font-size: 9px; letter-spacing: 0.5px; padding: 3px 9px; border-radius: 999px; box-shadow: 0 4px 10px -4px rgba(0,0,0,0.4); }
+@keyframes ilpa-thump { 0% { transform: scale(2.2) rotate(-18deg); opacity: 0; } 55% { transform: scale(0.9) rotate(4deg); opacity: 1; } 100% { transform: scale(1) rotate(-6deg); } }
+.ilpa-stamp.is-new .ilpa-emblem { animation: ilpa-thump 0.6s cubic-bezier(0.2,1.3,0.4,1) both; }
+
+/* ── The ILE Graduate stamp: grander, earned at the end ── */
+.ilpa-grad { position: relative; background: linear-gradient(150deg, #f4faee 0%, #e2efd2 100%); border: 1.5px solid #9cce6d; border-radius: 16px; padding: 24px 18px 18px; text-align: center; box-shadow: 0 16px 34px -18px rgba(7,88,61,0.45); max-width: 340px; margin: 0 auto; }
+.ilpa-grad.is-locked { background: repeating-linear-gradient(45deg, #efe8da 0 8px, #ece4d4 8px 16px); border-color: var(--ile-line); }
+.ilpa-grad-tag { position: absolute; top: -10px; left: 50%; transform: translateX(-50%); background: linear-gradient(90deg, var(--ile-green-900), var(--ile-sea)); color: #fff; font-family: var(--font-head); font-weight: 700; font-size: 9px; letter-spacing: 1px; text-transform: uppercase; padding: 3px 14px; border-radius: 999px; white-space: nowrap; }
+.ilpa-grad-emblem { width: 96px; height: 96px; margin: 6px auto 10px; border-radius: 50%; display: grid; place-items: center; font-size: 46px; color: var(--ile-green-900); border: 3px solid var(--ile-green-900); background: radial-gradient(circle at 50% 38%, #fff, #dcefcf); box-shadow: inset 0 0 0 2px rgba(7,88,61,0.28); transform: rotate(-4deg); }
+.ilpa-grad.is-locked .ilpa-grad-emblem { color: var(--ile-green-900); opacity: 0.45; border-style: dotted; background: rgba(255,255,255,0.4); transform: none; }
+.ilpa-grad .nm { font-family: var(--font-script); font-size: 22px; color: var(--ile-green-900); }
+.ilpa-grad.is-locked .nm { font-family: var(--font-head); font-weight: 700; font-size: 15px; opacity: 0.65; }
+.ilpa-grad-note { font-size: 12px; line-height: 1.45; color: var(--ile-green-900); opacity: 0.7; margin: 8px auto 0; max-width: 260px; }
+
+/* ── Locked passport notice (family, before staff unlock it) ── */
+.ilpa-locked-card { text-align: center; padding: 40px 26px; }
+.ilpa-locked-card .ilpa-lock-mark { font-size: 48px; }
+.ilpa-locked-card h1 { font-family: var(--font-head); color: var(--ile-green-900); margin: 12px 0 8px; }
+.ilpa-locked-card p { max-width: 46ch; margin: 0 auto 10px; color: var(--ile-green-900); opacity: 0.8; line-height: 1.55; }
+
+/* ── Scan screen (student instructions) ── */
+.ilpa-scan { text-align: center; padding: 14px 4px 8px; }
+.ilpa-viewfinder { position: relative; width: 230px; height: 230px; margin: 16px auto 20px; border-radius: 22px; background: #0c1f17; overflow: hidden; display: grid; place-items: center; }
+.ilpa-viewfinder .ilpa-bracket { position: absolute; width: 34px; height: 34px; border: 3px solid var(--ile-green); }
+.ilpa-vf-tl { top: 16px; left: 16px; border-right: 0; border-bottom: 0; border-radius: 8px 0 0 0; }
+.ilpa-vf-tr { top: 16px; right: 16px; border-left: 0; border-bottom: 0; border-radius: 0 8px 0 0; }
+.ilpa-vf-bl { bottom: 16px; left: 16px; border-right: 0; border-top: 0; border-radius: 0 0 0 8px; }
+.ilpa-vf-br { bottom: 16px; right: 16px; border-left: 0; border-top: 0; border-radius: 0 0 8px 0; }
+.ilpa-vf-icon { font-size: 60px; }
+
+/* ── Claim page (where a scanned QR lands) ── */
+.ilpa-claim { text-align: center; max-width: 440px; margin: 0 auto; padding: 16px 4px; }
+.ilpa-claim .ilpa-emblem { margin: 8px auto 14px; width: 110px; height: 110px; font-size: 48px; }
+
+/* ── Staff: QR display ── */
+.ilpa-qrbox { display: flex; gap: 20px; align-items: center; flex-wrap: wrap; }
+.ilpa-qr { width: 230px; height: 230px; flex: 0 0 auto; background: #fff; border: 1px solid var(--ile-line); border-radius: 16px; padding: 14px; }
+.ilpa-qr img { width: 100%; height: 100%; display: block; image-rendering: pixelated; }
+.ilpa-qr-meta b { font-family: var(--font-head); font-weight: 700; font-size: 18px; color: var(--ile-green-900); display: block; }
+.ilpa-qr-live { display: inline-flex; align-items: center; gap: 7px; font-family: var(--font-head); font-weight: 700; font-size: 12px; color: var(--ile-green-700); margin-top: 8px; }
+.ilpa-qr-live::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--ile-green); box-shadow: 0 0 0 0 rgba(112,197,46,0.6); animation: ilpa-pulse 1.6s ease-out infinite; }
+@keyframes ilpa-pulse { 0% { box-shadow: 0 0 0 0 rgba(112,197,46,0.55); } 100% { box-shadow: 0 0 0 10px rgba(112,197,46,0); } }
+
+/* ── Staff: destination catalog rows ── */
+.ilpa-dest { display: flex; align-items: center; gap: 12px; padding: 11px 0; border-top: 1px solid var(--ile-line); }
+.ilpa-dest:first-child { border-top: 0; }
+.ilpa-dest.is-retired { opacity: 0.5; }
+.ilpa-dest-emblem { --tone: var(--ile-green-900); flex: 0 0 auto; width: 42px; height: 42px; border-radius: 10px; display: grid; place-items: center; font-size: 20px; color: var(--tone); border: 1.5px dashed var(--tone); background: color-mix(in srgb, var(--tone) 9%, #fff); }
+.ilpa-dest-main { flex: 1; min-width: 0; }
+.ilpa-dest-main b { font-family: var(--font-head); font-weight: 700; font-size: 14px; color: var(--ile-green-900); display: block; }
+.ilpa-dest-main span { font-size: 12px; color: var(--ile-green-900); opacity: 0.65; }
+.ilpa-dest-actions { display: flex; gap: 6px; align-items: center; flex-shrink: 0; }
+.ilpa-cat { font-family: var(--font-head); font-weight: 700; font-size: 10px; letter-spacing: 0.3px; text-transform: uppercase; padding: 3px 8px; border-radius: 999px; background: color-mix(in srgb, var(--ile-sea) 14%, #fff); color: var(--ile-green-900); }
+
+/* ── Staff: progress roster ── */
+.ilpa-roster { display: flex; flex-direction: column; }
+.ilpa-rrow { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-top: 1px solid var(--ile-line); }
+.ilpa-rrow:first-child { border-top: 0; }
+.ilpa-rav { flex: 0 0 auto; width: 36px; height: 36px; border-radius: 9px; background: linear-gradient(135deg, var(--ile-green), var(--ile-sea)); display: grid; place-items: center; color: #053; font-family: var(--font-head); font-weight: 700; font-size: 14px; overflow: hidden; }
+.ilpa-rav img { width: 100%; height: 100%; object-fit: cover; }
+.ilpa-rname { width: 150px; flex: 0 0 auto; min-width: 0; }
+.ilpa-rname a { font-family: var(--font-head); font-weight: 700; font-size: 14px; color: var(--ile-green-900); text-decoration: none; }
+.ilpa-rname a:hover { text-decoration: underline; }
+.ilpa-rname span { display: block; font-size: 11px; color: var(--ile-green-900); opacity: 0.6; }
+.ilpa-bar { flex: 1; height: 10px; min-width: 60px; background: #e8e0d0; border-radius: 999px; overflow: hidden; }
+.ilpa-bar i { display: block; height: 100%; background: linear-gradient(90deg, var(--ile-green), var(--ile-green-700)); border-radius: 999px; }
+.ilpa-rprog { width: 52px; text-align: right; font-family: var(--font-head); font-weight: 700; font-size: 13px; color: var(--ile-green-900); opacity: 0.75; font-variant-numeric: tabular-nums; }
+.ilpa-rbadges { display: flex; gap: 6px; flex-shrink: 0; flex-wrap: wrap; justify-content: flex-end; }
+
+/* Small status pills */
+.ilpa-pill { font-family: var(--font-head); font-weight: 700; font-size: 10px; letter-spacing: 0.3px; text-transform: uppercase; padding: 3px 9px; border-radius: 999px; white-space: nowrap; }
+.ilpa-pill--locked { background: #eee6d7; color: #8a6d12; }
+.ilpa-pill--open { background: color-mix(in srgb, var(--ile-green) 18%, #fff); color: var(--ile-green-700); }
+.ilpa-pill--grad { background: linear-gradient(90deg, var(--ile-green-900), var(--ile-sea)); color: #fff; }
+
+/* ── Staff: Graduate rubric rows ── */
+.ilpa-grow { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; padding: 14px 0; border-top: 1px solid var(--ile-line); }
+.ilpa-grow:first-child { border-top: 0; }
+.ilpa-grow.is-awarded { background: linear-gradient(90deg, rgba(112,197,46,0.14), transparent); border-radius: 12px; padding-inline: 10px; }
+.ilpa-gmain { flex: 1; min-width: 180px; }
+.ilpa-gchips { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 7px; }
+.ilpa-gchip button { font-family: var(--font-head); font-weight: 700; font-size: 11px; padding: 5px 11px; border-radius: 999px; cursor: pointer; border: 1px solid var(--ile-line); color: var(--ile-green-900); background: #fff; }
+.ilpa-gchip.is-on button { background: color-mix(in srgb, var(--ile-green) 16%, #fff); border-color: color-mix(in srgb, var(--ile-green) 45%, #fff); color: var(--ile-green-700); }
+.ilpa-gaction { flex-shrink: 0; }
+
+/* ── Passport-specific buttons reuse .ile-btn; a small-screen tidy ── */
+@media (max-width: 560px) {
+  .ilpa-rname { width: 110px; }
+  .ilpa-rbadges { width: 100%; justify-content: flex-start; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ilpa-stamp.is-new .ilpa-emblem { animation: none; }
+  .ilpa-qr-live::before { animation: none; }
+}
