@@ -7,6 +7,7 @@ const LINKS = [
   { href: '/staff/applications/', label: 'Applications', key: 'applications' },
   { href: '/staff/', label: 'Students', key: 'students' },
   { href: '/staff/tracker/', label: 'Tracker', key: 'tracker' },
+  { href: '/staff/passport/', label: 'Passport', key: 'passport' },
   { href: '/staff/payments/', label: 'Payments', key: 'payments' },
   { href: '/staff/emails/', label: 'E-mails', key: 'emails' },
   { href: '/staff/donations/', label: 'Donations', key: 'donations' },
